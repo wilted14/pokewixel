@@ -748,9 +748,9 @@ C.Combat = ui => {
   // les options : volume des sons, vitesse du texte, et les touches (on valide une ligne, puis on appuie sur la touche voulue)
   const TEXT_V = [[0.5, 'Lente'], [1, 'Normale'], [2.2, 'Rapide']], textStep = d => { const i = Math.max(0, TEXT_V.findIndex(e => e[0] === OPT.text)); setOpt('text', TEXT_V[(i + d + 3) % 3][0]); sfx('tick'); };
   function* capture() { IN.key = null; B.capture = true; yield; while (!IN.key) yield; B.capture = false; const k = IN.key; IN.key = null; return k === 'Escape' ? null : k; }
-  function* optScreen() { const N = KEY_ACTS.length + 5, s = { kind: 'opts', sel: 0, top: 0, back: true, move(d) { if (d === 0 || d === 3) list(N).call(this, d); else if (this.sel === 0) { setOpt('sfx', clamp(OPT.sfx + (d === 2 ? 10 : -10), 0, 100)); sfx('tick'); } else if (this.sel === 1) setOpt('music', clamp(OPT.music + (d === 2 ? 10 : -10), 0, 100)); else if (this.sel === 2) textStep(d === 2 ? 1 : -1); } };
+  function* optScreen() { const N = KEY_ACTS.length + 5, s = { kind: 'opts', sel: 0, top: 0, back: true, move(d) { if (d === 0 || d === 3) list(N).call(this, d); else if (this.sel === 0) { setOpt('sfx', clamp(OPT.sfx + (d === 2 ? 5 : -5), 0, 100)); sfx('tick'); } else if (this.sel === 1) setOpt('music', clamp(OPT.music + (d === 2 ? 5 : -5), 0, 100)); else if (this.sel === 2) textStep(d === 2 ? 1 : -1); } };
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0 || i === N - 1) { B.screen = null; return; }
-      if (i === 0) { setOpt('sfx', OPT.sfx >= 100 ? 0 : OPT.sfx + 10); sfx('pop'); } else if (i === 1) setOpt('music', OPT.music >= 100 ? 0 : OPT.music + 10); else if (i === 2) textStep(1);
+      if (i === 0) { setOpt('sfx', OPT.sfx >= 100 ? 0 : OPT.sfx + 5); sfx('pop'); } else if (i === 1) setOpt('music', OPT.music >= 100 ? 0 : OPT.music + 5); else if (i === 2) textStep(1);
       else if (i === N - 2) { KEYS.reset(); sfx('pop'); s.note = 'Les touches sont revenues comme au départ.'; }
       else { const [a, label] = KEY_ACTS[i - 3]; s.note = label + ' : appuie sur la nouvelle touche. (Échap : annuler)'; const code = yield* capture();
         if (!code) s.note = 'Annulé : la touche ne change pas.'; else if (K_RESERVED.has(code)) s.note = 'Cette touche est réservée. Choisis-en une autre.';
