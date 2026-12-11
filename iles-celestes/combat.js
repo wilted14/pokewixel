@@ -457,7 +457,7 @@ C.Combat = ui => {
   if (!bag.some(b => b.id === 'pc_portable')) bag.push({ ...ITEM.pc_portable, id: 'pc_portable', q: 1 });   // tout le monde l'a, même les anciennes parties
   C.follow = SAVE && SAVE.follow != null ? team[SAVE.follow] || null : team[0];   // le Pokémon sorti de sa Ball, qui suit le héros (aucun : null)
   C.snapshot = () => { const ser = m => ({ dex: m.dex, shiny: m.shiny, nick: m.nick, lv: m.lv, exp: m.exp, hp: m.hp, moves: m.moves.map(v => [v.n, v.pp]), ab: m.ab || null, item: m.item || null, st: m.status || null, tox: m.tox ? 1 : 0, zz: m.sleep | 0 }); return { v: 1, team: team.map(ser), box: pc.map(ser), bag: bag.filter(it => it.q > 0).map(it => [it.id, it.q]), follow: team.indexOf(C.follow), money: C.money, flags: C.flags }; };
-  C.money = SAVE && SAVE.money != null ? SAVE.money | 0 : 3000; C.flags = Object.assign({ t: {} }, SAVE && SAVE.flags);   // l'argent, et ce qui est déjà arrivé (histoire, dresseurs battus, badge)
+  C.money = SAVE && SAVE.money != null ? SAVE.money | 0 : 3000; C.flags = Object.assign({ t: {} }, SAVE && SAVE.flags); if (!C.flags.cadeau4000) { C.flags.cadeau4000 = 1; C.money += 4000; }   // un cadeau de 4000 ₽, une seule fois par partie   // l'argent, et ce qui est déjà arrivé (histoire, dresseurs battus, badge)
   const give = (id, q = 1) => { const it = bag.find(b => b.id === id); if (it) it.q += q; else if (ITEM[id]) bag.push({ ...ITEM[id], id, q }); };
   const applyItem = (it, m) => { it.q--; if (it.revive) { m.hp = Math.max(1, m.max >> 1); return m.name + ' est ranimé !'; } if (it.cure) { m.status = null; m.tox = false; m.sleep = 0; if (B && B.me && B.me.mon === m) B.me.cnf = 0; } if (!it.heal) return m.name + ' est guéri !'; const to = Math.min(m.max, m.hp + it.heal), gain = to - m.hp; m.hp = to; return gain ? m.name + ' récupère ' + gain + ' PV' + (it.cure ? ' et il est guéri !' : '.') : m.name + ' est guéri !'; };
   const heal = () => { for (const m of team) { m.hp = m.max; m.status = null; m.tox = false; m.sleep = 0; for (const v of m.moves) v.pp = MOVES[v.n][4]; } };
@@ -570,6 +570,19 @@ C.Combat = ui => {
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0 || i === L.length) { B.screen = null; return; } const id = L[i], it = ITEM[id], own = bag.find(b => b.id === id);
       if (it.tm && own && own.q > 0) { s.note = 'Tu as déjà cette CT.'; continue; } if (C.money < it.price) { s.note = "Tu n'as pas assez d'argent !"; continue; }
       C.money -= it.price; give(id); sfx('buy'); s.note = it.n + ' : ' + (it.tm ? 'achetée !' : 'acheté ! Tu en as ' + bag.find(b => b.id === id).q + '.'); } }
+
+  // ce que vaut un Pokémon chez le revendeur : rareté (taux de capture), niveau, forme évoluée (expérience de base), chromatique
+  const monPrice = C.monPrice = m => { const r = m.rate || 255, base = r <= 3 ? 2500 : r <= 45 ? 600 : r <= 120 ? 300 : 150, st = m.bexp >= 170 ? 1.7 : m.bexp >= 120 ? 1.35 : 1;
+    return Math.round(base * (1 + m.lv / 40) * st * (m.shiny === 2 ? 10 : m.shiny ? 5 : 1) / 10) * 10; };
+  // le revendeur : on coche des Pokémon de la Boîte, puis « Vendre la sélection » (deux fois, pour confirmer)
+  function* sellScreen() { const P = new Set(), s = { kind: 'sell', P, sel: pc.length ? 1 : 0, top: 0, back: true, move(d) { list(pc.length + 2).call(this, d); this.ok = false; } };
+    for (;;) { const i = yield* pick(s, 'screen'), n = pc.length; if (i < 0 || i === n + 1) { B.screen = null; return; }
+      if (i === 0) { const L = pc.filter(m => P.has(m)); if (!L.length) { s.note = n ? "Choisis d'abord des Pokémon dans la liste." : 'Ta Boîte PC est vide.'; continue; }
+        const tot = L.reduce((a, m) => a + monPrice(m), 0);
+        if (!s.ok) { s.ok = true; sfx('sel'); s.note = L.some(m => m.shiny || m.rate <= 3) ? 'Attention, Pokémon rare ! Revalide pour vendre.' : 'Vendre pour ' + tot + ' ₽ ? Revalide pour confirmer.'; continue; }
+        s.ok = false; let back = 0; for (const m of L) { if (m.item) { give(m.item); back++; } pc.splice(pc.indexOf(m), 1); P.delete(m); } C.money += tot; sfx('buy');
+        s.note = back ? 'Vendu : +' + tot + ' ₽. Objets tenus rendus au sac.' : 'Marché conclu ! Tu gagnes ' + tot + ' ₽.'; s.sel = 0; continue; }
+      const m = pc[i - 1]; s.ok = false; if (P.has(m)) P.delete(m); else P.add(m); sfx('tick'); s.note = null; } }
 
   function* sendOut(i, first) { const M = B.me, m = team[i]; B.cur = i; B.lastMove = 0; B.lock = null; ab(m); Object.assign(M, side(m, true)); yield* say(m.name + ' ! Go !', 0.2);
     if (first) { B.heroF = 1; yield* wait(0.24); B.heroF = 2; yield* wait(0.13); B.heroF = 3; yield* wait(0.22); yield* tween(0.45, k => { B.heroX = -150 * ease(k); }); B.heroShow = false; }
@@ -829,6 +842,16 @@ C.Combat = ui => {
     listRows(s, bag.length + 1, (i, y, on) => { const it = bag[i]; if (!it) { text(g, 'Retour', 66, y + 3, on ? '#8a5a00' : '#303850'); return; }
       g.drawImage(it.ic, 46, y + 1); text(g, it.n, 68, y + 3, on ? '#8a5a00' : '#303850'); const q = it.tm ? 'CT' : 'x' + it.q; text(g, q, 262 - q.length * 8, y + 3, '#2c4a9a'); });
     const it = bag[s.sel]; notes(wrap(s.note || (it ? it.d : 'Fermer le sac.'), 28), !!s.note); }
+  function drawSell(s) { frame('Revendeur', null); const mo = C.money + ' ₽'; text(g, mo, 276 - mo.length * 8, 14, '#fff6c0', '#2456b0'); const P = s.P, L = pc.filter(m => P.has(m)), tot = L.reduce((a, m) => a + monPrice(m), 0);
+    listRows(s, pc.length + 2, (i, y, on) => { const c = on ? '#8a5a00' : '#303850';
+      if (i === 0) { const t = 'Vendre la sélection'; text(g, t, 46, y + 3, L.length ? (s.ok ? '#c8202c' : c) : '#8a8aa0'); if (L.length) { const p = tot + ' ₽'; text(g, p, 264 - p.length * 8, y + 3, '#1f8a3a'); } return; }
+      if (i === pc.length + 1) { text(g, 'Retour', 46, y + 3, c); return; }
+      const m = pc[i - 1], ck = P.has(m), ic = m.shiny === 2 ? supIm(ico(m.dex), 'i' + m.dex) : ico(m.dex);
+      rbox(44, y + 4, 11, 11, '#27254a'); rbox(45, y + 5, 9, 9, ck ? '#58c878' : '#ffffff'); if (ck) { R(g, 47, y + 9, 2, 2, '#ffffff'); R(g, 49, y + 10, 2, 2, '#ffffff'); R(g, 51, y + 7, 1, 3, '#ffffff'); R(g, 50, y + 9, 2, 1, '#ffffff'); }
+      if (ok(ic)) g.drawImage(ic, 54, y - 11); text(g, m.name, 92, y + 3, c); if (m.shiny) star(94 + m.name.length * 8, y + 6, m.shiny === 2);
+      const p = monPrice(m) + ' ₽'; text(g, p, 264 - p.length * 8, y + 3, '#2c4a9a'); });
+    notes(s.note ? wrap(s.note, 28) : !pc.length ? ['Ta Boîte PC est vide.', "Ton équipe, je n'y touche pas !"] : s.sel === 0 ? ['Sélection : ' + L.length + ' Pokémon', 'Total : ' + tot + ' ₽'] : s.sel > pc.length ? ['Quitter le revendeur.', "Ton équipe, je n'y touche pas !"]
+      : [pc[s.sel - 1].name + ' N.' + pc[s.sel - 1].lv + ' : ' + monPrice(pc[s.sel - 1]) + ' ₽', P.has(pc[s.sel - 1]) ? 'Valide : le retirer du lot.' : 'Valide : le mettre dans le lot.'], !!s.note); }
   function drawShop(s) { frame(s.title, null); const mo = C.money + ' ₽'; text(g, mo, 276 - mo.length * 8, 14, '#fff6c0', '#2456b0');
     listRows(s, s.L.length + 1, (i, y, on) => { const id = s.L[i], it = ITEM[id]; if (!it) { text(g, 'Retour', 66, y + 3, on ? '#8a5a00' : '#303850'); return; }
       const own = it.tm && bag.some(b => b.id === id && b.q > 0), p = own ? 'acquise' : it.price + ' ₽'; g.drawImage(it.ic, 46, y + 1); text(g, it.n, 68, y + 3, own ? '#8a8aa0' : on ? '#8a5a00' : '#303850'); text(g, p, 264 - p.length * 8, y + 3, own ? '#8a8aa0' : C.money < it.price ? '#e8483c' : '#2c4a9a'); });
@@ -962,7 +985,7 @@ C.Combat = ui => {
   function drawGift(s) { frame('Le cadeau de Max', null); const L = s.L;
     L.forEach((d, i) => { const x = 42 + i * 80, on = s.sel === i, D = spec(d); row(x, 38, 76, 100, on); hiSprite(sprite(on && s.ok === i ? MEGA[d].spr : d, false, false), x + 8, 40, 60, 52); text(g, D[0], x + ((76 - D[0].length * 8) >> 1), 94, on ? '#8a5a00' : '#303850'); D[1].forEach((t, j) => pill(t, x + 5, 107 + j * 15)); hits.push([x, 38, 76, 100, i]); });
     const d = L[s.sel]; notes(s.ok === s.sel ? ['Il devient ' + MEGA[d].n + ' !', "Valide encore pour l'avoir."] : ['Lequel te suivra ? Un seul !', 'Sa gemme : ' + MEGA[d].gem + '.'], s.ok === s.sel); }
-  const drawScreen = s => (s.kind === 'evo' ? drawEvo : s.kind === 'gift' ? drawGift : s.kind === 'fiche' ? drawFiche : s.kind === 'hold' ? drawHold : s.kind === 'dex' ? drawDex : s.kind === 'dexinfo' ? drawDexInfo : s.kind === 'pc' ? drawPc : s.kind === 'map' ? drawMap : s.kind === 'card' ? drawCard : s.kind === 'bag' ? drawBag : s.kind === 'shop' ? drawShop : s.kind === 'opts' ? drawOpts : s.kind === 'forget' ? drawForget : drawParty)(s);
+  const drawScreen = s => (s.kind === 'evo' ? drawEvo : s.kind === 'gift' ? drawGift : s.kind === 'fiche' ? drawFiche : s.kind === 'hold' ? drawHold : s.kind === 'dex' ? drawDex : s.kind === 'dexinfo' ? drawDexInfo : s.kind === 'pc' ? drawPc : s.kind === 'map' ? drawMap : s.kind === 'card' ? drawCard : s.kind === 'bag' ? drawBag : s.kind === 'shop' ? drawShop : s.kind === 'sell' ? drawSell : s.kind === 'opts' ? drawOpts : s.kind === 'forget' ? drawForget : drawParty)(s);
   const HI = C.hi = [];   // images à poser par-dessus, à la pleine résolution de l'écran (jeu.js, present)
   const hiSprite = (im, x, y, w, h, up) => { if (!ok(im)) return; const [bx, by, bw, bh] = trim(im), k = Math.min(w / bw, h / bh), dw = bw * k, dh = bh * k; HI.push([im, bx, by, bw, bh, x + (w - dw) / 2, y + h - dh - (up || 0), dw, dh]); };
   function draw() { hits = []; HI.length = 0; if (!B) return; if (B.solo) { if (B.screen) drawScreen(B.screen); return; }
@@ -1006,7 +1029,7 @@ C.Combat = ui => {
         const sc = B.screen; if (sc && sc.kind === 'fiche') { sc.tip = null; if (sc.page === 4 && bx >= 122 && bx < 320) for (let i = 0; i < sc.m.moves.length; i++) if (by >= 36 + i * 32 && by < 68 + i * 32) sc.tip = i; } }
       const m = B && !B.capture && (B.screen || B.menu); if (m) for (const [x, y, w, h, i, only] of hits) if (i >= 0 && !only && bx >= x && bx < x + w && by >= y && by < y + h) m.sel = i; },
     start(dex, cb, shiny) { if (C.music) C.music.battle('sauvage'); begin(battle(dex, shiny === 2 ? 2 : !!shiny), { cur: 0 }, cb); }, trainer(T, cb) { if (C.music) C.music.battle(T.music || 'dresseur'); begin(battle(0, false, T), { cur: 0 }, cb); },
-    boss(b, cb) { if (C.music) C.music.battle(b.music || 'sauvage'); begin(battle(0, false, null, b), { cur: 0 }, cb); }, gift(L, cb) { begin(giftScreen(L), { solo: true, cur: -1 }, cb); }, megaOf: m => m.mega ? MEGA[m.mega.k || m.dex] : null, shop(kind, cb) { begin(shopScreen(kind), { solo: true, cur: -1 }, cb); }, give, preload(dex, shiny) { sprite(dex, false, shiny); sprite(dex, true, shiny); }, open(kind, cb) { begin(kind === 'bag' ? soloBag() : soloTeam(), { solo: true, cur: -1 }, cb); },
+    boss(b, cb) { if (C.music) C.music.battle(b.music || 'sauvage'); begin(battle(0, false, null, b), { cur: 0 }, cb); }, gift(L, cb) { begin(giftScreen(L), { solo: true, cur: -1 }, cb); }, megaOf: m => m.mega ? MEGA[m.mega.k || m.dex] : null, sell(cb) { begin(sellScreen(), { solo: true, cur: -1 }, cb); }, shop(kind, cb) { begin(shopScreen(kind), { solo: true, cur: -1 }, cb); }, give, preload(dex, shiny) { sprite(dex, false, shiny); sprite(dex, true, shiny); }, open(kind, cb) { begin(kind === 'bag' ? soloBag() : soloTeam(), { solo: true, cur: -1 }, cb); },
     dir(d) { IN.dir = d; }, back() { IN.back = true; },
     // glisser une ligne de l'écran Équipe (hors combat) : on appuie, on déplace, on lâche ; un simple clic valide comme avant
     press(bx, by) { const s = B && B.solo && !B.capture && B.screen;

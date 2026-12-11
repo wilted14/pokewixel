@@ -229,6 +229,7 @@
     // la Boutique : trois vendeurs derrière le comptoir
     ent(K[0][0], K[0][1], { sh: 1, ch: 1, name: 'Vendeuse Marine', shop: 'balls', hello: 'Bienvenue ! Ici, toutes les Balls. J\'ai oublié les prix ce matin, alors je les ai réinventés. Coup de chance : ce sont les mêmes qu\'en bas.' }),
     ent(K[1][0], K[1][1], { sh: 0, ch: 1, name: 'Herboriste Flora', shop: 'soins', hello: 'Potions, Rappels et Baies du jardin ! Je ne sais plus lesquelles soignent. Mais mes clients reviennent, c\'est bon signe.' }),
+    ent(C.shopRoom.x0 + 9, K[0][1] + 2, { sh: 0, ch: 9, name: 'Revendeur Gédéon', dir: 1, sell: true }),
     ent(K[2][0], K[2][1], { sh: 1, ch: 8, name: 'Vendeur Marius', shop: 'ct', hello: 'Des CT, et des objets à faire tenir à tes Pokémon ! Un disque, et hop : ton Pokémon apprend une attaque. Moi, j\'aimerais bien un disque pour me rappeler mon prénom.' }));
   // l'Arène : les rochers à pousser sur les dalles (salle 1), puis les quatre cristaux à allumer dans le bon ordre (salle 2)
   const ROCKS = G.rocks.map(([x, y]) => ent(x, y, { rock: true, name: 'Rocher' })), CODE = [3, 2, 0, 1]; let lit = []; npcs.push(...ROCKS);
@@ -526,6 +527,7 @@
     if (n.mv === 0) n.dir = [3, 2, 1, 0][hero.dir];
     if (n.gem) return gemTalk(n);
     if (n.tr) { if (!F.t[n.tr.id]) { if (C.music) C.music.battle(fightKey(n));   /* la musique de rencontre = ta musique du combat qui arrive */ return say(n.tr.before, n.name, () => fight(n)); } if (n.tr.id === 'max' && F.badge && !F.gift) return giftMax(); const t = n.tr.after; n.k = (n.k | 0) + 1; return say(t[(n.k - 1) % t.length], n.name); }
+    if (n.sell) { const first = !F.revendeur; F.revendeur = 1; return say(first ? ['Bonjour bonjour ! Je suis Gédéon, revendeur de Pokémon. Nous, les revendeurs, on est tous cousins. Je ne sais plus combien on est, mais on a tous la même casquette.', 'Tu as des Pokémon en trop dans ta Boîte PC ? Je te les rachète cash ! Les rares et les chromatiques valent une fortune.', "Ceux de ton équipe, je n'y touche pas, promis. Je suis un revendeur honnête. C'est écrit quelque part. Je ne sais plus où."] : ['Alors, on fait affaire ?'], n.name, () => CB.sell(() => { persist(); say(['Reviens quand ta Boîte déborde !'], n.name); })); }
     if (n.shop) return say([n.hello], n.name, () => CB.shop(n.shop, () => { persist(); say(['Merci ! Reviens quand tu veux. Ou quand tu as de l\'argent, surtout.'], n.name); }));
     if (n.cure) return say(n.hello, n.name, () => { CB.heal(); C.sfx('heal'); flash = 0.35; persist(); say(n.bye, n.name); });
     if (n.heal) return say(['Bonjour ! Bienvenue au Centre Pokémon d\'Aubenuée.', 'Je vais soigner tes Pokémon. Ils ne sentiront rien. Enfin... presque rien.'], n.name, () => { healFx = { t: 0, n, end: 0.7 + C.team.length * 0.35 }; n.dir = 3; });
