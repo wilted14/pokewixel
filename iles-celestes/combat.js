@@ -148,7 +148,7 @@ C.Combat = ui => {
       C.cries = (C.cries || []).concat([[dex, !!low, +(t - t0).toFixed(2)]]).slice(-12); return t - t0; } catch (e) { return 0; } };
   let TAL = null; C.talReady = import('../js/data/talents.js').then(mod => { TAL = mod; for (const m of team.concat(pc)) ab(m); }).catch(() => { });
   const talents = dex => { const t = TAL && TAL.DEX_TALENTS[dex]; if (!t) return []; return t.h && !t.n.includes(t.h) ? [...t.n, t.h] : t.n.slice(); };
-  const hiddenT = (dex, id) => { const t = TAL && TAL.DEX_TALENTS[dex]; return !!t && t.h === id && !t.n.includes(id); }, TLOC = { disguise: 'Déguisement' }, tname = id => TLOC[id] || (TAL && TAL.TALENTS[id] ? TAL.TALENTS[id].name : '...');   // TLOC : les talents que le jeu en relief ne connaît pas
+  const hiddenT = (dex, id) => { const t = TAL && TAL.DEX_TALENTS[dex]; return !!t && t.h === id && !t.n.includes(id); }, TLOC = { disguise: 'Déguisement', 'mega-launcher': 'Méga Blaster', dragonize: 'Peau Dragon', 'mega-sol': 'Méga Soleil' }, tname = id => TLOC[id] || (TAL && TAL.TALENTS[id] ? TAL.TALENTS[id].name : '...');   // TLOC : les talents que le jeu en relief ne connaît pas
   const ab = C.ab = m => { if (m.mega) return m.ab; if (m.ab && (!TAL || talents(m.dex).includes(m.ab))) return m.ab; const t = TAL && TAL.DEX_TALENTS[m.dex]; if (!t || !t.n.length) return m.ab || null; m.ab = t.h && !t.n.includes(t.h) && Math.random() < 0.05 ? t.h : t.n[(Math.random() * t.n.length) | 0]; return m.ab; };
   // ce que chaque talent fait dans les combats des Îles Célestes (les autres n'ont pas encore d'effet ici)
   const AB = { overgrow: 'Au tiers de ses PV, ses attaques Plante font x1,5.', blaze: 'Au tiers de ses PV, ses attaques Feu font x1,5.', torrent: 'Au tiers de ses PV, ses attaques Eau font x1,5.', swarm: 'Au tiers de ses PV, ses attaques Insecte font x1,5.',
@@ -158,15 +158,22 @@ C.Combat = ui => {
     sniper: 'Ses coups critiques font x3 au lieu de x2.', 'super-luck': 'Ses coups critiques sont deux fois plus fréquents.', technician: 'Ses attaques de puissance 60 ou moins font x1,5.', adaptability: 'Le bonus de son propre type passe à x2.',
     hustle: 'Attaques physiques x1,5, mais un peu moins précises.', 'huge-power': 'Ses attaques physiques sont doublées.', 'pure-power': 'Ses attaques physiques sont doublées.', 'tinted-lens': 'Ses attaques peu efficaces font quand même x2.',
     drizzle: 'Il fait tomber la pluie : attaques Eau x1,5 et attaques Feu x0,5.',
+    drought: 'Il fait briller le soleil : attaques Feu x1,5 et attaques Eau x0,5.', 'mega-sol': 'Ses attaques agissent comme en plein soleil : Feu x1,5, Eau x0,5.', 'tough-claws': 'Ses attaques physiques font x1,3.',
+    'mega-launcher': 'Les attaques « vibration » et « sphère » (Vibrobscur, Aurasphère, Draco-Choc, Vibraqua) font x1,5.', 'swift-swim': 'Sa Vitesse double sous la pluie.', 'no-guard': 'Ses attaques et celles qui le visent touchent toujours.',
+    'mold-breaker': "Ses attaques ignorent les talents de l'adversaire.", 'magic-bounce': "Il renvoie les attaques de statut à l'envoyeur.", pixilate: 'Ses attaques Normal deviennent Fée et font x1,2.', dragonize: 'Ses attaques Normal deviennent Dragon et font x1,2.',
+    bulletproof: 'Les attaques « balle » et « bombe » ne lui font rien.', protean: "Il prend le type de l'attaque qu'il lance : bonus de type sur toutes ses attaques.",
     pressure: "Les attaques qu'il subit coûtent 1 PP de plus.", 'clear-body': 'Ses statistiques ne peuvent pas baisser.', 'white-smoke': 'Ses statistiques ne peuvent pas baisser.', 'full-metal-body': 'Ses statistiques ne peuvent pas baisser.',
     'hyper-cutter': 'Son Attaque ne peut pas baisser.', 'big-pecks': 'Sa Défense ne peut pas baisser.', 'run-away': 'Il réussit toujours à fuir les Pokémon sauvages.', 'speed-boost': 'Sa Vitesse augmente à chaque fin de tour.',
     moxie: 'Quand il met un ennemi K.O., son Attaque monte.', regenerator: 'Il récupère 1/3 de ses PV en quittant le combat.', filter: 'Les attaques super efficaces lui font moins mal.', 'solid-rock': 'Les attaques super efficaces lui font moins mal.',
     multiscale: 'Avec tous ses PV, il subit moitié moins de dégâts.', defiant: 'Si une statistique baisse, son Attaque monte beaucoup.', scrappy: 'Ses attaques Normal et Combat touchent les Spectre.', unnerve: "L'adversaire ne peut plus manger ses Baies.", 'magic-guard': "L'Orbe Vie ne lui coûte plus de PV.", disguise: 'Son déguisement encaisse le premier coup à sa place.',
     static: 'Qui le frappe au corps à corps peut être paralysé.', 'flame-body': 'Qui le frappe au corps à corps peut être brûlé.', 'poison-point': 'Qui le frappe au corps à corps peut être empoisonné.', limber: 'Il ne peut pas être paralysé.', insomnia: 'Il ne peut pas s\'endormir.', 'vital-spirit': 'Il ne peut pas s\'endormir.',
     immunity: 'Il ne peut pas être empoisonné.', 'water-veil': 'Il ne peut pas être brûlé.', 'magma-armor': 'Il ne peut pas être gelé.', 'own-tempo': 'Il ne peut pas être confus.', 'inner-focus': "Il n'a jamais peur.", 'shield-dust': 'Les effets en plus des attaques ne le touchent pas.', guts: 'Avec un problème de statut, son Attaque fait x1,5 (même brûlé).' };
+  for (const [k, v] of Object.entries({ filter: 'Les attaques super efficaces lui font x0,75.', intimidate: "En arrivant, il baisse l'Attaque de l'adversaire.", levitate: 'Il flotte : les attaques Sol ne le touchent pas.', 'lightning-rod': 'Il attire les attaques Électrik : elles ne lui font rien.' })) if (!AB[k]) AB[k] = v;
+  const ATE = { pixilate: 'Fée', dragonize: 'Dragon' }, PULSE = new Set(['Vibrobscur', 'Aurasphère', 'Draco-Choc', 'Vibraqua', 'Onde Originelle']),
+    BALL = new Set(['Ball’Ombre', 'Bombe Beurk', 'Éco-Sphère', 'Boule Élek', 'Balle Graine', 'Canon Graine', 'Gyroballe', 'Ball’Météo', 'Élecanon', 'Octazooka', 'Ball’Brume', 'Boule Roc', 'Bec-Canon', 'Boule Pollen', 'Bombe Acide', 'Aurasphère', 'Exploforce', 'Bomb-Beurk']);
   const IMM = { levitate: 'Sol', 'water-absorb': 'Eau', 'storm-drain': 'Eau', 'volt-absorb': 'Électrik', 'lightning-rod': 'Électrik', 'motor-drive': 'Électrik', 'flash-fire': 'Feu', 'sap-sipper': 'Plante' }, PINCH = { overgrow: 'Plante', blaze: 'Feu', torrent: 'Eau', swarm: 'Insecte' };
   const CHOICE = { bandeau_choix: 1, lunettes_choix: 1, mouchoir_choix: 1 };
-  const spriteOf = (mon, back) => { const d = mon.mega ? MEGA[mon.dex].spr : mon.busted ? 10143 : mon.dex, im = sprite(d, back, mon.shiny);   /* 10143 : Mimiqui au déguisement cassé */ return back && im.complete && !im.naturalWidth ? sprite(d, false, mon.shiny) : im; };   // pas d'image de dos : celle de face
+  const spriteOf = (mon, back) => { const d = mon.mega ? MEGA[mon.mega.k || mon.dex].spr : mon.busted ? 10143 : mon.dex, im = sprite(d, back, mon.shiny);   /* 10143 : Mimiqui au déguisement cassé */ return back && im.complete && !im.naturalWidth ? sprite(d, false, mon.shiny) : im; };   // pas d'image de dos : celle de face
   // contour réel du dessin dans son image (pour poser les pieds sur le socle) et copie toute blanche (éclairs)
   const boxes = new Map(), bbox = im => { if (boxes.has(im)) return boxes.get(im); let b = { x0: 0, y0: 0, x1: im.naturalWidth, y1: im.naturalHeight };
     try { const [c, x] = mk(im.naturalWidth, im.naturalHeight); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
@@ -339,7 +346,8 @@ C.Combat = ui => {
   // dans le jeu, les espèces et leurs attaques par niveau viennent du Pokédex du monde 3D ; la table ci-dessus sert de secours
   const LEARN = {}, short = n => n.length > 13 ? n.slice(0, 12) + '.' : n;
   const addMove = v => { if (!MOVES[v.n]) MOVES[v.n] = [v.type, v.cat, v.pow, v.acc, v.pp, v.ex || {}]; return v.n; };
-  const spec = dex => { if (BR && !LEARN[dex]) { const s = BR.species(dex); LEARN[dex] = s ? s.learn.filter(e => TC[e[1].type]).map(([l, v]) => [l, addMove(v)]) : []; if (s && !DEX[dex]) DEX[dex] = [s.name, s.types.filter(t => TC[t]), s.stats, s.rate, s.exp, []]; } return DEX[dex]; };
+  const EVO = {};   // les évolutions de chaque espèce (Pokédex 3D) : { to, level, item, cond, gender }
+  const spec = dex => { if (BR && !LEARN[dex]) { const s = BR.species(dex); EVO[dex] = s && s.evo || []; LEARN[dex] = s ? s.learn.filter(e => TC[e[1].type]).map(([l, v]) => [l, addMove(v)]) : []; if (s && !DEX[dex]) DEX[dex] = [s.name, s.types.filter(t => TC[t]), s.stats, s.rate, s.exp, []]; } return DEX[dex]; };
   const movesAt = (dex, lv) => { const d = spec(dex), L = LEARN[dex]; let ns = [];
     if (L && L.length) { for (const [l, n] of L) if (l <= lv && !ns.includes(n)) ns.push(n); ns = ns.slice(-4); if (!ns.some(n => MOVES[n][1] !== 'E')) { const dmg = L.map(e => e[1]).find(n => MOVES[n][1] !== 'E'); ns = [dmg || 'Charge', ...ns].slice(0, 4); } }
     else ns = lv < 12 ? d[5].slice(0, 2) : d[5].slice();
@@ -351,10 +359,31 @@ C.Combat = ui => {
     382: { n: 'Primo-Kyogre', spr: 10077, types: ['Eau'], base: [100, 150, 90, 165, 150, 90], ab: 'drizzle', gem: 'Gemme Bleue' }, 260: { n: 'Méga-Laggron', spr: 10064, types: ['Eau', 'Sol'], base: [100, 150, 110, 95, 110, 70], ab: 'torrent', gem: 'Laggronite' },
     330: { n: 'Méga-Libégon', spr: 'm330', types: ['Dragon', 'Électrik'], base: [80, 130, 95, 105, 85, 125], ab: 'speed-boost', gem: 'Libégonite' },   // inventée pour K6
     150: { n: 'Méga-Mewtwo V', spr: 'm150', types: ['Psy', 'Spectre'], base: [106, 150, 95, 165, 100, 140], ab: 'pressure', gem: 'Mewtwoïte V' },   // inventée pour Max
+    // les Méga officielles, pour les starters et les Pokémon des îles ; leurs gemmes sont cachées chez des habitants (jeu.js, GEMMES)
+    3: { n: 'Méga-Florizarre', spr: 10033, types: ['Plante', 'Poison'], base: [80, 100, 123, 122, 120, 80], ab: 'thick-fat', gem: 'Florizarrite' },
+    '6x': { d: 6, n: 'Méga-Dracaufeu X', spr: 10034, types: ['Feu', 'Dragon'], base: [78, 130, 111, 130, 85, 100], ab: 'tough-claws', gem: 'Dracaufite X' },
+    '6y': { d: 6, n: 'Méga-Dracaufeu Y', spr: 10035, types: ['Feu', 'Vol'], base: [78, 104, 78, 159, 115, 100], ab: 'drought', gem: 'Dracaufite Y' },
+    9: { n: 'Méga-Tortank', spr: 10036, types: ['Eau'], base: [79, 103, 120, 135, 115, 78], ab: 'mega-launcher', gem: 'Tortankite' },
+    154: { n: 'Méga-Méganium', spr: 10282, types: ['Plante', 'Fée'], base: [80, 92, 115, 143, 115, 80], ab: 'mega-sol', gem: 'Méganiumite' },
+    160: { n: 'Méga-Aligatueur', spr: 10283, types: ['Eau', 'Dragon'], base: [85, 160, 125, 89, 93, 78], ab: 'dragonize', gem: 'Aligatueurite' },
+    254: { n: 'Méga-Jungko', spr: 10065, types: ['Plante', 'Dragon'], base: [70, 110, 75, 145, 85, 145], ab: 'lightning-rod', gem: 'Jungkite' },
+    257: { n: 'Méga-Braségali', spr: 10050, types: ['Feu', 'Combat'], base: [80, 160, 80, 130, 80, 100], ab: 'speed-boost', gem: 'Braségalite' },
+    500: { n: 'Méga-Roitiflam', spr: 10286, types: ['Feu', 'Combat'], base: [110, 148, 75, 110, 110, 75], ab: 'mold-breaker', gem: 'Roitiflamite' },
+    652: { n: 'Méga-Blindépique', spr: 10292, types: ['Plante', 'Combat'], base: [88, 137, 172, 74, 115, 44], ab: 'bulletproof', gem: 'Blindépiquite' },
+    655: { n: 'Méga-Goupelin', spr: 10293, types: ['Feu', 'Psy'], base: [75, 69, 72, 159, 125, 134], ab: 'levitate', gem: 'Goupelinite' },
+    658: { n: 'Méga-Amphinobi', spr: 10294, types: ['Eau', 'Ténèbres'], base: [72, 125, 77, 133, 81, 142], ab: 'protean', gem: 'Amphinobite' },
+    18: { n: 'Méga-Roucarnage', spr: 10073, types: ['Normal', 'Vol'], base: [83, 80, 80, 135, 80, 121], ab: 'no-guard', gem: 'Roucarnite' },
+    181: { n: 'Méga-Pharamp', spr: 10045, types: ['Électrik', 'Dragon'], base: [90, 95, 105, 165, 110, 45], ab: 'mold-breaker', gem: 'Pharampite' },
+    306: { n: 'Méga-Galeking', spr: 10053, types: ['Acier'], base: [70, 140, 230, 60, 80, 50], ab: 'filter', gem: 'Galekingite' },
+    310: { n: 'Méga-Élecsprint', spr: 10055, types: ['Électrik'], base: [70, 75, 80, 135, 80, 135], ab: 'intimidate', gem: 'Élecsprintite' },
+    302: { n: 'Méga-Ténéfix', spr: 10066, types: ['Ténèbres', 'Spectre'], base: [50, 85, 125, 85, 115, 20], ab: 'magic-bounce', gem: 'Ténéfixite' },
     55: { n: 'Méga-Akwakwak', spr: 'm55', types: ['Eau', 'Psy'], base: [80, 92, 88, 135, 100, 105], ab: 'tinted-lens', gem: 'Akwakwakite' } };   // inventée pour le jeu, à la demande de son créateur : le champion Toji en fait son atout
-  const megaOn = m => { const G = MEGA[m.dex]; if (!G || m.mega) return; m.mega = { base: m.base, types: m.types, ab: m.ab }; m.base = G.base; m.types = G.types; m.ab = G.ab; const hp = m.hp; calc(m); m.hp = Math.min(m.max, hp); };
+  const megaKey = m => { const k = m.item && m.item.startsWith('mega:') ? m.item.slice(5) : null, G = k && MEGA[k]; return G && +(G.d || k) === m.dex ? k : null; };
+  const megaOn = m => { const k = megaKey(m) || m.dex, G = MEGA[k]; if (!G || m.mega) return; m.mega = { base: m.base, types: m.types, ab: m.ab, k }; m.base = G.base; m.types = G.types; m.ab = G.ab; const hp = m.hp; calc(m); m.hp = Math.min(m.max, hp); };
+  // le nom de l'espèce, pour les gemmes de Pokémon que la table de secours ne connaît pas
+  const MEGA_OF = { 3: 'Florizarre', 6: 'Dracaufeu', 9: 'Tortank', 154: 'Méganium', 160: 'Aligatueur', 254: 'Jungko', 257: 'Braségali', 260: 'Laggron', 500: 'Roitiflam', 652: 'Blindépique', 655: 'Goupelin', 658: 'Amphinobi', 18: 'Roucarnage', 181: 'Pharamp', 306: 'Galeking', 310: 'Élecsprint', 302: 'Ténéfix' };
   const megaOff = m => { const o = m.mega; if (!o) return; m.base = o.base; m.types = o.types; m.ab = o.ab; m.mega = null; const hp = m.hp; calc(m); m.hp = Math.min(m.max, hp); };
-  const canMega = m => !!(MEGA[m.dex] && !m.mega && m.item === 'mega:' + m.dex);
+  const canMega = m => !!(!m.mega && megaKey(m));
   // un boss : un seul Pokémon, déjà méga-évolué, avec plus de PV ; on ne peut pas le capturer
   const bossMon = b => { const m = mkMon(b.dex, b.lv); if (b.moves) m.moves = b.moves.map(n => ({ n, pp: MOVES[n][4] })); if (b.mega) megaOn(m); if (b.name) m.name = b.name; m.max = Math.round(m.max * (b.hp || 1)); m.hp = m.max; return m; };
 
@@ -408,7 +437,7 @@ C.Combat = ui => {
   Object.assign(ITEM.oran, { hold: true, hd: 'À la moitié de ses PV, il la mange et récupère 10 PV.' }); Object.assign(ITEM.sitrus, { hold: true, hd: 'À la moitié de ses PV, il la mange et récupère 1/4 de ses PV.' });
   const HELD_IDS = HELD.map(h => h[0]).concat(Object.keys(ITEM).filter(k => k.startsWith('boost:')));
   const megaIcon = icon(x => { disc(x, 7, 7, 6, '#f6faff'); atop(x, () => { R(x, 0, 0, 5, 14, '#ff6a8a'); R(x, 5, 0, 4, 14, '#5ac8ff'); R(x, 9, 0, 5, 14, '#ffd84a'); R(x, 6, 2, 2, 10, '#ffffff'); R(x, 3, 3, 2, 2, '#ffffff'); }); });
-  for (const d in MEGA) ITEM['mega:' + d] = { n: MEGA[d].gem, price: 0, d: 'À tenir. Méga-Gemme de ' + DEX[d][0] + '.', hd: 'Avec elle, ' + DEX[d][0] + ' peut méga-évoluer une fois par combat.', hold: true, ic: megaIcon };
+  for (const d in MEGA) { const of = MEGA_OF[MEGA[d].d || d] || (DEX[d] ? DEX[d][0] : '?'); ITEM['mega:' + d] = { n: MEGA[d].gem, price: 0, d: 'À tenir. Méga-Gemme de ' + of + '.', hd: 'Avec elle, ' + of + ' peut méga-évoluer en ' + MEGA[d].n + ', une fois par combat.', hold: true, ic: megaIcon }; }
   ITEM.orbe_ether = { n: "Orbe d'Éther", price: 0, d: "Laissé par Méga-Latios. Il ouvre la route de l'Île des Foudres.", key: true, ic: hIcon('orb', '#7fdcff') };
   ITEM.larme_kyogre = { n: 'Larme de Kyogre', price: 0, d: 'Laissée par Primo-Kyogre. Elle a dissipé la brume de la Cascade des Nuages.', key: true, ic: hIcon('orb', '#4a94e8') };
   // les problèmes de statut, comme dans les jeux : ils restent après le combat, jusqu'au Centre Pokémon ou à un Total Soin
@@ -435,7 +464,10 @@ C.Combat = ui => {
   // le héros de dos : 4 images de 96×84 rendues depuis le modèle 3D du héros, tourné vers l'adversaire
   // (repos, bras armé, bras levé, bras tendu). La Ball tenue en main est dessinée ici, sur les images 1 et 2.
   const K = '#27254a', HAND = [null, [50, 29], [58, 19], null];
-  const heroFrames = () => { if (!heroFr && ok(HERO_IM)) heroFr = HAND.map((h, i) => { const [c, x] = mk(96, 84); x.drawImage(HERO_IM, i * 96, 0, 96, 84, 0, 0, 96, 84);
+  const skinFrames = sk => HAND.map((h, i) => { const [c, x] = mk(96, 84); x.imageSmoothingEnabled = false; x.drawImage(sk.im, sk.x + 18, sk.y + 78, 18, 26, 21, 6, 54, 78);
+    const b = [null, [74, 40], [70, 22], null][i]; if (b) { const [bx, by] = b; disc(x, bx, by, 3, K); R(x, bx - 2, by - 1, 5, 1, '#e8483c'); R(x, bx - 2, by, 5, 1, K); R(x, bx, by, 1, 1, '#ffffff'); R(x, bx - 2, by + 1, 5, 1, '#ffffff'); }
+    return outline(c); });
+  const heroFrames = () => { if (C.heroSkin) { if (!heroFr) heroFr = skinFrames(C.heroSkin); return heroFr; } if (!heroFr && ok(HERO_IM)) heroFr = HAND.map((h, i) => { const [c, x] = mk(96, 84); x.drawImage(HERO_IM, i * 96, 0, 96, 84, 0, 0, 96, 84);
     if (h) { const [bx, by] = h; disc(x, bx, by, 3, K); R(x, bx - 1, by - 2, 3, 1, '#e8483c'); R(x, bx - 2, by - 1, 5, 1, '#e8483c'); R(x, bx - 2, by, 5, 1, K); R(x, bx, by, 1, 1, '#ffffff'); R(x, bx - 2, by + 1, 5, 1, '#ffffff'); R(x, bx - 1, by + 2, 3, 1, '#dcdcec'); R(x, bx - 1, by - 2, 1, 1, '#ff9a8c'); }
     return outline(c); }); return heroFr; };
   C.heroFrames = heroFrames;
@@ -484,7 +516,7 @@ C.Combat = ui => {
   let B = null, script = null, onEnd = null, DT = 1 / 60, time = 0, hits = [];
   const IN = { act: false, back: false, dir: null, click: false }, fx = [];
   const side = (mon, mine) => ({ mon, mine, pos: mine ? ME : FOE, k: mine ? 0 : 1, white: 0, dx: 0, dy: 0, hide: false, clip: false, hp: mon ? mon.hp : 0, boxK: 0, st: { atk: 0, def: 0, spe: 0 }, in: false, done: false, cnf: 0, flinch: false, acted: false, toxN: 0 });
-  const stage = v => v >= 0 ? (2 + v) / 2 : 2 / (2 - v), spd = S => S.mon.spe * stage(S.st.spe || 0) * (S.mon.item === 'mouchoir_choix' ? 1.5 : 1) * (S.mon.status === 'PAR' ? 0.5 : 1);
+  const stage = v => v >= 0 ? (2 + v) / 2 : 2 / (2 - v), spd = S => S.mon.spe * stage(S.st.spe || 0) * (B && B.rain && S.mon.ab === 'swift-swim' ? 2 : 1) * (S.mon.item === 'mouchoir_choix' ? 1.5 : 1) * (S.mon.status === 'PAR' ? 0.5 : 1);
   const abOf = (S, txt) => tname(S.mon.ab) + ' de ' + who(S) + (txt ? ' : ' + txt : ' !');
   // une statistique baisse (ou pas : talents qui l'empêchent, Herbe Blanche qui l'annule, Acharné qui répond)
   function* lower(S, stat) { const a = S.mon.ab; if (a === 'clear-body' || a === 'white-smoke' || a === 'full-metal-body' || (stat === 'atk' && a === 'hyper-cutter') || (stat === 'def' && a === 'big-pecks')) { yield* say(abOf(S, 'la baisse est empêchée !')); return; }
@@ -496,7 +528,7 @@ C.Combat = ui => {
   function* berry(S, O) { const m = S.mon; if (m.hp <= 0 || m.hp > m.max / 2 || !(m.item === 'oran' || m.item === 'sitrus') || (O && O.mon && O.mon.hp > 0 && O.mon.ab === 'unnerve')) return;
     const n = ITEM[m.item].n, gain = m.item === 'oran' ? 10 : Math.floor(m.max / 4); m.item = null; m.hp = Math.min(m.max, m.hp + gain); sfx('potion'); yield* hpTo(S, m.hp); yield* say(who(S) + ' mange sa ' + n + ' et récupère des PV !'); }
   // les talents qui agissent à l'entrée (Intimidation), une fois les deux Pokémon sur le terrain
-  function* entries() { for (const [S, O] of [[B.me, B.foe], [B.foe, B.me]]) { if (!S || !O || !S.in || !O.in || S.done || S.mon.hp <= 0 || O.mon.hp <= 0) continue; S.done = true; if (S.mon.ab === 'intimidate') { yield* say(abOf(S), 0.3); yield* lower(O, 'atk'); } if (S.mon.ab === 'drizzle' && !B.rain) { B.rain = 1; yield* say(abOf(S, 'la pluie se met à tomber !'), 0.3); } } }
+  function* entries() { for (const [S, O] of [[B.me, B.foe], [B.foe, B.me]]) { if (!S || !O || !S.in || !O.in || S.done || S.mon.hp <= 0 || O.mon.hp <= 0) continue; S.done = true; if (S.mon.ab === 'intimidate') { yield* say(abOf(S), 0.3); yield* lower(O, 'atk'); } if (S.mon.ab === 'drought' && !B.sun) { B.sun = 1; B.rain = 0; yield* say(abOf(S, 'le soleil brille fort !'), 0.3); } if (S.mon.ab === 'drizzle' && !B.rain) { B.rain = 1; B.sun = 0; yield* say(abOf(S, 'la pluie se met à tomber !'), 0.3); } } }
   const who = S => S.mon.name + (S.mine || B.boss ? '' : B.T ? ' ennemi' : ' sauvage');
   const burst = (x, y, col, n) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + rnd(), v = 30 + rnd() * 50; fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.25 + rnd() * 0.3, col: i % 3 ? col : '#ffffff', s: 2 + (i & 1) }); } };
   const mid = S => ({ x: S.pos.cx, y: S.pos.foot - 28 * S.pos.s });
@@ -531,7 +563,7 @@ C.Combat = ui => {
     yield* tween(0.3, k => { M.k = easeOut(k); M.white = 1 - k; }); M.white = 0; if (m.shiny) yield* shine(M); yield* tween(0.2, k => { M.boxK = k; }); M.in = true; yield* entries(); }
   function* recall() { const M = B.me; { const m = M.mon; if (m.ab === 'regenerator' && m.hp > 0) m.hp = Math.min(m.max, m.hp + Math.floor(m.max / 3)); } yield* say(M.mon.name + ', reviens !', 0.25); sfx('absorb'); yield* tween(0.25, k => { M.k = 1 - k; M.white = k; }); yield* tween(0.15, k => { M.boxK = 1 - k; }); }
   function* shine(S) { const O = mid(S), sup = S.mon && S.mon.shiny === 2; sfx('shiny'); for (let r = 0; r < 3; r++) { for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + r * 0.3; fx.push({ x: O.x + Math.cos(a) * 6, y: O.y + Math.sin(a) * 6, vx: Math.cos(a) * 62, vy: Math.sin(a) * 46, life: 0.55, col: sup ? (i & 1 ? '#ff5a6a' : '#8fd8ff') : i & 1 ? '#ffe98a' : '#ffffff', s: 1, star: true }); } yield* tween(0.34, k => { S.white = 0.75 * (1 - k); }); } S.white = 0; yield* wait(0.15); }
-  function* megaEvo(S) { const m = S.mon, G = MEGA[m.dex], O = mid(S), old = who(S); if (!G || m.mega) return; const RB = ['#ff5a6a', '#ffb040', '#ffe860', '#6fe08a', '#5ac8ff', '#b07cff'];
+  function* megaEvo(S) { const m = S.mon, G = MEGA[megaKey(m) || m.dex], O = mid(S), old = who(S); if (!G || m.mega) return; const RB = ['#ff5a6a', '#ffb040', '#ffe860', '#6fe08a', '#5ac8ff', '#b07cff'];
     yield* say(S.mine ? 'La ' + G.gem + ' de ' + m.name + ' réagit à ton Méga-Bracelet !' : 'La Méga-Gemme ' + (/^[AEIOUYÉÈÊaeiouy]/.test(old) ? "d'" : 'de ') + old + ' se met à briller !', 0.5); sfx('shiny');
     yield* tween(1, k => { S.white = k; if (rnd() < 0.7) { const a = rnd() * Math.PI * 2, r = 40 * (1 - k) + 8; fx.push({ x: O.x + Math.cos(a) * r, y: O.y + Math.sin(a) * r, vx: -Math.cos(a) * 45, vy: -Math.sin(a) * 45, life: 0.3, col: RB[(rnd() * 6) | 0], s: 2 }); } });
     megaOn(m); S.hp = m.hp; B.flash = 0.2; B.shake = 0.3; cry(m.dex); for (let i = 0; i < 6; i++) burst(O.x, O.y, RB[i], 6);
@@ -560,22 +592,25 @@ C.Combat = ui => {
         sfx('hit'); B.shake = 0.14; yield* tween(0.4, q => { A.hide = ((q * 8) | 0) % 2 === 0; }); A.hide = false; m.hp = Math.max(0, m.hp - dmg); yield* hpTo(A, m.hp); yield* say('Il se blesse dans sa confusion !'); return false; } } }
     if (m.status === 'PAR' && rnd() < 0.25) { yield* say(who(A) + ' est paralysé ! Il ne peut pas attaquer !'); return false; }
     return true; }
-  function* attack(A, D, mv) { const [type, cat, pow, acc, , ex] = MOVES[mv.n], a = A.mon, d = D.mon, dir = A.mine ? 1 : -1; if (mv.pp > 0) mv.pp--; if (mv.pp > 0 && d.ab === 'pressure') mv.pp--; if (A.mine && CHOICE[a.item] && !B.lock) B.lock = mv.n;
+  function* attack(A, D, mv) { const [type0, cat, pow, acc, , ex] = MOVES[mv.n], a = A.mon, d = D.mon, dir = A.mine ? 1 : -1, ate = cat !== 'E' && type0 === 'Normal' && ATE[a.ab], type = ate || type0, dab = a.ab === 'mold-breaker' ? null : d.ab; if (mv.pp > 0) mv.pp--; if (mv.pp > 0 && dab === 'pressure') mv.pp--; if (A.mine && CHOICE[a.item] && !B.lock) B.lock = mv.n;
     yield* say(who(A) + ' utilise ' + mv.n + ' !', 0.35);
-    if (acc && rnd() * 100 >= acc * (cat === 'P' && a.ab === 'hustle' ? 0.8 : 1)) { yield* say('Mais ' + who(A) + ' rate sa cible !'); return; }
+    if (acc && a.ab !== 'no-guard' && d.ab !== 'no-guard' && rnd() * 100 >= acc * (cat === 'P' && a.ab === 'hustle' ? 0.8 : 1)) { yield* say('Mais ' + who(A) + ' rate sa cible !'); return; }
     if (cat === 'E') { yield* tween(0.3, k => { A.dy = -Math.sin(k * Math.PI) * 6; }); A.dy = 0;
+      if (dab === 'magic-bounce' && !A.bounced) { yield* say(abOf(D, 'il renvoie ' + mv.n + ' !')); A.bounced = true; try { if (ex.ail) yield* inflict(A, ex.ail, true, ex.tox); else yield* lower(A, ex.stat); } finally { A.bounced = false; } return; }
       if (ex.ail) { if (type === 'Électrik' && eff(type, d.types) === 0) yield* say("Cela n'a aucun effet sur " + who(D) + '...'); else yield* inflict(D, ex.ail, true, ex.tox); return; } yield* lower(D, ex.stat); return; }
     const e = mv.n === 'Lutte' ? 1 : eff(type, a.ab === 'scrappy' && (type === 'Normal' || type === 'Combat') ? d.types.filter(t => t !== 'Spectre') : d.types), T = mid(D);
     if (cat === 'P') yield* tween(0.14, k => { A.dx = dir * 14 * k; A.dy = -dir * 7 * k; });
     else { A.white = 0.8; const O = mid(A); for (let i = 0; i < 7; i++) fx.push({ x: O.x + (rnd() - 0.5) * 14, y: O.y + (rnd() - 0.5) * 14, vx: (T.x - O.x) / 0.3, vy: (T.y - O.y) / 0.3, life: 0.3 + i * 0.015, col: i & 1 ? TC[type] : '#ffffff', s: 3 }); yield* wait(0.3); A.white = 0; }
     if (e === 0) { A.dx = A.dy = 0; yield* say("Cela n'a aucun effet sur " + who(D) + '...'); return; }
-    if (IMM[d.ab] === type) { A.dx = A.dy = 0; if ((d.ab === 'water-absorb' || d.ab === 'volt-absorb') && d.hp < d.max) { d.hp = Math.min(d.max, d.hp + (d.max >> 2)); yield* hpTo(D, d.hp); yield* say(abOf(D, 'il récupère des PV !')); } else yield* say(abOf(D, "l'attaque n'a aucun effet !")); return; }
-    if (d.ab === 'disguise' && !d.busted) { d.busted = 1; A.dx = A.dy = 0; burst(T.x, T.y, '#f4e6b0', 12); sfx('hit'); B.shake = 0.14; yield* tween(0.3, k => { D.white = Math.sin(k * Math.PI) * 0.7; }); D.white = 0; yield* say(abOf(D, 'il encaisse le coup à sa place !')); return; }
-    const crit = d.ab !== 'shell-armor' && d.ab !== 'battle-armor' && rnd() < (a.ab === 'super-luck' || a.item === 'lentilscope' ? 1 / 8 : 1 / 16), atk = cat === 'P' ? a.atk * stage(A.st.atk) : a.spa, def = cat === 'P' ? d.def * stage(D.st.def) : d.spd * (d.item === 'veste_combat' ? 1.5 : 1);
+    if (dab === 'bulletproof' && BALL.has(mv.n)) { A.dx = A.dy = 0; yield* say(abOf(D, "l'attaque n'a aucun effet !")); return; }
+    if (IMM[dab] === type) { A.dx = A.dy = 0; if ((dab === 'water-absorb' || dab === 'volt-absorb') && d.hp < d.max) { d.hp = Math.min(d.max, d.hp + (d.max >> 2)); yield* hpTo(D, d.hp); yield* say(abOf(D, 'il récupère des PV !')); } else yield* say(abOf(D, "l'attaque n'a aucun effet !")); return; }
+    if (dab === 'disguise' && !d.busted) { d.busted = 1; A.dx = A.dy = 0; burst(T.x, T.y, '#f4e6b0', 12); sfx('hit'); B.shake = 0.14; yield* tween(0.3, k => { D.white = Math.sin(k * Math.PI) * 0.7; }); D.white = 0; yield* say(abOf(D, 'il encaisse le coup à sa place !')); return; }
+    const crit = dab !== 'shell-armor' && dab !== 'battle-armor' && rnd() < (a.ab === 'super-luck' || a.item === 'lentilscope' ? 1 / 8 : 1 / 16), atk = cat === 'P' ? a.atk * stage(A.st.atk) : a.spa, def = cat === 'P' ? d.def * stage(D.st.def) : d.spd * (d.item === 'veste_combat' ? 1.5 : 1);
     let mod = 1; const it = a.item; if (B.rain) { if (type === 'Eau') mod *= 1.5; else if (type === 'Feu') mod *= 0.5; } if (PINCH[a.ab] === type && a.hp <= a.max / 3) mod *= 1.5; if (a.ab === 'technician' && pow <= 60) mod *= 1.5; if (cat === 'P' && a.ab === 'hustle') mod *= 1.5; if (cat === 'P' && (a.ab === 'huge-power' || a.ab === 'pure-power')) mod *= 2; if (a.ab === 'tinted-lens' && e < 1) mod *= 2; if (cat === 'P' && a.status === 'BRN' && a.ab !== 'guts') mod *= 0.5; if (cat === 'P' && a.status && a.ab === 'guts') mod *= 1.5;
-    if (d.ab === 'thick-fat' && (type === 'Feu' || type === 'Glace')) mod *= 0.5; if ((d.ab === 'filter' || d.ab === 'solid-rock') && e > 1) mod *= 0.75; if (d.ab === 'multiscale' && d.hp === d.max) mod *= 0.5;
+    if (dab === 'thick-fat' && (type === 'Feu' || type === 'Glace')) mod *= 0.5; if ((dab === 'filter' || dab === 'solid-rock') && e > 1) mod *= 0.75; if (dab === 'multiscale' && d.hp === d.max) mod *= 0.5;
+    if (ate) mod *= 1.2; if (cat === 'P' && a.ab === 'tough-claws') mod *= 1.3; if (a.ab === 'mega-launcher' && PULSE.has(mv.n)) mod *= 1.5; if (B.sun || a.ab === 'mega-sol') { if (type === 'Feu') mod *= 1.5; else if (type === 'Eau') mod *= 0.5; }
     if (it === 'orbe_vie') mod *= 1.3; if ((it === 'bandeau_choix' && cat === 'P') || (it === 'lunettes_choix' && cat === 'S')) mod *= 1.5; if ((it === 'bandeau_muscle' && cat === 'P') || (it === 'lunettes_sages' && cat === 'S')) mod *= 1.1; if (it === 'ceinture_pro' && e > 1) mod *= 1.2; if (it === 'boost:' + type) mod *= 1.2;
-    let dmg = Math.max(1, Math.floor((Math.floor(Math.floor(Math.floor(2 * a.lv / 5 + 2) * pow * atk / def) / 50) + 2) * (a.types.includes(type) && mv.n !== 'Lutte' ? (a.ab === 'adaptability' ? 2 : 1.5) : 1) * e * (crit ? (a.ab === 'sniper' ? 3 : 2) : 1) * mod * (0.85 + rnd() * 0.15)));
+    let dmg = Math.max(1, Math.floor((Math.floor(Math.floor(Math.floor(2 * a.lv / 5 + 2) * pow * atk / def) / 50) + 2) * ((a.types.includes(type) || a.ab === 'protean') && mv.n !== 'Lutte' ? (a.ab === 'adaptability' ? 2 : 1.5) : 1) * e * (crit ? (a.ab === 'sniper' ? 3 : 2) : 1) * mod * (0.85 + rnd() * 0.15)));
     let hold1 = null; if (dmg >= d.hp && d.hp === d.max && d.max > 1) { if (d.ab === 'sturdy') { dmg = d.hp - 1; hold1 = abOf(D, 'il tient bon !'); } else if (d.item === 'ceinture_force') { dmg = d.hp - 1; d.item = null; hold1 = who(D) + ' tient bon grâce à sa Ceinture Force !'; } }
     burst(T.x, T.y, TC[type], 14); sfx(e > 1 ? 'hitSuper' : e < 1 ? 'hitWeak' : 'hit'); if (crit) sfx('crit'); B.shake = e > 1 || crit ? 0.3 : 0.14; B.flash = e > 1 ? 0.12 : 0;
     if (cat === 'P') yield* tween(0.12, k => { A.dx = dir * 14 * (1 - k); A.dy = -dir * 7 * (1 - k); }); A.dx = A.dy = 0;
@@ -607,13 +642,38 @@ C.Combat = ui => {
       if (!said) { said = true; yield* say("Les autres Pokémon de l'équipe gagnent aussi de l'Exp. grâce au Multi Exp !"); } yield* addExp(m, Math.max(1, Math.floor(base / 2 * (m.item === 'oeuf_chance' ? 1.5 : 1))), false); } }
   function* addExp(m, gain, front) { if (front) yield* say(m.name + ' gagne ' + gain + " points d'Exp. !");
     while (gain > 0 && m.lv < 100) { const next = (m.lv + 1) ** 3, step = Math.min(gain, next - m.exp), from = m.exp; if (front) yield* tween(clamp(step / (next - m.lv ** 3), 0.12, 1) * 0.9, k => { m.exp = Math.round(lerp(from, from + step, k)); }); m.exp = from + step; gain -= step;
-      if (m.exp >= next) { const old = m.max; m.lv++; calc(m); m.hp += m.max - old; if (front) { B.me.hp = m.hp; const O = mid(B.me); burst(O.x, O.y, '#ffe98a', 18); } sfx('levelup'); yield* say(m.name + ' monte au niveau ' + m.lv + ' !'); yield* learn(m); } } }
+      if (m.exp >= next) { const old = m.max; m.lv++; m.lvUp = 1; calc(m); m.hp += m.max - old; if (front) { B.me.hp = m.hp; const O = mid(B.me); burst(O.x, O.y, '#ffe98a', 18); } sfx('levelup'); yield* say(m.name + ' monte au niveau ' + m.lv + ' !'); yield* learn(m); } } }
   function* learn(m) { for (const [l, n] of LEARN[m.dex] || []) { if (l !== m.lv || m.moves.some(v => v.n === n)) continue;
       if (m.moves.length < 4) { m.moves.push({ n, pp: MOVES[n][4] }); yield* say(m.name + ' apprend ' + n + ' !'); continue; }
       yield* say(m.name + ' veut apprendre ' + n + ". Mais 4 attaques, c'est le maximum !");
       const i = yield* pick({ kind: 'forget', mon: m, nw: n, sel: 0, move: list(5), back: true }, 'screen'); B.screen = null;
       if (i < 0 || i === 4) { yield* say(m.name + " n'apprend pas " + n + '.'); continue; }
       const old = m.moves[i].n; m.moves[i] = { n, pp: MOVES[n][4] }; yield* say('1, 2 et... hop ! ' + m.name + ' oublie ' + old + ' et apprend ' + n + ' !'); } }
+
+  /* ---------- l'évolution : à la fin d'un combat, un Pokémon qui a pris un niveau évolue (Échap l'en empêche, comme dans les vrais jeux) ---------- */
+  // par niveau seulement (les pierres et le reste viendront plus tard) ; « jour » : de 6 h à 19 h à l'horloge de l'ordinateur
+  const evoOf = m => { spec(m.dex); const h = new Date().getHours(), day = h >= 6 && h < 19;
+    for (const e of EVO[m.dex] || []) { if (!e.level || e.item || e.gender || m.lv < e.level) continue; if ((e.cond === 'jour' && !day) || (e.cond === 'nuit' && day)) continue; if (spec(e.to)) return e.to; } return 0; };
+  C.evoOf = evoOf;
+  function* evolve(m) { const to = evoOf(m); if (!to) return false; megaOff(m); const s = { kind: 'evo', m, from: m.dex, to, show: 'from', white: 0, flash: 0, parts: [] }, old = m.name;
+    sprite(to, false, m.shiny); sprite(to, true, m.shiny); B.menu = null; B.screen = s; IN.back = false; cry(m.dex);
+    yield* say('Quoi ? ' + old + ' évolue !');
+    yield* tween(0.8, k => { s.white = k; });   // il se met à briller
+    let t = 0, ph = 0, stop = false; const T = 3.4; sfx('shiny');
+    while (t < T) { t += DT; ph += DT * (1.4 + 7 * t / T); s.show = (ph * 2 | 0) % 2 ? 'to' : 'from'; if (Math.random() < 0.5) s.parts.push({ a: Math.random() * Math.PI * 2, r: 70, life: 0.7 });
+      if (IN.back) { stop = true; break; } yield; }
+    if (stop) { IN.back = false; s.show = 'from'; yield* tween(0.4, k => { s.white = 1 - k; }); s.white = 0; yield* say('Hein ? ' + old + " n'a pas évolué !"); B.screen = null; return false; }
+    s.show = 'to'; s.flash = 1; sfx('statUp'); for (let i = 0; i < 40; i++) s.parts.push({ a: Math.random() * Math.PI * 2, r: 4, out: 60 + Math.random() * 60, life: 0.8 });
+    const D = spec(to), hp0 = m.max; m.dex = to; if (!m.nick) m.name = D[0].slice(0, 10); m.types = D[1]; m.base = D[2]; m.rate = D[3]; m.bexp = D[4]; calc(m); if (m.hp > 0) m.hp = Math.min(m.max, m.hp + m.max - hp0); ab(m); dexMark(to, 2);
+    yield* tween(0.7, k => { s.flash = 1 - k; s.white = 1 - k; }); s.flash = s.white = 0; cry(to); if (C.music) C.music.battle('capture');   // l'air de fête
+    yield* say('Félicitations ! ' + old + ' a évolué en ' + D[0] + ' !'); yield* learn(m); B.screen = null; return true; }
+  function* evolveAll() { if (!B || B.solo || !team.some(m => m.hp > 0)) return; for (const m of team.slice()) if (m.lvUp) { m.lvUp = 0; yield* evolve(m); } }
+  function drawEvo(s) { R(g, 0, 0, W, 134, '#101a40');
+    for (let i = 0; i < 26; i++) { const x = (hsh(i, 7, 501) * W + time * 14 * (1 + (i % 3))) % W; g.globalAlpha = 0.18 + 0.12 * (i % 2); R(g, x | 0, 0, 1 + (i % 2), 134, '#5a78d8'); } g.globalAlpha = 1;
+    const cx = 160, cy = 64; for (let i = s.parts.length - 1; i >= 0; i--) { const p = s.parts[i]; p.life -= DT; if (p.life <= 0) { s.parts.splice(i, 1); continue; } if (p.out) p.r += p.out * DT; else p.r = Math.max(4, p.r - 95 * DT);
+      g.globalAlpha = Math.min(1, p.life * 2); R(g, Math.round(cx + Math.cos(p.a) * p.r), Math.round(cy + Math.sin(p.a) * p.r * 0.8), 2, 2, ['#ffffff', '#ffe98a', '#9fd8ff'][i % 3]); } g.globalAlpha = 1;
+    const im = sprite(s.show === 'to' ? s.to : s.from, false, s.m.shiny); if (ok(im)) { hiSprite(im, 112, 14, 96, 96); if (s.white > 0.5) hiSprite(whiteOf(im), 112, 14, 96, 96); }
+    if (s.flash > 0) { g.globalAlpha = s.flash; R(g, 0, 0, W, 134, '#ffffff'); g.globalAlpha = 1; } }
 
   function* choose() { const M = B.me, m = M.mon; let sel = 0;
     for (;;) { B.msg = { lines: wrap('Que doit faire ' + m.name + ' ?', 19), n: 99 };
@@ -762,7 +822,7 @@ C.Combat = ui => {
   function drawOpts(s) { frame('Options', null); const N = KEY_ACTS.length + 5;
     listRows(s, N, (i, y, on) => { let l, v = ''; if (i === 0) { l = 'Volume des sons'; v = OPT.sfx + ' %'; } else if (i === 1) { l = 'Volume de la musique'; v = OPT.music + ' %'; } else if (i === 2) { l = 'Vitesse du texte'; v = (TEXT_V.find(e => e[0] === OPT.text) || TEXT_V[1])[1]; } else if (i === N - 2) l = 'Touches par défaut'; else if (i === N - 1) l = 'Retour'; else { const a = KEY_ACTS[i - 3]; l = a[1]; v = B.capture && on ? '...' : keyName(KEYS.bind[a[0]]); }
       text(g, l, 46, y + 3, on ? '#8a5a00' : '#303850'); if (v) text(g, v, 264 - v.length * 8, y + 3, '#2c4a9a'); });
-    notes(wrap(s.note || (s.sel < 3 ? 'Gauche ou droite : régler. Réglage partagé avec le monde 3D.' : s.sel < N - 2 ? 'Valide, puis appuie sur la touche voulue. Flèches et Entrée marchent toujours.' : s.sel === N - 2 ? 'Remet toutes les touches comme au début du jeu.' : 'Fermer les options.'), 28), !!s.note); }
+    notes(wrap(s.note || (s.sel < 3 ? (C.seul ? 'Gauche ou droite : régler.' : 'Gauche ou droite : régler. Réglage partagé avec le monde 3D.') : s.sel < N - 2 ? 'Valide, puis appuie sur la touche voulue. Flèches et Entrée marchent toujours.' : s.sel === N - 2 ? 'Remet toutes les touches comme au début du jeu.' : 'Fermer les options.'), 28), !!s.note); }
   const pill = (ty, x, y) => { rbox(x, y, 66, 15, '#27254a'); rbox(x + 1, y + 1, 64, 13, TC[ty]); const pale = LIGHT.includes(ty); text(g, ty, x + ((66 - ty.length * 8) >> 1), y + 2, pale ? '#27254a' : '#ffffff', pale ? null : 'rgba(0,0,0,.4)'); };
   function drawForget(s) { frame('Oublier laquelle ?', null); const mv = s.mon.moves;
     for (let i = 0; i < 5; i++) { const y = 38 + i * 20, on = s.sel === i, v = mv[i]; row(40, y, 240, 19, on); hits.push([40, y, 240, 19, i]); if (!v) { text(g, 'Ne rien oublier', 46, y + 3, on ? '#8a5a00' : '#303850'); continue; }
@@ -800,7 +860,7 @@ C.Combat = ui => {
   const triH = (x, y, left) => { for (let j = 0; j < 4; j++) { const h = left ? j * 2 + 1 : 7 - j * 2; R(g, x + j, y + ((7 - h) >> 1), 1, h, '#27254a'); } };
   const tri2 = (x, y, up) => { for (let j = 0; j < 4; j++) { const w = up ? j * 2 + 1 : 7 - j * 2; R(g, x + ((7 - w) >> 1), y + j, w, 1, '#27254a'); } };
   function drawCard() { frame('Carte de dresseur', BACK); const F = C.flags, [seen, got] = dexCount(), sh = team.concat(pc).filter(m => m.shiny).length;
-    rbox(40, 36, 240, 102, '#27356b'); rbox(41, 37, 238, 100, '#4a9bed'); R(g, 42, 38, 236, 13, '#2c6fd0'); R(g, 42, 51, 236, 1, '#8dcdfb'); text(g, 'ÎLES CÉLESTES', 48, 39, '#ffffff', '#16306e');
+    rbox(40, 36, 240, 102, '#27356b'); rbox(41, 37, 238, 100, '#4a9bed'); R(g, 42, 38, 236, 13, '#2c6fd0'); R(g, 42, 51, 236, 1, '#8dcdfb'); text(g, 'ÎLES CÉLESTES', 48, 39, '#ffffff', '#16306e'); if (C.heroName) text(g, C.heroName, 272 - C.heroName.length * 8, 39, '#fff6c0', '#16306e');
     rbox(46, 56, 58, 76, '#ffffff'); rbox(47, 57, 56, 74, '#dff0ff'); const hf = C.heroF && C.heroF[0][0]; if (hf) g.drawImage(hf, 0, 0, hf.width, hf.height, 75 - Math.round(hf.width * 1.5), 94 - Math.round(hf.height * 1.5), hf.width * 3, hf.height * 3);
     [['Argent', C.money + ' ₽'], ['Badges', (F.badge ? 1 : 0) + (F.badge2 ? 1 : 0) + (F.badge3 ? 1 : 0) + ' / 8'], ['Dresseurs', String(Object.keys(F.t).length)], ['Pokédex', got + ' sur ' + seen + ' vus'], ['Chromatiques', String(sh)]].forEach(([a, b], i) => { const y = 57 + i * 15; text(g, a, 112, y, '#e6f4ff', '#2456b0'); text(g, b, 274 - b.length * 8, y, '#ffffff', '#2456b0'); });
     const BY = 77, BX = i => 174 + i * 15;   /* sur la ligne « Badges », du premier au dernier gagné */
@@ -810,33 +870,73 @@ C.Combat = ui => {
     notes(F.badge3 ? ['Souvenir, Déclic et Reflet !', 'Prochain défi : Kinku.'] : F.badge2 ? ['Badges Souvenir et Déclic !', 'Prochain défi : Toji.'] : F.badge ? ['Badge Souvenir obtenu !', 'Max a retrouvé un souvenir.'] : ['Aucun badge pour l\'instant.', 'Max attend dans son Arène.'], false); }
   /* le rectangle vraiment dessiné d'une image (sans le vide transparent autour), calculé une fois par image */
   const TRIM = new WeakMap(), trim = im => { let r = TRIM.get(im); if (r) return r; const W_ = im.naturalWidth || im.width, H_ = im.naturalHeight || im.height; r = [0, 0, W_, H_]; try { const c = document.createElement('canvas'); c.width = W_; c.height = H_; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, W_, H_).data; let x0 = W_, y0 = H_, x1 = -1, y1 = -1; for (let y = 0; y < H_; y++) for (let i = 0; i < W_; i++) if (d[(y * W_ + i) * 4 + 3] > 20) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 >= x0) r = [x0, y0, x1 - x0 + 1, y1 - y0 + 1]; } catch (e) { } TRIM.set(im, r); return r; };
-  function drawFiche(s) { const m = s.m, d = spec(m.dex), X = 126, sh = m.shiny; frame(m.name, BACK);
-    rbox(40, 36, 80, 84, sh === 2 ? '#b8141f' : sh ? '#d89818' : '#9fc0ea'); rbox(41, 37, 78, 82, sh === 2 ? '#e6f0ff' : sh ? '#fff6d8' : '#eef5ff'); R(g, 42, 100, 76, 18, sh === 2 ? '#cfe0fa' : sh ? '#f6e6b0' : '#dbe8f8');
-    if (sh) { star(44, 40, sh === 2); star(110, 106, sh === 2); }
-    hiSprite(sprite(m.dex, false, sh), 42, 37, 76, 78, Math.sin(time * 3) > 0.6 ? 1 : 0);   // le Pokémon remplit son cadre (le vide autour du dessin est retiré)
-    d[1].forEach((t, i) => pill(t, 47, 123 + i * 16 - (d[1].length > 1 ? 2 : 0)));
-    rbox(X - 2, 36, 156, 14, '#3f8fe8'); text(g, PAGES[s.page], X + 2, 37, '#ffffff', '#2456b0'); const pn = (s.page + 1) + '/' + PAGES.length; text(g, pn, 276 - pn.length * 8, 37, '#dceeff'); hits.push([X - 2, 36, 156, 14, 100 + (s.page + 1) % PAGES.length, 1]);
-    const tx = (t, y, col = '#303850') => { if (!(s.note && y > 108)) text(g, t, X, y, col); }, lines = (t, y, n) => wrap(t, 19).slice(0, n).forEach((l, i) => tx(l, y + i * 12));
-    if (s.page === 0) { tx('N.' + String(m.dex).padStart(3, '0') + ' ' + d[0], 54, '#2c4a9a'); tx('Niveau ' + m.lv, 67); const nx = (m.lv + 1) ** 3, b0 = m.lv ** 3; tx('Exp.', 81, '#7a88a8'); bar(X + 40, 84, 110, m.lv >= 100 ? 1 : (m.exp - b0) / (nx - b0)); tx(m.lv >= 100 ? 'Niveau maximum !' : 'Encore ' + (nx - m.exp) + ' pts', 93, '#7a88a8');
-      tx(sh === 2 ? 'SUPER chromatique !' : sh ? 'Chromatique !' : 'Couleurs normales', 108, sh === 2 ? '#c8202c' : sh ? '#b07800' : '#7a88a8'); tx('PV ' + m.hp + '/' + m.max, 122); tx(s.from === 'pc' ? 'Dans la Boîte PC' : C.follow === m ? 'Te suit dehors' : 'Dans sa Ball', 135, '#2c4a9a'); }
-    else if (s.page === 1) { const a = ab(m), L = talents(m.dex), hid = a && hiddenT(m.dex, a); tx(tname(a), 54, '#2c4a9a'); if (hid) tx('(talent caché)', 66, '#b07800'); lines(AB[a] || "Pas encore d'effet en combat dans les Îles Célestes.", hid ? 80 : 68, 4); const o = L.filter(t => t !== a); if (o.length) { tx('Autres talents :', 118, '#7a88a8'); tx(o.map(tname).join(', ').slice(0, 19), 130); } }
-    else if (s.page === 2) { const it = m.item && ITEM[m.item]; if (it) { g.drawImage(it.ic, X, 52); text(g, it.n, X + 20, 54, '#2c4a9a'); lines(it.hd || it.d, 72, 5); } else { tx('Il ne tient rien.', 54, '#7a88a8'); lines('Bouton Objet : donne-lui un objet de ton sac.', 72, 3); } }
-    else if (s.page === 3) { const sup = sh === 2, vc = sup ? '#c8202c' : '#2c4a9a', pv = m.hp + '/' + m.max;
-      R(g, X - 2, 51, 156, 21, '#f6faff'); text(g, 'PV', X, 52, '#303850'); if (sup) { star(X + 22, 52, true); text(g, 'x1,5', X + 34, 52, '#c8202c'); } text(g, pv, 278 - pv.length * 8, 52, vc);
-      R(g, X + 2, 63, 148, 6, '#27254a'); R(g, X + 3, 64, 146, 4, '#3a4058'); const r = m.hp / m.max, bw = Math.round(146 * r); R(g, X + 3, 64, bw, 4, r > 0.5 ? '#58d070' : r > 0.2 ? '#f8c038' : '#f05040'); R(g, X + 3, 64, bw, 1, r > 0.5 ? '#a8f0b8' : r > 0.2 ? '#ffe890' : '#ffa090');
-      [['Attaque', m.atk], ['Défense', m.def], ['Atq. Spé.', m.spa], ['Déf. Spé.', m.spd], ['Vitesse', m.spe]].forEach(([l, v], i) => { const y = 73 + i * 12, t = String(v); R(g, X - 2, y, 156, 12, i % 2 ? '#f6faff' : '#e3edfa'); text(g, l, X, y + 1, '#303850'); text(g, t, 278 - t.length * 8, y + 1, vc); });
-      R(g, X - 2, 135, 156, 15, '#3f8fe8'); text(g, 'Talent', X, 136, '#dceeff'); text(g, tname(ab(m)).slice(0, 12), X + 52, 136, '#ffffff', '#2456b0'); }
-    else m.moves.forEach((v, i) => { const mv = MOVES[v.n], y = 54 + i * 23, pp = v.pp + '/' + mv[4]; tx(v.n, y); R(g, X, y + 13, 5, 5, TC[mv[0]]); text(g, mv[0], X + 8, y + 10, '#5a6480'); text(g, pp, 278 - pp.length * 8, y + 10, '#2c4a9a'); });
-    const acts = [s.from === 'pc' ? 'Prendre' : C.follow === m ? 'Rentrer' : 'Suivre', 'Talent', 'Objet', 'Retour'];
-    acts.forEach((t, i) => { const x = 40 + i * 61, on = s.sel === i; rbox(x, 153, 57, 16, on ? '#c98a10' : '#9fc0ea'); rbox(x + 1, 154, 55, 14, on ? '#f8d038' : '#f6faff'); text(g, t, x + ((57 - t.length * 8) >> 1), 155, on ? '#8a5a00' : '#303850'); hits.push([x, 153, 57, 16, i]); });
-    if (s.note) { const L = wrap(s.note, 28).slice(0, 2); rbox(40, 124, 240, 27, '#27254a'); rbox(41, 125, 238, 25, '#fff3c4'); L.forEach((l, i) => text(g, l, 46, 126 + i * 12, '#8a5a00')); } }
+  /* la fiche, en plein écran : à gauche le Pokémon (nom, niveau, grande image, objet tenu) ; à droite des onglets et la page choisie
+     (statistiques sur des lignes alternées, talent et son effet dessous) ; en bas les actions */
+  const FT = [['#4caa58', '#2e7a3a'], ['#e0a020', '#9a6a08'], ['#e06890', '#a83a60'], ['#e04848', '#a02828'], ['#8a5ad8', '#5a34a0']];
+  const tabIcon = (i, x, y, c, bg) => { if (i === 0) { R(g, x, y, 12, 10, c); R(g, x + 1, y + 1, 10, 8, bg); disc(g, x + 4, y + 4, 2, c); R(g, x + 7, y + 3, 3, 1, c); R(g, x + 7, y + 6, 3, 1, c); R(g, x + 2, y + 7, 4, 1, c); }
+    else if (i === 1) { R(g, x + 5, y, 2, 10, c); R(g, x + 1, y + 4, 10, 2, c); R(g, x + 3, y + 2, 6, 6, c); P(g, x + 5, y + 4, bg); }
+    else if (i === 2) { R(g, x + 4, y, 4, 1, c); R(g, x + 3, y + 1, 1, 2, c); R(g, x + 8, y + 1, 1, 2, c); R(g, x + 1, y + 3, 10, 7, c); R(g, x + 2, y + 5, 8, 1, bg); }
+    else if (i === 3) { R(g, x + 1, y + 6, 2, 4, c); R(g, x + 5, y + 2, 2, 8, c); R(g, x + 9, y + 4, 2, 6, c); R(g, x, y + 9, 12, 1, c); }
+    else { [[6, 0, 3], [4, 2, 3], [2, 4, 6], [5, 5, 3], [4, 7, 2], [3, 9, 1]].forEach(([u, v, w]) => R(g, x + u, y + v, w, 1, c)); R(g, x + 6, y + 1, 2, 1, c); R(g, x + 3, y + 8, 2, 1, c); } };
+  function drawFiche(s) { const m = s.m, d = spec(m.dex), sh = m.shiny, X = 124, RW = 194;
+    R(g, 0, 0, W, H, '#5b80d8');
+    // le titre de la page, en haut
+    R(g, 0, 0, W, 16, '#2c6fd0'); R(g, 0, 0, W, 1, '#8dcdfb'); R(g, 0, 8, W, 7, '#3f8fe8'); R(g, 0, 15, W, 1, '#16306e');
+    text(g, PAGES[s.page].toUpperCase(), 6, 4, '#ffffff', '#16306e'); const pn = (s.page + 1) + '/' + PAGES.length; text(g, pn, 314 - pn.length * 8, 4, '#dceeff', '#16306e');
+    // à gauche : le Pokémon
+    R(g, 0, 16, 120, 148, '#dfe7f2'); for (let y = 18; y < 164; y += 3) R(g, 0, y, 120, 1, '#d2dcec'); R(g, 120, 16, 2, 148, '#27356b');
+    rbox(3, 19, 114, 30, '#9a6a08'); rbox(4, 20, 112, 28, '#f8b838'); R(g, 5, 21, 110, 12, '#ffd060'); g.drawImage((ITEM.pokeball || {}).ic, 7, 20);
+    text(g, m.name.slice(0, 11), 24, 23, '#ffffff', '#9a6a08'); R(g, 5, 34, 110, 13, '#fdf9ee'); text(g, 'N.' + m.lv, 10, 37, '#303850');
+    if (sh) { star(98, 38, sh === 2); if (sh === 2) star(90, 38, true); }
+    rbox(3, 51, 114, 78, sh === 2 ? '#b8141f' : sh ? '#d89818' : '#9fc0ea'); rbox(4, 52, 112, 76, sh === 2 ? '#eef3ff' : sh ? '#fff6d8' : '#f4f8ff'); for (let y = 54; y < 127; y += 4) R(g, 5, y, 110, 1, sh ? '#f6eac0' : '#e6eefa');
+    hiSprite(sprite(m.dex, false, sh), 8, 54, 104, 72, Math.sin(time * 3) > 0.6 ? 1 : 0);
+    const it = m.item && ITEM[m.item], oon = s.sel === 2; R(g, 3, 132, 114, 14, oon ? '#f8d038' : '#f8b838'); R(g, 3, 132, 114, 1, '#ffe08a'); text(g, 'Objet', 8, 135, '#7a4a00');
+    R(g, 3, 146, 114, 17, '#fdf9ee'); R(g, 3, 162, 114, 1, '#c9d2e6'); if (it) { g.drawImage(it.ic, 6, 147); text(g, it.n.slice(0, 11), 23, 151, '#303850'); } else text(g, 'Aucun', 8, 151, '#303850'); hits.push([3, 132, 114, 31, 2]);
+    // les onglets
+    const tx0 = 134; R(g, X, 21, 4, 1, '#fdf9ee'); R(g, X + 1, 20, 3, 3, '#fdf9ee'); R(g, X + 2, 19, 2, 5, '#fdf9ee'); hits.push([X - 2, 17, 10, 16, 100 + (s.page + PAGES.length - 1) % PAGES.length, 1]);
+    R(g, 310, 19, 2, 5, '#fdf9ee'); R(g, 310, 20, 3, 3, '#fdf9ee'); R(g, 310, 21, 4, 1, '#fdf9ee'); hits.push([306, 17, 12, 16, 100 + (s.page + 1) % PAGES.length, 1]);
+    PAGES.forEach((p, i) => { const x = tx0 + i * 34, on = i === s.page, [c1, c2] = FT[i], y = on ? 17 : 19, h = on ? 17 : 14;
+      rbox(x, y, 30, h, '#16306e'); rbox(x + 1, y + 1, 28, h - 1, on ? '#fdf9ee' : c1); if (!on) R(g, x + 2, y + 2, 26, 1, 'rgba(255,255,255,.35)'); tabIcon(i, x + 9, y + (on ? 4 : 3), on ? c1 : '#ffffff', on ? '#fdf9ee' : c1); hits.push([x, 17, 30, 17, 100 + i, 1]); });
+    R(g, 122, 34, 198, 130, '#5b80d8');
+    const lab = (t, x, y) => text(g, t, x, y, '#ffffff', '#27356b'), val = (t, y, col = '#303850', x0 = 196) => { rbox(x0, y, 316 - x0, 13, '#fdf9ee'); text(g, t, 312 - t.length * 8, y + 3, col); };
+    const box = (y, h) => { rbox(X - 2, y, RW + 2, h, '#27356b'); rbox(X - 1, y + 1, RW, h - 2, '#fdf9ee'); }, para = (t, y, n) => wrap(t, 23).slice(0, n).forEach((l, i) => text(g, l, X + 3, y + i * 11, '#303850'));
+    const stripe = (y, h, i) => R(g, 122, y, 198, h, i % 2 ? '#5b80d8' : '#6d90e2');
+    if (s.page === 3) { const sup = sh === 2, vc = sup ? '#c8202c' : '#303850', pv = m.hp + '/' + m.max;
+      lab('PV', X + 6, 39); if (sup) { star(X + 30, 39, true); text(g, 'x1,5', X + 40, 39, '#ffd0d0', '#27356b'); } val(pv, 36, vc, 196);
+      R(g, 206, 51, 106, 6, '#27254a'); R(g, 207, 52, 104, 4, '#3a4058'); const r = m.hp / m.max, bw = Math.round(104 * r); R(g, 207, 52, bw, 4, r > 0.5 ? '#58d070' : r > 0.2 ? '#f8c038' : '#f05040'); R(g, 207, 52, bw, 1, r > 0.5 ? '#a8f0b8' : r > 0.2 ? '#ffe890' : '#ffa090');
+      R(g, 197, 51, 8, 6, '#c8402c'); P(g, 199, 53, '#ffe0a0'); P(g, 201, 53, '#ffe0a0');
+      [['Attaque', m.atk], ['Défense', m.def], ['Atq. Spé.', m.spa], ['Déf. Spé.', m.spd], ['Vitesse', m.spe]].forEach(([l, v], i) => { const y = 59 + i * 12; stripe(y, 12, i); lab(l, X + 6, y + 2); const t = String(v); R(g, 236, y + 1, 76, 10, i % 2 ? '#f4eedc' : '#fdf9ee'); text(g, t, 278 - t.length * 4, y + 2, vc); });
+      const a = ab(m), ton = s.sel === 1; R(g, 122, 119, 198, 15, '#27356b'); R(g, 123, 120, 66, 13, ton ? '#f8d038' : '#3f8fe8'); text(g, 'Talent', X + 2, 123, ton ? '#7a4a00' : '#ffffff', ton ? null : '#16306e');
+      R(g, 190, 120, 129, 13, '#fdf9ee'); const tn = tname(a).slice(0, 15); text(g, tn, 254 - tn.length * 4, 123, '#303850'); hits.push([122, 119, 198, 15, 1]);
+      R(g, 122, 134, 198, 30, '#fdf9ee'); wrap(AB[a] || "Pas encore d'effet en combat dans les Îles Célestes.", 24).slice(0, 3).forEach((l, i) => text(g, l, X, 135 + i * 9, '#303850')); }
+    else if (s.page === 0) { const nx = (m.lv + 1) ** 3, b0 = m.lv ** 3;
+      [['Pokédex', 'N.' + String(m.dex).padStart(3, '0')], ['Espèce', d[0]], ['Type', ''], ['Niveau', String(m.lv)], ['Exp.', ''], ['Encore', m.lv >= 100 ? 'Maximum' : (nx - m.exp) + ' pts'], ['Couleurs', sh === 2 ? 'Super chroma' : sh ? 'Chromatique' : 'Normales'], ['Où', s.from === 'pc' ? 'Boîte PC' : C.follow === m ? 'Te suit' : 'Dans sa Ball']].forEach(([l, v], i) => {
+        const y = 36 + i * 16; stripe(y, 16, i); lab(l, X + 4, y + 4); if (v) val(v.slice(0, 14), y + 1, i === 6 && sh ? (sh === 2 ? '#c8202c' : '#b07800') : '#303850'); });
+      d[1].forEach((t, i) => { const w = 68, x = 316 - (d[1].length - i) * (w + 2); rbox(x, 69, w, 13, '#27254a'); rbox(x + 1, 70, w - 2, 11, TC[t]); const pale = LIGHT.includes(t), tt = t; text(g, tt, x + ((w - tt.length * 8) >> 1), 72, pale ? '#27254a' : '#ffffff'); });
+      bar(200, 106, 112, m.lv >= 100 ? 1 : (m.exp - b0) / (nx - b0)); }
+    else if (s.page === 1) { const a = ab(m), L = talents(m.dex), hid = a && hiddenT(m.dex, a), o = L.filter(t => t !== a);
+      lab('Talent', X + 4, 40); val(tname(a).slice(0, 13), 37); if (hid) text(g, '(talent caché)', X + 4, 54, '#fff3c4', '#27356b');
+      box(66, 56); para(AB[a] || "Pas encore d'effet en combat dans les Îles Célestes.", 70, 4);
+      if (o.length) { lab('Autres talents', X + 4, 128); text(g, o.map(tname).join(', ').slice(0, 24), X, 142, '#e6f0ff', '#27356b'); } else text(g, 'Son seul talent.', X + 4, 134, '#e6f0ff', '#27356b');
+      if (L.length > 1) text(g, 'Bouton Talent : changer', X, 152, '#dceeff', '#27356b'); }
+    else if (s.page === 2) { lab('Objet tenu', X + 4, 40); if (it) { rbox(X - 2, 52, RW + 2, 20, '#fdf9ee'); g.drawImage(it.ic, X + 2, 55); text(g, it.n.slice(0, 20), X + 20, 58, '#2c4a9a'); box(76, 62); para(it.hd || it.d, 80, 5); }
+      else { val('Aucun', 37); box(58, 40); para('Bouton Objet : donne-lui un objet de ton sac.', 62, 3); } }
+    else m.moves.forEach((v, i) => { const mv = MOVES[v.n], y = 36 + i * 32, pp = v.pp + '/' + mv[4], t = mv[0], w = t.length * 8 + 8, pale = LIGHT.includes(t);
+      stripe(y, 32, i); text(g, v.n.slice(0, 18), X + 4, y + 4, '#ffffff', '#27356b');
+      rbox(X + 4, y + 16, w, 13, '#27254a'); rbox(X + 5, y + 17, w - 2, 11, TC[t]); text(g, t, X + 8, y + 19, pale ? '#27254a' : '#ffffff');
+      const cat = (mv[1] === 'P' ? 'Phys.' : mv[1] === 'S' ? 'Spé.' : 'Statut') + (mv[2] ? ' ' + mv[2] : ''); text(g, cat, X + w + 8, y + 19, '#e6f0ff', '#27356b'); const pw = pp.length * 8 + 6; R(g, 316 - pw, y + 3, pw, 12, '#fdf9ee'); text(g, pp, 313 - pp.length * 8, y + 5, '#303850');
+      if (v.n.length <= 13) text(g, 'PP', 316 - pw - 20, y + 5, '#dceeff', '#27356b'); });
+    // les actions, en bas
+    R(g, 0, 164, W, 16, '#27356b'); const acts = [s.from === 'pc' ? 'Prendre' : C.follow === m ? 'Rentrer' : 'Suivre', 'Talent', 'Objet', 'Retour'];
+    acts.forEach((t, i) => { const x = 3 + i * 79, on = s.sel === i; rbox(x, 165, 77, 14, on ? '#c98a10' : '#16306e'); rbox(x + 1, 166, 75, 12, on ? '#f8d038' : '#3f8fe8'); text(g, t, x + ((77 - t.length * 8) >> 1), 168, on ? '#7a4a00' : '#ffffff', on ? null : '#16306e'); hits.push([x, 165, 77, 14, i]); });
+    if (s.note) { const L = wrap(s.note, 23).slice(0, 3); rbox(X - 2, 118, RW + 2, 44, '#27254a'); rbox(X - 1, 119, RW, 42, '#fff3c4'); L.forEach((l, i) => text(g, l, X + 3, 124 + i * 12, '#8a5a00')); } }
   function drawHold(s) { const m = s.m, items = bag.filter(it => it.hold && it.q > 0), n = items.length + 2; frame('Objet de ' + m.name, null);
     listRows(s, n, (i, y, on) => { const c = on ? '#8a5a00' : '#303850'; if (i === items.length) { text(g, m.item ? "Reprendre l'objet" : 'Ne rien tenir', 46, y + 3, c); return; } if (i === n - 1) { text(g, 'Retour', 46, y + 3, c); return; } const it = items[i]; g.drawImage(it.ic, 46, y + 1); text(g, it.n, 68, y + 3, c); const q = 'x' + it.q; text(g, q, 262 - q.length * 8, y + 3, '#2c4a9a'); });
     const it = items[s.sel], cur = m.item && ITEM[m.item]; notes(s.note ? wrap(s.note, 28) : it ? wrap(it.hd || it.d, 28) : [cur ? 'Il tient : ' + cur.n : 'Il ne tient rien.', items.length ? '' : 'Marius vend des objets à tenir.'], !!s.note); }
   function drawGift(s) { frame('Le cadeau de Max', null); const L = s.L;
     L.forEach((d, i) => { const x = 42 + i * 80, on = s.sel === i, D = spec(d); row(x, 38, 76, 100, on); hiSprite(sprite(on && s.ok === i ? MEGA[d].spr : d, false, false), x + 8, 40, 60, 52); text(g, D[0], x + ((76 - D[0].length * 8) >> 1), 94, on ? '#8a5a00' : '#303850'); D[1].forEach((t, j) => pill(t, x + 5, 107 + j * 15)); hits.push([x, 38, 76, 100, i]); });
     const d = L[s.sel]; notes(s.ok === s.sel ? ['Il devient ' + MEGA[d].n + ' !', "Valide encore pour l'avoir."] : ['Lequel te suivra ? Un seul !', 'Sa gemme : ' + MEGA[d].gem + '.'], s.ok === s.sel); }
-  const drawScreen = s => (s.kind === 'gift' ? drawGift : s.kind === 'fiche' ? drawFiche : s.kind === 'hold' ? drawHold : s.kind === 'dex' ? drawDex : s.kind === 'dexinfo' ? drawDexInfo : s.kind === 'pc' ? drawPc : s.kind === 'map' ? drawMap : s.kind === 'card' ? drawCard : s.kind === 'bag' ? drawBag : s.kind === 'shop' ? drawShop : s.kind === 'opts' ? drawOpts : s.kind === 'forget' ? drawForget : drawParty)(s);
+  const drawScreen = s => (s.kind === 'evo' ? drawEvo : s.kind === 'gift' ? drawGift : s.kind === 'fiche' ? drawFiche : s.kind === 'hold' ? drawHold : s.kind === 'dex' ? drawDex : s.kind === 'dexinfo' ? drawDexInfo : s.kind === 'pc' ? drawPc : s.kind === 'map' ? drawMap : s.kind === 'card' ? drawCard : s.kind === 'bag' ? drawBag : s.kind === 'shop' ? drawShop : s.kind === 'opts' ? drawOpts : s.kind === 'forget' ? drawForget : drawParty)(s);
   const HI = C.hi = [];   // images à poser par-dessus, à la pleine résolution de l'écran (jeu.js, present)
   const hiSprite = (im, x, y, w, h, up) => { if (!ok(im)) return; const [bx, by, bw, bh] = trim(im), k = Math.min(w / bw, h / bh), dw = bw * k, dh = bh * k; HI.push([im, bx, by, bw, bh, x + (w - dw) / 2, y + h - dh - (up || 0), dw, dh]); };
   function draw() { hits = []; HI.length = 0; if (!B) return; if (B.solo) { if (B.screen) drawScreen(B.screen); return; }
@@ -848,6 +948,7 @@ C.Combat = ui => {
     if (B.ball) drawBall(B.ball);
     for (const p of fx) { g.globalAlpha = clamp(p.life * 5); if (p.star) { const x = Math.round(p.x), y = Math.round(p.y); R(g, x - 2, y, 5, 1, p.col); R(g, x, y - 2, 1, 5, p.col); P(g, x, y, '#ffffff'); } else R(g, p.x, p.y, p.s, p.s, p.col); } g.globalAlpha = 1;
     if (B.rain) { g.globalAlpha = 0.6; for (let i = 0; i < 44; i++) { const y = ((hsh(i, 1, 430) * 150 + time * (170 + hsh(i, 2, 431) * 90)) % 150) - 8, x = Math.round((((hsh(i, 3, 432) * 380 - y * 0.35) % 380) + 380) % 380 - 30); R(g, x, Math.round(y), 1, 3, '#cfeaff'); P(g, x - 1, Math.round(y) + 3, '#cfeaff'); } g.globalAlpha = 1; }   // la pluie
+    if (B.sun) { g.globalAlpha = 0.1 + 0.03 * Math.sin(time * 2); R(g, 0, 0, W, 136, '#ffd860'); g.globalAlpha = 1; }   // le grand soleil (Sécheresse)
     if (B.flash > 0) { g.globalAlpha = 0.5; R(g, 0, 0, W, 136, '#ffffff'); g.globalAlpha = 1; }
     g.restore();
     if (B.foes) partyBalls(13, 40, B.foes);
@@ -869,14 +970,14 @@ C.Combat = ui => {
     for (let i = fx.length - 1; i >= 0; i--) { const p = fx[i]; p.x += p.vx * dt; p.y += p.vy * dt; if ((p.life -= dt) <= 0) fx.splice(i, 1); } if (B) { if (B.shake > 0) B.shake -= dt; if (B.flash > 0) B.flash -= dt; }
     if (script) { const r = script.next(); if (r.done) { for (const m of team.concat(pc)) { megaOff(m); m.busted = 0; } const cb = onEnd; script = null; B = null; onEnd = null; fx.length = 0; if (C.music) C.music.battle(null); cb && cb(r.value); } }
     IN.act = IN.back = false; IN.dir = null; }
-  const begin = (gen, state, cb) => { B = state; onEnd = cb; IN.act = IN.back = IN.click = false; IN.dir = null; script = gen; script.next(); };
+  const begin = (gen, state, cb) => { B = state; onEnd = cb; IN.act = IN.back = IN.click = false; IN.dir = null; script = state.solo ? gen : (function* () { const r = yield* gen; if (r !== 'ko') yield* evolveAll(); return r; })(); script.next(); };
   return { team, bag, pc, heal, sprite, update, draw, get active() { return !!script; }, get full() { return !!B && !B.solo; }, get state() { return B; }, get choosing() { return !!(B && (B.screen || B.menu)); },
     options(cb) { begin(optScreen(), { solo: true, cur: -1 }, cb); }, dex(cb) { begin(dexScreen(), { solo: true, cur: -1 }, cb); }, pcBox(cb) { begin(pcScreen(), { solo: true, cur: -1 }, cb); }, map(cb) { begin(mapScreen(), { solo: true, cur: -1 }, cb); }, card(cb) { begin(pageScreen('card'), { solo: true, cur: -1 }, cb); },
     wheel(d) { if (B && B.screen && !B.capture) IN.dir = d; },   // la molette fait défiler les listes (boutique, sac, options, Pokédex, Boîte)
     get capturing() { return !!(B && B.capture); }, key(code) { IN.key = code; },
     hover(bx, by) { const m = B && !B.capture && (B.screen || B.menu); if (m) for (const [x, y, w, h, i, only] of hits) if (i >= 0 && !only && bx >= x && bx < x + w && by >= y && by < y + h) m.sel = i; },
     start(dex, cb, shiny) { if (C.music) C.music.battle('sauvage'); begin(battle(dex, shiny === 2 ? 2 : !!shiny), { cur: 0 }, cb); }, trainer(T, cb) { if (C.music) C.music.battle(T.music || 'dresseur'); begin(battle(0, false, T), { cur: 0 }, cb); },
-    boss(b, cb) { if (C.music) C.music.battle(b.music || 'sauvage'); begin(battle(0, false, null, b), { cur: 0 }, cb); }, gift(L, cb) { begin(giftScreen(L), { solo: true, cur: -1 }, cb); }, megaOf: m => m.mega ? MEGA[m.dex] : null, shop(kind, cb) { begin(shopScreen(kind), { solo: true, cur: -1 }, cb); }, give, preload(dex, shiny) { sprite(dex, false, shiny); sprite(dex, true, shiny); }, open(kind, cb) { begin(kind === 'bag' ? soloBag() : soloTeam(), { solo: true, cur: -1 }, cb); },
+    boss(b, cb) { if (C.music) C.music.battle(b.music || 'sauvage'); begin(battle(0, false, null, b), { cur: 0 }, cb); }, gift(L, cb) { begin(giftScreen(L), { solo: true, cur: -1 }, cb); }, megaOf: m => m.mega ? MEGA[m.mega.k || m.dex] : null, shop(kind, cb) { begin(shopScreen(kind), { solo: true, cur: -1 }, cb); }, give, preload(dex, shiny) { sprite(dex, false, shiny); sprite(dex, true, shiny); }, open(kind, cb) { begin(kind === 'bag' ? soloBag() : soloTeam(), { solo: true, cur: -1 }, cb); },
     dir(d) { IN.dir = d; }, back() { IN.back = true; },
     // glisser une ligne de l'écran Équipe (hors combat) : on appuie, on déplace, on lâche ; un simple clic valide comme avant
     press(bx, by) { const s = B && B.solo && !B.capture && B.screen; if (s && s.kind === 'map' && s.view) { const v = s.view; if (bx < v.VX || bx >= v.VX + v.VW || by < v.VY || by >= v.VY + v.VH) return false; s.pan = { x: bx, y: by, ox: s.ox, oy: s.oy, on: false }; return true; }

@@ -40,7 +40,21 @@
   .carte .type { display: block; font-size: 7px; margin-top: 5px; }
   .carte img { width: 112px; height: 112px; image-rendering: pixelated; display: block; margin: 0 auto 6px; }
   .carte:hover, .carte:focus { outline: none; background: #fff3c4; transform: translateY(-3px); }
-  .bas { margin-top: 6px; }
+  .bas { margin-top: 6px; display: flex; gap: 10px; justify-content: center; }
+  #heros { background: rgba(10, 16, 44, 0.86); }
+  #heros h2 { font-size: clamp(11px, 1.6vw, 16px); margin: 0; text-shadow: 0 3px 0 #27356b; }
+  #heros .haut { display: flex; align-items: center; gap: 22px; }
+  #apercu { width: 72px; height: 104px; image-rendering: pixelated; background: #dff0ff; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368; padding: 6px 12px; }
+  #heros label { display: block; font-size: 9px; color: #9fb2e8; margin-bottom: 8px; }
+  #nom { font: inherit; font-size: clamp(11px, 1.5vw, 15px); width: 12em; color: #303850; background: #fdf9ee; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368; padding: 10px 12px; outline: none; }
+  #nom:focus { background: #fff3c4; }
+  #nom.vide { animation: secoue .3s 2; }
+  @keyframes secoue { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .skins { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: min(640px, 94vw); pointer-events: auto; }
+  .skin { width: 48px; height: 64px; padding: 4px 6px; background: #27356b; border: 2px solid #4a5ca8; cursor: pointer; }
+  .skin canvas { width: 36px; height: 52px; image-rendering: pixelated; display: block; }
+  .skin:hover, .skin:focus { outline: none; border-color: #f2d368; }
+  .skin.on { background: #f2d368; border-color: #fff3c4; }
   #jeu { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s ease; background: #000; }
   #note { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); font-size: 10px; background: #fdf9ee; color: #303850; border: 3px solid #27356b; padding: 10px 14px; display: none; z-index: 5; }
 </style>
@@ -55,6 +69,14 @@
     <button class="bouton" id="bNouvelle">Nouvelle partie</button>
     <button class="bouton" id="bFilm">Revoir la bande-annonce</button>
   </div>
+</div>
+<div id="heros" class="ecran">
+  <h2>Qui es-tu ?</h2>
+  <div class="haut"><canvas id="apercu" width="18" height="26"></canvas>
+    <div><label for="nom">Ton prénom (10 lettres au plus)</label><input id="nom" maxlength="10" autocomplete="off" spellcheck="false" placeholder="..."></div></div>
+  <label>Choisis ton apparence</label>
+  <div class="skins" id="skins"></div>
+  <div class="bas"><button class="bouton" id="bHerosRetour">Retour</button><button class="bouton" id="bSuivant">Suivant ▶</button></div>
 </div>
 <div id="choix" class="ecran">
   <h2>Qui part avec toi<br>vers les Îles Célestes ?</h2>
@@ -176,10 +198,10 @@ requestAnimationFrame(boucle);
 
 function film() { mode = 'film'; t0 = performance.now(); titreFond.b = 0; PLANS.forEach(p => { p.b2 = 0; }); $('lancer').classList.remove('on'); $('titre').classList.remove('on'); $('passer').style.display = 'block'; theme.pause(); musique.currentTime = 0; musique.volume = 0.7; musique.play().catch(() => { }); }
 function versTitre() {
-  if (mode === 'titre') return; mode = 'titre'; t0 = performance.now(); $('passer').style.display = 'none'; $('choix').classList.remove('on'); $('titre').classList.add('on');
+  if (mode === 'titre') return; mode = 'titre'; t0 = performance.now(); $('passer').style.display = 'none'; $('choix').classList.remove('on'); $('heros').classList.remove('on'); $('titre').classList.add('on');
   fondu(musique, 0, 900, () => musique.pause()); theme.currentTime = 0; theme.volume = 0; theme.play().catch(() => { }); fondu(theme, 0.55, 1200);
   const s = lire(), b = $('bContinuer'); b.disabled = !s;
-  if (s) { const m = s.team[0], sp = species2d(m.dex), badges = ['badge', 'badge2', 'badge3', 'badge4'].filter(k => s.flags && s.flags[k]).length; $('resume').textContent = (m.nick || (sp ? sp.name : '?')) + ' N.' + m.lv + ' · ' + (s.money | 0) + ' ₽ · ' + badges + ' badge' + (badges > 1 ? 's' : ''); }
+  if (s) { const m = s.team[0], sp = species2d(m.dex), badges = ['badge', 'badge2', 'badge3', 'badge4'].filter(k => s.flags && s.flags[k]).length; $('resume').textContent = (s.hero && s.hero.name ? s.hero.name + ' · ' : '') + (m.nick || (sp ? sp.name : '?')) + ' N.' + m.lv + ' · ' + (s.money | 0) + ' ₽ · ' + badges + ' badge' + (badges > 1 ? 's' : ''); }
   else $('resume').textContent = 'Aucune partie pour l’instant';
   (s ? b : $('bNouvelle')).focus();
 }
@@ -204,6 +226,26 @@ const REGIONS = [
   ['Galar', '8G', [[810, 'Ouistempo'], [813, 'Flambino'], [816, 'Larméléon']]],
   ['Paldea', '9G', [[906, 'Poussacha'], [909, 'Chochodile'], [912, 'Coiffeton']]],
 ];
+const PLANCHES = [img0('pokewixel/heros.png'), img0('iles-celestes/pnj/foret.png'), img0('iles-celestes/pnj/eau.png')];
+function img0(src) { const i = new Image(); i.src = src; return i; }
+const SKINS = [null]; for (let sh = 0; sh < 2; sh++) for (let ch = 0; ch < 16; ch++) SKINS.push([sh, ch]);
+const coupe = (k, d, f, c) => { const sk = SKINS[k], im = sk ? PLANCHES[1 + sk[0]] : PLANCHES[0], ox = sk ? (sk[1] % 4) * 54 : 0, oy = sk ? (sk[1] >> 2) * 104 : 0, x = c.getContext('2d');
+  x.clearRect(0, 0, 18, 26); if (im.complete && im.naturalWidth) x.drawImage(im, ox + f * 18, oy + d * 26, 18, 26, 0, 0, 18, 26); };
+let choixSkin = 0, pasT = 0;
+$('skins').innerHTML = SKINS.map((s, k) => '<button class="skin" title="Apparence ' + (k + 1) + '"><canvas width="18" height="26"></canvas></button>').join('');
+const montreSkin = k => { choixSkin = k; [...$('skins').children].forEach((b, i) => b.classList.toggle('on', i === k)); };
+$('skins').onclick = e => { const b = e.target.closest('.skin'); if (b) montreSkin([...$('skins').children].indexOf(b)); };
+$('skins').addEventListener('focusin', e => { const b = e.target.closest('.skin'); if (b) montreSkin([...$('skins').children].indexOf(b)); });
+montreSkin(0);
+setInterval(() => { if (!$('heros').classList.contains('on')) return; pasT++; const f = [1, 0, 1, 2][pasT % 4];
+  [...$('skins').children].forEach((b, k) => coupe(k, 0, k === choixSkin ? f : 1, b.firstChild));
+  coupe(choixSkin, [0, 2, 3, 1][(pasT >> 3) % 4], f, $('apercu')); }, 180);
+$('nom').addEventListener('input', () => { const v = $('nom').value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9 '\-]/g, ''); if (v !== $('nom').value) $('nom').value = v; });
+const montreHeros = () => { $('titre').classList.remove('on'); $('choix').classList.remove('on'); $('heros').classList.add('on'); $('nom').focus(); };
+$('nom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('bSuivant').click(); } });
+$('bHerosRetour').onclick = () => { $('heros').classList.remove('on'); $('titre').classList.add('on'); $('bNouvelle').focus(); };
+$('bSuivant').onclick = () => { const n = $('nom').value.trim().replace(/\s+/g, ' '); if (!n) { const i = $('nom'); i.classList.remove('vide'); void i.offsetWidth; i.classList.add('vide'); i.focus(); note('Écris d’abord ton prénom !', 2200); return; }
+  $('nom').value = n; $('heros').classList.remove('on'); $('choix').classList.add('on'); montreRegion(region); $('cartes').querySelector('button').focus(); };
 const COUL = { Plante: '#3f9a3a', Feu: '#d8582c', Eau: '#2f78c8', 'Électrik': '#b8900c' };
 const SPR = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 let region = 0;
@@ -217,24 +259,25 @@ $('regions').onclick = e => { const b = e.target.closest('.region'); if (b) mont
 montreRegion(0);
 $('bFilm').onclick = film;
 $('bContinuer').onclick = () => { const s = lire(); if (s) jouer('ville', s, null); };
-$('bNouvelle').onclick = () => { if (lire() && !confirm('Commencer une nouvelle partie ? L’ancienne partie de PokeWixel sera effacée.')) return; $('titre').classList.remove('on'); $('choix').classList.add('on'); montreRegion(region); $('cartes').querySelector('button').focus(); };
-$('bRetour').onclick = () => { $('choix').classList.remove('on'); $('titre').classList.add('on'); $('bNouvelle').focus(); };
-$('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; localStorage.removeItem(SAVE); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }); };
+$('bNouvelle').onclick = () => { if (lire() && !confirm('Commencer une nouvelle partie ? L’ancienne partie de PokeWixel sera effacée.')) return; montreHeros(); };
+$('bRetour').onclick = montreHeros;
+$('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; localStorage.removeItem(SAVE); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }, { name: $('nom').value.trim(), skin: SKINS[choixSkin] }); };
 addEventListener('keydown', e => {   // flèches pour passer d'un bouton à l'autre sur l'écran titre et le choix
-  if (mode !== 'titre') return; const L = [...document.querySelectorAll('.ecran.on button:not([disabled])')], i = L.indexOf(document.activeElement);
+  if (mode !== 'titre') return; if (document.activeElement === $('nom') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const L = [...document.querySelectorAll('.ecran.on button:not([disabled]), .ecran.on input')], i = L.indexOf(document.activeElement);
   if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); L[(i + 1) % L.length].focus(); } else if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); L[(i - 1 + L.length) % L.length].focus(); }
 });
 
 /* ---------- le jeu : la page des Îles Célestes, qui croit tourner dans PokeWiwi ---------- */
-function jouer(m, state, start) {
-  mode = 'jeu'; $('titre').classList.remove('on'); $('choix').classList.remove('on'); fondu(theme, 0, 600, () => theme.pause());
+function jouer(m, state, start, heros) {
+  const HEROS = heros || (state && state.hero) || null;
+  mode = 'jeu'; $('titre').classList.remove('on'); $('choix').classList.remove('on'); $('heros').classList.remove('on'); fondu(theme, 0, 600, () => theme.pause());
   const f = document.createElement('iframe'); f.id = 'jeu'; f.title = 'PokeWixel'; f.allow = 'autoplay';
   const fermer = () => { f.style.opacity = '0'; setTimeout(() => { f.remove(); window.__celeste = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
   window.__celeste = {
-    mode: m, photos: null, state, start, species: species2d, volume: () => 1,
+    mode: m, photos: null, state, start, seul: true, hero: HEROS, species: species2d, volume: () => 1,
     keys: { bind: BIND, set: setKey, reset: resetKeys, name: keyName },   // les mêmes touches que dans PokeWiwi (Options)
     opt(k, v) { try { const o = JSON.parse(localStorage.getItem('pokewiwi-options') || '{}'); o[k] = v; localStorage.setItem('pokewiwi-options', JSON.stringify(o)); } catch (e) { } },
-    store(s) { ecrire(Object.assign({}, s, { in: true, quand: Date.now() })); },   // chaque étape est gardée tout de suite
+    store(s) { ecrire(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS })); },   // chaque étape est gardée tout de suite
     save() { /* déjà gardé par store */ },
     title() { if (confirm('Retourner à l’écran titre ? Ta partie est sauvegardée.')) fermer(); },
     ready() { f.style.opacity = '1'; try { f.focus(); f.contentWindow.focus(); } catch (e) { } },
