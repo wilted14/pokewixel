@@ -61,13 +61,22 @@
   const keyOf = e => { const a = C.keyAct(e.code); return { a, d: ARROWS[e.code] != null ? ARROWS[e.code] : DIRACT[a] != null ? DIRACT[a] : null, yes: a === 'act' || (!a && (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter')) }; };
   const quick = a => { if (scene !== 'ville' || intro !== 2 || dlg || enc || healFx || spot || menu || CB.active || hero.mv > 0) return; held.length = 0; CB.open(a, () => { syncFollowers(); persist(); }); };   // la touche du sac ou de l'équipe : ouverture directe
   let act = false, run = false;
-  addEventListener('keydown', e => { const { a, d, yes } = keyOf(e); if (CB.capturing) { e.preventDefault(); if (!e.repeat) CB.key(e.code); return; } if (d != null || yes) e.preventDefault(); if (e.repeat) return;
+  const kd = e => { const { a, d, yes } = keyOf(e); if (CB.capturing) { e.preventDefault(); if (!e.repeat) CB.key(e.code); return; } if (d != null || yes) e.preventDefault(); if (e.repeat) return;
     if (CB.active) { if (d != null) CB.dir(d); else if (yes) act = true; else if (e.code === 'Escape' || e.code === 'Backspace' || (!a && e.code === 'KeyX')) CB.back(); return; }
-    if (d != null) { if (!held.includes(d)) held.push(d); if (scene === 'bourg' && bd.mode === 'ask') bd.sel = d === 1 || d === 3 ? 0 : 1; if (scene === 'ville' && menu) menuMove(d); } else if (yes) act = true; else if (a === 'run') run = true; else if (e.code === 'Escape' || (!a && (e.key === 'm' || e.key === 'M'))) toggleMenu(); else if (a === 'bag' || a === 'team') quick(a); else if (!BR && !a && e.code === 'KeyR') restart(); else if (!BR && !a && e.code === 'KeyV') land(); });
-  addEventListener('keyup', e => { const { a, d } = keyOf(e); if (d != null) { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); } if (a === 'run') run = false; });
+    if (d != null) { if (!held.includes(d)) held.push(d); if (scene === 'bourg' && bd.mode === 'ask') bd.sel = d === 1 || d === 3 ? 0 : 1; if (scene === 'ville' && menu) menuMove(d); } else if (yes) act = true; else if (a === 'run') run = true; else if (e.code === 'Escape' || (!a && (e.key === 'm' || e.key === 'M'))) toggleMenu(); else if (a === 'bag' || a === 'team') quick(a); else if (!BR && !a && e.code === 'KeyR') restart(); else if (!BR && !a && e.code === 'KeyV') land(); };
+  addEventListener('keydown', kd);
+  const ku = e => { const { a, d } = keyOf(e); if (d != null) { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); } if (a === 'run') run = false; };
+  addEventListener('keyup', ku);
+  // les boutons de la souris (sauf le clic gauche) marchent comme des touches : Courir avec un bouton sur le côté, par exemple.
+  // Les boutons du côté ne font plus « page précédente / suivante » pendant le jeu, et le clic droit n'ouvre plus de menu.
+  const mouseKey = e => ({ code: 'Mouse' + e.button, key: '', repeat: false, preventDefault() { } }), side = e => e.button > 0 && e.button < 5;
+  addEventListener('mousedown', e => { if (!side(e)) return; e.preventDefault(); kd(mouseKey(e)); }, true);
+  addEventListener('mouseup', e => { if (!side(e)) return; e.preventDefault(); ku(mouseKey(e)); }, true);
+  addEventListener('auxclick', e => { if (side(e)) e.preventDefault(); }, true);
+  addEventListener('contextmenu', e => e.preventDefault());
   addEventListener('blur', () => { held.length = 0; run = false; });
   let btns = [];
-  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * cv.width / r.width, y = (e.clientY - r.top) * cv.height / r.height; if (scene === 'bourg' && bd.mode === 'ask') { const b = btns.findIndex(b => x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3]); if (b >= 0) { bd.sel = b; act = true; } }
+  cv.addEventListener('pointerdown', e => { if (e.button > 0) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * cv.width / r.width, y = (e.clientY - r.top) * cv.height / r.height; if (scene === 'bourg' && bd.mode === 'ask') { const b = btns.findIndex(b => x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3]); if (b >= 0) { bd.sel = b; act = true; } }
     else if (scene === 'ville') { const bx = (x - vx) / S, by = (y - vy) / S; if (CB.active) { if (!CB.click(bx, by) && !CB.choosing) act = true; } else if (menu) { const i = menuHit(bx, by); if (i >= 0) { menu.sel = i; act = true; } else if (bx < 34 || bx > 286 || by < 6 || by > 174) menu = null; } else if (bx >= 268 && by <= 28 && intro === 2 && !dlg && !enc) toggleMenu(); else act = true; }
     else act = true; });
   addEventListener('pointerup', () => { if (scene === 'ville' && CB.active) CB.release(); });   // fin d'un glisser dans l'écran Équipe

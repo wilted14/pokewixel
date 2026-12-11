@@ -16,7 +16,7 @@ C.Combat = ui => {
     return { bind, set(a, code) { const other = Object.keys(bind).find(k => bind[k] === code), old = bind[a]; if (other === a) return null; bind[a] = code; if (other) bind[other] = old; lsSet('pokewiwi-touches', bind); return other || null; }, reset() { Object.assign(bind, KDEF); lsSet('pokewiwi-touches', bind); } }; })();
   const KEY_ACTS = [['up', 'Avancer'], ['down', 'Reculer'], ['left', 'Gauche'], ['right', 'Droite'], ['run', 'Courir'], ['act', 'Valider / parler'], ['bag', 'Ouvrir le sac'], ['team', "Ouvrir l'équipe"]], K_RESERVED = new Set(['Escape', 'Tab', 'Enter', 'NumpadEnter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'F5', 'F11', 'F12', 'MetaLeft', 'MetaRight']);
   C.keyAct = code => { const b = KEYS.bind; for (const [a] of KEY_ACTS) if (b[a] === code) return a; return code === 'ShiftRight' && b.run === 'ShiftLeft' ? 'run' : null; };   // l'action liée à une touche, parmi celles qui servent ici
-  const KN = { Space: 'Espace', ShiftLeft: 'Maj', ShiftRight: 'Maj droite', ControlLeft: 'Ctrl', ControlRight: 'Ctrl droite', AltLeft: 'Alt', AltRight: 'Alt Gr', CapsLock: 'Verr. Maj', Backspace: 'Retour', Delete: 'Suppr', Insert: 'Inser' }, AZ = { KeyQ: 'A', KeyW: 'Z', KeyA: 'Q', KeyZ: 'W', Semicolon: 'M', KeyM: ',' };
+  const KN = { Mouse1: 'Clic molette', Mouse2: 'Clic droit', Mouse3: 'Souris arrière', Mouse4: 'Souris avant', Space: 'Espace', ShiftLeft: 'Maj', ShiftRight: 'Maj droite', ControlLeft: 'Ctrl', ControlRight: 'Ctrl droite', AltLeft: 'Alt', AltRight: 'Alt Gr', CapsLock: 'Verr. Maj', Backspace: 'Retour', Delete: 'Suppr', Insert: 'Inser' }, AZ = { KeyQ: 'A', KeyW: 'Z', KeyA: 'Q', KeyZ: 'W', Semicolon: 'M', KeyM: ',' };
   let KLAY = null; try { navigator.keyboard.getLayoutMap().then(m => { KLAY = m; }).catch(() => { }); } catch (e) { }
   const keyName = C.keyName = code => { if (BR && BR.keys && BR.keys.name) return BR.keys.name(code); if (!code) return '-'; if (KN[code]) return KN[code]; const l = KLAY && KLAY.get(code); if (l && l.trim()) return l.toUpperCase(); if (/^fr/i.test(navigator.language || '') && !KLAY && AZ[code]) return AZ[code]; if (/^Key[A-Z]$/.test(code)) return code.slice(3); if (/^Digit\d$/.test(code)) return code.slice(5); return code; };
   // « super chromatique » (1 sur 512, shiny = 2) : l'image normale, repeinte aux couleurs opposées (le jaune devient bleu, le rouge turquoise, le vert rose) ;
@@ -590,7 +590,7 @@ C.Combat = ui => {
 
   // ce que vaut un Pokémon chez le revendeur : rareté (taux de capture), niveau, forme évoluée (expérience de base), chromatique
   const monPrice = C.monPrice = m => { const r = m.rate || 255, base = r <= 3 ? 2500 : r <= 45 ? 600 : r <= 120 ? 300 : 150, st = m.bexp >= 170 ? 1.7 : m.bexp >= 120 ? 1.35 : 1;
-    return Math.round(base * (1 + m.lv / 40) * st * (m.shiny === 2 ? 10 : m.shiny ? 5 : 1) / 10) * 10; };
+    return Math.round(base * (1 + m.lv / 40) * st * (m.shiny === 2 ? 20 : m.shiny ? 10 : 1) / 10) * 10; };   /* chromatique x10, super chromatique x20 (doublé le 2026-12-12) */
   // le revendeur : on coche des Pokémon de la Boîte, puis « Vendre la sélection » (deux fois, pour confirmer)
   function* sellScreen() { const P = new Set(), s = { kind: 'sell', P, sel: pc.length ? 1 : 0, top: 0, back: true, move(d) { list(pc.length + 2).call(this, d); this.ok = false; } };
     for (;;) { const i = yield* pick(s, 'screen'), n = pc.length; if (i < 0 || i === n + 1) { B.screen = null; return; }
@@ -681,11 +681,15 @@ C.Combat = ui => {
     if (mv.n === 'Lutte' && a.hp > 0) { a.hp = Math.max(0, a.hp - Math.max(1, a.max >> 2)); yield* hpTo(A, a.hp); yield* say(who(A) + ' se blesse en contrecoup !'); }
     yield* berry(D, A); yield* berry(A, D); if (d.hp <= 0 && a.ab === 'moxie' && a.hp > 0 && A.st.atk < 6) { A.st.atk++; sfx('statUp'); yield* say(abOf(A, 'son Attaque monte !')); } }
 
+  // la chance qu'une secousse tienne ; il en faut 3 de suite pour attraper le Pokémon
+  const shakeP = (it, f) => { const mult = (typeof it.ball === 'function' ? it.ball(f, B.turn || 1) : it.ball) * (B.bait || 1) * ({ SLP: 2.5, GEL: 2.5, PAR: 1.5, BRN: 1.5, PSN: 1.5 }[f.status] || 1), a = Math.min(255, ((3 * f.max - 2 * f.hp) * f.rate * mult) / (3 * f.max)); return a >= 255 ? 1 : Math.pow(a / 255, 0.25); };
+  // la chance de capture affichée sur les Balls (en %), seulement face à un Pokémon sauvage qu'on peut attraper
+  const catchPct = it => { if (!it || !it.ball || !B || B.solo || B.T || B.boss || !B.foe || !B.foe.mon || B.foe.mon.hp <= 0) return null; const c = Math.pow(shakeP(it, B.foe.mon), 3) * 100; return c >= 99.5 ? 100 : c < 1 ? (c > 0 ? 1 : 0) : Math.round(c); };
   function* throwBall(it) { const F = B.foe, f = F.mon, top = FOE.foot - 46, b = B.ball = { x: 30, y: 118, ic: it.ic, tilt: 0 }; yield* say('Tu lances une ' + it.n + ' !', 0.15); sfx('throw');
     yield* tween(0.5, k => { b.x = lerp(30, FOE.cx, k); b.y = lerp(118, top, k) - Math.sin(k * Math.PI) * 40; b.tilt = Math.sin(k * 16) * 0.5; }); b.tilt = 0; burst(FOE.cx, top + 8, '#ffffff', 10); sfx('absorb');
     yield* tween(0.3, k => { F.k = 1 - k; F.white = k; }); F.k = 0;
     yield* tween(0.3, k => { b.y = lerp(top, FOE.foot - 8, k * k); }); sfx('click'); yield* tween(0.22, k => { b.y = FOE.foot - 8 - Math.sin(k * Math.PI) * 7; });
-    const mult = (typeof it.ball === 'function' ? it.ball(f, B.turn || 1) : it.ball) * (B.bait || 1) * ({ SLP: 2.5, GEL: 2.5, PAR: 1.5, BRN: 1.5, PSN: 1.5 }[f.status] || 1), a = Math.min(255, ((3 * f.max - 2 * f.hp) * f.rate * mult) / (3 * f.max)), p = a >= 255 ? 1 : Math.pow(a / 255, 0.25); let caught = true;
+    const p = shakeP(it, f); let caught = true;
     for (let i = 0; i < 3; i++) { yield* wait(0.5); sfx('wobble'); yield* tween(0.35, k => { b.tilt = Math.sin(k * Math.PI * 2); }); b.tilt = 0; if (rnd() > p) { caught = false; break; } }
     if (caught) { yield* wait(0.45); b.dark = true; sfx('caught'); if (C.music) C.music.battle('capture');   /* attrapé : l'air de fête */ for (let i = 0; i < 3; i++) fx.push({ x: b.x, y: b.y - 4, vx: (i - 1) * 34, vy: -46, life: 0.5, col: '#ffe98a', s: 3 }); yield* wait(0.3);
       dexMark(f.dex, 2); yield* say('Et hop ! ' + f.name + ' est attrapé !'); if (team.length < 6) { team.push(f); yield* say(f.name + ' rejoint ton équipe !'); } else { pc.push(f); yield* say(f.name + ' est envoyé dans une Boîte du PC.'); } return true; }
@@ -805,7 +809,7 @@ C.Combat = ui => {
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0 || i === N - 1) { B.screen = null; return; }
       if (i === 0) { setOpt('sfx', OPT.sfx >= 100 ? 0 : OPT.sfx + 5); sfx('pop'); } else if (i === 1) setOpt('music', OPT.music >= 100 ? 0 : OPT.music + 5); else if (i === 2) textStep(1);
       else if (i === N - 2) { KEYS.reset(); sfx('pop'); s.note = 'Les touches sont revenues comme au départ.'; }
-      else { const [a, label] = KEY_ACTS[i - 3]; s.note = label + ' : appuie sur la nouvelle touche. (Échap : annuler)'; const code = yield* capture();
+      else { const [a, label] = KEY_ACTS[i - 3]; s.note = 'Touche ou bouton de la souris ? (Échap : annuler)'; const code = yield* capture();
         if (!code) s.note = 'Annulé : la touche ne change pas.'; else if (K_RESERVED.has(code)) s.note = 'Cette touche est réservée. Choisis-en une autre.';
         else { const other = KEYS.set(a, code), o = other && KEY_ACTS.find(e => e[0] === other); sfx('pop'); s.note = label + ' : touche ' + keyName(code) + '.' + (o ? ' ' + o[1] + ' prend ' + keyName(KEYS.bind[other]) + '.' : ''); } } } }
   /* ---------- les pages du menu : Pokédex, Boîte PC, Carte, Carte de dresseur ---------- */
@@ -876,8 +880,9 @@ C.Combat = ui => {
   const notes = (L, warm) => { rbox(40, 142, 240, 28, warm ? '#fff3c4' : '#e0ebfa'); L.slice(0, 2).forEach((l, i) => text(g, l, 46, 143 + i * 12, warm ? '#8a5a00' : '#303850')); };
   function drawBag(s) { frame('Sac', null); const mo = C.money + ' ₽'; text(g, mo, 276 - mo.length * 8, 14, '#fff6c0', '#2456b0');
     listRows(s, bag.length + 1, (i, y, on) => { const it = bag[i]; if (!it) { text(g, 'Retour', 66, y + 3, on ? '#8a5a00' : '#303850'); return; }
-      g.drawImage(it.ic, 46, y + 1); text(g, it.n, 68, y + 3, on ? '#8a5a00' : '#303850'); const q = it.tm ? 'CT' : 'x' + it.q; text(g, q, 262 - q.length * 8, y + 3, '#2c4a9a'); });
-    const it = bag[s.sel]; notes(wrap(s.note || (it ? it.d : 'Fermer le sac.'), 28), !!s.note); }
+      g.drawImage(it.ic, 46, y + 1); text(g, it.n, 68, y + 3, on ? '#8a5a00' : '#303850'); const q = it.tm ? 'CT' : 'x' + it.q; text(g, q, 262 - q.length * 8, y + 3, '#2c4a9a');
+      const pc = catchPct(it); if (pc != null) { const t = pc + '%', w = t.length * 8 + 6, x = 254 - q.length * 8 - w; rbox(x, y + 3, w, 13, '#27254a'); rbox(x + 1, y + 4, w - 2, 11, pc >= 60 ? '#4caf50' : pc >= 25 ? '#f0a020' : '#e8483c'); text(g, t, x + 3, y + 4, '#ffffff'); } });   // la pastille : verte, orange ou rouge
+    const it = bag[s.sel], pc = catchPct(it); notes(wrap(s.note || (pc != null ? 'Chance de capture : ' + pc + ' %. ' + (pc >= 100 ? 'Attrapé à coup sûr !' : 'Affaiblis-le ou endors-le pour monter.') : it ? it.d : 'Fermer le sac.'), 28), !!s.note); }
   function drawRelearn(s) { frame(s.mon.name.slice(0, 10) + ' se souvient', null);
     listRows(s, s.L.length + 1, (i, y, on) => { const c = on ? '#8a5a00' : '#303850'; if (i === s.L.length) { text(g, 'Retour', 46, y + 3, c); return; } const n = s.L[i], t = MOVES[n][0], tw = t.length * 8 + 6;
       text(g, n.slice(0, 18), 46, y + 3, c); rbox(266 - tw, y + 3, tw, 13, '#27254a'); rbox(267 - tw, y + 4, tw - 2, 11, TC[t]); text(g, t, 269 - tw, y + 5, LIGHT.includes(t) ? '#27254a' : '#ffffff'); });
