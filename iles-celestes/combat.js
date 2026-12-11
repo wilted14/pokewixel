@@ -159,7 +159,7 @@ C.Combat = ui => {
     hustle: 'Attaques physiques x1,5, mais un peu moins précises.', 'huge-power': 'Ses attaques physiques sont doublées.', 'pure-power': 'Ses attaques physiques sont doublées.', 'tinted-lens': 'Ses attaques peu efficaces font quand même x2.',
     drizzle: 'Il fait tomber la pluie : attaques Eau x1,5 et attaques Feu x0,5.',
     drought: 'Il fait briller le soleil : attaques Feu x1,5 et attaques Eau x0,5.', 'mega-sol': 'Ses attaques agissent comme en plein soleil : Feu x1,5, Eau x0,5.', 'tough-claws': 'Ses attaques physiques font x1,3.',
-    'mega-launcher': 'Les attaques « vibration » et « sphère » (Vibrobscur, Aurasphère, Draco-Choc, Vibraqua) font x1,5.', 'swift-swim': 'Sa Vitesse double sous la pluie.', 'no-guard': 'Ses attaques et celles qui le visent touchent toujours.',
+    'mega-launcher': 'Les attaques « vibration » et « sphère » (Vibrobscur, Aurasphère, Draco-Choc, Vibraqua) font x1,5.', 'swift-swim': 'Sa Vitesse double sous la pluie.', chlorophyll: 'Sa Vitesse double en plein soleil.', 'quick-feet': 'Avec un statut (brûlé, paralysé…), sa Vitesse fait x1,5.', 'no-guard': 'Ses attaques et celles qui le visent touchent toujours.',
     'mold-breaker': "Ses attaques ignorent les talents de l'adversaire.", 'magic-bounce': "Il renvoie les attaques de statut à l'envoyeur.", pixilate: 'Ses attaques Normal deviennent Fée et font x1,2.', dragonize: 'Ses attaques Normal deviennent Dragon et font x1,2.',
     bulletproof: 'Les attaques « balle » et « bombe » ne lui font rien.', protean: "Il prend le type de l'attaque qu'il lance : bonus de type sur toutes ses attaques.",
     pressure: "Les attaques qu'il subit coûtent 1 PP de plus.", 'clear-body': 'Ses statistiques ne peuvent pas baisser.', 'white-smoke': 'Ses statistiques ne peuvent pas baisser.', 'full-metal-body': 'Ses statistiques ne peuvent pas baisser.',
@@ -523,7 +523,7 @@ C.Combat = ui => {
   let B = null, script = null, onEnd = null, DT = 1 / 60, time = 0, hits = [];
   const IN = { act: false, back: false, dir: null, click: false }, fx = [];
   const side = (mon, mine) => ({ mon, mine, pos: mine ? ME : FOE, k: mine ? 0 : 1, white: 0, dx: 0, dy: 0, hide: false, clip: false, hp: mon ? mon.hp : 0, boxK: 0, st: { atk: 0, def: 0, spe: 0, spa: 0, spd: 0 }, in: false, done: false, cnf: 0, flinch: false, acted: false, toxN: 0 });
-  const stage = v => v >= 0 ? (2 + v) / 2 : 2 / (2 - v), spd = S => S.mon.spe * stage(S.st.spe || 0) * (B && B.rain && S.mon.ab === 'swift-swim' ? 2 : 1) * (S.mon.item === 'mouchoir_choix' ? 1.5 : 1) * (S.mon.status === 'PAR' ? 0.5 : 1);
+  const stage = v => v >= 0 ? (2 + v) / 2 : 2 / (2 - v), spd = S => S.mon.spe * stage(S.st.spe || 0) * (B && B.rain && S.mon.ab === 'swift-swim' ? 2 : 1) * (B && B.sun && S.mon.ab === 'chlorophyll' ? 2 : 1) * (S.mon.item === 'mouchoir_choix' ? 1.5 : 1) * (S.mon.ab === 'quick-feet' && S.mon.status ? 1.5 : S.mon.status === 'PAR' ? 0.5 : 1);
   const abOf = (S, txt) => tname(S.mon.ab) + ' de ' + who(S) + (txt ? ' : ' + txt : ' !');
   // une statistique baisse (ou pas : talents qui l'empêchent, Herbe Blanche qui l'annule, Acharné qui répond)
   // ce que fait une attaque, en clair (d'après ses données : c'est exactement ce que le combat applique)
@@ -534,7 +534,7 @@ C.Combat = ui => {
       if (ex.sx) { const up = ex.sx[0][1] > 0, big = Math.abs(ex.sx[0][1]) > 1, names = ex.sx.length >= 5 ? 'toutes les stats' : ex.sx.map(([k]) => STAT_L[k]).join(' et '), whom = ex.sf ? ' du lanceur' : " de l'ennemi", verb = (up ? 'monter' : 'baisser') + (big ? ' beaucoup' : '');
         out.push((ex.sp || 100) >= 100 ? (up ? 'Fait ' : 'Fait ') + verb + ' ' + names + whom + '.' : ex.sp + ' % de chances de faire ' + verb + ' ' + names + whom + '.'); }
       if (ex.dr > 0) out.push('Vole ' + (ex.dr === 50 ? 'la moitié' : ex.dr === 75 ? 'les trois quarts' : ex.dr + ' %') + ' des dégâts en PV.'); if (ex.dr < 0) out.push('Le lanceur subit ' + (-ex.dr === 25 ? 'un quart' : -ex.dr === 50 ? 'la moitié' : 'un tiers') + ' des dégâts.'); }
-    if (ex.prio > 0) out.push('Frappe toujours en premier.'); out.push(!acc ? 'Ne rate jamais.' : acc < 100 ? 'Précision : ' + acc + ' %.' : 'Précision : 100 %.'); return out.join(' '); };
+    if (ex.prio > 0) out.push('Frappe toujours en premier.'); if (ex.prio < 0) out.push('Frappe toujours en dernier.'); out.push(!acc ? 'Ne rate jamais.' : acc < 100 ? 'Précision : ' + acc + ' %.' : 'Précision : 100 %.'); return out.join(' '); };
   // la bulle d'aide : un cadre clair avec le nom, le type et la description
   const moveTip = (n, x, y, w, down) => { const M_ = MOVES[n]; if (!M_) return; const L = wrap(moveDesc(n), Math.floor((w - 10) / 8)).slice(0, 6), h = 21 + L.length * 10, ty = M_[0], tw = ty.length * 8 + 6, Y = down ? Math.min(y, 178 - h) : Math.max(2, y - h);
     rbox(x, Y, w, h, '#27254a'); rbox(x + 1, Y + 1, w - 2, h - 2, '#fffdf2'); R(g, x + 2, Y + 2, w - 4, 13, '#eef4fc'); text(g, n.slice(0, Math.floor((w - tw - 14) / 8)), x + 5, Y + 4, '#2c4a9a');
