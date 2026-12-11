@@ -522,6 +522,16 @@ C.Combat = ui => {
   const stage = v => v >= 0 ? (2 + v) / 2 : 2 / (2 - v), spd = S => S.mon.spe * stage(S.st.spe || 0) * (B && B.rain && S.mon.ab === 'swift-swim' ? 2 : 1) * (S.mon.item === 'mouchoir_choix' ? 1.5 : 1) * (S.mon.status === 'PAR' ? 0.5 : 1);
   const abOf = (S, txt) => tname(S.mon.ab) + ' de ' + who(S) + (txt ? ' : ' + txt : ' !');
   // une statistique baisse (ou pas : talents qui l'empêchent, Herbe Blanche qui l'annule, Acharné qui répond)
+  // ce que fait une attaque, en clair (d'après ses données : c'est exactement ce que le combat applique)
+  const AIL_V = { PAR: 'paralyser', BRN: 'brûler', PSN: 'empoisonner', SLP: 'endormir', GEL: 'geler', CNF: 'rendre confus' }, STAT_L = { atk: "l'Attaque", def: 'la Défense', spa: "l'Attaque Spé.", spd: 'la Défense Spé.', spe: 'la Vitesse' };
+  const moveDesc = C.moveDesc = n => { const M_ = MOVES[n]; if (!M_) return ''; const [, cat, pow, acc, , ex0] = M_, ex = ex0 || {}, out = [], de = v => /^[aeéiou]/i.test(v) ? "d'" + v : 'de ' + v, verb = ex.ail ? (ex.tox ? 'empoisonner gravement' : AIL_V[ex.ail]) : null;
+    if (cat === 'E') { if (verb) out.push('Tente ' + de(verb) + " l'ennemi."); else if (ex.stat) out.push('Baisse ' + (STAT_L[ex.stat] || 'une stat') + " de l'ennemi."); else out.push('Attaque de statut.'); }
+    else { out.push('Attaque ' + (cat === 'P' ? 'physique' : 'spéciale') + ' de puissance ' + pow + '.'); if (verb) out.push((ex.p || 100) >= 100 ? 'Peut toujours ' + verb + '.' : ex.p + ' % de chances ' + de(verb) + '.'); if (ex.fl) out.push(ex.fl + " % de chances d'apeurer."); }
+    if (ex.prio > 0) out.push('Frappe toujours en premier.'); out.push(!acc ? 'Ne rate jamais.' : acc < 100 ? 'Précision : ' + acc + ' %.' : 'Précision : 100 %.'); return out.join(' '); };
+  // la bulle d'aide : un cadre clair avec le nom, le type et la description
+  const moveTip = (n, x, y, w, down) => { const M_ = MOVES[n]; if (!M_) return; const L = wrap(moveDesc(n), Math.floor((w - 10) / 8)).slice(0, 4), h = 21 + L.length * 10, ty = M_[0], tw = ty.length * 8 + 6, Y = down ? y : Math.max(2, y - h);
+    rbox(x, Y, w, h, '#27254a'); rbox(x + 1, Y + 1, w - 2, h - 2, '#fffdf2'); R(g, x + 2, Y + 2, w - 4, 13, '#eef4fc'); text(g, n.slice(0, Math.floor((w - tw - 14) / 8)), x + 5, Y + 4, '#2c4a9a');
+    rbox(x + w - tw - 5, Y + 3, tw, 11, TC[ty]); text(g, ty, x + w - tw - 2, Y + 4, LIGHT.includes(ty) ? '#27254a' : '#ffffff'); L.forEach((l, i) => text(g, l, x + 5, Y + 17 + i * 10, '#303850')); };
   function* lower(S, stat) { const a = S.mon.ab; if (a === 'clear-body' || a === 'white-smoke' || a === 'full-metal-body' || (stat === 'atk' && a === 'hyper-cutter') || (stat === 'def' && a === 'big-pecks')) { yield* say(abOf(S, 'la baisse est empêchée !')); return; }
     if (S.st[stat] <= -6) { yield* say("Mais cela n'a aucun effet !"); return; } S.st[stat]--; sfx('statDown');
     yield* tween(0.5, k => { S.white = Math.sin(k * Math.PI) * 0.6; S.dy = Math.sin(k * Math.PI * 3) * 1.5; }); S.white = S.dy = 0; yield* say((stat === 'atk' ? "L'Attaque de " : stat === 'def' ? 'La Défense de ' : 'La Vitesse de ') + who(S) + ' baisse !');
@@ -944,6 +954,7 @@ C.Combat = ui => {
     // les actions, en bas
     R(g, 0, 164, W, 16, '#27356b'); const acts = [s.from === 'pc' ? 'Prendre' : C.follow === m ? 'Rentrer' : 'Suivre', 'Talent', 'Objet', 'Retour'];
     acts.forEach((t, i) => { const x = 3 + i * 79, on = s.sel === i; rbox(x, 165, 77, 14, on ? '#c98a10' : '#16306e'); rbox(x + 1, 166, 75, 12, on ? '#f8d038' : '#3f8fe8'); text(g, t, x + ((77 - t.length * 8) >> 1), 168, on ? '#7a4a00' : '#ffffff', on ? null : '#16306e'); hits.push([x, 165, 77, 14, i]); });
+    if (s.page === 4 && s.tip != null && m.moves[s.tip] && !s.note) { const i = s.tip, n = m.moves[i].n; moveTip(n, 124, i < 2 ? 36 + (i + 1) * 32 : 36 + i * 32, 194, i < 2); }
     if (s.note) { const L = wrap(s.note, 23).slice(0, 3); rbox(X - 2, 118, RW + 2, 44, '#27254a'); rbox(X - 1, 119, RW, 42, '#fff3c4'); L.forEach((l, i) => text(g, l, X + 3, 124 + i * 12, '#8a5a00')); } }
   function drawHold(s) { const m = s.m, items = bag.filter(it => it.hold && it.q > 0), n = items.length + 2; frame('Objet de ' + m.name, null);
     listRows(s, n, (i, y, on) => { const c = on ? '#8a5a00' : '#303850'; if (i === items.length) { text(g, m.item ? "Reprendre l'objet" : 'Ne rien tenir', 46, y + 3, c); return; } if (i === n - 1) { text(g, 'Retour', 46, y + 3, c); return; } const it = items[i]; g.drawImage(it.ic, 46, y + 1); text(g, it.n, 68, y + 3, c); const q = 'x' + it.q; text(g, q, 262 - q.length * 8, y + 3, '#2c4a9a'); });
@@ -976,6 +987,7 @@ C.Combat = ui => {
     if (mn && mn.kind === 'moves') { const mv = B.me.mon.moves; box(g, 4, 136, 236, 42); box(g, 242, 136, 74, 42);
       rbox(246, 164, 66, 10, '#9fc0ea'); rbox(247, 165, 64, 8, '#f6faff'); for (let j = 0; j < 3; j++) R(g, 252 - j, 167 + j, 1, 5 - j * 2, '#e8483c'); text(g, 'Retour', 257, 163, '#2c4a9a'); hits.push([244, 163, 70, 13, -1]);
       mv.forEach((v, i) => { const x = 18 + (i & 1) * 114, y = 141 + (i >> 1) * 14; if (mn.sel === i) tri(x - 9, y + 3); text(g, short(v.n), x, y, v.pp > 0 ? '#303850' : '#a0a0b8', '#c8d4e8'); hits.push([x - 12, y, 112, 14, i]); });
+      if (B.tip != null && mv[B.tip]) moveTip(mv[B.tip].n, 4, 135, 236);
       if (mn.mega) { const on = !!B.megaGo, hot = mn.sel === 4, RB = ['#ff5a6a', '#ffb040', '#ffe860', '#6fe08a', '#5ac8ff', '#b07cff']; rbox(4, 118, 92, 17, hot ? '#f8d038' : '#27254a'); rbox(5, 119, 90, 15, '#27356b');
         if (on) for (let p = 0; p < 88; p++) R(g, 6 + p, 120, 1, 13, RB[(((p + time * 40) / 15) | 0) % 6]); else rbox(6, 120, 88, 13, hot ? '#4a66c0' : '#34448a'); g.drawImage(megaIcon, 8, 119); text(g, on ? 'MÉGA !' : 'MÉGA', 28, 121, '#ffffff', on ? '#27254a' : '#1c2450'); if (hot) tri(84, 123, '#ffffff'); hits.push([4, 118, 92, 17, 4]); }
       const v = mv[Math.min(mn.sel, mv.length - 1)], ty = MOVES[v.n][0]; pill(ty, 246, 137); const pp = 'PP ' + v.pp + '/' + MOVES[v.n][4]; text(g, pp, 247, 152, v.pp > 0 ? '#303850' : '#e8483c'); }
@@ -990,7 +1002,9 @@ C.Combat = ui => {
     options(cb) { begin(optScreen(), { solo: true, cur: -1 }, cb); }, dex(cb) { begin(dexScreen(), { solo: true, cur: -1 }, cb); }, pcBox(cb) { begin(pcScreen(), { solo: true, cur: -1 }, cb); }, map(cb) { begin(mapScreen(), { solo: true, cur: -1 }, cb); }, card(cb) { begin(pageScreen('card'), { solo: true, cur: -1 }, cb); },
     wheel(d) { if (B && B.screen && !B.capture) IN.dir = d; },   // la molette fait défiler les listes (boutique, sac, options, Pokédex, Boîte)
     get capturing() { return !!(B && B.capture); }, key(code) { IN.key = code; },
-    hover(bx, by) { const m = B && !B.capture && (B.screen || B.menu); if (m) for (const [x, y, w, h, i, only] of hits) if (i >= 0 && !only && bx >= x && bx < x + w && by >= y && by < y + h) m.sel = i; },
+    hover(bx, by) { if (B) { B.tip = null; const mm = B.menu; if (mm && mm.kind === 'moves' && !B.screen) for (let i = 0; i < 4; i++) { const x = 18 + (i & 1) * 114, y = 141 + (i >> 1) * 14; if (bx >= x - 12 && bx < x + 100 && by >= y && by < y + 14) B.tip = i; }
+        const sc = B.screen; if (sc && sc.kind === 'fiche') { sc.tip = null; if (sc.page === 4 && bx >= 122 && bx < 320) for (let i = 0; i < sc.m.moves.length; i++) if (by >= 36 + i * 32 && by < 68 + i * 32) sc.tip = i; } }
+      const m = B && !B.capture && (B.screen || B.menu); if (m) for (const [x, y, w, h, i, only] of hits) if (i >= 0 && !only && bx >= x && bx < x + w && by >= y && by < y + h) m.sel = i; },
     start(dex, cb, shiny) { if (C.music) C.music.battle('sauvage'); begin(battle(dex, shiny === 2 ? 2 : !!shiny), { cur: 0 }, cb); }, trainer(T, cb) { if (C.music) C.music.battle(T.music || 'dresseur'); begin(battle(0, false, T), { cur: 0 }, cb); },
     boss(b, cb) { if (C.music) C.music.battle(b.music || 'sauvage'); begin(battle(0, false, null, b), { cur: 0 }, cb); }, gift(L, cb) { begin(giftScreen(L), { solo: true, cur: -1 }, cb); }, megaOf: m => m.mega ? MEGA[m.mega.k || m.dex] : null, shop(kind, cb) { begin(shopScreen(kind), { solo: true, cur: -1 }, cb); }, give, preload(dex, shiny) { sprite(dex, false, shiny); sprite(dex, true, shiny); }, open(kind, cb) { begin(kind === 'bag' ? soloBag() : soloTeam(), { solo: true, cur: -1 }, cb); },
     dir(d) { IN.dir = d; }, back() { IN.back = true; },
