@@ -381,8 +381,9 @@ C.Combat = ui => {
     310: { n: 'Méga-Élecsprint', spr: 10055, types: ['Électrik'], base: [70, 75, 80, 135, 80, 135], ab: 'intimidate', gem: 'Élecsprintite' },
     302: { n: 'Méga-Ténéfix', spr: 10066, types: ['Ténèbres', 'Spectre'], base: [50, 85, 125, 85, 115, 20], ab: 'magic-bounce', gem: 'Ténéfixite' },
     55: { n: 'Méga-Akwakwak', spr: 'm55', types: ['Eau', 'Psy'], base: [80, 92, 88, 135, 100, 105], ab: 'tinted-lens', gem: 'Akwakwakite' } };   // inventée pour le jeu, à la demande de son créateur : le champion Toji en fait son atout
+  const MEGA_K = 0.5;   // une Méga ne garde que la moitié de son bonus de stats (trop fortes sinon)
   const megaKey = m => { const k = m.item && m.item.startsWith('mega:') ? m.item.slice(5) : null, G = k && MEGA[k]; return G && +(G.d || k) === m.dex ? k : null; };
-  const megaOn = m => { const k = megaKey(m) || m.dex, G = MEGA[k]; if (!G || m.mega) return; m.mega = { base: m.base, types: m.types, ab: m.ab, k }; m.base = G.base; m.types = G.types; m.ab = G.ab; const hp = m.hp; calc(m); m.hp = Math.min(m.max, hp); };
+  const megaOn = m => { const k = megaKey(m) || m.dex, G = MEGA[k]; if (!G || m.mega) return; m.mega = { base: m.base, types: m.types, ab: m.ab, k }; m.base = G.base.map((v, i) => Math.round(m.mega.base[i] + (v - m.mega.base[i]) * MEGA_K)); m.types = G.types; m.ab = G.ab; const hp = m.hp; calc(m); m.hp = Math.min(m.max, hp); };
   // le nom de l'espèce, pour les gemmes de Pokémon que la table de secours ne connaît pas
   const MEGA_OF = { 3: 'Florizarre', 6: 'Dracaufeu', 9: 'Tortank', 154: 'Méganium', 160: 'Aligatueur', 254: 'Jungko', 257: 'Braségali', 260: 'Laggron', 500: 'Roitiflam', 652: 'Blindépique', 655: 'Goupelin', 658: 'Amphinobi', 18: 'Roucarnage', 181: 'Pharamp', 306: 'Galeking', 310: 'Élecsprint', 302: 'Ténéfix' };
   const megaOff = m => { const o = m.mega; if (!o) return; m.base = o.base; m.types = o.types; m.ab = o.ab; m.mega = null; const hp = m.hp; calc(m); m.hp = Math.min(m.max, hp); };
