@@ -439,6 +439,8 @@ C.Combat = ui => {
   const megaIcon = icon(x => { disc(x, 7, 7, 6, '#f6faff'); atop(x, () => { R(x, 0, 0, 5, 14, '#ff6a8a'); R(x, 5, 0, 4, 14, '#5ac8ff'); R(x, 9, 0, 5, 14, '#ffd84a'); R(x, 6, 2, 2, 10, '#ffffff'); R(x, 3, 3, 2, 2, '#ffffff'); }); });
   for (const d in MEGA) { const of = MEGA_OF[MEGA[d].d || d] || (DEX[d] ? DEX[d][0] : '?'); ITEM['mega:' + d] = { n: MEGA[d].gem, price: 0, d: 'À tenir. Méga-Gemme de ' + of + '.', hd: 'Avec elle, ' + of + ' peut méga-évoluer en ' + MEGA[d].n + ', une fois par combat.', hold: true, ic: megaIcon }; }
   ITEM.orbe_ether = { n: "Orbe d'Éther", price: 0, d: "Laissé par Méga-Latios. Il ouvre la route de l'Île des Foudres.", key: true, ic: hIcon('orb', '#7fdcff') };
+  // le PC portable : la Boîte PC dans le sac, partout (sauf en combat)
+  ITEM.pc_portable = { n: 'PC portable', price: 0, key: true, pc: true, d: 'Dépose et reprends tes Pokémon, partout.', ic: icon(x => { R(x, 2, 2, 10, 7, '#27254a'); R(x, 3, 3, 8, 5, '#4a9bed'); R(x, 3, 3, 8, 1, '#8dcdfb'); R(x, 4, 5, 3, 1, '#ffffff'); R(x, 1, 9, 12, 2, '#9aa4bc'); R(x, 1, 11, 12, 1, '#5a6480'); R(x, 6, 9, 2, 1, '#dcdcec'); }) };
   ITEM.larme_kyogre = { n: 'Larme de Kyogre', price: 0, d: 'Laissée par Primo-Kyogre. Elle a dissipé la brume de la Cascade des Nuages.', key: true, ic: hIcon('orb', '#4a94e8') };
   // les problèmes de statut, comme dans les jeux : ils restent après le combat, jusqu'au Centre Pokémon ou à un Total Soin
   const STA = { PAR: ['PAR', '#d8a818', ' est paralysé ! Il aura du mal à attaquer !'], BRN: ['BRU', '#e8603c', ' est brûlé !'], PSN: ['PSN', '#a050c8', ' est empoisonné !'], SLP: ['SOM', '#8a8aa8', " s'endort !"], GEL: ['GEL', '#4aa8e0', ' est gelé !'] };
@@ -452,6 +454,7 @@ C.Combat = ui => {
   const team = C.team = SAVE ? SAVE.team.map(load) : DEMO ? [mkMon(150, 100), mkMon(25, 10)].concat(/[?&](k6|toji|flots)\b/.test(location.search) ? [Object.assign(mkMon(448, 36), { item: 'mega:448' })] : []) : [ST ? mkMon(ST.dex, 10, !!ST.shiny, ST.nick) : mkMon(25, 10)];   // en démo : un Mewtwo niveau 100 en tête d'équipe
   const pc = C.pc = SAVE && SAVE.box ? SAVE.box.map(load) : [];   // les Pokémon attrapés quand l'équipe est pleine
   const bag = C.bag = (SAVE && SAVE.bag || [['potion', 3], ['pokeball', 5]]).filter(e => ITEM[e[0]]).map(([id, q]) => ({ ...ITEM[id], id, q }));
+  if (!bag.some(b => b.id === 'pc_portable')) bag.push({ ...ITEM.pc_portable, id: 'pc_portable', q: 1 });   // tout le monde l'a, même les anciennes parties
   C.follow = SAVE && SAVE.follow != null ? team[SAVE.follow] || null : team[0];   // le Pokémon sorti de sa Ball, qui suit le héros (aucun : null)
   C.snapshot = () => { const ser = m => ({ dex: m.dex, shiny: m.shiny, nick: m.nick, lv: m.lv, exp: m.exp, hp: m.hp, moves: m.moves.map(v => [v.n, v.pp]), ab: m.ab || null, item: m.item || null, st: m.status || null, tox: m.tox ? 1 : 0, zz: m.sleep | 0 }); return { v: 1, team: team.map(ser), box: pc.map(ser), bag: bag.filter(it => it.q > 0).map(it => [it.id, it.q]), follow: team.indexOf(C.follow), money: C.money, flags: C.flags }; };
   C.money = SAVE && SAVE.money != null ? SAVE.money | 0 : 3000; C.flags = Object.assign({ t: {} }, SAVE && SAVE.flags);   // l'argent, et ce qui est déjà arrivé (histoire, dresseurs battus, badge)
@@ -547,6 +550,7 @@ C.Combat = ui => {
     const s = { kind: 'bag', sel: Math.min(sel, bag.length), top: 0, note, move: function (d) { list(bag.length + 1).call(this, d); }, back: true };
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0 || i >= bag.length) { B.screen = null; return null; } const it = bag[i];
       if (it.ball || it.bait) { if (!inBattle) { s.note = 'À utiliser en combat, pas ici.'; continue; } if (B.T) { s.note = it.ball ? "On ne capture pas le Pokémon d'un dresseur !" : 'Garde-la pour un Pokémon sauvage.'; continue; } B.screen = null; return { k: it.ball ? 'ball' : 'bait', it }; }
+      if (it.pc) { if (inBattle) { s.note = 'Pas en plein combat !'; continue; } sfx('pop'); yield* pcScreen(); continue; }
       if (it.key) { s.note = it.d; continue; }
       if (it.hold && !it.heal) { s.note = 'Objet à tenir : donne-le depuis la fiche du Pokémon (menu Équipe, bouton Objet).'; continue; }
       if (it.tm) { if (inBattle) { s.note = 'Pas en plein combat !'; continue; } const t = yield* partyScreen('Qui apprend la CT ?', true, j => team[j].moves.some(v => v.n === it.tm) ? 'Il connaît déjà cette attaque.' : null); if (t >= 0) { B.screen = null; return { k: 'tm', it, t, i }; } continue; }
