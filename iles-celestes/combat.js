@@ -206,7 +206,7 @@ C.Combat = ui => {
     'Ouragan': ['Dragon', 'S', 40, 100, 20], 'Draco-Griffe': ['Dragon', 'P', 80, 100, 15], "Aile d'Acier": ['Acier', 'P', 70, 90, 25], 'Plaquage': ['Normal', 'P', 85, 100, 15], 'Giga-Sangsue': ['Plante', 'S', 75, 100, 10], 'Feuille Magik': ['Plante', 'S', 60, 0, 20], 'Bec Vrille': ['Vol', 'P', 80, 100, 20],
     'Onde de Choc': ['Électrik', 'S', 60, 0, 20], 'Roulade': ['Roche', 'P', 30, 90, 20], "Ball'Météo": ['Normal', 'S', 50, 100, 10], 'Poudreuse': ['Glace', 'S', 40, 100, 25], 'Flammèche': ['Feu', 'S', 40, 100, 25], 'Jackpot': ['Normal', 'P', 40, 100, 20], 'Coup de Boule': ['Normal', 'P', 70, 100, 15],
     'Jet-Pierres': ['Roche', 'P', 50, 90, 15], 'Éboulement': ['Roche', 'P', 75, 90, 10], 'Piétisol': ['Sol', 'P', 60, 100, 20], 'Séisme': ['Sol', 'P', 100, 100, 10], 'Psyko': ['Psy', 'S', 90, 100, 10], 'Tonnerre': ['Électrik', 'S', 90, 100, 15], 'Lance-Flammes': ['Feu', 'S', 90, 100, 15], 'Laser Glace': ['Glace', 'S', 90, 100, 10], 'Surf': ['Eau', 'S', 90, 100, 15],
-    'Écume': ['Eau', 'S', 40, 100, 30], 'Vibraqua': ['Eau', 'S', 60, 0, 20], 'Cascade': ['Eau', 'P', 80, 100, 15], 'Ombre Portée': ['Spectre', 'P', 40, 100, 30, { prio: 1 }], 'Griffe Ombre': ['Spectre', 'P', 70, 100, 15], 'Câlinerie': ['Fée', 'P', 90, 90, 10], 'Aqua-Jet': ['Eau', 'P', 40, 100, 20, { prio: 1 }], 'Sheauriken': ['Eau', 'S', 45, 100, 20, { prio: 1 }], "Aria de l'Écume": ['Eau', 'S', 90, 100, 10],
+    'Écume': ['Eau', 'S', 40, 100, 30], 'Vibraqua': ['Eau', 'S', 60, 100, 20], 'Cascade': ['Eau', 'P', 80, 100, 15], 'Ombre Portée': ['Spectre', 'P', 40, 100, 30, { prio: 1 }], 'Griffe Ombre': ['Spectre', 'P', 70, 100, 15], 'Câlinerie': ['Fée', 'P', 90, 90, 10], 'Aqua-Jet': ['Eau', 'P', 40, 100, 20, { prio: 1 }], 'Sheauriken': ['Eau', 'S', 45, 100, 20, { prio: 1 }], "Aria de l'Écume": ['Eau', 'S', 90, 100, 10],
     'Voix Enjôleuse': ['Fée', 'S', 40, 0, 15], 'Vent Glace': ['Glace', 'S', 55, 95, 15], 'Pouvoir Antique': ['Roche', 'S', 60, 100, 5], 'Mâchouille': ['Ténèbres', 'P', 80, 100, 15], 'Vibrobscur': ['Ténèbres', 'S', 80, 100, 15], 'Direct Toxik': ['Poison', 'P', 80, 100, 20],
     'Marto-Poing': ['Combat', 'P', 100, 90, 10], 'Tir de Boue': ['Sol', 'S', 55, 95, 15],
   };
@@ -215,6 +215,9 @@ C.Combat = ui => {
     "Lame d'Air": { fl: 30 }, 'Choc Mental': { ail: 'CNF', p: 10 }, 'Rafale Psy': { ail: 'CNF', p: 10 }, 'Extrasenseur': { fl: 10 }, 'Ouragan': { fl: 20 }, 'Plaquage': { ail: 'PAR', p: 30 }, 'Poudreuse': { ail: 'GEL', p: 10 }, 'Flammèche': { ail: 'BRN', p: 10 }, 'Éboulement': { fl: 30 },
     'Tonnerre': { ail: 'PAR', p: 10 }, 'Lance-Flammes': { ail: 'BRN', p: 10 }, 'Laser Glace': { ail: 'GEL', p: 10 }, 'Vibraqua': { ail: 'CNF', p: 20 }, 'Cascade': { fl: 20 }, 'Vibrobscur': { fl: 20 }, 'Direct Toxik': { ail: 'PSN', p: 30 }, 'Poing-Éclair': { ail: 'PAR', p: 10 }, 'Bomb-Beurk': { ail: 'PSN', p: 30 }, 'Coup de Boule': { fl: 30 } };
   for (const n in SEC) if (MOVES[n]) MOVES[n][5] = Object.assign({}, MOVES[n][5], SEC[n]);
+  // sx : stats changées [stat, crans], sp : chance en %, sf : c'est le lanceur qui change ; dr : PV volés (en % des dégâts), négatif = contrecoup
+  const MOVE_FX = {"Queue de Fer":{"sx":[["def",-1]],"sp":30},"Griffe Acier":{"sx":[["atk",1]],"sp":10,"sf":1},"Close Combat":{"sx":[["def",-1],["spd",-1]],"sp":100,"sf":1},"Luminocanon":{"sx":[["spd",-1]],"sp":10},"Méga-Sangsue":{"dr":50},"Ball'Ombre":{"sx":[["spd",-1]],"sp":20},"Bulles d'O":{"sx":[["spe",-1]],"sp":10},"Acide":{"sx":[["spd",-1]],"sp":10},"Vent Argenté":{"sx":[["atk",1],["def",1],["spa",1],["spd",1],["spe",1]],"sp":10,"sf":1},"Bourdon":{"sx":[["spd",-1]],"sp":10},"Giga-Sangsue":{"dr":50},"Piétisol":{"sx":[["spe",-1]],"sp":100},"Psyko":{"sx":[["spd",-1]],"sp":10},"Câlinerie":{"sx":[["atk",-1]],"sp":10},"Vent Glace":{"sx":[["spe",-1]],"sp":100},"Pouvoir Antique":{"sx":[["atk",1],["def",1],["spa",1],["spd",1],["spe",1]],"sp":10,"sf":1},"Mâchouille":{"sx":[["def",-1]],"sp":20},"Marto-Poing":{"sx":[["spe",-1]],"sp":100,"sf":1},"Tir de Boue":{"sx":[["spe",-1]],"sp":100}};
+  for (const n in MOVE_FX) if (MOVES[n]) MOVES[n][5] = Object.assign({}, MOVES[n][5], MOVE_FX[n]);
   Object.assign(MOVES, { 'Cage Éclair': ['Électrik', 'E', 0, 90, 20, { ail: 'PAR' }], 'Onde Folie': ['Spectre', 'E', 0, 100, 10, { ail: 'CNF' }], 'Ultrason': ['Normal', 'E', 0, 55, 20, { ail: 'CNF' }], 'Toxik': ['Poison', 'E', 0, 90, 10, { ail: 'PSN', tox: 1 }],
     'Feu Follet': ['Feu', 'E', 0, 85, 15, { ail: 'BRN' }], 'Hypnose': ['Psy', 'E', 0, 60, 20, { ail: 'SLP' }], 'Poudre Dodo': ['Plante', 'E', 0, 75, 15, { ail: 'SLP' }], 'Para-Spore': ['Plante', 'E', 0, 75, 30, { ail: 'PAR' }] });
   // Pokémon : [nom, types, stats de base (PV, Att, Déf, Att Spé, Déf Spé, Vit), taux de capture, expérience de base, attaques]
@@ -518,20 +521,30 @@ C.Combat = ui => {
   const FOE = { cx: 236, foot: 80, s: 1 }, ME = { cx: 92, foot: 136, s: 1 };
   let B = null, script = null, onEnd = null, DT = 1 / 60, time = 0, hits = [];
   const IN = { act: false, back: false, dir: null, click: false }, fx = [];
-  const side = (mon, mine) => ({ mon, mine, pos: mine ? ME : FOE, k: mine ? 0 : 1, white: 0, dx: 0, dy: 0, hide: false, clip: false, hp: mon ? mon.hp : 0, boxK: 0, st: { atk: 0, def: 0, spe: 0 }, in: false, done: false, cnf: 0, flinch: false, acted: false, toxN: 0 });
+  const side = (mon, mine) => ({ mon, mine, pos: mine ? ME : FOE, k: mine ? 0 : 1, white: 0, dx: 0, dy: 0, hide: false, clip: false, hp: mon ? mon.hp : 0, boxK: 0, st: { atk: 0, def: 0, spe: 0, spa: 0, spd: 0 }, in: false, done: false, cnf: 0, flinch: false, acted: false, toxN: 0 });
   const stage = v => v >= 0 ? (2 + v) / 2 : 2 / (2 - v), spd = S => S.mon.spe * stage(S.st.spe || 0) * (B && B.rain && S.mon.ab === 'swift-swim' ? 2 : 1) * (S.mon.item === 'mouchoir_choix' ? 1.5 : 1) * (S.mon.status === 'PAR' ? 0.5 : 1);
   const abOf = (S, txt) => tname(S.mon.ab) + ' de ' + who(S) + (txt ? ' : ' + txt : ' !');
   // une statistique baisse (ou pas : talents qui l'empêchent, Herbe Blanche qui l'annule, Acharné qui répond)
   // ce que fait une attaque, en clair (d'après ses données : c'est exactement ce que le combat applique)
   const AIL_V = { PAR: 'paralyser', BRN: 'brûler', PSN: 'empoisonner', SLP: 'endormir', GEL: 'geler', CNF: 'rendre confus' }, STAT_L = { atk: "l'Attaque", def: 'la Défense', spa: "l'Attaque Spé.", spd: 'la Défense Spé.', spe: 'la Vitesse' };
-  const moveDesc = C.moveDesc = n => { const M_ = MOVES[n]; if (!M_) return ''; const [, cat, pow, acc, , ex0] = M_, ex = ex0 || {}, out = [], de = v => /^[aeéiou]/i.test(v) ? "d'" + v : 'de ' + v, verb = ex.ail ? (ex.tox ? 'empoisonner gravement' : AIL_V[ex.ail]) : null;
+  C.MOVES = MOVES; C.spec = spec; const moveDesc = C.moveDesc = n => { const M_ = MOVES[n]; if (!M_) return ''; const [, cat, pow, acc, , ex0] = M_, ex = ex0 || {}, out = [], de = v => /^[aeéiou]/i.test(v) ? "d'" + v : 'de ' + v, verb = ex.ail ? (ex.tox ? 'empoisonner gravement' : AIL_V[ex.ail]) : null;
     if (cat === 'E') { if (verb) out.push('Tente ' + de(verb) + " l'ennemi."); else if (ex.stat) out.push('Baisse ' + (STAT_L[ex.stat] || 'une stat') + " de l'ennemi."); else out.push('Attaque de statut.'); }
-    else { out.push('Attaque ' + (cat === 'P' ? 'physique' : 'spéciale') + ' de puissance ' + pow + '.'); if (verb) out.push((ex.p || 100) >= 100 ? 'Peut toujours ' + verb + '.' : ex.p + ' % de chances ' + de(verb) + '.'); if (ex.fl) out.push(ex.fl + " % de chances d'apeurer."); }
+    else { out.push('Attaque ' + (cat === 'P' ? 'physique' : 'spéciale') + ' de puissance ' + pow + '.'); if (verb) out.push((ex.p || 100) >= 100 ? 'Peut toujours ' + verb + '.' : ex.p + ' % de chances ' + de(verb) + '.'); if (ex.fl) out.push(ex.fl + " % de chances d'apeurer.");
+      if (ex.sx) { const up = ex.sx[0][1] > 0, big = Math.abs(ex.sx[0][1]) > 1, names = ex.sx.length >= 5 ? 'toutes les stats' : ex.sx.map(([k]) => STAT_L[k]).join(' et '), whom = ex.sf ? ' du lanceur' : " de l'ennemi", verb = (up ? 'monter' : 'baisser') + (big ? ' beaucoup' : '');
+        out.push((ex.sp || 100) >= 100 ? (up ? 'Fait ' : 'Fait ') + verb + ' ' + names + whom + '.' : ex.sp + ' % de chances de faire ' + verb + ' ' + names + whom + '.'); }
+      if (ex.dr > 0) out.push('Vole ' + (ex.dr === 50 ? 'la moitié' : ex.dr === 75 ? 'les trois quarts' : ex.dr + ' %') + ' des dégâts en PV.'); if (ex.dr < 0) out.push('Le lanceur subit ' + (-ex.dr === 25 ? 'un quart' : -ex.dr === 50 ? 'la moitié' : 'un tiers') + ' des dégâts.'); }
     if (ex.prio > 0) out.push('Frappe toujours en premier.'); out.push(!acc ? 'Ne rate jamais.' : acc < 100 ? 'Précision : ' + acc + ' %.' : 'Précision : 100 %.'); return out.join(' '); };
   // la bulle d'aide : un cadre clair avec le nom, le type et la description
-  const moveTip = (n, x, y, w, down) => { const M_ = MOVES[n]; if (!M_) return; const L = wrap(moveDesc(n), Math.floor((w - 10) / 8)).slice(0, 4), h = 21 + L.length * 10, ty = M_[0], tw = ty.length * 8 + 6, Y = down ? y : Math.max(2, y - h);
+  const moveTip = (n, x, y, w, down) => { const M_ = MOVES[n]; if (!M_) return; const L = wrap(moveDesc(n), Math.floor((w - 10) / 8)).slice(0, 6), h = 21 + L.length * 10, ty = M_[0], tw = ty.length * 8 + 6, Y = down ? Math.min(y, 178 - h) : Math.max(2, y - h);
     rbox(x, Y, w, h, '#27254a'); rbox(x + 1, Y + 1, w - 2, h - 2, '#fffdf2'); R(g, x + 2, Y + 2, w - 4, 13, '#eef4fc'); text(g, n.slice(0, Math.floor((w - tw - 14) / 8)), x + 5, Y + 4, '#2c4a9a');
     rbox(x + w - tw - 5, Y + 3, tw, 11, TC[ty]); text(g, ty, x + w - tw - 2, Y + 4, LIGHT.includes(ty) ? '#27254a' : '#ffffff'); L.forEach((l, i) => text(g, l, x + 5, Y + 17 + i * 10, '#303850')); };
+  const STAT_C = { atk: "L'Attaque", def: 'La Défense', spa: "L'Attaque Spé.", spd: 'La Défense Spé.', spe: 'La Vitesse' };
+  function* shift(S, stat, n, self) { const a = S.mon.ab;
+    if (n < 0 && !self && (a === 'clear-body' || a === 'white-smoke' || a === 'full-metal-body' || (stat === 'atk' && a === 'hyper-cutter') || (stat === 'def' && a === 'big-pecks'))) { yield* say(abOf(S, 'la baisse est empêchée !')); return; }
+    const v = S.st[stat] || 0, nv = clamp(v + n, -6, 6); if (nv === v) { yield* say(STAT_C[stat] + ' de ' + who(S) + (n > 0 ? ' ne peut plus monter !' : ' ne peut plus baisser !')); return; }
+    S.st[stat] = nv; sfx(n > 0 ? 'statUp' : 'statDown'); yield* tween(0.5, k => { S.white = Math.sin(k * Math.PI) * 0.6; S.dy = Math.sin(k * Math.PI * 3) * 1.5; }); S.white = S.dy = 0;
+    yield* say(STAT_C[stat] + ' de ' + who(S) + (n > 1 ? ' monte beaucoup !' : n > 0 ? ' monte !' : n < -1 ? ' baisse beaucoup !' : ' baisse !'));
+    if (n < 0 && S.mon.item === 'herbe_blanche') { S.st[stat] = v; S.mon.item = null; yield* say(who(S) + ' utilise son Herbe Blanche : la baisse est annulée !'); } }
   function* lower(S, stat) { const a = S.mon.ab; if (a === 'clear-body' || a === 'white-smoke' || a === 'full-metal-body' || (stat === 'atk' && a === 'hyper-cutter') || (stat === 'def' && a === 'big-pecks')) { yield* say(abOf(S, 'la baisse est empêchée !')); return; }
     if (S.st[stat] <= -6) { yield* say("Mais cela n'a aucun effet !"); return; } S.st[stat]--; sfx('statDown');
     yield* tween(0.5, k => { S.white = Math.sin(k * Math.PI) * 0.6; S.dy = Math.sin(k * Math.PI * 3) * 1.5; }); S.white = S.dy = 0; yield* say((stat === 'atk' ? "L'Attaque de " : stat === 'def' ? 'La Défense de ' : 'La Vitesse de ') + who(S) + ' baisse !');
@@ -632,7 +645,7 @@ C.Combat = ui => {
     if (dab === 'bulletproof' && BALL.has(mv.n)) { A.dx = A.dy = 0; yield* say(abOf(D, "l'attaque n'a aucun effet !")); return; }
     if (IMM[dab] === type) { A.dx = A.dy = 0; if ((dab === 'water-absorb' || dab === 'volt-absorb') && d.hp < d.max) { d.hp = Math.min(d.max, d.hp + (d.max >> 2)); yield* hpTo(D, d.hp); yield* say(abOf(D, 'il récupère des PV !')); } else yield* say(abOf(D, "l'attaque n'a aucun effet !")); return; }
     if (dab === 'disguise' && !d.busted) { d.busted = 1; A.dx = A.dy = 0; burst(T.x, T.y, '#f4e6b0', 12); sfx('hit'); B.shake = 0.14; yield* tween(0.3, k => { D.white = Math.sin(k * Math.PI) * 0.7; }); D.white = 0; yield* say(abOf(D, 'il encaisse le coup à sa place !')); return; }
-    const crit = dab !== 'shell-armor' && dab !== 'battle-armor' && rnd() < (a.ab === 'super-luck' || a.item === 'lentilscope' ? 1 / 8 : 1 / 16), atk = cat === 'P' ? a.atk * stage(A.st.atk) : a.spa, def = cat === 'P' ? d.def * stage(D.st.def) : d.spd * (d.item === 'veste_combat' ? 1.5 : 1);
+    const crit = dab !== 'shell-armor' && dab !== 'battle-armor' && rnd() < (a.ab === 'super-luck' || a.item === 'lentilscope' ? 1 / 8 : 1 / 16), atk = cat === 'P' ? a.atk * stage(A.st.atk) : a.spa * stage(A.st.spa || 0), def = cat === 'P' ? d.def * stage(D.st.def) : d.spd * stage(D.st.spd || 0) * (d.item === 'veste_combat' ? 1.5 : 1);
     let mod = 1; const it = a.item; if (B.rain) { if (type === 'Eau') mod *= 1.5; else if (type === 'Feu') mod *= 0.5; } if (PINCH[a.ab] === type && a.hp <= a.max / 3) mod *= 1.5; if (a.ab === 'technician' && pow <= 60) mod *= 1.5; if (cat === 'P' && a.ab === 'hustle') mod *= 1.5; if (cat === 'P' && (a.ab === 'huge-power' || a.ab === 'pure-power')) mod *= 2; if (a.ab === 'tinted-lens' && e < 1) mod *= 2; if (cat === 'P' && a.status === 'BRN' && a.ab !== 'guts') mod *= 0.5; if (cat === 'P' && a.status && a.ab === 'guts') mod *= 1.5;
     if (dab === 'thick-fat' && (type === 'Feu' || type === 'Glace')) mod *= 0.5; if ((dab === 'filter' || dab === 'solid-rock') && e > 1) mod *= 0.75; if (dab === 'multiscale' && d.hp === d.max) mod *= 0.5;
     if (ate) mod *= 1.2; if (cat === 'P' && a.ab === 'tough-claws') mod *= 1.3; if (a.ab === 'mega-launcher' && PULSE.has(mv.n)) mod *= 1.5; if (B.sun || a.ab === 'mega-sol') { if (type === 'Feu') mod *= 1.5; else if (type === 'Eau') mod *= 0.5; }
@@ -642,10 +655,14 @@ C.Combat = ui => {
     burst(T.x, T.y, TC[type], 14); sfx(e > 1 ? 'hitSuper' : e < 1 ? 'hitWeak' : 'hit'); if (crit) sfx('crit'); B.shake = e > 1 || crit ? 0.3 : 0.14; B.flash = e > 1 ? 0.12 : 0;
     if (cat === 'P') yield* tween(0.12, k => { A.dx = dir * 14 * (1 - k); A.dy = -dir * 7 * (1 - k); }); A.dx = A.dy = 0;
     yield* tween(0.4, k => { D.hide = ((k * 8) | 0) % 2 === 0; }); D.hide = false;
-    d.hp = Math.max(0, d.hp - dmg); yield* hpTo(D, d.hp);
+    const dealt = Math.min(dmg, d.hp); d.hp = Math.max(0, d.hp - dmg); yield* hpTo(D, d.hp);
     if (crit) yield* say('Coup critique !'); if (e > 1) yield* say("C'est super efficace !"); else if (e < 1) yield* say("Ce n'est pas très efficace..."); if (hold1) yield* say(hold1);
     { const o = ex || {}; if (d.hp > 0 && type === 'Feu' && d.status === 'GEL') { d.status = null; yield* say(who(D) + ' dégèle !'); }
       if (d.hp > 0 && d.ab !== 'shield-dust') { if (o.ail && rnd() * 100 < (o.p || 100)) yield* inflict(D, o.ail, false, o.tox); if (o.fl && !D.acted && d.ab !== 'inner-focus' && rnd() * 100 < o.fl) D.flinch = true; }
+      if (o.sx && !o.sf && d.hp > 0 && d.ab !== 'shield-dust' && rnd() * 100 < (o.sp || 100)) for (const [k, v] of o.sx) { if (d.hp <= 0) break; yield* shift(D, k, v, false); }
+      if (o.dr > 0 && a.hp > 0 && a.hp < a.max) { a.hp = Math.min(a.max, a.hp + Math.max(1, Math.floor(dealt * o.dr / 100))); yield* hpTo(A, a.hp); yield* say("L'énergie de " + who(D) + ' est drainée !'); }
+      if (o.dr < 0 && a.hp > 0 && a.ab !== 'rock-head' && a.ab !== 'magic-guard') { a.hp = Math.max(0, a.hp - Math.max(1, Math.floor(dealt * -o.dr / 100))); yield* hpTo(A, a.hp); yield* say(who(A) + ' est blessé par le contrecoup !'); }
+      if (o.sx && o.sf && a.hp > 0 && rnd() * 100 < (o.sp || 100)) for (const [k, v] of o.sx) yield* shift(A, k, v, true);
       const ca = CONTACT_AB[d.ab]; if (cat === 'P' && ca && a.hp > 0 && canSta(A, ca) && rnd() < 0.3) { yield* say(abOf(D), 0.3); yield* inflict(A, ca, false); } }
     if (it === 'grelot_coque' && a.hp > 0 && a.hp < a.max) { a.hp = Math.min(a.max, a.hp + Math.max(1, dmg >> 3)); yield* hpTo(A, a.hp); yield* say(who(A) + ' récupère des PV grâce au Grelot Coque.'); }
     if (cat === 'P' && d.item === 'casque_brut' && a.hp > 0 && a.ab !== 'magic-guard') { a.hp = Math.max(0, a.hp - Math.max(1, Math.floor(a.max / 6))); yield* hpTo(A, a.hp); yield* say(who(A) + ' est blessé par le Casque Brut !'); }
@@ -973,7 +990,12 @@ C.Combat = ui => {
       stripe(y, 32, i); text(g, v.n.slice(0, 18), X + 4, y + 4, '#ffffff', '#27356b');
       rbox(X + 4, y + 16, w, 13, '#27254a'); rbox(X + 5, y + 17, w - 2, 11, TC[t]); text(g, t, X + 8, y + 19, pale ? '#27254a' : '#ffffff');
       const cat = (mv[1] === 'P' ? 'Phys.' : mv[1] === 'S' ? 'Spé.' : 'Statut') + (mv[2] ? ' ' + mv[2] : ''); text(g, cat, X + w + 8, y + 19, '#e6f0ff', '#27356b'); const pw = pp.length * 8 + 6; R(g, 316 - pw, y + 3, pw, 12, '#fdf9ee'); text(g, pp, 313 - pp.length * 8, y + 5, '#303850');
-      if (v.n.length <= 13) text(g, 'PP', 316 - pw - 20, y + 5, '#dceeff', '#27356b'); });
+      if (v.n.length <= 13) text(g, 'PP', 316 - pw - 20, y + 5, '#dceeff', '#27356b');
+      // la précision : une petite cible et le pourcentage (« Sûr » : l'attaque ne rate jamais)
+      { const ac = mv[3] ? mv[3] + '%' : 'Sûr', aw = ac.length * 8 + 6, end = X + w + 8 + cat.length * 8 + 3; let iw = 9, x0 = 316 - aw - iw; if (x0 < end) { iw = 0; x0 = 316 - aw; }
+        rbox(x0, y + 16, aw + iw, 13, '#27254a'); rbox(x0 + 1, y + 17, aw + iw - 2, 11, '#e4f7ea');
+        if (iw) { const cx = x0 + 3, cy = y + 19; R(g, cx + 1, cy, 3, 1, '#c8202c'); R(g, cx + 1, cy + 4, 3, 1, '#c8202c'); R(g, cx, cy + 1, 1, 3, '#c8202c'); R(g, cx + 4, cy + 1, 1, 3, '#c8202c'); R(g, cx + 2, cy + 2, 1, 1, '#c8202c'); }
+        text(g, ac, x0 + iw + 3, y + 19, '#1f6a3a'); } });
     // les actions, en bas
     R(g, 0, 164, W, 16, '#27356b'); const acts = [s.from === 'pc' ? 'Prendre' : C.follow === m ? 'Rentrer' : 'Suivre', 'Talent', 'Objet', 'Retour'];
     acts.forEach((t, i) => { const x = 3 + i * 79, on = s.sel === i; rbox(x, 165, 77, 14, on ? '#c98a10' : '#16306e'); rbox(x + 1, 166, 75, 12, on ? '#f8d038' : '#3f8fe8'); text(g, t, x + ((77 - t.length * 8) >> 1), 168, on ? '#7a4a00' : '#ffffff', on ? null : '#16306e'); hits.push([x, 165, 77, 14, i]); });

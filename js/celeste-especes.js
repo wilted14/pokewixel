@@ -9,7 +9,10 @@ const STAT_DROP = { growl: 'atk', charm: 'atk', 'baby-doll-eyes': 'atk', 'play-n
 const SKIP = new Set(['self-destruct', 'explosion', 'misty-explosion', 'dream-eater', 'focus-punch', 'last-resort', 'belch', 'snore', 'synchronoise', 'final-gambit', 'memento', 'steel-beam', 'mind-blown', 'chloroblast', 'fake-out']);   // Bluff ne fait peur qu'au premier tour : le moteur 2D ne sait pas le limiter
 // effets en plus que le moteur 2D sait jouer : statut (avec sa chance en %), peur, priorité ; les attaques de statut qui font autre chose en plus restent ici
 const AILS = new Set(['PAR', 'BRN', 'PSN', 'SLP', 'GEL', 'CNF']), NO_AIL = new Set(['flatter', 'swagger', 'teeter-dance', 'toxic-thread']);
-const extra = (id, m) => { const o = {}; if (m.prio > 0) o.prio = m.prio; if (AILS.has(m.ail)) { o.ail = m.ail; o.p = m.ailP || 100; if (id === 'toxic' || id === 'poison-fang') o.tox = 1; } if (m.flinch) o.fl = m.flinch; return Object.keys(o).length ? o : null; };
+const extra = (id, m) => { const o = {}; if (m.prio > 0) o.prio = m.prio; if (AILS.has(m.ail)) { o.ail = m.ail; o.p = m.ailP || 100; if (id === 'toxic' || id === 'poison-fang') o.tox = 1; } if (m.flinch) o.fl = m.flinch;
+  if (m.pow > 0) { const st = (m.stats || []).filter(([k]) => STATS5.has(k)); if (st.length) { o.sx = st; o.sp = m.statP || 100; if (m.self || id === 'v-create' || (st.some(([, v]) => v < 0) && /(baisse|réduit)[^.]*du lanceur/i.test(m.desc || ''))) o.sf = 1; } if (m.drain) o.dr = m.drain; }
+  return Object.keys(o).length ? o : null; };
+const STATS5 = new Set(['atk', 'def', 'spa', 'spd', 'spe']);   // les stats que le combat en pixels sait monter et baisser (pas la Précision)
 function move2d(id) {
   const m = MOVES[id]; if (!m || SKIP.has(id)) return null;
   if (m.pow > 0) return { n: m.name, type: m.type, cat: m.cat === 'phy' ? 'P' : 'S', pow: m.pow, acc: m.acc || 0, pp: m.pp || 10, ex: extra(id, m) };
