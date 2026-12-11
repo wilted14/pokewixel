@@ -20,7 +20,7 @@
   @keyframes clic { 50% { opacity: 0.25; } }
   #passer { position: fixed; right: 18px; bottom: 16px; display: none; font: inherit; font-size: 10px; color: #fff; background: rgba(16, 26, 64, 0.65); border: 2px solid #f2d368; padding: 8px 10px; cursor: pointer; }
   #titre { justify-content: flex-end; padding-bottom: 6vh; box-sizing: border-box; pointer-events: none; }
-  #titre .menu, #choix .cartes, #choix .bas { pointer-events: auto; }
+  #titre .menu, #choix .cartes, #choix .bas, #choix .regions { pointer-events: auto; }
   .menu { display: flex; flex-direction: column; gap: 10px; min-width: min(420px, 86vw); }
   .bouton { font: inherit; font-size: clamp(10px, 1.4vw, 14px); color: #303850; background: #fdf9ee; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368, 0 4px 0 rgba(16, 26, 64, 0.5); padding: 12px 16px; cursor: pointer; text-align: left; }
   .bouton:hover, .bouton:focus { outline: none; background: #fff3c4; }
@@ -31,6 +31,13 @@
   #choix h2 { font-size: clamp(11px, 1.6vw, 16px); margin: 0 0 6px; text-shadow: 0 3px 0 #27356b; text-align: center; line-height: 1.6; }
   .cartes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
   .carte { font: inherit; font-size: 9px; color: #303850; background: #fdf9ee; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368; padding: 8px 8px 12px; cursor: pointer; width: 132px; }
+  .regions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 760px; margin-bottom: 4px; }
+  .region { font: inherit; font-size: 9px; color: #fdf9ee; background: #27356b; border: 2px solid #4a5ca8; padding: 7px 9px; cursor: pointer; }
+  .region small { display: block; font-size: 7px; color: #9fb2e8; margin-top: 4px; }
+  .region:hover, .region:focus { outline: none; border-color: #f2d368; }
+  .region.on { background: #f2d368; color: #27356b; border-color: #fff3c4; }
+  .region.on small { color: #6a5a1a; }
+  .carte .type { display: block; font-size: 7px; margin-top: 5px; }
   .carte img { width: 112px; height: 112px; image-rendering: pixelated; display: block; margin: 0 auto 6px; }
   .carte:hover, .carte:focus { outline: none; background: #fff3c4; transform: translateY(-3px); }
   .bas { margin-top: 6px; }
@@ -51,6 +58,7 @@
 </div>
 <div id="choix" class="ecran">
   <h2>Qui part avec toi<br>vers les Îles Célestes ?</h2>
+  <div class="regions" id="regions"></div>
   <div class="cartes" id="cartes"></div>
   <div class="bas"><button class="bouton" id="bRetour">Retour</button></div>
 </div>
@@ -184,12 +192,32 @@ cv.addEventListener('click', () => { if (mode === 'film') versTitre(); });
 $('passer').addEventListener('click', versTitre);
 
 /* ---------- l'écran titre ---------- */
-const PARTENAIRES = [[25, 'Pikachu'], [1, 'Bulbizarre'], [4, 'Salamèche'], [7, 'Carapuce']];
+// tous les Pokémon de départ, région par région (Pikachu en plus à Kanto)
+const REGIONS = [
+  ['Kanto', '1G', [[1, 'Bulbizarre'], [4, 'Salamèche'], [7, 'Carapuce'], [25, 'Pikachu']]],
+  ['Johto', '2G', [[152, 'Germignon'], [155, 'Héricendre'], [158, 'Kaiminus']]],
+  ['Hoenn', '3G', [[252, 'Arcko'], [255, 'Poussifeu'], [258, 'Gobou']]],
+  ['Sinnoh', '4G', [[387, 'Tortipouss'], [390, 'Ouisticram'], [393, 'Tiplouf']]],
+  ['Unys', '5G', [[495, 'Vipélierre'], [498, 'Gruikui'], [501, 'Moustillon']]],
+  ['Kalos', '6G', [[650, 'Marisson'], [653, 'Feunnec'], [656, 'Grenousse']]],
+  ['Alola', '7G', [[722, 'Brindibou'], [725, 'Flamiaou'], [728, 'Otaquin']]],
+  ['Galar', '8G', [[810, 'Ouistempo'], [813, 'Flambino'], [816, 'Larméléon']]],
+  ['Paldea', '9G', [[906, 'Poussacha'], [909, 'Chochodile'], [912, 'Coiffeton']]],
+];
+const COUL = { Plante: '#3f9a3a', Feu: '#d8582c', Eau: '#2f78c8', 'Électrik': '#b8900c' };
 const SPR = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
-$('cartes').innerHTML = PARTENAIRES.map(([d, n]) => '<button class="carte" data-d="' + d + '"><img alt="" src="' + SPR + d + '.png">' + n + '</button>').join('');
+let region = 0;
+const montreRegion = (i, focus) => {
+  region = i; [...$('regions').children].forEach((b, k) => b.classList.toggle('on', k === i));
+  $('cartes').innerHTML = REGIONS[i][2].map(([d, n]) => { const sp = species2d(d), t = sp && sp.types ? sp.types[0] : ''; return '<button class="carte" data-d="' + d + '"><img alt="" src="' + SPR + d + '.png">' + n + '<span class="type" style="color:' + (COUL[t] || '#6a7396') + '">' + t + '</span></button>'; }).join('');
+  if (focus) $('cartes').querySelector('button').focus();
+};
+$('regions').innerHTML = REGIONS.map(([n, g]) => '<button class="region">' + n + '<small>' + g + '</small></button>').join('');
+$('regions').onclick = e => { const b = e.target.closest('.region'); if (b) montreRegion([...$('regions').children].indexOf(b), false); };
+montreRegion(0);
 $('bFilm').onclick = film;
 $('bContinuer').onclick = () => { const s = lire(); if (s) jouer('ville', s, null); };
-$('bNouvelle').onclick = () => { if (lire() && !confirm('Commencer une nouvelle partie ? L’ancienne partie de PokeWixel sera effacée.')) return; $('titre').classList.remove('on'); $('choix').classList.add('on'); $('cartes').querySelector('button').focus(); };
+$('bNouvelle').onclick = () => { if (lire() && !confirm('Commencer une nouvelle partie ? L’ancienne partie de PokeWixel sera effacée.')) return; $('titre').classList.remove('on'); $('choix').classList.add('on'); montreRegion(region); $('cartes').querySelector('button').focus(); };
 $('bRetour').onclick = () => { $('choix').classList.remove('on'); $('titre').classList.add('on'); $('bNouvelle').focus(); };
 $('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; localStorage.removeItem(SAVE); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }); };
 addEventListener('keydown', e => {   // flèches pour passer d'un bouton à l'autre sur l'écran titre et le choix

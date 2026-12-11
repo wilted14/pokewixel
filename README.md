@@ -11,7 +11,7 @@ on lance le jeu, la bande-annonce passe, et on part directement là-haut.
 Un rayon de lumière t'emporte au-dessus des nuages, vers un archipel oublié.
 Là-haut, les champions ont perdu la mémoire, la Team Pflicht prépare un mauvais coup, et des Pokémon légendaires dorment au fond des grottes.
 
-- Choisis ton partenaire : Pikachu, Bulbizarre, Salamèche ou Carapuce.
+- Choisis ton partenaire parmi tous les Pokémon de départ, de Kanto à Paldea (et Pikachu).
 - Explore les îles : Aubenuée, l'Île des Foudres, l'Île des Flots…
 - Bats les champions Max, K6 et Toji, et gagne leurs badges.
 - Et des surprises t'attendent tout là-haut…
