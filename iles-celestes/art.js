@@ -558,9 +558,9 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 736, MH: 112, OW: 504, OH: 58
     for (const [x, y] of [[425, 36], [431, 36], [425, 39], [431, 39], [422, 35], [434, 35]]) { objs.push({ img: VAS, x: x * 16 - 1, y: y * 16 + 16 - 24, by: y * 16 + 15, glow: [x * 16 + 8, y * 16 - 2] }); block(x, y); }
     for (const [x, y] of [[334, 16], [347, 47], [357, 47], [343, 31], [423, 42], [433, 42]]) lampAt(x, y);
     signAt(326, 14, ['Le Grand Ciel', 'Altitude : beaucoup. Garde tes lacets faits. Si tu tombes : ne tombe pas.']);
-    signAt(357, 10, ['Moulin du Nord', 'Il se souvient du matin. « Je regarde le soleil SE LEVER. Tous les jours. Je ne m\'en lasse pas. »']);
-    signAt(325, 40, ['Moulin de l\'Ouest', 'Il est amoureux. « Je regarde le VOLCAN qui fume, là-bas, d\'où tu viens. Qu\'est-ce qu\'il est grand ! »']);
-    signAt(340, 28, ['Moulin du Milieu', 'Il a le vertige. « Je regarde mes PIEDS. Tout en bas. Je n\'aurais jamais dû. »']);
+    signAt(357, 10, ['Moulin du Nord', 'S\'il dort, parle-lui : il se réveillera. Il y a 3 moulins à réveiller pour chasser l\'orage.']);
+    signAt(325, 40, ['Moulin de l\'Ouest', 'S\'il dort, parle-lui : il se réveillera. Sois gentil. Le matin, il est grognon.']);
+    signAt(340, 28, ['Moulin du Milieu', 'S\'il dort, parle-lui : il se réveillera. Ne crie pas. Il a le vertige.']);
     signAt(375, 10, ['Les Anneaux de Zéphyr', 'L\'arc-en-ciel se traverse À L\'ENVERS. Commence par la dernière couleur. Finis par la première.', '(Dessous, au crayon : « rouge, orange, jaune, vert, bleu, violet ». Puis une flèche, dans l\'autre sens.)']);
     signAt(399, 12, ['Le Couloir des Rafales', 'Le vent souffle, puis il respire. Passe quand il respire. Repose-toi entre deux colonnes.']);
     signAt(424, 35, ['Temple Céleste', 'Ici dort celui qui chantait pour le ciel. Essuie tes pieds. Coupe ton réacteur.']); }
