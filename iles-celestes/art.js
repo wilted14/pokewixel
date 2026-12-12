@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 110, MH: 100, OH: 58 };   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
   const { MW, MH } = C;
   const mk = C.mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; };
@@ -44,7 +44,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 110, MH: 100, OH: 58 };   // 
   const I = C.I = (x, y) => y * MW + x, inb = C.inb = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH;
   const at = C.at = (x, y) => inb(x, y) ? map[I(x, y)] : VOID;
   const set = (x, y, t) => { if (inb(x, y)) map[I(x, y)] = t; };
-  const ISL = [{ cx: 37.5, cy: 30.5, rx: 18.5, ry: 12, d: 60 }, { cx: 37.5, cy: 14, rx: 10.5, ry: 6.5, d: 42 }, { cx: 67.5, cy: 30.5, rx: 8, ry: 8.5, d: 46 }, { cx: 8.5, cy: 30.5, rx: 6.5, ry: 6, d: 38 }, { cx: 37.5, cy: 49.5, rx: 7.5, ry: 4.5, d: 32 }, { cx: 67.5, cy: 10.5, rx: 7.5, ry: 5.5, d: 40 }, { cx: 92, cy: 12.5, rx: 9.5, ry: 7.5, d: 46 }, { cx: 92, cy: 29, rx: 8.5, ry: 5, d: 38 }, { cx: 93, cy: 45, rx: 12.5, ry: 7, d: 46 }];   // la huitième : l'Île des Brumes ; la neuvième : l'Île-Cascade   // la septième : l'Île des Foudres, à l'est de l'Île de Cristal   // la sixième : l'Île de Cristal, au nord du Jardin des Nuées
+  const ISL = [{ cx: 37.5, cy: 30.5, rx: 18.5, ry: 12, d: 60 }, { cx: 37.5, cy: 14, rx: 10.5, ry: 6.5, d: 42 }, { cx: 67.5, cy: 30.5, rx: 8, ry: 8.5, d: 46 }, { cx: 8.5, cy: 30.5, rx: 6.5, ry: 6, d: 38 }, { cx: 37.5, cy: 49.5, rx: 7.5, ry: 4.5, d: 32 }, { cx: 67.5, cy: 10.5, rx: 7.5, ry: 5.5, d: 40 }, { cx: 92, cy: 12.5, rx: 9.5, ry: 7.5, d: 46 }, { cx: 92, cy: 29, rx: 8.5, ry: 5, d: 38 }, { cx: 93, cy: 45, rx: 12.5, ry: 7, d: 46 }, { cx: 139.5, cy: 33, rx: 27.5, ry: 18, d: 64 }];   // la dixième : la Prairie des Alizés, tout à l'est   // la huitième : l'Île des Brumes ; la neuvième : l'Île-Cascade   // la septième : l'Île des Foudres, à l'est de l'Île de Cristal   // la sixième : l'Île de Cristal, au nord du Jardin des Nuées
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) for (let k = 0; k < ISL.length; k++) {
     const S = ISL[k], dx = (x + 0.5 - S.cx) / S.rx, dy = (y + 0.5 - S.cy) / S.ry, a = Math.atan2(dy, dx), lim = 1 + 0.06 * Math.sin(a * 3 + k * 1.7) + 0.045 * Math.sin(a * 7 + k);
     if (dx * dx + dy * dy < lim * lim) { map[I(x, y)] = GRASS; isl[I(x, y)] = k; break; }
@@ -59,8 +59,21 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 110, MH: 100, OH: 58 };   // 
   for (let y = 14; y <= 48; y++) for (let x = 91; x <= 93; x++) set(x, y, at(x, y) === VOID ? CLOUD : PATH);   // vers le sud : le pont d'orage, l'Île des Brumes, la Cascade des Nuages, l'Île-Cascade
   for (let x = 86; x <= 90; x++) for (let y = 29; y <= 30; y++) if (at(x, y) !== VOID) set(x, y, PATH);          // le sentier de la Grotte des Brumes
   for (let x = 94; x <= 96; x++) for (let y = 47; y <= 48; y++) if (at(x, y) !== VOID) set(x, y, PATH);          // le sentier de l'Arène des Flots
+  // la Prairie des Alizés : le pont des Alizés part de l'est de l'Île-Cascade ; une allée la traverse d'ouest en est, une autre du nord au sud, et la Halte se tient au croisement
+  for (let x = 101; x <= 103; x++) if (at(x, 47) !== VOID) set(x, 47, PATH);
+  for (let y = 44; y <= 46; y++) for (let x = 102; x <= 103; x++) if (at(x, y) !== VOID) set(x, y, PATH);
+  for (let x = 104; x <= 141; x++) for (let y = 44; y <= 45; y++) set(x, y, at(x, y) === VOID ? CLOUD : PATH);
+  for (let y = 19; y <= 45; y++) for (let x = 140; x <= 141; x++) if (at(x, y) !== VOID) set(x, y, PATH);
+  for (let x = 111; x <= 170; x++) for (let y = 30; y <= 31; y++) if (at(x, y) !== VOID) set(x, y, PATH);
+  const PRA = C.PRA = { camp: (x, y) => x >= 130 && x <= 149 && y >= 23 && y <= 33, pond: [154, 39, 5.5, 3] };
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
     const t = at(x, y), k = isl[I(x, y)]; if (!land(t)) continue;
+    if (k === 9) { const E = (cx, cy, rx, ry) => ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 < 1, safe = !edgeDist(x, y, 1);
+      if (x >= 131 && x <= 148 && y >= 29 && y <= 32) set(x, y, PLAZA);                                   // la place de la Halte des Alizés
+      else if (Math.hypot(x + 0.5 - 141, y + 0.5 - 18.5) < 2.5) set(x, y, PLAZA);                          // le Belvédère du Grand Vent, tout au nord
+      else if (t === GRASS && safe && E(154, 39, 5.5, 3)) set(x, y, WATER);                                 // l'Étang aux Reflets
+      else if (t === GRASS && safe && !PRA.camp(x, y) && !E(154, 39, 6.7, 4.2) && (E(126.5, 24, 12, 5.2) || E(155.5, 23.5, 10.5, 5.5) || E(127.5, 37.5, 10, 4.5) || E(154, 39, 11, 6))) set(x, y, TALL);   // les Grands Prés, les Champs Dorés, les Prés du Vent et le Marais
+      continue; }
     if (Math.hypot(x - 37, y - 30) < 5.3) set(x, y, PLAZA);                                   // place de la fontaine
     if (k === 1 && y <= 19 && !edgeDist(x, y, 1)) set(x, y, PLAZA);                            // parvis du temple
     if (k === 3 && Math.hypot(x - 8, y - 30) < 2.7) set(x, y, PLAZA);                          // plate-forme d'arrivée
@@ -84,8 +97,9 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 110, MH: 100, OH: 58 };   // 
   for (const h of HOUSES) { if (h.y < 30) for (let y = h.y + 1; y <= 28; y++) set(h.x + 2, y, PATH); else set(h.x + 2, h.y + 1, PATH); }
   for (let y = 26; y <= 28; y++) set(47, y, PATH);
   // là où se tiennent les habitants : ni arbre ni fleur
-  const KEEP = C.KEEP = [[10, 30], [34, 33], [39, 21], [53, 33], [37, 48], [40, 35], [44, 34], [41, 27], [29, 26], [21, 33], [40, 24], [36, 33], [13, 29], [63, 29], [34, 17], [40, 39], [60, 28], [64, 34], [96, 28], [90, 41], [90, 47], [87, 50]], kept = (x, y, r = 0) => KEEP.some(([a, b]) => Math.abs(a - x) <= r && Math.abs(b - y) <= r);
-  const nearHouse = (x, y) => HOUSES.some(h => x >= h.x - 1 && x <= h.x + 5 && y >= h.y - 4 && y <= h.y + 1) || (x >= 32 && x <= 42 && y >= 5 && y <= 13) || (x >= 43 && x <= 51 && y >= 20 && y <= 27) || (x >= 22 && x <= 32 && y >= 20 && y <= 27) || (x >= 62 && x <= 72 && y >= 3 && y <= 10) || (x >= 80 && y < 23) || (x >= 83 && x <= 91 && y >= 24 && y <= 31) || (x >= 93 && x <= 103 && y >= 40 && y <= 51);
+  const PRA_KEEP = [[124, 43], [133, 46], [121, 32], [118, 29], [142, 22], [158, 29], [154, 35], [126, 47], [152, 32], [140, 48], [139, 20], [143, 20], [148, 39], [153, 42], [154, 42], [155, 42], [142, 46], [126, 29], [162, 28], [167, 32], [105, 43], [116, 34], [146, 47], [146, 33], [131, 48], [164, 34], [150, 20], [113, 29]];
+  const KEEP = C.KEEP = [[10, 30], [34, 33], [39, 21], [53, 33], [37, 48], [40, 35], [44, 34], [41, 27], [29, 26], [21, 33], [40, 24], [36, 33], [13, 29], [63, 29], [34, 17], [40, 39], [60, 28], [64, 34], [96, 28], [90, 41], [90, 47], [87, 50], ...PRA_KEEP], kept = (x, y, r = 0) => KEEP.some(([a, b]) => Math.abs(a - x) <= r && Math.abs(b - y) <= r);
+  const nearHouse = (x, y) => HOUSES.some(h => x >= h.x - 1 && x <= h.x + 5 && y >= h.y - 4 && y <= h.y + 1) || (x >= 32 && x <= 42 && y >= 5 && y <= 13) || (x >= 43 && x <= 51 && y >= 20 && y <= 27) || (x >= 22 && x <= 32 && y >= 20 && y <= 27) || (x >= 62 && x <= 72 && y >= 3 && y <= 10) || (x >= 80 && x < 108 && y < 23) || PRA.camp(x, y) || (x >= 83 && x <= 91 && y >= 24 && y <= 31) || (x >= 93 && x <= 103 && y >= 40 && y <= 51);
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (at(x, y) === GRASS && hash(x, y, 11) > 0.93 && !nearHouse(x, y) && !kept(x, y)) set(x, y, FLOWER);
   // massifs de fleurs devant les maisons, le Centre et autour de la mare
   const bed = (x, y) => { if (at(x, y) === GRASS && !kept(x, y)) set(x, y, FLOWER); };
@@ -320,6 +334,18 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 110, MH: 100, OH: 58 };   // 
     x.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 34; i++) { const px = 3 + ((hash(i, seed, 1) * 28) | 0), py = 2 + ((hash(i, seed, 2) * 26) | 0), li = hash(i, seed, 3) > 0.5; P(x, px, py, li ? p[3] : p[2]); P(x, px + 1, py, li ? p[3] : p[2]); } x.globalCompositeOperation = 'source-over';
     return outline(c); };
   const TREES = [['#ffd2e4', '#ff9cc4', '#d8689c', '#ffffff'], ['#e6fbff', '#aee4f6', '#6cb4d8', '#ffffff'], ['#b8f09c', '#6fd07c', '#3a9a62', '#e6ffc8']].map((p, i) => mkTree(p, i + 1));
+  /* ---------- la Prairie des Alizés : la Halte (un Centre et une Boutique au croisement), ses panneaux et ses lampadaires ---------- */
+  { const C2 = { x: 132, y: 28 }, M2 = { x: 143, y: 28 };
+    objs.push({ img: mkCenter(), x: C2.x * 16 - 1, y: (C2.y + 1) * 16 - 117, by: (C2.y + 1) * 16 - 2 }); block(C2.x, C2.y - 4, 7, 5); shadow(C2.x * 16 + 56, (C2.y + 1) * 16, 58, 4);
+    objs.push({ img: mkMart(), x: M2.x * 16 - 1, y: (M2.y + 1) * 16 - 97, by: (M2.y + 1) * 16 - 2 }); block(M2.x, M2.y - 3, 5, 4); shadow(M2.x * 16 + 40, (M2.y + 1) * 16, 42, 4);
+    C.alt = [{ room: 0, door: [C2.x + 3, C2.y], out: [C2.x + 3, C2.y + 1] }, { room: 2, door: [M2.x + 2, M2.y], out: [M2.x + 2, M2.y + 1] }];   // d'autres portes vers la même salle : on ressort par où l'on est entré
+    signAt(105, 43, ['Pont des Alizés', 'Vers l\'est : la Prairie des Alizés. Pokémon costauds : niveau 33 et plus. Panneau offert par l\'Amicale des Dresseurs Essoufflés.']);
+    signAt(119, 43, ['Prairie des Alizés', 'Des hautes herbes à perte de vue. Si tu te perds, suis le vent. Si tu perds le vent, bon courage.']);
+    signAt(142, 33, ['Halte des Alizés', 'Centre Pokémon au toit rouge, Boutique au toit bleu. Les Grands Prés à l\'ouest, les Champs Dorés au nord-est, l\'Étang au sud-est.']);
+    signAt(139, 22, ['Belvédère du Grand Vent', 'SILENCE. Concours de sieste en cours. Le tenant du titre dort depuis mardi. On ne sait plus lequel.']);
+    signAt(146, 33, ['Étang aux Reflets', 'Pêche interdite. Les Magicarpe se vexent. Et un Magicarpe vexé, ça ne fait rien du tout. Mais quand même.']);
+    signAt(165, 29, ['Vers le Bois Murmure', 'Pont en construction. Le nuage n\'est pas encore sec. Merci de ne pas marcher dedans.']);
+    for (const [x, y] of [[130, 29], [149, 29], [130, 32], [149, 32], [120, 46], [139, 43], [142, 21], [163, 32]]) lampAt(x, y); }
   const placed = [];
   for (let y = 2; y < MH - 2; y++) for (let x = 2; x < MW - 2; x++) {
     if (at(x, y) !== GRASS || hash(x, y, 21) < 0.83 || nearHouse(x, y) || kept(x, y, 1) || isl[I(x, y)] === 2 && hash(x, y, 22) < 0.5) continue;
@@ -331,7 +357,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 110, MH: 100, OH: 58 };   // 
   }
   // cristaux flottants au-dessus du vide
   const [cr, crx] = mk(7, 11); [1, 3, 5, 7, 7, 7, 5, 5, 3, 3, 1].forEach((w, j) => R(crx, 3 - (w >> 1), j, w, 1, j < 4 ? '#c8f6ff' : '#7fdcff')); R(crx, 2, 3, 1, 4, '#ffffff'); R(crx, 4, 5, 1, 4, '#3aa6d8');
-  C.crystal = outline(cr, '#2a6aa8'); C.crystals = [[17, 24], [58, 22], [57, 39], [18, 38], [26, 12], [50, 12], [76, 20], [3, 23], [47, 47], [27, 47], [70, 42], [81, 23], [103, 35], [79, 38], [104, 26]].filter(([x, y]) => at(x, y) === VOID);
+  C.crystal = outline(cr, '#2a6aa8'); C.crystals = [[17, 24], [58, 22], [57, 39], [18, 38], [26, 12], [50, 12], [76, 20], [3, 23], [47, 47], [27, 47], [70, 42], [81, 23], [103, 35], [79, 38], [104, 26], [109, 22], [112, 51], [171, 22], [172, 44], [140, 55], [111, 40]].filter(([x, y]) => at(x, y) === VOID);
 
   for (let i = 0; i < map.length; i++) if (map[i] === VOID || map[i] === WATER) solid[i] = 1;
   C.cliffL = outline(cliff, '#2c2460'); C.cloudL = outline(cloud, '#86b6e4'); C.landL = outline(landC, '#1f6b58');
