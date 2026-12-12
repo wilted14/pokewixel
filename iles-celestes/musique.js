@@ -95,6 +95,26 @@
             b5 - d6 f#6 b6 - a6 f#6 | g6 - b6 g6 d6 - g6 - | a6 - e6 c#6 a6 - c#7 - | f#6 - - c#6 a#5 c#6 f#6 . |
             g5 b5 d6 g6 - d6 b5 - | a5 c#6 e6 a6 - e6 c#6 - | b5 d6 f#6 b6 - f#6 d6 b5 | f#6 - d6 - b5 - - . |
             d6 - b5 g5 d6 - b5 g5 | e6 - c#6 a5 e6 - c#6 a5 | f#6 - c#6 a#5 f#6 - c#6 a#5 | f#5 a#5 c#6 f#6 a#6 - - .` },
+    // Kinku, le Dojo des Cieux : le gong, puis la charge, en mi mineur
+    'champion:kinku': { bpm: 166, lead: 'p25', fat: true, bass: 'gallop', comp: 'arp16', drums: 'k.hks.hkk.hhs.ss', echo: 0.2, leadVol: 1,
+      intro: { chords: 'Em Em B B', drums: 'k.......k...k.k.', mel: 'e5 - - - e5 - - - | e5 . e5 . g5 . b5 . | b5 b5 c6 b5 a5 b5 f#5 - | b5 d#6 f#6 b6 - d#6 f#6 b6' },
+      chords: 'Em C D B Em C Am B  C D Em G Am C B B',
+      mel: `e6 - b5 e6 g6 - f#6 e6 | g6 - e6 c6 g6 - e6 - | f#6 - d6 a5 f#6 - a6 - | b6 - - f#6 d#6 - f#6 - |
+            e6 g6 b6 - a6 g6 e6 - | c6 e6 g6 - e7 - d7 - | c7 - a6 e6 c7 b6 a6 - | b6 - - - f#6 d#6 b5 . |
+            e6 - c6 g5 e6 - g6 - | f#6 - d6 a5 f#6 - a6 - | g6 b6 g6 e6 b5 e6 g6 - | d6 g6 b6 - d7 - b6 - |
+            c7 - a6 - e6 - a6 c7 | b6 - g6 - e6 - g6 b6 | f#6 b5 d#6 f#6 b6 f#6 d#6 f#6 | b6 - a6 - f#6 - d#6 .` },
+    // le Bois Murmure et le Mont Kiaï : une marche d'automne
+    mont: { bpm: 104, lead: 'p25', bass: 'walk', comp: 'arp16', drums: 'k...h.h.s...h...', echo: 0.32,
+      chords: 'Em C G D Em C D Em  C D G Em Am C D D',
+      mel: `e5 - g5 b5 d6 - b5 - | c6 - b5 g5 e5 - g5 - | d5 - g5 b5 a5 - g5 - | a5 - - . f#5 a5 d6 - |
+            e6 - d6 b5 g5 - b5 - | c6 - e6 d6 b5 - g5 - | a5 - f#5 a5 d6 - c6 a5 | b5 - - - g5 e5 - . |
+            g5 - c6 e6 g6 - e6 - | f#6 - d6 a5 d6 - f#6 - | g6 - - d6 b5 - d6 - | e6 - - . b5 - g5 - |
+            a5 c6 e6 - d6 c6 a5 - | g5 c6 e6 - g6 - e6 - | d6 - f#6 - a6 - f#6 d6 | e6 d6 - a5 b5 a5 f#5 .` },
+    // le Dojo des Cieux : du silence, un tambour, et quelqu'un qui te regarde
+    dojo: { bpm: 88, lead: 'p25', bass: 'half', comp: 'pad', drums: 'k.......k..s....', echo: 0.42, leadVol: 0.95,
+      chords: 'Dm Dm Gm A Dm Bb Gm A',
+      mel: `d5 - - a5 - - bb5 a5 | g5 - a5 - d5 - - . | g5 - bb5 - d6 - c6 bb5 | a5 - - e5 a5 - - . |
+            d6 - - c6 a5 - g5 a5 | bb5 - - f5 bb5 - d6 - | g6 - f6 d6 bb5 - g5 - | a5 - c#6 - e6 - a5 .` },
     // un dresseur t'a vu : le petit air pressant qui tourne pendant qu'il s'approche et qu'il parle
     regard: { bpm: 172, lead: 'p50', bass: 'root8', comp: 'off', drums: 'k.h.s.h.k.h.s.hh', echo: 0.08,
       chords: 'E E Am Am E E Am G',

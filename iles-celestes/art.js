@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 240, MH: 100, OH: 58 };   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
   const { MW, MH } = C;
   const mk = C.mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; };
@@ -38,13 +38,14 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
   C.npcF = [npcPal('#eaf3ff', '#b9d6ff', '#e8c860', '#fff0b8'), npcPal('#ffe1ee', '#f5a8c8', '#7a5236', '#a87a56'), npcPal('#e2f8e6', '#9fd8b0', '#5a5a8a', '#8a8ac0'), npcPal('#fff3cf', '#f2c56a', '#c8503c', '#f08a6a'), npcPal('#e8e4ff', '#b0a4f0', '#f4f4ff', '#ffffff')].map(p => body(HEAD_N, B_N, p));
 
   /* ===================== carte ===================== */
-  const VOID = 0, GRASS = 1, PATH = 2, TALL = 3, WATER = 4, CLOUD = 5, PLAZA = 6, FLOWER = 7, BRIDGE = 8, INDOOR = 9;
-  Object.assign(C, { VOID, GRASS, PATH, TALL, WATER, CLOUD, PLAZA, FLOWER, BRIDGE, INDOOR });
+  const VOID = 0, GRASS = 1, PATH = 2, TALL = 3, WATER = 4, CLOUD = 5, PLAZA = 6, FLOWER = 7, BRIDGE = 8, INDOOR = 9, CLIFF = 11, STAIR = 12, ICE = 13;   // 10 : le sol des grottes (SHARD, plus bas)
+  Object.assign(C, { CLIFF, STAIR, ICE, VOID, GRASS, PATH, TALL, WATER, CLOUD, PLAZA, FLOWER, BRIDGE, INDOOR });
   const map = C.map = new Uint8Array(MW * MH), isl = new Int8Array(MW * MH).fill(-1), solid = C.solid = new Uint8Array(MW * MH);
   const I = C.I = (x, y) => y * MW + x, inb = C.inb = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH;
   const at = C.at = (x, y) => inb(x, y) ? map[I(x, y)] : VOID;
   const set = (x, y, t) => { if (inb(x, y)) map[I(x, y)] = t; };
-  const ISL = [{ cx: 37.5, cy: 30.5, rx: 18.5, ry: 12, d: 60 }, { cx: 37.5, cy: 14, rx: 10.5, ry: 6.5, d: 42 }, { cx: 67.5, cy: 30.5, rx: 8, ry: 8.5, d: 46 }, { cx: 8.5, cy: 30.5, rx: 6.5, ry: 6, d: 38 }, { cx: 37.5, cy: 49.5, rx: 7.5, ry: 4.5, d: 32 }, { cx: 67.5, cy: 10.5, rx: 7.5, ry: 5.5, d: 40 }, { cx: 92, cy: 12.5, rx: 9.5, ry: 7.5, d: 46 }, { cx: 92, cy: 29, rx: 8.5, ry: 5, d: 38 }, { cx: 93, cy: 45, rx: 12.5, ry: 7, d: 46 }, { cx: 139.5, cy: 33, rx: 27.5, ry: 18, d: 64 }];   // la dixième : la Prairie des Alizés, tout à l'est   // la huitième : l'Île des Brumes ; la neuvième : l'Île-Cascade   // la septième : l'Île des Foudres, à l'est de l'Île de Cristal   // la sixième : l'Île de Cristal, au nord du Jardin des Nuées
+  const ISL = [{ cx: 37.5, cy: 30.5, rx: 18.5, ry: 12, d: 60 }, { cx: 37.5, cy: 14, rx: 10.5, ry: 6.5, d: 42 }, { cx: 67.5, cy: 30.5, rx: 8, ry: 8.5, d: 46 }, { cx: 8.5, cy: 30.5, rx: 6.5, ry: 6, d: 38 }, { cx: 37.5, cy: 49.5, rx: 7.5, ry: 4.5, d: 32 }, { cx: 67.5, cy: 10.5, rx: 7.5, ry: 5.5, d: 40 }, { cx: 92, cy: 12.5, rx: 9.5, ry: 7.5, d: 46 }, { cx: 92, cy: 29, rx: 8.5, ry: 5, d: 38 }, { cx: 93, cy: 45, rx: 12.5, ry: 7, d: 46 }, { cx: 139.5, cy: 33, rx: 27.5, ry: 18, d: 64 },
+    { cx: 203, cy: 41, rx: 25, ry: 13, d: 64 }, { cx: 206, cy: 19, rx: 19, ry: 15.5, d: 50 }];   // le Bois Murmure, et le Mont Kiaï qui le domine : les deux se touchent   // la dixième : la Prairie des Alizés, tout à l'est   // la huitième : l'Île des Brumes ; la neuvième : l'Île-Cascade   // la septième : l'Île des Foudres, à l'est de l'Île de Cristal   // la sixième : l'Île de Cristal, au nord du Jardin des Nuées
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) for (let k = 0; k < ISL.length; k++) {
     const S = ISL[k], dx = (x + 0.5 - S.cx) / S.rx, dy = (y + 0.5 - S.cy) / S.ry, a = Math.atan2(dy, dx), lim = 1 + 0.06 * Math.sin(a * 3 + k * 1.7) + 0.045 * Math.sin(a * 7 + k);
     if (dx * dx + dy * dy < lim * lim) { map[I(x, y)] = GRASS; isl[I(x, y)] = k; break; }
@@ -65,9 +66,22 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
   for (let x = 104; x <= 141; x++) for (let y = 44; y <= 45; y++) set(x, y, at(x, y) === VOID ? CLOUD : PATH);
   for (let y = 19; y <= 45; y++) for (let x = 140; x <= 141; x++) if (at(x, y) !== VOID) set(x, y, PATH);
   for (let x = 111; x <= 170; x++) for (let y = 30; y <= 31; y++) if (at(x, y) !== VOID) set(x, y, PATH);
+  // le Bois Murmure et le Mont Kiaï : un long pont de nuage, puis le bois d'automne, et trois terrasses séparées par des falaises et des escaliers
+  const bio = C.bio = (x, y) => x < 176 || y >= 58 ? 0 : y >= 26 ? 1 : y >= 19 ? 2 : 3, MG = (x0, x1, y0, y1, t = PATH) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = at(x, y); if (v === VOID) { if (t === CLOUD) set(x, y, CLOUD); } else if (t !== CLOUD) set(x, y, t); } };
+  C.seal4 = []; for (let x = 160; x <= 177; x++) for (let y = 30; y <= 31; y++) if (at(x, y) === VOID) { set(x, y, CLOUD); if (C.seal4.length < 2 && at(x - 2, y) !== VOID) C.seal4.push([x, y]); }
+  MG(176, 177, 30, 41, CLOUD); MG(176, 181, 40, 41, CLOUD); MG(177, 202, 40, 41); MG(199, 200, 34, 40); MG(201, 202, 41, 51); MG(190, 203, 50, 51, PLAZA); MG(195, 204, 34, 36, PLAZA); MG(204, 209, 35, 36); MG(208, 209, 28, 35); MG(202, 218, 46, 46); MG(217, 221, 42, 46, PLAZA);
+  MG(188, 224, 23, 23); MG(193, 194, 21, 23); MG(208, 209, 23, 25); MG(193, 194, 16, 18); MG(193, 210, 16, 16); MG(208, 209, 14, 16); MG(203, 214, 10, 11, PLAZA);
+  for (const [a, b, up] of [[26, 27, 208], [19, 20, 193], [12, 13, 208]]) for (let y = a; y <= b; y++) for (let x = 180; x < 236; x++) if (at(x, y) !== VOID) set(x, y, x === up || x === up + 1 ? STAIR : CLIFF);
+  for (let y = 21; y <= 25; y++) for (let x = 214; x <= 224; x++) if (Math.hypot(x + 0.5 - 219.5, (y + 0.5 - 23.5) * 1.25) < 3.1 && at(x, y) !== VOID) set(x, y, PLAZA);   // le cercle de lutte
+  const LAC = C.lac = { x: 211, y: 14, g: ['o.....o......', '..o........B.', '.o....oo.....', '..o..........', '.....o......o'] };   // le lac gelé : on glisse jusqu'au prochain rocher ; B : la cloche
+  LAC.g.forEach((r, j) => { for (let i = 0; i < r.length; i++) set(LAC.x + i, LAC.y + j, ICE); }); LAC.bell = [222, 15];
+  for (const [x, y] of [[189, 22], [190, 22], [191, 22], [190, 21], [191, 21]]) if (at(x, y) !== VOID) set(x, y, WATER);   // la source chaude
   const PRA = C.PRA = { camp: (x, y) => x >= 130 && x <= 149 && y >= 23 && y <= 33, pond: [154, 39, 5.5, 3] };
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
     const t = at(x, y), k = isl[I(x, y)]; if (!land(t)) continue;
+    if (k >= 10) { const E = (cx, cy, rx, ry) => ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 < 1; if (t !== GRASS || edgeDist(x, y, 1)) continue;
+      if (E(187, 36.5, 7, 3) || E(186, 46, 6.5, 3) || E(213, 40, 8, 3.2) || E(210, 50, 6, 2.6) || (y >= 24 && y <= 25 && x >= 196 && x <= 206) || (y >= 21 && y <= 22 && x >= 197 && x <= 213) || (y >= 14 && y <= 15 && x >= 197 && x <= 206) || (y >= 17 && y <= 18 && x >= 197 && x <= 208)) set(x, y, TALL);
+      continue; }
     if (k === 9) { const E = (cx, cy, rx, ry) => ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 < 1, safe = !edgeDist(x, y, 1);
       if (x >= 131 && x <= 148 && y >= 29 && y <= 32) set(x, y, PLAZA);                                   // la place de la Halte des Alizés
       else if (Math.hypot(x + 0.5 - 141, y + 0.5 - 18.5) < 2.5) set(x, y, PLAZA);                          // le Belvédère du Grand Vent, tout au nord
@@ -97,9 +111,9 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
   for (const h of HOUSES) { if (h.y < 30) for (let y = h.y + 1; y <= 28; y++) set(h.x + 2, y, PATH); else set(h.x + 2, h.y + 1, PATH); }
   for (let y = 26; y <= 28; y++) set(47, y, PATH);
   // là où se tiennent les habitants : ni arbre ni fleur
-  const PRA_KEEP = [[124, 43], [133, 46], [121, 32], [118, 29], [142, 22], [158, 29], [154, 35], [126, 47], [152, 32], [140, 48], [139, 20], [143, 20], [148, 39], [153, 42], [154, 42], [155, 42], [142, 46], [126, 29], [162, 28], [167, 32], [105, 43], [116, 34], [146, 47], [146, 33], [131, 48], [164, 34], [150, 20], [113, 29]];
+  const PRA_KEEP = [...[[198, 37], [206, 33], [207, 31], [210, 31], [204, 38], [194, 39], [184, 39], [190, 42], [204, 44], [213, 45], [215, 47], [222, 43], [219, 41], [203, 49], [188, 49], [189, 50], [196, 48], [193, 48], [199, 48], [191, 24], [195, 24], [196, 22], [207, 24], [210, 24], [215, 24], [195, 15], [196, 17], [207, 15], [210, 14], [210, 18], [202, 10], [215, 10], [201, 11], [192, 17]], [124, 43], [133, 46], [121, 32], [118, 29], [142, 22], [158, 29], [154, 35], [126, 47], [152, 32], [140, 48], [139, 20], [143, 20], [148, 39], [153, 42], [154, 42], [155, 42], [142, 46], [126, 29], [162, 28], [167, 32], [105, 43], [116, 34], [146, 47], [146, 33], [131, 48], [164, 34], [150, 20], [113, 29]];
   const KEEP = C.KEEP = [[10, 30], [34, 33], [39, 21], [53, 33], [37, 48], [40, 35], [44, 34], [41, 27], [29, 26], [21, 33], [40, 24], [36, 33], [13, 29], [63, 29], [34, 17], [40, 39], [60, 28], [64, 34], [96, 28], [90, 41], [90, 47], [87, 50], ...PRA_KEEP], kept = (x, y, r = 0) => KEEP.some(([a, b]) => Math.abs(a - x) <= r && Math.abs(b - y) <= r);
-  const nearHouse = (x, y) => HOUSES.some(h => x >= h.x - 1 && x <= h.x + 5 && y >= h.y - 4 && y <= h.y + 1) || (x >= 32 && x <= 42 && y >= 5 && y <= 13) || (x >= 43 && x <= 51 && y >= 20 && y <= 27) || (x >= 22 && x <= 32 && y >= 20 && y <= 27) || (x >= 62 && x <= 72 && y >= 3 && y <= 10) || (x >= 80 && x < 108 && y < 23) || PRA.camp(x, y) || (x >= 83 && x <= 91 && y >= 24 && y <= 31) || (x >= 93 && x <= 103 && y >= 40 && y <= 51);
+  const nearHouse = (x, y) => HOUSES.some(h => x >= h.x - 1 && x <= h.x + 5 && y >= h.y - 4 && y <= h.y + 1) || (x >= 32 && x <= 42 && y >= 5 && y <= 13) || (x >= 43 && x <= 51 && y >= 20 && y <= 27) || (x >= 22 && x <= 32 && y >= 20 && y <= 27) || (x >= 62 && x <= 72 && y >= 3 && y <= 10) || (x >= 80 && x < 108 && y < 23) || PRA.camp(x, y) || (x >= 195 && x <= 206 && y >= 28 && y <= 38) || (x >= 190 && x <= 204 && y >= 47 && y <= 51) || (x >= 203 && x <= 214 && y <= 11) || (x >= 83 && x <= 91 && y >= 24 && y <= 31) || (x >= 93 && x <= 103 && y >= 40 && y <= 51);
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (at(x, y) === GRASS && hash(x, y, 11) > 0.93 && !nearHouse(x, y) && !kept(x, y)) set(x, y, FLOWER);
   // massifs de fleurs devant les maisons, le Centre et autour de la mare
   const bed = (x, y) => { if (at(x, y) === GRASS && !kept(x, y)) set(x, y, FLOWER); };
@@ -108,11 +122,16 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
   for (const [x, y] of [[40, 34], [44, 35], [40, 36], [41, 36], [43, 36], [44, 36], [41, 33], [42, 33], [43, 33]]) bed(x, y);
 
   /* ===================== tuiles ===================== */
-  const tGrass = (c, x, y, tall) => { const X = x * 16, Y = y * 16; R(c, X, Y, 16, 16, tall ? '#36a472' : '#6ad49c'); if (tall) return;
+  const SOL = C.SOL = [null, { g: '#e0bc62', t: '#b8682c', a: '#c69a42', b: '#f6dc90', p: ['#d8b890', '#b08c64', '#ecd4b0', '#c8a47c'], l: ['#8a5a2c', '#c08a4c'], e: ['#f6e2a0', '#a8702c'] }, { g: '#b8ac94', t: '#7c8a54', a: '#9c8e74', b: '#d8ceb8', p: ['#dcd2bc', '#b0a48a', '#f0e8d6', '#c8bca2'], l: ['#8a7c62', '#cabd9e'], e: ['#ddd2ba', '#84765c'] }, { g: '#e8f0fa', t: '#a8c0dc', a: '#cfdcee', b: '#ffffff', p: ['#b8c6da', '#93a4be', '#d8e2f0', '#a4b4cc'], l: ['#8496b4', '#f4f8fd'], e: ['#ffffff', '#a8bcd8'] }];
+  const tGrass = (c, x, y, tall) => { const X = x * 16, Y = y * 16, Q = SOL[bio(x, y)]; if (Q) { R(c, X, Y, 16, 16, tall ? Q.t : Q.g); if (tall) return;
+      for (let i = 0; i < 3; i++) { const px = X + 1 + ((hash(x, y, i) * 12) | 0), py = Y + 2 + ((hash(x, y, i + 9) * 11) | 0); R(c, px, py, 2, 1, Q.a); P(c, px + 1, py - 1, Q.b); }
+      if (bio(x, y) === 1 && hash(x, y, 41) > 0.35) for (let i = 0; i < 3; i++) { const px = X + 2 + ((hash(x, y, 42 + i) * 11) | 0), py = Y + 2 + ((hash(x, y, 46 + i) * 11) | 0), q = ['#e8542c', '#f08c2c', '#b83a2c'][(hash(x, y, 50 + i) * 3) | 0]; R(c, px, py, 2, 2, q); P(c, px + 2, py + 1, q); P(c, px, py, '#ffb468'); }   // des feuilles mortes
+      if (bio(x, y) === 2 && hash(x, y, 41) > 0.6) { const px = X + 3 + ((hash(x, y, 42) * 8) | 0), py = Y + 5 + ((hash(x, y, 46) * 7) | 0); R(c, px, py, 4, 2, '#857860'); R(c, px, py - 1, 3, 1, '#d0c4aa'); }   // des cailloux
+      return; } R(c, X, Y, 16, 16, tall ? '#36a472' : '#6ad49c'); if (tall) return;
     for (let i = 0; i < 3; i++) { const a = hash(x, y, i), b = hash(x, y, i + 9), px = X + 1 + ((a * 12) | 0), py = Y + 2 + ((b * 11) | 0); P(c, px, py, '#4cba86'); P(c, px + 1, py + 1, '#4cba86'); P(c, px + 2, py, '#4cba86'); if (a > 0.45) P(c, px + 1, py - 1, '#98ecbc'); } };
-  const tPath = (c, x, y) => { const X = x * 16, Y = y * 16, o = (x + y) & 1; R(c, X, Y, 16, 16, '#f0e8d8'); R(c, X, Y + 7, 16, 1, '#cfc2aa'); R(c, X, Y + 15, 16, 1, '#cfc2aa'); R(c, X, Y + 8, 16, 1, '#fbf7ee'); R(c, X, Y, 16, 1, '#fbf7ee');
+  const tPath = (c, x, y) => { const X = x * 16, Y = y * 16, o = (x + y) & 1, Q = SOL[bio(x, y)]; if (Q) { const [a, d, l, m] = Q.p; R(c, X, Y, 16, 16, a); R(c, X, Y + 7, 16, 1, d); R(c, X, Y + 15, 16, 1, d); R(c, X, Y + 8, 16, 1, l); R(c, X, Y, 16, 1, l); R(c, X + (o ? 5 : 11), Y, 1, 7, d); R(c, X + (o ? 11 : 4), Y + 8, 1, 7, d); for (let i = 0; i < 4; i++) P(c, X + 2 + ((hash(x, y, i + 30) * 12) | 0), Y + 2 + ((hash(x, y, i + 40) * 12) | 0), m); return; } R(c, X, Y, 16, 16, '#f0e8d8'); R(c, X, Y + 7, 16, 1, '#cfc2aa'); R(c, X, Y + 15, 16, 1, '#cfc2aa'); R(c, X, Y + 8, 16, 1, '#fbf7ee'); R(c, X, Y, 16, 1, '#fbf7ee');
     R(c, X + (o ? 5 : 11), Y, 1, 7, '#cfc2aa'); R(c, X + (o ? 11 : 4), Y + 8, 1, 7, '#cfc2aa'); for (let i = 0; i < 2; i++) P(c, X + 2 + ((hash(x, y, i + 30) * 12) | 0), Y + 2 + ((hash(x, y, i + 40) * 12) | 0), '#e2d8c4'); };
-  const tPlaza = (c, x, y) => { const X = x * 16, Y = y * 16; R(c, X, Y, 16, 16, '#f6f1e6'); R(c, X, Y, 16, 1, '#dbd1bd'); R(c, X, Y, 1, 16, '#dbd1bd'); R(c, X + 1, Y + 1, 15, 1, '#fffdf7');
+  const tPlaza = (c, x, y) => { const X = x * 16, Y = y * 16, Q = SOL[bio(x, y)]; if (Q) { const [a, d, l, m] = Q.p; R(c, X, Y, 16, 16, l); R(c, X, Y, 16, 1, d); R(c, X, Y, 1, 16, d); R(c, X + 1, Y + 1, 15, 1, '#fffdf4'); if ((x + y) & 1) { R(c, X + 4, Y + 4, 9, 9, a); R(c, X + 4, Y + 4, 9, 1, m); R(c, X + 4, Y + 4, 1, 9, m); } else { disc(c, X + 8, Y + 8, 3, '#c8483c'); disc(c, X + 8, Y + 8, 1, l); } return; } R(c, X, Y, 16, 16, '#f6f1e6'); R(c, X, Y, 16, 1, '#dbd1bd'); R(c, X, Y, 1, 16, '#dbd1bd'); R(c, X + 1, Y + 1, 15, 1, '#fffdf7');
     if ((x + y) & 1) { for (let j = -3; j <= 3; j++) R(c, X + 8 - (3 - Math.abs(j)), Y + 8 + j, (3 - Math.abs(j)) * 2 + 1, 1, '#a9d8f6'); R(c, X + 7, Y + 6, 2, 2, '#e9f7ff'); } else { R(c, X + 7, Y + 7, 3, 3, '#edc14e'); P(c, X + 7, Y + 7, '#fff0b0'); } };
   const ROCK = ['#5e4028', '#b88858', '#e4bc84', '#8a6238'];
   const tWater = (c, x, y) => { const X = x * 16, Y = y * 16; R(c, X, Y, 16, 16, '#58a4f0'); const w = t => t === WATER || t === BRIDGE;
@@ -124,15 +143,23 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
     if (Wt) { R(c, X, Y, 4, 16, ROCK[0]); R(c, X + 1, Y, 1, 16, ROCK[2]); R(c, X + 2, Y, 1, 16, ROCK[1]); for (let p = 0; p < 16; p++) if (gap(y * 16 + p, x + 31)) R(c, X + 1, Y + p, 2, 1, ROCK[3]); }
     if (E) { R(c, X + 12, Y, 4, 16, ROCK[0]); R(c, X + 13, Y, 1, 16, ROCK[2]); R(c, X + 14, Y, 1, 16, ROCK[1]); for (let p = 0; p < 16; p++) if (gap(y * 16 + p, x + 57)) R(c, X + 13, Y + p, 2, 1, ROCK[3]); } };
   const tBridge = (c, x, y) => { const X = x * 16, Y = y * 16; tWater(c, x, y); R(c, X, Y + 1, 16, 13, '#b99432'); R(c, X, Y + 2, 16, 11, '#f0e8d8'); for (let i = 3; i < 16; i += 5) R(c, X + i, Y + 2, 1, 11, '#cfc2aa'); R(c, X, Y + 2, 16, 1, '#f6dc7a'); R(c, X, Y + 12, 16, 1, '#f6dc7a'); R(c, X, Y + 14, 16, 2, '#2f86cc'); };
+  // la falaise (un haut et un bas), les marches, la glace
+  const tCliff = (c, x, y) => { const X = x * 16, Y = y * 16, top = at(x, y - 1) !== CLIFF, hi = y < 16, col = hi ? ['#8c9ab8', '#6c7a9c', '#b4c0d8', '#4c5878'] : y > 22 ? ['#a88c68', '#84684a', '#ccb088', '#5c4632'] : ['#a09684', '#7c7260', '#c8bea8', '#544c40'];
+    R(c, X, Y, 16, 16, col[0]); for (let k = 0; k < 5; k++) { const px = (hash(x, y, 200 + k) * 12) | 0, py = (hash(x, y, 210 + k) * 12) | 0, w = Math.min(3 + ((hash(x, y, 220 + k) * 5) | 0), 16 - px); R(c, X + px, Y + py, w, 3, k & 1 ? col[2] : col[1]); R(c, X + px, Y + py + 3, w, 1, col[3]); }
+    for (let p = 0; p < 16; p += 4) if (hash(x * 4 + (p >> 2), y, 230) > 0.5) R(c, X + p, Y + 2, 1, 12, col[1]);
+    if (top) { const q = SOL[y < 21 ? 3 : 2]; for (let p = 0; p < 16; p++) { const h = 3 + ((hash((x * 16 + p) >> 1, y, 240) * 4) | 0); R(c, X + p, Y, 1, h, q.g); P(c, X + p, Y + h, col[3]); } R(c, X, Y, 16, 1, q.b); } else { R(c, X, Y + 13, 16, 3, col[3]); R(c, X, Y + 12, 16, 1, col[1]); }
+    if (at(x - 1, y) === STAIR) { R(c, X, Y, 3, 16, col[2]); R(c, X + 3, Y, 1, 16, col[3]); } if (at(x + 1, y) === STAIR) { R(c, X + 13, Y, 3, 16, col[2]); R(c, X + 12, Y, 1, 16, col[3]); } };
+  const tStair = (c, x, y) => { const X = x * 16, Y = y * 16; for (let k = 0; k < 4; k++) { R(c, X, Y + k * 4, 16, 4, '#d8ccb4'); R(c, X, Y + k * 4, 16, 1, '#fbf4e2'); R(c, X, Y + k * 4 + 3, 16, 1, '#8a7c64'); P(c, X + 3 + ((hash(x, y, k) * 9) | 0), Y + k * 4 + 2, '#b8aa90'); } };
+  const tIce = (c, x, y) => { const X = x * 16, Y = y * 16; R(c, X, Y, 16, 16, (x + y) & 1 ? '#a8dcf6' : '#b6e4fa'); for (let p = 0; p < 5; p++) P(c, X + 3 + p, Y + 8 - p, '#ffffff'); if (hash(x, y, 250) > 0.5) for (let p = 0; p < 4; p++) P(c, X + 9 + p, Y + 13 - p, '#eafaff'); if (hash(x, y, 251) > 0.7) { R(c, X + 4, Y + 11, 6, 1, '#78b8e0'); R(c, X + 9, Y + 12, 4, 1, '#78b8e0'); }
+    if (at(x, y - 1) !== ICE) { R(c, X, Y, 16, 3, '#f4fafe'); R(c, X, Y + 3, 16, 1, '#7cb8dc'); } if (at(x, y + 1) !== ICE) R(c, X, Y + 13, 16, 3, '#f4fafe'); if (at(x - 1, y) !== ICE) R(c, X, Y, 2, 16, '#f4fafe'); if (at(x + 1, y) !== ICE) R(c, X + 14, Y, 2, 16, '#f4fafe'); };
   // hautes herbes : deux rangs de grands brins sombres par case ; ceux du fond dépassent sur la case du dessus, ceux de devant passent devant les personnages jusqu'à la taille
-  const [tall, tx_] = mk(16, 20), [tallF, tf_] = mk(16, 12);
   const blade = (c, x, base, h, [L, M, D]) => { R(c, x, base - h + 2, 2, h - 2, M); R(c, x + 1, base - h + 3, 1, h - 3, D); P(c, x, base - h, L); P(c, x, base - h + 1, L); P(c, x + 1, base - h + 1, M); };
-  const BACK = ['#7fdc9c', '#2c9668', '#196b4c'], FRONT = ['#d4ffd2', '#4ccc86', '#1f8258'];
-  R(tx_, 0, 11, 16, 3, '#1c7352'); [[0, 11], [3, 13], [6, 10], [9, 12], [12, 11], [14, 9]].forEach(([x, h]) => blade(tx_, x, 14, h, BACK));
-  for (const [c, oy] of [[tx_, 20], [tf_, 12]]) { R(c, 0, oy - 3, 16, 3, '#196b4c'); [[1, 8], [4, 6], [7, 9], [10, 7], [13, 8]].forEach(([x, h]) => blade(c, x, oy, h, FRONT)); }
+  const mkTall = (BACK, FRONT, B1, B2) => { const [tall, tx_] = mk(16, 20), [tallF, tf_] = mk(16, 12); R(tx_, 0, 11, 16, 3, B1); [[0, 11], [3, 13], [6, 10], [9, 12], [12, 11], [14, 9]].forEach(([x, h]) => blade(tx_, x, 14, h, BACK));
+  for (const [c, oy] of [[tx_, 20], [tf_, 12]]) { R(c, 0, oy - 3, 16, 3, B2); [[1, 8], [4, 6], [7, 9], [10, 7], [13, 8]].forEach(([x, h]) => blade(c, x, oy, h, FRONT)); } return [tall, tallF]; };
+  const HERBES = [mkTall(['#7fdc9c', '#2c9668', '#196b4c'], ['#d4ffd2', '#4ccc86', '#1f8258'], '#1c7352', '#196b4c'), mkTall(['#f2a048', '#c8622c', '#8c3a1c'], ['#ffe08a', '#f0903c', '#b4522a'], '#8c4420', '#7c3818'), mkTall(['#b8bc78', '#7c8a4c', '#56623a'], ['#e8e8ac', '#a4ac64', '#6c7844'], '#5c683c', '#505c34'), mkTall(['#e8f4ff', '#9cbcdc', '#6c90b8'], ['#ffffff', '#c4dcf2', '#86a8cc'], '#7c9cc0', '#6c8cb4')];
   // deux variantes (l'une est le miroir de l'autre), tirées au sort case par case pour casser la répétition
-  const talls = [tall, flip(tall)]; C.tallFront = [tallF, flip(tallF)]; C.tallVar = (x, y) => hash(x, y, 77) < 0.5 ? 0 : 1;
-  C.tallTile = tall;
+  const talls = HERBES.flatMap(([t]) => [t, flip(t)]); C.tallFront = HERBES.flatMap(([, t]) => [t, flip(t)]); C.tallVar = (x, y) => (hash(x, y, 77) < 0.5 ? 0 : 1) + 2 * bio(x, y);
+  C.tallTile = talls[0];
 
   /* ===================== calques du monde ===================== */
   const PW = MW * 16, PH = MH * 16;
@@ -153,14 +180,17 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
   const isGreen = t => t === GRASS || t === TALL || t === FLOWER;
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
     const t = at(x, y); if (!land(t)) continue; const X = x * 16, Y = y * 16;
-    if (t === PATH) tPath(lg, x, y); else if (t === PLAZA) tPlaza(lg, x, y); else if (t === WATER) tWater(lg, x, y); else if (t === BRIDGE) tBridge(lg, x, y); else { tGrass(lg, x, y, t === TALL); if (t === TALL) lg.drawImage(talls[C.tallVar(x, y)], X, Y - 4); }
-    if (t === PATH || t === PLAZA) {   // liseré doré contre l'herbe
+    if (t === PATH) tPath(lg, x, y); else if (t === PLAZA) tPlaza(lg, x, y); else if (t === WATER) tWater(lg, x, y); else if (t === BRIDGE) tBridge(lg, x, y); else if (t === CLIFF) tCliff(lg, x, y); else if (t === STAIR) tStair(lg, x, y); else if (t === ICE) tIce(lg, x, y); else { tGrass(lg, x, y, t === TALL); if (t === TALL) lg.drawImage(talls[C.tallVar(x, y)], X, Y - 4); }
+    const Q = SOL[bio(x, y)];
+    if (Q && (t === PATH || t === PLAZA)) { const [d, l] = Q.l; if (isGreen(at(x, y - 1))) { R(lg, X, Y, 16, 1, d); R(lg, X, Y + 1, 16, 1, l); } if (isGreen(at(x, y + 1))) { R(lg, X, Y + 15, 16, 1, d); R(lg, X, Y + 14, 16, 1, l); } if (isGreen(at(x - 1, y))) { R(lg, X, Y, 1, 16, d); R(lg, X + 1, Y, 1, 16, l); } if (isGreen(at(x + 1, y))) { R(lg, X + 15, Y, 1, 16, d); R(lg, X + 14, Y, 1, 16, l); } }
+    else if (t === PATH || t === PLAZA) {   // liseré doré contre l'herbe
       if (isGreen(at(x, y - 1))) { R(lg, X, Y, 16, 1, '#c9a43c'); R(lg, X, Y + 1, 16, 1, '#f6dc7a'); } if (isGreen(at(x, y + 1))) { R(lg, X, Y + 15, 16, 1, '#c9a43c'); R(lg, X, Y + 14, 16, 1, '#f6dc7a'); }
       if (isGreen(at(x - 1, y))) { R(lg, X, Y, 1, 16, '#c9a43c'); R(lg, X + 1, Y, 1, 16, '#f6dc7a'); } if (isGreen(at(x + 1, y))) { R(lg, X + 15, Y, 1, 16, '#c9a43c'); R(lg, X + 14, Y, 1, 16, '#f6dc7a'); }
     }
     const n = at(x, y - 1) === VOID, s = at(x, y + 1) === VOID, w = at(x - 1, y) === VOID, e = at(x + 1, y) === VOID;
-    if (n) R(lg, X, Y, 16, 2, '#b8f6d0'); if (w) R(lg, X, Y, 2, 16, '#b8f6d0'); if (e) R(lg, X + 14, Y, 2, 16, '#3fae7c');
-    if (s) { R(lg, X, Y + 13, 16, 3, '#3fae7c'); for (let p = 0; p < 16; p += 2) P(lg, X + p, Y + 12, '#3fae7c'); }
+    const EH = Q ? Q.e[0] : '#b8f6d0', EB = Q ? Q.e[1] : '#3fae7c';
+    if (n) R(lg, X, Y, 16, 2, EH); if (w) R(lg, X, Y, 2, 16, EH); if (e) R(lg, X + 14, Y, 2, 16, EB);
+    if (s) { R(lg, X, Y + 13, 16, 3, EB); for (let p = 0; p < 16; p += 2) P(lg, X + p, Y + 12, EB); }
     if (n && w) { lg.clearRect(X, Y, 3, 1); lg.clearRect(X, Y + 1, 2, 1); lg.clearRect(X, Y + 2, 1, 1); } if (n && e) { lg.clearRect(X + 13, Y, 3, 1); lg.clearRect(X + 14, Y + 1, 2, 1); lg.clearRect(X + 15, Y + 2, 1, 1); }
     if (s && w) { lg.clearRect(X, Y + 15, 3, 1); lg.clearRect(X, Y + 14, 2, 1); lg.clearRect(X, Y + 13, 1, 1); } if (s && e) { lg.clearRect(X + 13, Y + 15, 3, 1); lg.clearRect(X + 14, Y + 14, 2, 1); lg.clearRect(X + 15, Y + 13, 1, 1); }
   }
@@ -333,7 +363,9 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
     for (const [bx, by, r] of blobs) disc(x, bx, by + 1, r, p[2]); for (const [bx, by, r] of blobs) disc(x, bx - 1, by - 1, r - 1, p[1]); for (const [bx, by, r] of blobs) disc(x, bx - 2, by - 3, Math.max(2, r - 4), p[0]);
     x.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 34; i++) { const px = 3 + ((hash(i, seed, 1) * 28) | 0), py = 2 + ((hash(i, seed, 2) * 26) | 0), li = hash(i, seed, 3) > 0.5; P(x, px, py, li ? p[3] : p[2]); P(x, px + 1, py, li ? p[3] : p[2]); } x.globalCompositeOperation = 'source-over';
     return outline(c); };
-  const TREES = [['#ffd2e4', '#ff9cc4', '#d8689c', '#ffffff'], ['#e6fbff', '#aee4f6', '#6cb4d8', '#ffffff'], ['#b8f09c', '#6fd07c', '#3a9a62', '#e6ffc8']].map((p, i) => mkTree(p, i + 1));
+  const TREES = [['#ffd2e4', '#ff9cc4', '#d8689c', '#ffffff'], ['#e6fbff', '#aee4f6', '#6cb4d8', '#ffffff'], ['#b8f09c', '#6fd07c', '#3a9a62', '#e6ffc8'], ['#ff9a5c', '#e8582c', '#a8321c', '#ffc890'], ['#ffd66c', '#f2a028', '#b8701c', '#fff0b0'], ['#f07a5c', '#c83a30', '#86202a', '#ffb49c']].map((p, i) => mkTree(p, i + 1));
+  const mkPine = snow => { const [c, x] = mk(34, 46), A = snow ? ['#4c7c86', '#356068', '#244650'] : ['#5c8c5c', '#427048', '#2c5238']; R(x, 15, 36, 4, 6, '#6a4630'); R(x, 13, 41, 8, 2, '#5a3a26'); [[2, 15, 5], [10, 15, 8], [19, 17, 12]].forEach(([y0, h, w]) => { for (let j = 0; j < h; j++) { const q = Math.round(1 + w * j / h); R(x, 17 - q, y0 + j, q * 2, 1, A[1]); R(x, 17 - q, y0 + j, q, 1, A[0]); if (j > h - 3) R(x, 17 - q, y0 + j, q * 2, 1, A[2]); if (snow && j < h * 0.55) { R(x, 17 - q, y0 + j, q * 2, 1, '#ffffff'); R(x, 17 + (q >> 1), y0 + j, q - (q >> 1), 1, '#cfe0f2'); } } }); return outline(c); };
+  TREES.push(mkPine(false), mkPine(true)); C.arbreImg = TREES[3];
   /* ---------- la Prairie des Alizés : la Halte (un Centre et une Boutique au croisement), ses panneaux et ses lampadaires ---------- */
   { const C2 = { x: 132, y: 28 }, M2 = { x: 143, y: 28 };
     objs.push({ img: mkCenter(), x: C2.x * 16 - 1, y: (C2.y + 1) * 16 - 117, by: (C2.y + 1) * 16 - 2 }); block(C2.x, C2.y - 4, 7, 5); shadow(C2.x * 16 + 56, (C2.y + 1) * 16, 58, 4);
@@ -344,23 +376,57 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
     signAt(142, 33, ['Halte des Alizés', 'Centre Pokémon au toit rouge, Boutique au toit bleu. Les Grands Prés à l\'ouest, les Champs Dorés au nord-est, l\'Étang au sud-est.']);
     signAt(139, 22, ['Belvédère du Grand Vent', 'SILENCE. Concours de sieste en cours. Le tenant du titre dort depuis mardi. On ne sait plus lequel.']);
     signAt(146, 33, ['Étang aux Reflets', 'Pêche interdite. Les Magicarpe se vexent. Et un Magicarpe vexé, ça ne fait rien du tout. Mais quand même.']);
-    signAt(165, 29, ['Vers le Bois Murmure', 'Pont en construction. Le nuage n\'est pas encore sec. Merci de ne pas marcher dedans.']);
+    signAt(165, 29, () => C.flags && C.flags.e3 ? ['Vers le Bois Murmure', 'Pont terminé. Le nuage est sec. Il est même un peu croustillant.'] : ['Vers le Bois Murmure', 'Pont en construction. Le nuage n\'est pas encore sec. Il ne portera qu\'un vainqueur de Toji.']);
     for (const [x, y] of [[130, 29], [149, 29], [130, 32], [149, 32], [120, 46], [139, 43], [142, 21], [163, 32]]) lampAt(x, y); }
+  /* ---------- le Bois Murmure et le Mont Kiaï : le Refuge, les trois arbres bavards, le cercle de lutte, le lac gelé et sa cloche, le Dojo des Cieux ---------- */
+  { const C3 = { x: 196, y: 33 }, LAC = C.lac; objs.push({ img: mkCenter(), x: C3.x * 16 - 1, y: (C3.y + 1) * 16 - 117, by: (C3.y + 1) * 16 - 2 }); block(C3.x, C3.y - 4, 7, 5); shadow(C3.x * 16 + 56, (C3.y + 1) * 16, 58, 4); C.alt.push({ room: 0, door: [199, 33], out: [199, 34] });
+    const face = (im, k) => { const [c, x] = mk(im.width, im.height); x.drawImage(im, 0, 0); R(x, 9, 18, 5, 5, K); R(x, 20, 18, 5, 5, K); R(x, 10, 19, 3, 3, '#fff6d0'); R(x, 21, 19, 3, 3, '#fff6d0'); R(x, 11, 20, 2, 2, K); R(x, 21 + (k === 1 ? 1 : 0), 20, 2, 2, K); if (k === 0) { R(x, 12, 26, 10, 2, K); R(x, 13, 28, 8, 2, K); R(x, 14, 28, 6, 1, '#e8584c'); } else if (k === 1) { R(x, 13, 27, 8, 2, K); P(x, 12, 26, K); P(x, 21, 26, K); } else { R(x, 14, 26, 6, 5, K); R(x, 15, 28, 4, 2, '#e8584c'); } return c; };
+    C.arbres = [[192, 49], [195, 49], [198, 49]]; C.arbres.forEach(([x, y], i) => { set(x, y, GRASS); objs.push({ img: face(TREES[3 + i], i), x: x * 16 + 8 - 18, y: y * 16 + 14 - 44, by: y * 16 + 15 }); block(x, y); shadow(x * 16 + 8, y * 16 + 13, 10, 3); });
+    const mkRoc = () => { const [c, x] = mk(16, 18); ell(x, 8, 11, 7, 6, '#6c7a9c'); ell(x, 7, 9, 6, 5, '#8c9ab8'); ell(x, 6, 7, 4, 3, '#b4c0d8'); ell(x, 7, 4, 4, 2, '#ffffff'); R(x, 4, 5, 6, 1, '#ffffff'); P(x, 11, 12, '#4c5878'); P(x, 9, 14, '#4c5878'); return outline(c); }, ROC = mkRoc();
+    const roc = (x, y) => { objs.push({ img: ROC, x: x * 16 - 1, y: y * 16 - 3, by: y * 16 + 15 }); block(x, y); };
+    LAC.g.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'o') roc(LAC.x + i, LAC.y + j); }); for (let y = 14; y <= 18; y++) for (let x = 224; x <= 226; x++) if (at(x, y) !== VOID) roc(x, y);
+    const mkBell = () => { const [c, x] = mk(20, 30); R(x, 1, 3, 3, 26, '#c8382c'); R(x, 16, 3, 3, 26, '#c8382c'); R(x, 1, 3, 1, 26, '#f0705c'); R(x, 16, 3, 1, 26, '#f0705c'); R(x, 0, 1, 20, 3, '#8c2420'); R(x, 0, 1, 20, 1, '#f0705c'); R(x, 9, 4, 2, 3, K); [[8, 4], [7, 6], [6, 8], [6, 8], [5, 10], [5, 10], [5, 10], [4, 12], [4, 12]].forEach(([a, w], j) => { R(x, a, 7 + j, w, 1, '#f2b838'); R(x, a, 7 + j, 2, 1, '#fff0a8'); R(x, a + w - 2, 7 + j, 2, 1, '#b8801c'); }); R(x, 4, 16, 12, 2, '#b8801c'); R(x, 9, 18, 2, 3, K); return outline(c); };
+    objs.push({ img: mkBell(), x: LAC.bell[0] * 16 - 3, y: LAC.bell[1] * 16 + 15 - 31, by: LAC.bell[1] * 16 + 15, glow: [LAC.bell[0] * 16 + 8, LAC.bell[1] * 16 - 4] }); block(...LAC.bell);
+    // le portique rouge, au pied du Dojo, et des lanternes de pierre
+    const mkTorii = () => { const [c, x] = mk(72, 54); for (const px of [10, 56]) { R(x, px, 10, 6, 43, '#d8402c'); R(x, px, 10, 2, 43, '#f87c5c'); R(x, px + 4, 10, 2, 43, '#a02820'); R(x, px - 1, 49, 8, 4, K); } R(x, 4, 18, 64, 4, '#d8402c'); R(x, 4, 18, 64, 1, '#f87c5c'); R(x, 0, 4, 72, 3, '#33303c'); R(x, 1, 7, 70, 5, '#d8402c'); R(x, 1, 11, 70, 1, '#a02820'); R(x, 0, 2, 5, 3, '#33303c'); R(x, 67, 2, 5, 3, '#33303c'); R(x, 4, 3, 64, 1, '#6c6878'); R(x, 31, 10, 10, 12, '#f2b838'); R(x, 32, 11, 8, 10, '#fff6d8'); R(x, 34, 13, 4, 1, K); R(x, 35, 12, 2, 8, K); R(x, 33, 16, 6, 1, K); return outline(c); };
+    objs.push({ img: mkTorii(), x: 207 * 16 - 5, y: 36 * 16 - 55 - 48, by: 32 * 16 + 14 }); block(207, 32); block(210, 32);
+    const mkTsuki = () => { const [c, x] = mk(16, 26); R(x, 2, 22, 12, 3, '#8a8ea4'); R(x, 2, 22, 12, 1, '#c4c8dc'); R(x, 6, 14, 4, 8, '#a4a8be'); R(x, 3, 12, 10, 2, '#8a8ea4'); R(x, 4, 7, 8, 5, '#a4a8be'); R(x, 5, 8, 6, 3, '#ffe07a'); R(x, 7, 8, 2, 3, '#fffbe0'); R(x, 1, 4, 14, 3, '#8a8ea4'); R(x, 3, 2, 10, 2, '#a4a8be'); R(x, 2, 3, 12, 1, '#ffffff'); R(x, 6, 0, 4, 2, '#ffffff'); return outline(c); }, TSU = mkTsuki();
+    for (const [x, y] of [[204, 10], [213, 10], [194, 37], [205, 37], [214, 21], [224, 21], [206, 28], [211, 28]]) if (at(x, y) !== VOID && !solid[I(x, y)] && at(x, y) !== CLIFF) { if (at(x, y) === TALL || at(x, y) === FLOWER) set(x, y, GRASS); objs.push({ img: TSU, x: x * 16 - 1, y: y * 16 + 15 - 27, by: y * 16 + 15, glow: [x * 16 + 8, y * 16 - 2] }); block(x, y); }
+    // le Dojo des Cieux : grand toit sombre, murs de papier, rideau rouge, un poing doré au pignon
+    const GYM4 = C.gym4 = { x: 205, y: 9, door: [208, 9], out: [208, 10] };
+    const mkGym4 = () => mkBuild({ w: 112, h: 116, wall: 40, rise: 28, depth: 36, roof: ['#4c4a68', '#2c2a44', '#7c7aa0'], walls: ['#fbf4e4', '#e0d4bc', '#ece0c8'], base: '#7c5a48', trim: '#e8483c', post: '#8c3424',
+      front(x, G) { band(x, G, G.ey + 3, 4, '#c8382c'); for (const wx of [12, 80]) { R(x, wx - 1, G.ey + 11, 21, 19, '#6a3420'); for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { R(x, wx + i * 7, G.ey + 12 + j * 9, 5, 8, '#fffbe8'); R(x, wx + i * 7, G.ey + 12 + j * 9, 5, 2, '#ffe8a8'); } }
+        R(x, 39, G.bot - 33, 34, 28, '#6a3420'); R(x, 42, G.bot - 30, 28, 25, '#2c1c24'); R(x, 44, G.bot - 12, 24, 7, '#e8c888'); for (let i = 0; i < 4; i++) { R(x, 42 + i * 7, G.bot - 30, 6, 12, '#d8382c'); R(x, 42 + i * 7, G.bot - 30, 1, 12, '#f87c5c'); } R(x, 52, G.bot - 27, 8, 5, '#fff6d8'); R(x, 55, G.bot - 29, 2, 9, '#fff6d8');
+        for (const px of [33, 75]) { R(x, px + 1, G.bot - 34, 3, 3, K); R(x, px - 1, G.bot - 31, 7, 10, '#e8483c'); R(x, px, G.bot - 32, 5, 12, '#e8483c'); R(x, px + 1, G.bot - 30, 2, 8, '#ffb45c'); R(x, px - 1, G.bot - 26, 7, 1, '#a02820'); R(x, px + 1, G.bot - 20, 3, 2, '#f2d368'); }
+        const ex = G.cx - 13, ty = G.ay + 9; R(x, ex - 1, ty - 1, 28, 20, K); R(x, ex, ty, 26, 18, '#c8382c'); R(x, ex, ty, 26, 2, '#f87c5c'); R(x, ex, ty + 16, 26, 2, '#8c2420'); R(x, ex + 7, ty + 4, 12, 7, '#ffd84a'); for (let i = 0; i < 4; i++) { R(x, ex + 7 + i * 3, ty + 4, 2, 4, '#fff0a8'); R(x, ex + 9 + i * 3, ty + 4, 1, 4, '#b8801c'); } R(x, ex + 5, ty + 8, 4, 3, '#ffd84a'); R(x, ex + 9, ty + 11, 8, 3, '#f2b838'); R(x, ex + 8, ty + 13, 10, 1, '#fff6d8'); } });
+    objs.push({ img: mkGym4(), x: GYM4.x * 16 - 1, y: (GYM4.y + 1) * 16 - 117, by: (GYM4.y + 1) * 16 - 2 }); block(GYM4.x, GYM4.y - 4, 7, 5); shadow(GYM4.x * 16 + 56, (GYM4.y + 1) * 16, 58, 4);
+    // la cantine du Refuge : une roulotte à nouilles
+    const mkRamen = () => { const [c, x] = mk(46, 42); R(x, 3, 16, 3, 22, '#7a4a30'); R(x, 40, 16, 3, 22, '#7a4a30'); R(x, 4, 24, 38, 13, '#b87444'); R(x, 4, 24, 38, 2, '#e0a06c'); for (let i = 8; i < 42; i += 7) R(x, i, 26, 1, 11, '#8c5430'); R(x, 10, 19, 8, 5, '#ffffff'); R(x, 11, 18, 6, 1, '#ffd84a'); R(x, 22, 19, 8, 5, '#e8483c'); R(x, 23, 18, 6, 1, '#ffe9a0'); for (let i = 0; i < 46; i += 1) { const st = ((i / 6) | 0) & 1; R(x, i, 4, 1, 10 + (i % 6 === 0 || i % 6 === 5 ? -1 : 0), st ? '#fff6e0' : '#d8382c'); } R(x, 0, 3, 46, 2, '#8c2420'); R(x, 12, 0, 22, 4, '#ffd84a'); disc(x, 8, 38, 3, '#4a4658'); disc(x, 38, 38, 3, '#4a4658'); P(x, 8, 38, '#ffffff'); P(x, 38, 38, '#ffffff'); return outline(c); };
+    objs.push({ img: mkRamen(), x: 203 * 16, y: 38 * 16 + 15 - 43, by: 38 * 16 + 14, mist: [203 * 16 + 14, 37 * 16 + 4] }); for (let x = 203; x <= 205; x++) { set(x, 38, GRASS); block(x, 38); }
+    signAt(183, 42, ['Bois Murmure', 'Ici, les arbres parlent. Ne leur confie aucun secret : ils répètent tout. Surtout le gros du milieu.']);
+    signAt(198, 39, ['Refuge du Bois', 'Centre Pokémon au toit rouge. Nouilles chaudes à droite. Mont Kiaï au nord-est. Arbres bavards au sud.']);
+    signAt(203, 47, ['La Clairière des Commères est en bas, la grande clairière est à l\'est.', 'Attention aux arbres qui éternuent : ce ne sont peut-être pas des arbres.']);
+    signAt(207, 34, ['Mont Kiaï', 'Trois sceaux ouvrent le Dojo : le Calme (au bois), la Force (première terrasse), le Souffle (le lac gelé).', 'Le Maître Kinku n\'ouvre à personne d\'autre. Même pas au facteur.']);
+    signAt(216, 25, ['Cercle de lutte', 'Ici, on pousse. Celui qui sort du cercle a perdu. Celui qui tombe de l\'île aussi.']);
+    signAt(210, 18, ['Lac du Souffle', 'Sur la glace, on glisse tout droit jusqu\'au prochain rocher. Fais sonner la cloche, tout au bout.', 'Coincé ? Ressors par la gauche et recommence. Le Maître dit que c\'est ça, la vie.']);
+    signAt(202, 10, ['Dojo des Cieux. Champion : Kinku.', 'Sa devise : « Seule compte la vérité du combat. » Et en dessous : « Essuie tes pieds. »']);
+    for (const [x, y] of [[183, 39], [190, 39], [200, 45], [216, 45], [207, 37], [195, 22]]) lampAt(x, y); }
   const placed = [];
   for (let y = 2; y < MH - 2; y++) for (let x = 2; x < MW - 2; x++) {
-    if (at(x, y) !== GRASS || hash(x, y, 21) < 0.83 || nearHouse(x, y) || kept(x, y, 1) || isl[I(x, y)] === 2 && hash(x, y, 22) < 0.5) continue;
-    let ok = true; for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1; i++) { const t = at(x + i, y + j); if (t === PATH || t === PLAZA || t === WATER || t === CLOUD || t === BRIDGE) { ok = false; break; } }
+    if (at(x, y) !== GRASS || hash(x, y, 21) < (bio(x, y) === 1 ? 0.6 : bio(x, y) ? 0.72 : 0.83) || nearHouse(x, y) || kept(x, y, 1) || isl[I(x, y)] === 2 && hash(x, y, 22) < 0.5) continue;
+    let ok = true; for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1; i++) { const t = at(x + i, y + j); if (t === PATH || t === PLAZA || t === WATER || t === CLOUD || t === BRIDGE || t === STAIR || t === ICE) { ok = false; break; } }
     for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1; i++) if (solid[I(x + i, y + j)]) { ok = false; break; }
     if (!ok || placed.some(([a, b]) => Math.abs(a - x) < 3 && Math.abs(b - y) < 2)) continue; placed.push([x, y]);
-    const k = isl[I(x, y)] === 2 ? 2 : hash(x, y, 23) < 0.6 ? 0 : hash(x, y, 24) < 0.6 ? 1 : 2;
+    const k = bio(x, y) === 1 ? 3 + ((hash(x, y, 23) * 3) | 0) : bio(x, y) ? (bio(x, y) === 2 ? 6 : 7) : isl[I(x, y)] === 2 ? 2 : hash(x, y, 23) < 0.6 ? 0 : hash(x, y, 24) < 0.6 ? 1 : 2;
     objs.push({ img: TREES[k], x: x * 16 + 8 - 18, y: y * 16 + 14 - 44, by: y * 16 + 15 }); block(x, y); shadow(x * 16 + 8, y * 16 + 13, 10, 3);
   }
   // cristaux flottants au-dessus du vide
   const [cr, crx] = mk(7, 11); [1, 3, 5, 7, 7, 7, 5, 5, 3, 3, 1].forEach((w, j) => R(crx, 3 - (w >> 1), j, w, 1, j < 4 ? '#c8f6ff' : '#7fdcff')); R(crx, 2, 3, 1, 4, '#ffffff'); R(crx, 4, 5, 1, 4, '#3aa6d8');
-  C.crystal = outline(cr, '#2a6aa8'); C.crystals = [[17, 24], [58, 22], [57, 39], [18, 38], [26, 12], [50, 12], [76, 20], [3, 23], [47, 47], [27, 47], [70, 42], [81, 23], [103, 35], [79, 38], [104, 26], [109, 22], [112, 51], [171, 22], [172, 44], [140, 55], [111, 40]].filter(([x, y]) => at(x, y) === VOID);
+  C.crystal = outline(cr, '#2a6aa8'); C.crystals = [[17, 24], [58, 22], [57, 39], [18, 38], [26, 12], [50, 12], [76, 20], [3, 23], [47, 47], [27, 47], [70, 42], [81, 23], [103, 35], [79, 38], [104, 26], [109, 22], [112, 51], [171, 22], [172, 44], [140, 55], [111, 40], [182, 27], [229, 30], [231, 49], [184, 12], [228, 9], [180, 52], [172, 37]].filter(([x, y]) => at(x, y) === VOID);
 
   for (let i = 0; i < map.length; i++) if (map[i] === VOID || map[i] === WATER) solid[i] = 1;
   C.cliffL = outline(cliff, '#2c2460'); C.cloudL = outline(cloud, '#86b6e4'); C.landL = outline(landC, '#1f6b58');
+  { const x0 = 178 * 16, [cut, cx2] = mk(PW - x0, C.OH * 16); cx2.drawImage(landC, -x0, 0); const o = outline(cut, '#5a4450'), l2 = C.landL.getContext('2d'); l2.clearRect(x0, 0, PW, C.OH * 16 + 2); l2.drawImage(o, x0, 0); }   // le contour du bois et du mont n'est pas vert
   C.doors = HOUSES.filter(h => !h.gym && !h.shop).map(h => ({ x: h.x + 2, y: h.y })).concat([{ x: 37, y: 12, temple: true }]);
 
   /* ===================== l'intérieur du Centre Pokémon (rangé loin sous la carte, entouré de noir) ===================== */
@@ -569,7 +635,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
     { x: KX + 11, y: KY + 15, txt: ['Arène des Foudres, règle n° 2 : trois paratonnerres, trois gardiens. Bats un gardien, puis abaisse la manette de son paratonnerre.', 'Quand les trois brillent, le rideau d\'éclairs de K6 tombe. Signé : K6. Enfin, je crois que c\'est moi.'] });
   /* ===================== la Grotte des Brumes : trois étages reliés par des cascades. Une Pierre des Marées les inverse toutes : elles remontent,
      et un nuage emporte le dresseur vers le haut. Deux Perles de Brume à réveiller ouvrent la Porte d'Écume ; derrière, le bassin de Kyogre. ===================== */
-  const flow = C.flow = new Uint8Array(MW * MH), slick = C.slick = new Uint8Array(MW * MH);   // courants (1 à 4 : sens fixe ; 5 : cascade, selon la marée) et sol mouillé
+  const flow = C.flow = new Uint8Array(MW * MH), slick = C.slick = new Uint8Array(MW * MH); for (let i = 0; i < map.length; i++) if (map[i] === ICE) slick[i] = 1; else if (map[i] === CLIFF) solid[i] = 1;   // courants (1 à 4 : sens fixe ; 5 : cascade, selon la marée) et sol mouillé
   const BX = 64, BY = 77, BW = 33, BH = 22, bg = [];
   for (let j = 0; j < BH; j++) bg.push(new Array(BW).fill('#'));
   const bcarve = (x0, y0, x1, y1, ch = '.') => { for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) bg[j][i] = ch; };
@@ -649,7 +715,30 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 176, MH: 100, OH: 58 };   // 
   C.arena3 = { img: mkArena3(), px: TX * 16, py: TY * 16, x0: TX, x1: TX + TW - 1, y0: TY, y1: TY + TH - 1, mat: tAbs(10, 17), door: GYM3.door, out: GYM3.out, toji: tAbs(10, 1), owen: tAbs(8, 1), pool: tAbs(7, 1), t: [tAbs(4, 8), tAbs(14, 11), tAbs(12, 3)], obs: T_OBS.map(([i, j]) => tAbs(i, j)), obsImg: mkBuoy(), grid: TG };
   C.signs.push({ x: TX + 1, y: TY + 16, txt: ['ATTENTION, SOL MOUILLÉ ! Sur les dalles bleues, on glisse tout droit jusqu\'au prochain obstacle.', 'Le pont de bois est sec. Coincé ? Laisse-toi glisser jusqu\'ici et recommence.'] },
     { x: TX + 19, y: TY + 16, txt: ['Panneau jaune : les bouées arrêtent les glissades. Les nageurs aussi, mais eux, ils râlent.', 'La porte de Toji est tout en haut, au milieu. Un indice : pars de la planche marquée d\'une flèche bleue.'] });
-  C.rooms = [C.room, C.gymRoom, C.shopRoom, C.cave, C.arena2, C.cave2, C.arena3];
+  /* ===================== le Dojo des Cieux : trois salles d'élèves, chacune barrée par un disciple et son kata, puis le grand tatami de Kinku ===================== */
+  const DX = 180, DY = 60, DW = 21, DG = []; for (let j = 0; j < 23; j++) { const row = []; for (let i = 0; i < DW; i++) { const pass = i === 10; row.push(j === 22 ? (pass ? 'M' : '#') : j >= 18 ? (i >= 3 && i <= 17 ? '.' : '#') : j === 17 ? (pass ? '.' : '#') : j >= 13 ? (i >= 3 && i <= 17 ? 't' : '#') : j === 12 ? (pass ? '.' : '#') : j >= 8 ? (i >= 3 && i <= 17 ? 't' : '#') : j === 7 ? (pass ? '.' : '#') : j >= 2 ? (i >= 2 && i <= 18 ? 'k' : '#') : '#'); } DG.push(row); }
+  const DP = [[3, 18], [17, 18], [3, 13], [17, 13], [3, 8], [17, 8]], DH = DG.length, dF = (i, j) => j >= 0 && j < DH && i >= 0 && i < DW && DG[j][i] !== '#';
+  const mkArena4 = () => { const [c, x] = mk(DW * 16, DH * 16 + 6); R(x, 0, 0, DW * 16, DH * 16 + 6, '#1c1218');
+    for (let j = 0; j < DH; j++) for (let i = 0; i < DW; i++) { const X = i * 16, Y = j * 16, ch = DG[j][i], v = hash(i, j, 801);
+      if (dF(i, j)) {
+        if (ch === 't' || ch === 'k') { const A = ch === 'k' ? ['#d8ca84', '#c0b068', '#ece2a8', '#a02c28'] : ['#b8c078', '#a0a860', '#d0d898', '#2c4a3a']; R(x, X, Y, 16, 16, A[0]); for (let q = 1; q < 16; q += 3) R(x, X, Y + q, 16, 1, A[1]); if (v > 0.6) R(x, X + 4, Y + 5, 6, 1, A[2]); const vert = ((i >> 1) + (j >> 1)) & 1; if (vert && i % 2 === 0) R(x, X, Y, 2, 16, A[3]); if (!vert && j % 2 === 0) R(x, X, Y, 16, 2, A[3]); }
+        else { R(x, X, Y, 16, 16, v < 0.5 ? '#b87c48' : '#b07444'); R(x, X, Y + 7, 16, 1, '#8c5630'); R(x, X, Y + 15, 16, 1, '#8c5630'); R(x, X, Y, 16, 1, '#d49c64'); R(x, X, Y + 8, 16, 1, '#d49c64'); R(x, X + ((i * 5) % 11) + 2, Y, 1, 7, '#8c5630'); R(x, X + ((i * 7 + 3) % 11) + 2, Y + 8, 1, 7, '#8c5630'); if (ch === 'M') { R(x, X + 1, Y + 2, 14, 14, '#c8382c'); R(x, X + 1, Y + 2, 14, 1, '#f87c5c'); R(x, X + 3, Y + 8, 10, 8, '#f2d368'); } }
+        if (!dF(i, j - 1)) { x.globalAlpha = 0.3; R(x, X, Y, 16, 4, '#1c1218'); x.globalAlpha = 1; } }
+      else if (dF(i, j + 1)) { R(x, X, Y - 8, 16, 24, '#f6ead0'); R(x, X, Y - 8, 16, 3, '#6a3420'); R(x, X, Y - 5, 16, 1, '#a8643c'); R(x, X, Y + 11, 16, 5, '#6a3420'); R(x, X, Y + 11, 16, 1, '#a8643c'); if (i & 1) { R(x, X + 1, Y - 3, 14, 13, '#fffdf2'); R(x, X + 7, Y - 3, 1, 13, '#d8bc8c'); R(x, X + 1, Y + 3, 14, 1, '#d8bc8c'); } else { R(x, X + 6, Y - 8, 4, 24, '#8c4428'); R(x, X + 6, Y - 8, 1, 24, '#b8683c'); } }
+      else { R(x, X, Y, 16, 16, v < 0.5 ? '#3a2420' : '#34201c'); if (dF(i, j - 1)) R(x, X, Y, 16, 3, '#8c4428'); if (dF(i - 1, j)) R(x, X, Y, 3, 16, '#8c4428'); if (dF(i + 1, j)) R(x, X + 13, Y, 3, 16, '#8c4428'); } }
+    for (const j of [17, 12, 7]) { const X = 160, Y = j * 16; R(x, X - 3, Y - 8, 3, 24, '#d8382c'); R(x, X + 16, Y - 8, 3, 24, '#d8382c'); R(x, X - 6, Y - 12, 28, 4, '#d8382c'); R(x, X - 6, Y - 12, 28, 1, '#f87c5c'); }
+    // le cercle d'or, les bannières et le grand gong de Kinku
+    { const cx = 168, cy = 72; for (let a = 0; a < 360; a += 1) { const u = a / 180 * Math.PI; R(x, cx + Math.cos(u) * 46, cy + Math.sin(u) * 30, 2, 1, '#c8382c'); R(x, cx + Math.cos(u) * 43, cy + Math.sin(u) * 28, 1, 1, '#f2b838'); } }
+    for (const X of [52, 268]) { R(x, X - 1, 6, 18, 24, K); R(x, X, 7, 16, 22, '#c8283c'); R(x, X, 7, 16, 2, '#ffd84a'); R(x, X, 27, 16, 2, '#ffd84a'); zap(x, X + 5, 13, '#ffe98a'); }
+    disc(x, 168, 16, 14, K); disc(x, 168, 16, 13, '#b8801c'); disc(x, 168, 15, 12, '#f2b838'); disc(x, 168, 15, 8, '#d89a24'); disc(x, 168, 15, 7, '#ffd860'); disc(x, 168, 15, 3, '#fff0a8'); R(x, 150, 0, 36, 3, '#d8382c');
+    return c; };
+  const mkDummy = () => { const [c, x] = mk(16, 28); R(x, 7, 6, 3, 21, '#8c5a38'); R(x, 2, 11, 12, 3, '#a8703f'); R(x, 2, 11, 12, 1, '#d49c64'); R(x, 4, 25, 8, 3, '#6a4028'); disc(x, 8, 5, 4, '#e8c888'); R(x, 6, 4, 1, 2, K); R(x, 10, 4, 1, 2, K); R(x, 6, 7, 5, 1, K); R(x, 4, 2, 9, 2, '#d8382c'); R(x, 5, 15, 7, 6, '#e8c888'); R(x, 5, 17, 7, 1, '#c8382c'); return outline(c); }, DUM = mkDummy();   // un mannequin d'entraînement
+  for (let j = 0; j < DH; j++) for (let i = 0; i < DW; i++) { const p = I(DX + i, DY + j); map[p] = INDOOR; solid[p] = dF(i, j) ? 0 : 1; }
+  const dAbs = (i, j) => [DX + i, DY + j]; for (const [i, j] of DP) { const [x, y] = dAbs(i, j); solid[I(x, y)] = 1; objs.push({ img: DUM, x: x * 16 - 1, y: y * 16 + 15 - 29, by: y * 16 + 15 }); }
+  C.arena4 = { img: mkArena4(), px: DX * 16, py: DY * 16, x0: DX, x1: DX + DW - 1, y0: DY, y1: DY + DH - 1, mat: dAbs(10, 22), door: C.gym4.door, out: C.gym4.out, kinku: dAbs(10, 3), t: [dAbs(10, 17), dAbs(10, 12), dAbs(10, 7)], grid: DG };
+  C.signs.push({ x: DX + 3, y: DY + 18, txt: ['Un mannequin d\'entraînement. Une étiquette : « Employé du mois ». Douze mois de suite.'] }, { x: DX + 17, y: DY + 18, txt: ['RÈGLE DU DOJO. Coup en haut : baisse-toi. Coup en bas : saute. Coup tout droit : pare.', 'Et regarde le POING, pas la bouche. Les disciples mentent beaucoup.'] },
+    { x: DX + 3, y: DY + 13, txt: ['Un mannequin. Il a un pansement. Quelqu\'un lui a dessiné une moustache.'] }, { x: DX + 17, y: DY + 13, txt: ['Un mannequin. Il te salue. Enfin... il penche.'] }, { x: DX + 3, y: DY + 8, txt: ['Ce mannequin-là est ceinture noire. Les autres le respectent.'] }, { x: DX + 17, y: DY + 8, txt: ['« Ci-gît Robert, mannequin. Il a encaissé. » ... Ah non. Il est encore debout.'] });
+  C.rooms = [C.room, C.gymRoom, C.shopRoom, C.cave, C.arena2, C.cave2, C.arena3, C.arena4];
   C.counter = (x, y) => C.room.counter(x, y) || (y === SY + 3 && x >= SX + 1 && x <= SX + 9);
   C.signs.push({ x: SX, y: SY + 5, txt: ['Un rayon de Potions. Les prix sont écrits très, très petit.'] }, { x: SX + 10, y: SY + 5, txt: ['Des Baies bien rangées. L\'une d\'elles a déjà été croquée.'] }, { x: GX + 13, y: GY + 12, txt: ['Un rocher sans signe doré. Gravé dessus : Max a été ici. Et dessous, plus petit : je crois.'] }, { x: GX + 4, y: GY + 14, txt: ['Un rocher. Il te regarde de travers. Enfin... autant qu\'un rocher le peut.'] },
     { x: GX + 11, y: GY + 10, txt: ['Salle de la Force. Trois rochers au signe doré, trois dalles dorées. Pousse chaque rocher sur une dalle, et la porte s\'ouvrira.', 'Un rocher coincé ? Sors de l\'Arène et reviens : tout se remet en place. Ici, même les rochers oublient où ils étaient.'] },
