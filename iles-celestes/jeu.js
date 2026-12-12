@@ -267,6 +267,103 @@
     { id: 'absol', at: [661, 100], sh: 1, ch: 11, name: 'Voyante Malheur', g: ['359'],
       hi: ['Je le savais ! Tu es venu. Et tu vas marcher dans une flaque. Demain. Ou après-demain.', 'Un Absol m\'a confié cette Absolite. Il annonce les catastrophes. Moi aussi, mais je suis moins jolie.'],
       after: [['Absol ne porte pas malheur : il prévient. C\'est les gens qui n\'écoutent pas.', 'Tu cherches d\'autres gemmes ? Les champions en donnent aussi, quand on les bat. Ça, tout le monde peut le prédire.'], ['Ta prochaine Ball va... bouger. Voilà. C\'est cent pièces.']] },
+    // --- les Méga de Légendes Z-A et de son extension (2026-12-12) ---
+    { id: 'za_melodelfe', at: [77, 12], sh: 1, ch: 1, name: 'Astronome Lunette', g: ['36'],
+      hi: ['Je compte les étoiles. J\'en suis à quatre. Après, je m\'endors toujours.', 'Un Mélodelfe est descendu de la lune avec cette Mélodelfite. Il l\'a oubliée en repartant. Tiens !'],
+      after: [['Les Mélodelfe dansent au pied du Mont Kiaï, les nuits calmes. Ils sont rares, et ils dansent très mal.'], ['Quatre étoiles... Zzz... Hein ? Une !']] },
+    { id: 'za_mistigrix', at: [74, 29], sh: 0, ch: 5, name: 'Papi Moustache', g: ['678'],
+      hi: ['Mon chat lit dans mes pensées. Il sait quand je pense au poisson. Je pense souvent au poisson.', 'C\'était un Psystigri. C\'est devenu un Mistigrix. Il m\'a laissé cette Mistigrixite, et les poils.'],
+      after: [['Les Psystigri se cachent dans le Jardin des Nuées. Au niveau 25, ils deviennent des Mistigrix.'], ['Il sait que je parle de lui. Il fait semblant de dormir.']] },
+    { id: 'za_raichux', at: [87, 8], sh: 1, ch: 14, name: 'Électricienne Ampère', g: ['26x'],
+      hi: ['Ne touche pas cette clôture. Ni celle-là. Ni moi, en fait. Je picote un peu.', 'Un Raichu a fait sauter mes plombs, puis il m\'a donné sa Raichuite X. Pour s\'excuser.'],
+      after: [['Il y a deux Méga-Raichu : le X cogne, le Y foudroie de loin. La Y est à la Centrale Grille-Pain.'], ['BZZT. Pardon. C\'est mon rire.']] },
+    { id: 'za_minotaupe', at: [65, 10], sh: 0, ch: 14, name: 'Terrassier Foret', g: ['530'],
+      hi: ['J\'ai creusé tout droit vers le bas. Sur une île volante. Mauvaise idée. Il y a un trou, maintenant.', 'Un Minotaupe m\'a remonté par le casque. Il avait cette Minotaupite entre les griffes.'],
+      after: [['Les Rototaupe creusent dans l\'Antre de Cristal. Au niveau 31, ils deviennent des Minotaupe.'], ['Le trou ? Je l\'ai rebouché avec un nuage. Ne marche pas dessus.']] },
+    { id: 'za_golgopathe', at: [85, 30], sh: 1, ch: 12, name: 'Plongeuse Palourde', g: ['689'],
+      hi: ['Sept Opermine vivaient sur mon rocher. Ils votaient pour tout. Même pour le goûter.', 'Ils ont évolué en Golgopathe, et ils ont voté : cette Golgopathite est pour toi. Quatre voix contre trois.'],
+      after: [['Les Opermine vivent dans la Grotte des Brumes. Au niveau 39, ils deviennent des Golgopathe.'], ['La main gauche réclame un nouveau vote.']] },
+    { id: 'za_sarmurai', at: [32, 39], sh: 0, ch: 10, name: 'Vieux Maître Bambou', g: ['768'],
+      hi: ['Un vrai guerrier ne fuit jamais. Sauf le Sovkipou. Lui, il fuit tout le temps. C\'est le plus rapide.', 'Un jour, il est revenu en Sarmuraï. Il m\'a tendu cette Sarmuraïte. Puis il a fui.'],
+      after: [['Les Sovkipou se cachent près de l\'Île-Cascade. Au niveau 30, ils deviennent des Sarmuraï.'], ['Courage ! ... Fuyons.']] },
+    { id: 'za_etouraptor', at: [126, 18], sh: 1, ch: 5, name: 'Fauconnière Serre', g: ['398'],
+      hi: ['J\'ai dressé un Étouraptor à rapporter mon courrier. Il rapporte surtout le facteur.', 'Hier, il a rapporté cette Étouraptorite. Le facteur dit que c\'est un recommandé. Signe ici.'],
+      after: [['Les Étourmi piaillent au Jardin des Nuées. Niveau 14, puis niveau 34, et voilà un Étouraptor.'], ['Lâche ce monsieur ! ... Non, l\'autre monsieur !']] },
+    { id: 'za_scovilain', at: [134, 42], sh: 0, ch: 7, name: 'Jardinier Tabasco', g: ['952'],
+      hi: ['Goûte ce petit piment. Il est doux. Non, je pleure parce que je suis content.', 'Mon Scovilain crachait du feu sur mes tomates. Elles étaient cuites. J\'ai gardé sa Scovilainite.'],
+      after: [['Les Pimito poussent dans les Grands Prés. Au niveau 36, ils deviennent des Scovilain.'], ['De l\'eau... De l\'eau... Il est doux, je te dis...']] },
+    { id: 'za_empiflor', at: [144, 42], sh: 1, ch: 13, name: 'Botaniste Pétale', g: ['71'],
+      hi: ['Ne mets pas ta tête dans cette fleur. Je sais, elle sent bon. C\'est comme ça que j\'ai perdu mon chapeau.', 'L\'Empiflor l\'a recraché, avec cette Empiflorite dedans. Le chapeau, lui, n\'est plus un chapeau.'],
+      after: [['Un Empiflor rare vit dans les Champs Dorés. Suis l\'odeur de sirop. Pas trop près.'], ['Bonjour, petite fleur. Rends-moi mes gants.']] },
+    { id: 'za_nemelios', at: [152, 46], sh: 0, ch: 3, name: 'Coiffeuse Crinière', g: ['668'],
+      hi: ['Un Némélios, ça se brosse dans le sens de la flamme. J\'ai mis trois salons à comprendre.', 'Celui-ci a payé sa coupe avec cette Néméliosite. Il a laissé un pourboire. C\'était une gazelle.'],
+      after: [['Les Hélionceau jouent dans les Grands Prés. Au niveau 35, ils deviennent des Némélios.'], ['On raccourcit un peu ? Juste les pointes ? Juste l\'incendie ?']] },
+    { id: 'za_baggaid', at: [181, 38], sh: 0, ch: 11, name: 'Loubard Tendre', g: ['560'],
+      hi: ['Hé toi ! Donne-moi... un conseil. Mon Baggaïd ne veut plus remonter son pantalon.', 'Il gardait cette Baggaïdite dans sa poche. Enfin, dans son pantalon. Je l\'ai lavée. Deux fois.'],
+      after: [['Les Baggiguane traînent dans les Champs Dorés. Au niveau 39, ils deviennent des Baggaïd.'], ['T\'as de beaux yeux. C\'EST UNE MENACE. ... Non, c\'est vrai, en fait.']] },
+    { id: 'za_brutapode', at: [188, 49], sh: 1, ch: 7, name: 'Cordonnière Semelle', g: ['545'],
+      hi: ['Un Brutapode m\'a commandé des chaussures. Des paires. BEAUCOUP de paires. J\'ai dû m\'asseoir.', 'Il m\'a payée avec cette Brutapodite. Il me doit encore les lacets.'],
+      after: [['Les Venipatte rampent au pied du Mont Kiaï. Niveau 22, puis niveau 30, et c\'est un Brutapode.'], ['Gauche, gauche, gauche, gauche... Où est la droite ?']] },
+    { id: 'za_floette', at: [209, 44], sh: 1, ch: 0, name: 'Fleuriste Corolle', g: ['670'],
+      hi: ['Cette Floette n\'a jamais lâché sa fleur. Même pour manger. Même pour éternuer.', 'Elle m\'a confié sa Floettite. Pas la fleur. Je n\'ai même pas osé demander.'],
+      after: [['Les Flabébé flottent dans les Champs Dorés. Au niveau 19, elles deviennent des Floette. Sans pierre, elles le restent.'], ['Atchoum ! ... C\'est le métier.']] },
+    { id: 'za_brutalibre', at: [194, 31], sh: 0, ch: 13, name: 'Catcheur El Plumo', g: ['701'],
+      hi: ['MESDAMES ET MESSIEURS, dans le coin gauche, MOI ! Dans le coin droit, un arbre ! L\'arbre gagne.', 'Brutalibré m\'a appris à voler. Enfin, à tomber avec style. Prends sa Brutalibrite, champion !'],
+      after: [['Les Brutalibré planent sur les îles du Grand Ciel. Ils saluent la foule. Il n\'y a pas de foule.'], ['REVANCHE ! (L\'arbre ne répond pas. Il a un mental d\'acier.)']] },
+    { id: 'za_hexadron', at: [200, 9], sh: 1, ch: 8, name: 'Caporale Cadence', g: ['870'],
+      hi: ['Un, deux, un, deux ! En rang ! ... Je commande six soldats. C\'est un seul Pokémon. C\'est compliqué.', 'Hexadron au rapport ! Il te remet cette Hexadronite. Il a fallu six signatures.'],
+      after: [['Les Hexadron défilent sur les sentiers du Mont Kiaï. Ils marchent en rang, même pour dormir.'], ['Le numéro quatre a bougé. Je l\'ai VU, numéro quatre.']] },
+    { id: 'za_lucarioz', at: [213, 8], sh: 0, ch: 9, name: 'Moine Aura', g: ['448z'],
+      hi: ['Je sens ton aura. Elle est belle. Elle sent un peu la chaussette, mais elle est belle.', 'Voici la Lucarite Z. Avec elle, l\'aura de Lucario déborde. Pousse les meubles.'],
+      after: [['Lucario a deux gemmes. Avec celle-ci, il frappe de loin et encaisse les coups de poing. Un garde du Bois a l\'autre.'], ['Ommm... Ommm... J\'ai faim. Ommm...']] },
+    { id: 'za_floreclat', at: [250, 28], sh: 1, ch: 12, name: 'Géologue Quartz', g: ['970'],
+      hi: ['Cette pierre est magnifique. Elle me regarde. Les pierres ne regardent pas, normalement.', 'C\'était une Floréclat ! Elle a perdu un pétale. Dedans, il y avait cette Floréclatite.'],
+      after: [['Les Germéclat poussent en haut du Volcan Ronfleur. Au niveau 35, elles deviennent des Floréclat.'], ['Ne lèche pas les cailloux. Je sais de quoi je parle.']] },
+    { id: 'za_crabominable', at: [283, 41], sh: 0, ch: 4, name: 'Pêcheur Pincé', g: ['740'],
+      hi: ['J\'ai serré la pince d\'un Crabominable. Il serre fort. Très fort. Je pêche avec l\'autre main.', 'Il s\'en est voulu. Il m\'a offert cette Crabominablite, du bout de la pince.'],
+      after: [['Les Crabominable sont rares. On en croise sur les sentiers du Mont Kiaï. Les petits, c\'est des Crabagarre.'], ['Aïe. ... Non, c\'est le souvenir.']] },
+    { id: 'za_momartik', at: [287, 12], sh: 1, ch: 15, name: 'Conteuse Givrine', g: ['478'],
+      hi: ['On dit qu\'une dame blanche suit les voyageurs dans la neige. C\'est vrai. Elle m\'a demandé son chemin.', 'C\'était Momartik. Pour me remercier, elle m\'a donné cette Momartikite. Elle est très froide. La dame aussi.'],
+      after: [['Momartik hante les Cimes de Givre. Elle est très rare. Couvre-toi, et sois poli.'], ['Derrière toi ! ... Non, c\'est la neige. Ou pas.']] },
+    { id: 'za_draieul', at: [418, 21], sh: 0, ch: 12, name: 'Petit Cerf-Volant', g: ['780'],
+      hi: ['Mon papi est un dragon. Enfin, pas mon vrai papi. Mais il me raccompagne de l\'école.', 'C\'est Draïeul ! Il m\'a donné une Draïeulite, et un bonbon. Je garde le bonbon.'],
+      after: [['Les Draïeul volent sur les îles du Grand Ciel. Ils sont très gentils. N\'embête JAMAIS un enfant devant eux.'], ['Papi ! Papi ! ... Il fait la sieste. Ça souffle.']] },
+    { id: 'za_eoko', at: [436, 32], sh: 1, ch: 9, name: 'Sonneuse Carillon', g: ['358'],
+      hi: ['Ding. ... Attends. Ding. ... C\'est un Éoko. Moi, je tiens juste la ficelle.', 'Il a sonné si fort que cette Éokoïte est tombée du toit du Temple. Ding.'],
+      after: [['Les Korillon tintent au Jardin des Nuées. Passé le niveau 22, ils deviennent des Éoko, mais seulement la nuit.'], ['Ding. ... Quelle heure est-il ? Ding. Ah, une heure.']] },
+    { id: 'za_staross', at: [395, 80], sh: 0, ch: 1, name: 'Nageur Écume', g: ['121'],
+      hi: ['J\'ai trouvé une étoile de mer sur une plage sans mer. Elle aussi, elle trouve ça bizarre.', 'C\'était un Staross. Il clignotait. Il a laissé cette Starossite dans le sable.'],
+      after: [['Les Staross brillent dans l\'herbe du Temple Céleste. C\'est le seul endroit. Ils aiment le calme.'], ['Je nage dans le sable. J\'avance peu.']] },
+    { id: 'za_airmure', at: [436, 87], sh: 1, ch: 10, name: 'Forgeronne Enclume', g: ['227'],
+      hi: ['Un Airmure perd ses plumes en acier. J\'en fais des couteaux. Il revient chercher ses plumes. Il est fâché.', 'On s\'est arrangés : il garde ses plumes, et il m\'a laissé cette Airmurite.'],
+      after: [['Un Airmure passe parfois au Jardin des Nuées. Il est rare. Écoute : ça fait « cling ».'], ['Cling, cling, clang. Le « clang », c\'était mon pouce.']] },
+    { id: 'za_ohmassacre', at: [451, 98], sh: 0, ch: 6, name: 'Plombier Anguille', g: ['604'],
+      hi: ['Il y avait une anguille dans le tuyau. Dans le tuyau ÉLECTRIQUE. Ne me demande pas.', 'Cet Ohmassacre avait avalé une Ohmassacrite. Il me l\'a rendue en éternuant.'],
+      after: [['Les Anchwatt flottent ici et sur l\'Île des Foudres. Niveau 39, puis niveau 45, et c\'est un Ohmassacre.'], ['Le courant est coupé ? ... AÏE. Non.']] },
+    { id: 'za_raichuy', at: [464, 81], sh: 1, ch: 3, name: 'Tartineuse Volta', g: ['26y'],
+      hi: ['Le secret d\'une bonne tartine : 160 d\'Attaque Spéciale. Et du beurre.', 'Voilà la Raichuite Y ! Avec elle, Raichu foudroie tout ce qu\'il vise. Même ma confiture.'],
+      after: [['La Raichuite X est chez une électricienne, sur l\'Île des Foudres. Raichu aussi, d\'ailleurs. Il y est très rare.'], ['Cling ! Les tartines ! ... Sur le toit, encore.']] },
+    { id: 'za_sepiatroce', at: [501, 75], sh: 0, ch: 8, name: 'Hypnotisé Bernard', g: ['687'],
+      hi: ['Je suis venu de mon plein gré. Je suis venu de mon plein gré. Je suis venu de mon plein gré.', 'Sepiatroce dit de te donner la Sepiatrocite. JE dis de te donner la Sepiatrocite. Voilà.'],
+      after: [['Les Sepiatop tournent autour de l\'Étang, dans la Prairie des Alizés. Au niveau 30, ils deviennent des Sepiatroce. Ne les regarde pas.'], ['Sepiatroce est gentil. Je suis venu de mon plein gré.']] },
+    { id: 'za_kravarech', at: [485, 85], sh: 1, ch: 2, name: 'Algologue Varech', g: ['691'],
+      hi: ['Cette algue vient de bouger. Les algues ne bougent pas. Donc ce n\'est pas une algue. Donc je recule.', 'C\'était un Kravarech. Il a craché cette Kravarechite sur ma botte. Ma botte a fondu. Pas la gemme.'],
+      after: [['Les Venalgue flottent dans la Grotte des Brumes. Au niveau 48, ils deviennent des Kravarech.'], ['Salade, algue, poison. Salade, algue... Non, je ne goûte plus.']] },
+    { id: 'za_nigirigon', at: [556, 83], sh: 0, ch: 2, name: 'Sushiman Wasabi', g: ['978'],
+      hi: ['J\'ai posé un sushi. Il m\'a dit bonjour. J\'ai démissionné. Puis je suis revenu. On est amis.', 'Nigirigon cachait cette Nigirigonite sous sa langue. Je l\'ai rincée. À la sauce soja.'],
+      after: [['Les Nigirigon pataugent dans l\'Étang de la Prairie des Alizés. Ils font semblant d\'être faibles. Et ils sont faibles.'], ['Commande numéro douze ! ... Le douze s\'est enfui.']] },
+    { id: 'za_carchacrokz', at: [590, 74], sh: 1, ch: 11, name: 'Chasseuse de Tempête', g: ['445z'],
+      hi: ['Un Carchacrok est passé si vite que la neige est tombée APRÈS lui.', 'Sa Carchacrokite Z est restée plantée dans un sapin. Le sapin s\'en souvient.'],
+      after: [['Avec la Z, Carchacrok flotte et file comme un avion. Avec l\'autre, il cogne. Un docteur du Grand Ciel a l\'autre.'], ['Là-bas ! ... Trop tard. Là-bas ! ... Trop tard aussi.']] },
+    { id: 'za_lugulabre', at: [665, 98], sh: 0, ch: 15, name: 'Majordome Cierge', g: ['609'],
+      hi: ['Monsieur désire un peu de lumière ? Ce lustre est ravi de vous voir. Il regarde votre âme. C\'est un compliment.', 'Lugulabre offre à Monsieur ou Madame cette Lugulabrite. Elle est livrée sans malédiction. En principe.'],
+      after: [['Les Funécire brûlent au pied du Volcan Ronfleur. Niveau 41, puis niveau 48 : un Lugulabre.'], ['Le dîner est servi. Il y a soixante ans.']] },
+    { id: 'za_absolz', at: [650, 93], sh: 1, ch: 4, name: 'Guetteuse Minuit', g: ['359z'],
+      hi: ['Un Absol gris est passé à minuit. Il n\'annonçait aucun malheur. Il cherchait les toilettes.', 'Il a laissé cette Absolite Z. Avec elle, il devient en partie Spectre, et très, très rapide.'],
+      after: [['Absol a deux gemmes. L\'autre est ici aussi, chez la voyante. Elles ne se parlent plus. Une histoire de flaque.'], ['Minuit ! ... Minuit une. Minuit deux...']] },
+    { id: 'za_golemastoc', at: [691, 81], sh: 0, ch: 0, name: 'Archéologue Tesson', g: ['623'],
+      hi: ['J\'ai retiré le sceau sur la poitrine du golem. C\'était écrit « NE PAS RETIRER ». En tout petit.', 'Golemastoc a fait trois fois le tour du cimetière en volant. Il a perdu cette Golemastocite au deuxième.'],
+      after: [['Les Gringolem rôdent dans ce cimetière. Au niveau 43, ils deviennent des Golemastoc.'], ['Prochaine fois, je lis les petits caractères.']] },
   ];
   if (!F.gems) F.gems = {};
   /* avant, quatre gardiens donnaient plusieurs gemmes d'un coup. Une partie qui les a déjà reçues ne les reçoit pas deux fois (1 : ancien cadeau, 2 : nouveau) */
@@ -581,10 +678,11 @@
   /* ---------- le Bois Murmure, le Mont Kiaï et le Dojo des Cieux (Kinku) : le pont de nuage, trois sceaux à gagner, et des péripéties ---------- */
   const MK = F.mk = F.mk || {}, A4 = C.arena4, LAC = C.lac;
   const rang = (n, l) => l.map(d => [d, n]);
-  const MONT_T = { a1: [...rang(10, [277, 279, 188, 662]), ...rang(5, [357, 176, 198, 187]), ...rang(2, [225, 207]), ...rang(1, [334])], a2: [...rang(10, [279, 226, 662, 277]), ...rang(5, [334, 357, 18, 207]), ...rang(2, [472, 822, 468]), ...rang(1, [142])], a3: [...rang(10, [334, 18, 663, 822]), ...rang(5, [472, 468, 226, 207]), ...rang(2, [142, 823, 474]), ...rang(1, [149])],
+  const za = (n, L) => L.filter(d => C.spec(d)).map(d => [d, n]);   // les Pokémon des Méga de Légendes Z-A (ajouts-za.js) : absents de la maquette ouverte seule
+  const MONT_T = { a1: [...za(3, [701]), ...rang(10, [277, 279, 188, 662]), ...rang(5, [357, 176, 198, 187]), ...rang(2, [225, 207]), ...rang(1, [334])], a2: [...za(3, [780, 701]), ...rang(10, [279, 226, 662, 277]), ...rang(5, [334, 357, 18, 207]), ...rang(2, [472, 822, 468]), ...rang(1, [142])], a3: [...rang(10, [334, 18, 663, 822]), ...rang(5, [472, 468, 226, 207]), ...rang(2, [142, 823, 474]), ...rang(1, [149])],
     ci: [...rang(10, [277, 279, 226, 333]), ...rang(5, [18, 169, 662]), ...rang(2, [334, 468, 142]), ...rang(1, [149])], q1: [...rang(10, [436, 343, 337, 338, 120]), ...rang(5, [169, 225]), ...rang(2, [344, 121]), ...rang(1, [137])], q2: [...rang(10, [437, 344, 121, 337, 338]), ...rang(5, [142, 207, 226]), ...rang(2, [131, 468, 474]), ...rang(1, [149])],
-    m1: [...rang(10, [273, 285, 56, 163, 190, 216]), ...rang(5, [274, 286, 164, 185]), ...rang(2, [57, 214, 446])], m2: [...rang(10, [66, 296, 739, 744, 56]), ...rang(5, [67, 307, 207, 447, 236]), ...rang(2, [740, 297, 106, 107]), ...rang(1, [448, 308, 237])], m3: [...rang(10, [361, 459, 220, 215]), ...rang(5, [307, 221, 238]), ...rang(2, [460, 362, 225]), ...rang(1, [923, 308])],
-    mv1: [...rang(10, [58, 77, 218, 322, 324]), ...rang(5, [78, 219, 228, 37]), ...rang(2, [126, 229, 38]), ...rang(1, [59])], mv2: [...rang(10, [219, 324, 322, 228]), ...rang(5, [126, 78, 229, 240]), ...rang(2, [323, 38, 136]), ...rang(1, [467])], mg1: [...rang(10, [361, 220, 459, 215, 996]), ...rang(5, [221, 87, 124, 225]), ...rang(2, [371, 443, 131, 997]), ...rang(1, [372, 444, 478])] };
+    m1: [...za(5, [543]), ...za(2, [36]), ...rang(10, [273, 285, 56, 163, 190, 216]), ...rang(5, [274, 286, 164, 185]), ...rang(2, [57, 214, 446])], m2: [...za(4, [870]), ...rang(10, [66, 296, 739, 744, 56]), ...rang(5, [67, 307, 207, 447, 236]), ...rang(2, [740, 297, 106, 107]), ...rang(1, [448, 308, 237])], m3: [...rang(10, [361, 459, 220, 215]), ...rang(5, [307, 221, 238]), ...rang(2, [460, 362, 225]), ...rang(1, [923, 308])],
+    mv1: [...za(5, [607]), ...rang(10, [58, 77, 218, 322, 324]), ...rang(5, [78, 219, 228, 37]), ...rang(2, [126, 229, 38]), ...rang(1, [59])], mv2: [...za(4, [969]), ...za(2, [608]), ...rang(10, [219, 324, 322, 228]), ...rang(5, [126, 78, 229, 240]), ...rang(2, [323, 38, 136]), ...rang(1, [467])], mg1: [...rang(10, [361, 220, 459, 215, 996]), ...rang(5, [221, 87, 124, 225]), ...rang(2, [371, 443, 131, 997]), ...rang(1, [372, 444, 478])] };
   const MONT_SEE = { a1: [277, 279, 188, 662, 357, 176], a2: [279, 226, 662, 334, 357], a3: [334, 18, 663, 822, 472], ci: [277, 279, 226, 333, 18, 169, 662, 277], q1: [436, 343, 337, 338, 120], q2: [437, 344, 121, 337], m1: [273, 285, 56, 163, 190, 274, 185, 286], m2: [66, 296, 739, 67, 307, 744], m3: [361, 459, 220, 215, 307, 361], mv1: [58, 77, 218, 322, 324, 78, 228], mv2: [219, 324, 228, 126, 322, 240], mg1: [996, 220, 215, 361, 124, 459, 225] };
   const MONT_ALL = [...new Set(Object.values(MONT_T).flat().map(e => e[0]).concat([47, 75, 95, 62, 221, 229, 302, 452, 454, 979, 392, 297, 475, 466, 106, 107]))], MONT_ON = MONT_ALL.map(d => C.spec(d)).every(Boolean);   // dans la maquette ouverte seule, ces espèces manquent
   const sceaux = () => [MK.s1, MK.s2, MK.s3].filter(Boolean).length;
@@ -896,6 +994,15 @@
   const LEG = [[243, 'Raikou', 97, 12, ['(L\'air crépite. Raikou t\'a reconnu. Il gratte le sol, et des étincelles dansent autour de toi.)', '(Il ne s\'enfuit pas. Il veut savoir ce que tu vaux, cette fois sans cage.)']], [244, 'Entei', 275, 27, ['(La terre est chaude. Entei sort de la fumée. Il te doit la liberté. Il te propose un combat. Chez lui, c\'est un cadeau.)']], [245, 'Suicune', 95, 50, ['(La pluie s\'arrête en l\'air. Suicune marche dessus, sans un bruit. Il baisse la tête, comme la première fois.)', '(Puis il recule d\'un pas et t\'attend.)']]];
   LEG.forEach(([dex, nom, x, y, txt], i) => montre(pk(x, y, dex, nom, n => ask([...txt, 'Accepter le défi de ' + nom + ' ?'], null, ['Oui', 'Pas encore'], s => { if (s) return; wildX(dex, { lv: 46, music: 'legendaire' }, res => { if (res === 'capture') { F.leg |= 1 << i; C.sfx('shiny'); sync5(); persist(); return say([nom + ' a choisi de voyager avec toi !'].concat(F.leg === 7 ? ['La foudre, le feu et l\'eau sont réunis. Tout là-haut, quelqu\'un sourit dans son sommeil.'] : [])); } if (res === 'victoire') say(['(' + nom + ' se relève, secoue la tête et te regarde avec respect. Il reste ici. Tu pourras retenter ta chance.)']); }); }), { big: 1.35 }), () => F.badge6 && !(F.leg & (1 << i))));
 
+  // --- cinq légendaires de Z-A : chacun garde sa propre Méga-Gemme, il faut l'attraper pour l'avoir ---
+  const ZAL = F.zal || (F.zal = {});
+  [[485, 'Heatran', 269, 34, 42, ['(La roche bouge. Ce n\'est pas une roche. C\'est HEATRAN, et il marche au plafond. Il n\'y a pas de plafond.)', '(Il te souffle dessus, pour voir. Tes sourcils sentent le grillé.)']],
+    [718, 'Zygarde', 433, 40, 54, ['(Des dizaines de petites lueurs vertes rampent dans l\'herbe. Elles se rassemblent. C\'est ZYGARDE.)', '(Il surveille l\'équilibre du monde. Toi, tu marchais sur la pelouse.)']],
+    [801, 'Magearna', 597, 78, 46, ['(Une poupée de métal est assise dans la neige. Tu remontes la petite clé dans son dos. Clic. Clic. Clic.)', '(MAGEARNA ouvre les yeux, fait une révérence... et se met en garde. Très poliment.)']],
+    [807, 'Zeraora', 412, 32, 50, ['(Un éclair tombe à tes pieds. L\'éclair a des oreilles. C\'est ZERAORA.)', '(Il a fait le tour de l\'île avant que tu dises bonjour. Deux fois.)']],
+    [491, 'Darkrai', 659, 81, 53, ['(Ton ombre se lève. Toi, tu n\'as pas bougé. C\'est DARKRAI.)', '(Il a l\'air désolé de faire peur. Ça fait encore plus peur.)']]].forEach(([dex, nom, x, y, lv, txt]) => { if (!C.spec(dex)) return; montre(pk(x, y, dex, nom, n => ask([...txt, 'Affronter ' + nom + ' ?'], null, ['Oui', 'Pas encore'], s => { if (s) return; wildX(dex, { lv, music: 'legendaire' }, res => { const gem = C.MEGA[dex].gem;
+      if (res === 'capture') { ZAL[dex] = 1; CB.give('mega:' + dex); C.sfx('shiny'); flash = 0.35; sync5(); persist(); return say([nom + ' a choisi de voyager avec toi !', 'Là où il se tenait, une pierre brille : ' + (/^[AEIOUYÉ]/.test(gem) ? 'l\'' : 'la ') + gem + ' ! Donne-la-lui à tenir.']); } if (res === 'victoire') say(['(' + nom + ' se relève et te regarde avec respect. Une Méga-Gemme brille contre lui. Il reste ici : tu pourras retenter ta chance.)']); }); }), { big: 1.35 }), () => !ZAL[dex]); });
+
   const act5 = (fx, fy) => { const is = p => p[0] === fx && p[1] === fy, r = roomOf();
     if (r === RP) { const i = RP.cages.findIndex(g => is(g.lev)); if (i >= 0) { levier(i); return true; } const p = RP.portes.findIndex(is); if (p >= 0 && !rpOuvert[p]()) { say([['Une barrière violette bourdonne. La sbire, à gauche, a le bouton dans sa poche.', 'Une barrière violette. Deux lampes rouges : une pour Raikou, une pour Entei. Il faut ouvrir leurs cages.', 'Une barrière violette. Derrière, on entend un tic-tac énorme. Il faut d\'abord libérer Suicune.'][p]]); return true; } return false; }
     if (r === A6) { if (is(porteD) && F.ec !== 15) { const n = ecN(); say(['Une porte de glace. Quatre creux, en forme d\'écaille. ' + (n ? n + ' sont remplis.' : 'Ils sont vides.'), 'Les écailles qui manquent sont sur le lac gelé.']); return true; } return false; }
@@ -1104,10 +1211,10 @@
   const occupied = (tx, ty, me) => { if (!inb(tx, ty) || (me && (me.vol || me.zone === 'ci') ? !ciel(tx, ty) : solid[I(tx, ty)])) return true; for (const e of [hero, ...npcs, ...wilds, ...followers]) if (e !== me && !(e.wild && e.gone > 0) && !(e.dex && !e.wild && !e.on) && e.tx === tx && e.ty === ty) return true; return false; };
   // les Pokémon sauvages vont et viennent : ils sortent des herbes près du joueur, se promènent un moment, puis disparaissent ; 1 sur 512 est chromatique, 1 sur 1024 est « super chromatique » (shiny = 2)
   const tier = (n, l) => l.map(d => [d, n]); let forceShiny = false;
-  const TABLE = [...tier(10, [333, 546, 187, 16, 21, 276, 396, 519, 298, 300, 572, 179, 43]), ...tier(5, [35, 39, 425, 183, 278, 580, 415, 427, 433, 527, 280, 175, 188, 417, 193]), ...tier(2, [334, 12, 176, 315, 200, 198, 587, 147, 371, 351, 358, 357]), ...tier(1, [468, 189, 227])];
-  const TABLE_W = tier(1, [333, 546, 187, 16, 276, 396, 519, 300, 572, 179, 43, 183, 427]), TABLE_C = [...tier(10, [41, 74, 299, 304]), ...tier(5, [302, 703].concat(C.spec(328) ? [328] : [])), ...tier(1, [95])], TABLE_F = [...tier(10, [81, 100, 309, 403]), ...tier(5, [404, 239, 180]), ...tier(2, [82, 310]), ...tier(1, [125])],
-    TABLE_B = [...tier(10, [54, 120, 170, 72]), ...tier(5, [363, 349]), ...tier(2, [184, 55]), ...tier(1, [131])], TABLE_T = [...tier(10, [270, 60, 194, 418]), ...tier(5, [279, 271, 61]), ...tier(2, [195, 419])],
-    TABLE_P1 = [...tier(10, [77, 84, 507, 234, 203]), ...tier(5, [128, 241, 667, 735]), ...tier(2, [83, 115, 820]), ...tier(1, [78, 133])], TABLE_P2 = [...tier(10, [192, 421, 402, 166, 929]), ...tier(5, [743, 922, 927, 178]), ...tier(2, [407, 123, 127]), ...tier(1, [214, 113])], TABLE_P3 = [...tier(10, [400, 339, 341, 129, 284]), ...tier(5, [657, 79, 168, 456]), ...tier(2, [186, 469, 340]), ...tier(1, [845])];   // la Prairie des Alizés : Grands Prés, Champs Dorés, Marais
+  const TABLE = [...za(4, [677]), ...tier(10, [333, 546, 187, 16, 21, 276, 396, 519, 298, 300, 572, 179, 43]), ...tier(5, [35, 39, 425, 183, 278, 580, 415, 427, 433, 527, 280, 175, 188, 417, 193]), ...tier(2, [334, 12, 176, 315, 200, 198, 587, 147, 371, 351, 358, 357]), ...tier(1, [468, 189, 227])];
+  const TABLE_W = tier(1, [333, 546, 187, 16, 276, 396, 519, 300, 572, 179, 43, 183, 427]), TABLE_C = [...za(5, [529]), ...tier(10, [41, 74, 299, 304]), ...tier(5, [302, 703].concat(C.spec(328) ? [328] : [])), ...tier(1, [95])], TABLE_F = [...za(5, [602]), ...za(1, [26]), ...tier(10, [81, 100, 309, 403]), ...tier(5, [404, 239, 180]), ...tier(2, [82, 310]), ...tier(1, [125])],
+    TABLE_B = [...za(5, [688, 690]), ...tier(10, [54, 120, 170, 72]), ...tier(5, [363, 349]), ...tier(2, [184, 55]), ...tier(1, [131])], TABLE_T = [...za(5, [767]), ...tier(10, [270, 60, 194, 418]), ...tier(5, [279, 271, 61]), ...tier(2, [195, 419])],
+    TABLE_P1 = [...za(5, [951]), ...tier(10, [77, 84, 507, 234, 203]), ...tier(5, [128, 241, 667, 735]), ...tier(2, [83, 115, 820]), ...tier(1, [78, 133])], TABLE_P2 = [...za(5, [559, 669]), ...za(1, [71]), ...tier(10, [192, 421, 402, 166, 929]), ...tier(5, [743, 922, 927, 178]), ...tier(2, [407, 123, 127]), ...tier(1, [214, 113])], TABLE_P3 = [...za(5, [686]), ...za(3, [978]), ...tier(10, [400, 339, 341, 129, 284]), ...tier(5, [657, 79, 168, 456]), ...tier(2, [186, 469, 340]), ...tier(1, [845])];   // la Prairie des Alizés : Grands Prés, Champs Dorés, Marais
   const pickDex = (t, w) => { const here = new Set(wilds.filter(o => o !== w && o.gone <= 0).map(o => o.dex)); let d = t[0][0]; for (let k = 0; k < 8; k++) { let r = Math.random() * t.reduce((s, e) => s + e[1], 0); for (const e of t) if ((r -= e[1]) < 0) { d = e[0]; break; } if (!here.has(d)) break; } return d; };   // de préférence une espèce qu'on ne voit pas déjà
   const leaves = (x, y) => { for (let i = 0; i < 9; i++) parts.push({ x: x + 8, y: y + 10, vx: (Math.random() - 0.5) * 50, vy: -8 - Math.random() * 34, s: 1 + (i & 1), col: i % 3 ? '#9af0b8' : '#f2fff6', life: 0.35 + Math.random() * 0.25, world: true }); };
   // un chromatique attend un quart d'heure dans l'herbe, et reste là si on le fuit : le temps d'aller le chercher et de retenter sa chance
