@@ -134,6 +134,47 @@
             e6 - - c6 a5 - c6 e6 | f6 - e6 c6 a5 - f5 - | d6 - f6 - e6 d6 a5 - | g#5 - b5 - e6 - - . |
             f6 - c6 a5 f6 - g6 a6 | g6 - d6 b5 g6 - - . | e6 - b5 g5 e6 - g6 - | a6 - - e6 c6 - a5 - |
             a5 c6 f6 - e6 - c6 - | b5 d6 g6 - f6 - d6 - | e6 - b5 g#5 b5 - e6 - | g#6 - - - e6 - - .` },
+    // le Grand Ciel : le vent dans la figure, rien sous les pieds
+    grandciel: { bpm: 126, lead: 'tri', bass: 'root8', comp: 'arp16', drums: 'k...h.k.s...h.h.', echo: 0.34, leadVol: 1.45, compVol: 0.8,
+      chords: 'E B C#m A E B A B  C#m A E B F#m A B B',
+      mel: `b5 - e6 - g#6 - f#6 e6 | f#6 - - d#6 b5 - - . | g#6 - f#6 e6 c#6 - e6 - | e6 - c#6 a5 - - . . |
+            b5 - e6 - g#6 - b6 - | b6 - a6 g#6 f#6 - d#6 - | e6 - c#6 - a5 - c#6 e6 | f#6 - - - d#6 - b5 . |
+            g#6 - - e6 c#6 - e6 g#6 | a6 - g#6 e6 c#6 - - . | b6 - g#6 - e6 - g#6 b6 | f#6 - d#6 - b5 - - . |
+            a5 - c#6 - f#6 - a6 - | a6 - g#6 f#6 e6 - c#6 - | d#6 - f#6 - b6 - a6 f#6 | b6 - - - f#6 - - .` },
+    // les îles à énigmes : la Centrale Grille-Pain (ça saute !), la Baignoire du Titan (la plage), le Royaume de Glagla (une boîte à musique)
+    zone2: { bpm: 148, lead: 'p12', bass: 'root8', comp: 'arp16', drums: 'k.h.s.hhk.k.s.h.', echo: 0.14, compVol: 0.85,
+      chords: 'Em Em C D Em G Am B  C D Em Em Am B Em B',
+      mel: `e5 . e5 g5 . e5 b5 a5 | g5 - e5 . d5 e5 . . | c5 . e5 g5 . e5 c6 b5 | a5 - f#5 . d5 f#5 a5 . |
+            e5 . e5 g5 . b5 e6 d6 | b5 - g5 . d6 b5 g5 . | a5 c6 e6 c6 a5 - c6 . | b5 - d#6 - f#6 - . . |
+            g6 - e6 c6 g5 - c6 e6 | f#6 - d6 a5 f#5 - a5 d6 | e6 . b5 . g5 . b5 . | e6 d6 b5 g5 e5 - . . |
+            a5 . c6 . e6 . a6 g6 | f#6 - d#6 - b5 - d#6 f#6 | e6 . b5 g5 e5 . g5 b5 | b5 d#6 f#6 d#6 b5 - . .` },
+    zone3: { bpm: 118, lead: 'p25', bass: 'walk', comp: 'off', drums: 'k.h.s.hhk.h.s.h.', echo: 0.24, leadVol: 0.95,
+      chords: 'G G C D G Em Am D  C D G Em C D G G',
+      mel: `d5 - g5 b5 - g5 a5 b5 | d6 - - b5 g5 - . . | e6 - c6 g5 - c6 e6 - | d6 - a5 f#5 a5 - . . |
+            d5 - g5 b5 - g5 a5 b5 | e6 - - d6 b5 - g5 - | c6 - a5 c6 e6 - c6 a5 | b5 - a5 - f#5 - d5 . |
+            e6 g6 - e6 c6 - e6 - | f#6 - d6 - a5 - d6 - | g6 - d6 b5 - d6 g5 - | b5 - g5 - e5 - . . |
+            c6 - e6 c6 g5 - c6 - | d6 - f#6 d6 a5 - d6 - | g6 - d6 - b5 - d6 - | g5 - - - . . . .` },
+    zone5: { bpm: 104, lead: 'tri', bass: 'half', comp: 'arp8', drums: '....h.......h.h.', echo: 0.42, leadVol: 1.45, compVol: 0.95,
+      chords: 'D A Bm F#m G D Em A  G A F#m Bm Em A D A',
+      mel: `f#6 - d6 - a5 - d6 - | e6 - c#6 - a5 - - . | d6 - b5 - f#5 - b5 d6 | c#6 - a5 - f#5 - - . |
+            b5 - d6 - g6 - f#6 e6 | f#6 - d6 - a5 - - . | g5 - b5 - e6 - d6 b5 | c#6 - e6 - a5 - . . |
+            g6 - - d6 b5 - d6 g6 | e6 - - c#6 a5 - c#6 e6 | f#6 - c#6 - a5 - c#6 - | d6 - f#6 - b5 - . . |
+            g6 - f#6 e6 d6 - b5 - | a5 - c#6 - e6 - g6 - | f#6 - d6 - a5 - d6 - | e6 - c#6 - a5 - . .` },
+    // la Grotte Céleste : des gouttes, un vieux chant qu'on a oublié
+    temple: { bpm: 84, lead: 'tri', bass: 'half', comp: 'arp8', drums: '....h.......h...', echo: 0.5, leadVol: 1.5, compVol: 0.9,
+      chords: 'Dm Bb F C Dm Gm A A  Bb C Dm F Gm Bb A A',
+      mel: `d6 - - a5 - - f5 - | f5 - d5 - bb5 - - . | a5 - - c6 - - f6 - | e6 - - - c6 - - . |
+            f6 - - d6 - - a5 - | bb5 - g5 - d6 - - . | c#6 - - a5 - - e5 - | a5 - - - - - . . |
+            d6 - f6 - bb6 - a6 - | g6 - - e6 c6 - - . | a6 - - f6 d6 - - . | c6 - f6 - a6 - - . |
+            bb6 - a6 - g6 - d6 - | f6 - - d6 bb5 - - . | e6 - - c#6 - - a5 - | a6 - - - - - . .` },
+    // Méga-Lugia : la tempête qui chante
+    'champion:lugia': { bpm: 162, lead: 'p25', fat: true, bass: 'gallop', comp: 'arp16', drums: 'k.hks.hkk.hks.hs', echo: 0.28, leadVol: 0.95,
+      intro: { chords: 'Dm Bb Gm A', drums: 'k.......k...k.k.', mel: 'd5 - - - a5 - - - | d6 - - - f6 - - - | g6 - - d6 bb5 - d6 g6 | a6 - - - - - c#7 -' },
+      chords: 'Dm Dm Bb C F C Gm A  Bb C Am Dm Gm Bb A A',
+      mel: `d6 - a5 d6 f6 - d6 f6 | a6 - - f6 d6 - - . | bb6 - f6 bb6 d7 - c7 bb6 | g6 - c7 - e7 - - . |
+            f6 - c6 f6 a6 - c7 - | c7 - bb6 a6 g6 - e6 - | g6 - bb6 - d7 - bb6 g6 | a6 - - e6 c#6 e6 a6 - |
+            d7 - c7 bb6 f6 - bb6 - | e7 - d7 c7 g6 - c7 - | c7 - a6 e6 c7 - a6 e6 | f6 - a6 - d7 - - . |
+            d7 bb6 g6 bb6 d7 - bb6 - | d7 bb6 f6 bb6 d7 - f7 - | e7 - c#7 - a6 - c#7 e7 | a6 - a6 - a6 - . .` },
     // Merguez : une cuisine en plein coup de feu
     'champion:merguez': { bpm: 160, lead: 'p50', fat: true, bass: 'gallop', comp: 'off', drums: 'k.hks.hkk.hks.hs', echo: 0.16, leadVol: 0.95,
       intro: { chords: 'Dm Dm A A', drums: 'k...k...k.k.k.k.', mel: 'd5 . d5 . f5 . a5 . | d6 . d6 . f6 . a6 . | g6 f6 e6 c#6 a5 c#6 e6 g6 | a6 - . a5 c#6 e6 a6 -' },
@@ -204,6 +245,7 @@
       bars.push(ev); });
     const T = { S, beats, bars, ch }; if (S.intro) T.intro = compile(Object.assign({}, S, { bpm: S.bpm * 2, bass: 'walk', comp: 'none', echo: 0, intro: null }, S.intro)); return T;
   }
+  SONGS.zone1 = SONGS.zone4 = SONGS.zone3; SONGS['sauvage:iles'] = SONGS.sauvage;   // la doublure, si le MP3 ne se charge pas
   const TUNES = {}; for (const k in SONGS) TUNES[k] = compile(SONGS[k]);
   // les morceaux qui n'existent qu'en fichier (dossier musiques/) : si le fichier ne se charge pas, un air écrit ici le remplace
   TUNES.grotte = TUNES.arene; TUNES.legendaire = TUNES['champion:k6'] = TUNES['champion:max'];
@@ -246,7 +288,7 @@
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.2; master = ctx.createGain(); master.gain.value = level(); master.connect(comp); comp.connect(ctx.destination); return true; }
   /* les morceaux du créateur du jeu (dossier musiques/) : lus en continu, en boucle ; le morceau d'un lieu reprend où il en était, celui d'un combat repart du début.
      Les petits airs « un dresseur t'a vu » et « victoire » restent ceux joués par le code. Un fichier qui ne se charge pas : on rejoue l'air codé du même nom. */
-  const FILES = { ville: 'ville', voyage: 'ville', route: 'route', centre: 'centre', boutique: 'boutique', arene: 'arene', grotte: 'grotte', sauvage: 'sauvage', dresseur: 'dresseur', 'dresseur:2': 'dresseur-2', 'dresseur:3': 'dresseur-3', 'dresseur:4': 'dresseur-4', 'dresseur:5': 'dresseur-5', 'dresseur:6': 'dresseur-6', pflicht: 'pflicht', 'champion:max': 'champion-max', 'champion:k6': 'champion-k6', legendaire: 'legendaire' }, FV = 0.8, TV = 0.6;   // TV : les airs écrits ici sonnent plus fort que les fichiers (mesuré : 5 dB de trop), on les baisse pour qu'ils se suivent sans saut de volume
+  const FILES = { ville: 'ville', voyage: 'ville', route: 'route', centre: 'centre', boutique: 'boutique', arene: 'arene', grotte: 'grotte', sauvage: 'sauvage', dresseur: 'dresseur', 'dresseur:2': 'dresseur-2', 'dresseur:3': 'dresseur-3', 'dresseur:4': 'dresseur-4', 'dresseur:5': 'dresseur-5', 'dresseur:6': 'dresseur-6', pflicht: 'pflicht', 'champion:max': 'champion-max', 'champion:k6': 'champion-k6', legendaire: 'legendaire', zone1: 'pixel-safari', zone4: 'pixel-safari', 'sauvage:iles': 'pixel-battler' }, FV = 0.8, TV = 0.6;   // TV : les airs écrits ici sonnent plus fort que les fichiers (mesuré : 5 dB de trop), on les baisse pour qu'ils se suivent sans saut de volume
   const els = {}, bad = {}; M.files = FILES;
   function fileEl(n) { if (els[n]) return els[n]; const a = new Audio(); a.src = 'musiques/' + n + '.mp3'; a.loop = true; a.preload = 'auto'; const g = ctx.createGain(); g.gain.value = 0; ctx.createMediaElementSource(a).connect(g); g.connect(ctx.destination);
     a.addEventListener('error', () => { bad[n] = performance.now(); if (els[n] && els[n].a === a) delete els[n];   /* un fichier qui n'a pas pu se charger : l'air codé le remplace un moment, puis on réessaie */ if (cur && cur.el && cur.el.n === n) { cur = null; M.key = null; tick(); } }); return els[n] = { a, g, n }; }
@@ -266,7 +308,9 @@
     while (cur.next < now + 1.3) { if (cur.in >= 0 && cur.in < cur.T.intro.bars.length) { cur.next += playBar(ctx, cur.dk, cur.T.intro, cur.in++, cur.next); continue; }   // l'intro d'abord, une seule fois
       cur.next += playBar(ctx, cur.dk, cur.T, cur.bar, cur.next); cur.bar = (cur.bar + 1) % cur.T.bars.length; } }
   /** la musique du lieu (jouée quand aucun combat ne passe devant) */
-  const NEAR = { grotte: ['legendaire', 'pflicht'], arene: ['champion-max', 'champion-k6'] };   // les combats propres à un lieu se chargent dès qu'on y entre
+  const ILES = ['pixel-battler'], NEAR = { zone1: ILES, zone2: ILES, zone3: ILES, zone4: ILES, zone5: ILES, grandciel: ILES, grotte: ['legendaire', 'pflicht'], arene: ['champion-max', 'champion-k6'] };   // les combats propres à un lieu se chargent dès qu'on y entre
+  /** les Pokémon sauvages des îles à énigmes et du Grand Ciel ont leur musique à eux (Pixel Battler) */
+  C.musSauvage = () => /^(zone|grandciel)/.test(M.place || '') ? 'sauvage:iles' : 'sauvage';
   M.set = k => { M.place = k && TUNES[k] ? k : null; start(); if (ctx) for (const n of NEAR[M.place] || []) fileEl(n); };
   /** une musique qui passe devant celle du lieu (combat, victoire) ; null : on revient au lieu */
   /* les combats de dresseur tournent sur six morceaux, tirés comme des cartes : jamais deux fois le même de suite, et le suivant se charge d'avance */

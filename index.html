@@ -201,7 +201,7 @@ function versTitre() {
   if (mode === 'titre') return; mode = 'titre'; t0 = performance.now(); $('passer').style.display = 'none'; $('choix').classList.remove('on'); $('heros').classList.remove('on'); $('titre').classList.add('on');
   fondu(musique, 0, 900, () => musique.pause()); theme.currentTime = 0; theme.volume = 0; theme.play().catch(() => { }); fondu(theme, 0.55, 1200);
   const s = lire(), b = $('bContinuer'); b.disabled = !s;
-  if (s) { const m = s.team[0], sp = species2d(m.dex), badges = ['badge', 'badge2', 'badge3', 'badge4'].filter(k => s.flags && s.flags[k]).length; $('resume').textContent = (s.hero && s.hero.name ? s.hero.name + ' · ' : '') + (m.nick || (sp ? sp.name : '?')) + ' N.' + m.lv + ' · ' + (s.money | 0) + ' ₽ · ' + badges + ' badge' + (badges > 1 ? 's' : ''); }
+  if (s) { const m = s.team[0], sp = species2d(m.dex), badges = ['badge', 'badge2', 'badge3', 'badge4', 'badge5', 'badge6', 'badge7'].filter(k => s.flags && s.flags[k]).length; $('resume').textContent = (s.hero && s.hero.name ? s.hero.name + ' · ' : '') + (m.nick || (sp ? sp.name : '?')) + ' N.' + m.lv + ' · ' + (s.money | 0) + ' ₽ · ' + badges + ' badge' + (badges > 1 ? 's' : ''); }
   else $('resume').textContent = 'Aucune partie pour l’instant';
   (s ? b : $('bNouvelle')).focus();
 }

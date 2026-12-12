@@ -13,7 +13,8 @@ Là-haut, les champions ont perdu la mémoire, la Team Pflicht prépare un mauva
 
 - Choisis ton partenaire parmi tous les Pokémon de départ, de Kanto à Paldea (et Pikachu).
 - Explore les îles : Aubenuée, l'Île des Foudres, l'Île des Flots…
-- Bats les champions Max, K6 et Toji, et gagne leurs badges.
+- Bats les champions Max, K6, Toji, Kinku, Merguez et Drake, et gagne leurs badges.
+- Avant les Arènes, traverse de grandes îles pleines d'énigmes et de gens bizarres (un formulaire 12-B, ça te parle ?).
 - Et des surprises t'attendent tout là-haut…
 - Attrape des Pokémon, donne-leur des objets, apprends-leur des CT.
 

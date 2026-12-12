@@ -1,9 +1,10 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 640, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
+//   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
-  const { MW, MH } = C;
+  const { MW, MH } = C, CZ = window.CZ;
   const mk = C.mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; };
   const hash = C.hash = (x, y, s = 0) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1442695041); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const R = C.R = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
@@ -46,8 +47,13 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
   const set = (x, y, t) => { if (inb(x, y)) map[I(x, y)] = t; };
   const ISL = [{ cx: 37.5, cy: 30.5, rx: 18.5, ry: 12, d: 60 }, { cx: 37.5, cy: 14, rx: 10.5, ry: 6.5, d: 42 }, { cx: 67.5, cy: 30.5, rx: 8, ry: 8.5, d: 46 }, { cx: 8.5, cy: 30.5, rx: 6.5, ry: 6, d: 38 }, { cx: 37.5, cy: 49.5, rx: 7.5, ry: 4.5, d: 32 }, { cx: 67.5, cy: 10.5, rx: 7.5, ry: 5.5, d: 40 }, { cx: 92, cy: 12.5, rx: 9.5, ry: 7.5, d: 46 }, { cx: 92, cy: 29, rx: 8.5, ry: 5, d: 38 }, { cx: 93, cy: 45, rx: 12.5, ry: 7, d: 46 }, { cx: 139.5, cy: 33, rx: 27.5, ry: 18, d: 64 },
     { cx: 203, cy: 41, rx: 25, ry: 13, d: 64 }, { cx: 206, cy: 19, rx: 19, ry: 15.5, d: 50 },
-    { cx: 262, cy: 37, rx: 22, ry: 16, d: 70 }, { cx: 300, cy: 15, rx: 16, ry: 12, d: 54 }];   // l'Île-Marmite et son volcan, puis les Cimes de Givre   // le Bois Murmure, et le Mont Kiaï qui le domine : les deux se touchent   // la dixième : la Prairie des Alizés, tout à l'est   // la huitième : l'Île des Brumes ; la neuvième : l'Île-Cascade   // la septième : l'Île des Foudres, à l'est de l'Île de Cristal   // la sixième : l'Île de Cristal, au nord du Jardin des Nuées
-  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) for (let k = 0; k < ISL.length; k++) {
+    { cx: 262, cy: 37, rx: 22, ry: 16, d: 70 }, { cx: 300, cy: 15, rx: 16, ry: 12, d: 54 },
+    // le Grand Ciel : des plateformes d'herbe entre les nuages, puis l'île du Temple Céleste
+    { cx: 331, cy: 15, rx: 6.5, ry: 4.8, d: 34 }, { cx: 344, cy: 28, rx: 7.5, ry: 4.8, d: 36 }, { cx: 329, cy: 41, rx: 7.5, ry: 5.2, d: 38 }, { cx: 352, cy: 45, rx: 9, ry: 6, d: 42 }, { cx: 353, cy: 11, rx: 7, ry: 4.6, d: 36 },
+    { cx: 372, cy: 9, rx: 5.8, ry: 4.2, d: 32 }, { cx: 374, cy: 30, rx: 8, ry: 5.6, d: 40 }, { cx: 370, cy: 48, rx: 6.2, ry: 4.2, d: 32 }, { cx: 396, cy: 13, rx: 7.5, ry: 5, d: 38 }, { cx: 396, cy: 45, rx: 8, ry: 5, d: 38 },
+    { cx: 428, cy: 31, rx: 18, ry: 14.5, d: 74 }];   // l'Île-Marmite et son volcan, puis les Cimes de Givre   // le Bois Murmure, et le Mont Kiaï qui le domine : les deux se touchent   // la dixième : la Prairie des Alizés, tout à l'est   // la huitième : l'Île des Brumes ; la neuvième : l'Île-Cascade   // la septième : l'Île des Foudres, à l'est de l'Île de Cristal   // la sixième : l'Île de Cristal, au nord du Jardin des Nuées
+  const ZI = ISL.length; ISL.push(...CZ.isl);
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) for (let k = y < 58 ? 0 : ZI; k < (y < 58 ? ZI : ISL.length); k++) {
     const S = ISL[k], dx = (x + 0.5 - S.cx) / S.rx, dy = (y + 0.5 - S.cy) / S.ry, a = Math.atan2(dy, dx), lim = 1 + 0.06 * Math.sin(a * 3 + k * 1.7) + 0.045 * Math.sin(a * 7 + k);
     if (dx * dx + dy * dy < lim * lim) { map[I(x, y)] = GRASS; isl[I(x, y)] = k; break; }
   }
@@ -68,7 +74,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
   for (let y = 19; y <= 45; y++) for (let x = 140; x <= 141; x++) if (at(x, y) !== VOID) set(x, y, PATH);
   for (let x = 111; x <= 170; x++) for (let y = 30; y <= 31; y++) if (at(x, y) !== VOID) set(x, y, PATH);
   // le Bois Murmure et le Mont Kiaï : un long pont de nuage, puis le bois d'automne, et trois terrasses séparées par des falaises et des escaliers
-  const bio = C.bio = (x, y) => x < 176 || y >= 58 ? 0 : x >= 234 ? (x >= 284 && y < 29 ? 3 : 4) : y >= 26 ? 1 : y >= 19 ? 2 : 3, MG = (x0, x1, y0, y1, t = PATH) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = at(x, y); if (v === VOID) { if (t === CLOUD) set(x, y, CLOUD); } else if (t !== CLOUD) set(x, y, t); } };
+  const bio = C.bio = (x, y) => y >= 58 ? CZ.bio(x, y) : x >= 320 ? CZ.ciel(x, y) : x < 176 ? 0 : x >= 234 ? (x >= 284 && y < 29 ? 3 : 4) : y >= 26 ? 1 : y >= 19 ? 2 : 3, MG = (x0, x1, y0, y1, t = PATH) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = at(x, y); if (v === VOID) { if (t === CLOUD) set(x, y, CLOUD); } else if (t !== CLOUD) set(x, y, t); } };
   C.seal4 = []; for (let x = 160; x <= 177; x++) for (let y = 30; y <= 31; y++) if (at(x, y) === VOID) { set(x, y, CLOUD); if (C.seal4.length < 2 && at(x - 2, y) !== VOID) C.seal4.push([x, y]); }
   MG(176, 177, 30, 41, CLOUD); MG(176, 181, 40, 41, CLOUD); MG(177, 202, 40, 41); MG(199, 200, 34, 40); MG(201, 202, 41, 51); MG(190, 203, 50, 51, PLAZA); MG(195, 204, 34, 36, PLAZA); MG(204, 209, 35, 36); MG(208, 209, 28, 35); MG(202, 218, 46, 46); MG(217, 221, 42, 46, PLAZA);
   MG(188, 224, 23, 23); MG(193, 194, 21, 23); MG(208, 209, 23, 25); MG(193, 194, 16, 18); MG(193, 210, 16, 16); MG(208, 209, 14, 16); MG(203, 214, 10, 11, PLAZA);
@@ -80,12 +86,18 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
   // l'Île-Marmite (un volcan, un village, une rivière de lave) et les Cimes de Givre : deux ponts de nuage, fermés tant que l'histoire ne les ouvre pas
   MG(219, 229, 40, 41); MG(226, 243, 40, 41, CLOUD); C.seal5 = [[232, 40], [232, 41]];
   MG(241, 281, 40, 41); MG(246, 258, 38, 45, PLAZA); MG(262, 263, 33, 39); MG(257, 258, 46, 50); MG(257, 268, 50, 50); MG(279, 280, 36, 39); MG(279, 283, 36, 37);
+  // le Grand Ciel : les hautes herbes, les parvis et les allées
+  { const HZ = [[345, 28.5, 4.4, 2.4], [330, 42, 4, 2.4], [372, 30.5, 4.6, 3], [369.5, 48.5, 3.6, 2], [395, 13.5, 4.4, 2.6], [397, 45.5, 4.6, 2.6], [417, 37, 3.6, 3], [439, 37, 3.6, 3]];
+    for (const [a, b, p, q] of HZ) for (let y = Math.floor(b - q); y <= b + q; y++) for (let x = Math.floor(a - p); x <= a + p; x++) if (at(x, y) === GRASS && !edgeDist(x, y, 1) && ((x + 0.5 - a) / p) ** 2 + ((y + 0.5 - b) / q) ** 2 < 1) set(x, y, TALL);
+    MG(348, 356, 44, 46, PLAZA); MG(328, 333, 14, 15, PLAZA); MG(427, 429, 31, 42); MG(421, 435, 31, 34, PLAZA); MG(424, 432, 41, 42, PLAZA); }
   for (let y = 31; y <= 53; y++) for (let x = 271; x <= 272; x++) if (at(x, y) !== VOID) set(x, y, y === 40 || y === 41 ? BRIDGE : WATER);   // la lave descend du volcan et tombe de l'île
   MG(282, 293, 36, 37, CLOUD); MG(292, 293, 26, 37, CLOUD); C.seal6 = [[285, 36], [285, 37]]; C.pontGivre = []; for (let y = 26; y <= 37; y++) for (let x = 282; x <= 293; x++) if (at(x, y) === CLOUD) C.pontGivre.push([x, y]);
   MG(292, 293, 20, 25); MG(288, 300, 20, 23, PLAZA); MG(299, 300, 11, 19); for (let y = 16; y <= 19; y++) for (let x = 304; x <= 309; x++) if (at(x, y) !== VOID && !edgeDist(x, y, 1)) set(x, y, ICE);   // une petite patinoire
+  CZ.terrain({ set, at, edgeDist, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE } });
   const PRA = C.PRA = { camp: (x, y) => x >= 130 && x <= 149 && y >= 23 && y <= 33, pond: [154, 39, 5.5, 3] };
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
     const t = at(x, y), k = isl[I(x, y)]; if (!land(t)) continue;
+    if (k >= ZI) continue;
     if (k >= 10) { const E = (cx, cy, rx, ry) => ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 < 1; if (t !== GRASS || edgeDist(x, y, 1)) continue;
       if (E(253, 48.5, 5, 2.2) || E(248, 30.5, 4, 2.5) || E(266.5, 36, 3.5, 2) || E(277, 32, 4, 3.2) || E(307, 10, 4, 2.5) || E(291, 10.5, 4, 2.5) || E(187, 36.5, 7, 3) || E(186, 46, 6.5, 3) || E(213, 40, 8, 3.2) || E(210, 50, 6, 2.6) || (y >= 24 && y <= 25 && x >= 196 && x <= 206) || (y >= 21 && y <= 22 && x >= 197 && x <= 213) || (y >= 14 && y <= 15 && x >= 197 && x <= 206) || (y >= 17 && y <= 18 && x >= 197 && x <= 208)) set(x, y, TALL);
       continue; }
@@ -119,9 +131,9 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
   for (let y = 26; y <= 28; y++) set(47, y, PATH);
   // là où se tiennent les habitants : ni arbre ni fleur
   const PRA_KEEP = [...[[198, 37], [206, 33], [207, 31], [210, 31], [204, 38], [194, 39], [184, 39], [190, 42], [204, 44], [213, 45], [215, 47], [222, 43], [219, 41], [203, 49], [188, 49], [189, 50], [196, 48], [193, 48], [199, 48], [191, 24], [195, 24], [196, 22], [207, 24], [210, 24], [215, 24], [195, 15], [196, 17], [207, 15], [210, 14], [210, 18], [202, 10], [215, 10], [201, 11], [192, 17]], [124, 43], [133, 46], [121, 32], [118, 29], [142, 22], [158, 29], [154, 35], [126, 47], [152, 32], [140, 48], [139, 20], [143, 20], [148, 39], [153, 42], [154, 42], [155, 42], [142, 46], [126, 29], [162, 28], [167, 32], [105, 43], [116, 34], [146, 47], [146, 33], [131, 48], [164, 34], [150, 20], [113, 29]];
-  const KEEP = C.KEEP = [[10, 30], [34, 33], [39, 21], [53, 33], [37, 48], [40, 35], [44, 34], [41, 27], [29, 26], [21, 33], [40, 24], [36, 33], [13, 29], [63, 29], [34, 17], [40, 39], [60, 28], [64, 34], [96, 28], [90, 41], [90, 47], [87, 50], ...PRA_KEEP], kept = (x, y, r = 0) => KEEP.some(([a, b]) => Math.abs(a - x) <= r && Math.abs(b - y) <= r);
-  const nearHouse = (x, y) => HOUSES.some(h => x >= h.x - 1 && x <= h.x + 5 && y >= h.y - 4 && y <= h.y + 1) || (x >= 32 && x <= 42 && y >= 5 && y <= 13) || (x >= 43 && x <= 51 && y >= 20 && y <= 27) || (x >= 22 && x <= 32 && y >= 20 && y <= 27) || (x >= 62 && x <= 72 && y >= 3 && y <= 10) || (x >= 80 && x < 108 && y < 23) || PRA.camp(x, y) || (x >= 244 && x <= 260 && y >= 32 && y <= 46) || (x >= 253 && x <= 272 && y >= 20 && y <= 34) || (x >= 262 && x <= 271 && y >= 43 && y <= 51) || (x >= 273 && x <= 279 && y >= 42 && y <= 46) || (x >= 286 && x <= 302 && y >= 13 && y <= 24) || (x >= 295 && x <= 305 && y >= 4 && y <= 12) || (x >= 195 && x <= 206 && y >= 28 && y <= 38) || (x >= 190 && x <= 204 && y >= 47 && y <= 51) || (x >= 203 && x <= 214 && y <= 11) || (x >= 83 && x <= 91 && y >= 24 && y <= 31) || (x >= 93 && x <= 103 && y >= 40 && y <= 51);
-  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (at(x, y) === GRASS && hash(x, y, 11) > 0.93 && !nearHouse(x, y) && !kept(x, y)) set(x, y, FLOWER);
+  const KEEP = C.KEEP = [[10, 30], [34, 33], [39, 21], [53, 33], [37, 48], [40, 35], [44, 34], [41, 27], [29, 26], [21, 33], [40, 24], [36, 33], [13, 29], [63, 29], [34, 17], [40, 39], [60, 28], [64, 34], [96, 28], [90, 41], [90, 47], [87, 50], ...PRA_KEEP, ...CZ.garde], kept = (x, y, r = 0) => KEEP.some(([a, b]) => Math.abs(a - x) <= r && Math.abs(b - y) <= r);
+  const nearHouse = (x, y) => HOUSES.some(h => x >= h.x - 1 && x <= h.x + 5 && y >= h.y - 4 && y <= h.y + 1) || (x >= 32 && x <= 42 && y >= 5 && y <= 13) || (x >= 43 && x <= 51 && y >= 20 && y <= 27) || (x >= 22 && x <= 32 && y >= 20 && y <= 27) || (x >= 62 && x <= 72 && y >= 3 && y <= 10) || (x >= 320 && (x >= 412 && y < 32 || C.moulins && C.moulins.some(m => Math.abs(m[0] - x) < 4 && Math.abs(m[1] - y) < 3))) || (x >= 80 && x < 108 && y < 23) || PRA.camp(x, y) || (x >= 244 && x <= 260 && y >= 32 && y <= 46) || (x >= 253 && x <= 272 && y >= 20 && y <= 34) || (x >= 262 && x <= 271 && y >= 43 && y <= 51) || (x >= 273 && x <= 279 && y >= 42 && y <= 46) || (x >= 286 && x <= 302 && y >= 13 && y <= 24) || (x >= 295 && x <= 305 && y >= 4 && y <= 12) || (x >= 195 && x <= 206 && y >= 28 && y <= 38) || (x >= 190 && x <= 204 && y >= 47 && y <= 51) || (x >= 203 && x <= 214 && y <= 11) || (x >= 83 && x <= 91 && y >= 24 && y <= 31) || (x >= 93 && x <= 103 && y >= 40 && y <= 51);
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (at(x, y) === GRASS && hash(x, y, 11) > 0.93 && (y < 58 || bio(x, y) === 5 || bio(x, y) === 0) && !nearHouse(x, y) && !kept(x, y)) set(x, y, FLOWER);
   // massifs de fleurs devant les maisons, le Centre et autour de la mare
   const bed = (x, y) => { if (at(x, y) === GRASS && !kept(x, y)) set(x, y, FLOWER); };
   for (const h of HOUSES) for (const dx of [-1, 0, 4, 5]) bed(h.x + dx, h.y + 1);
@@ -130,22 +142,24 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
 
   /* ===================== tuiles ===================== */
   const SOL = C.SOL = [null, { g: '#e0bc62', t: '#b8682c', a: '#c69a42', b: '#f6dc90', p: ['#d8b890', '#b08c64', '#ecd4b0', '#c8a47c'], l: ['#8a5a2c', '#c08a4c'], e: ['#f6e2a0', '#a8702c'] }, { g: '#b8ac94', t: '#7c8a54', a: '#9c8e74', b: '#d8ceb8', p: ['#dcd2bc', '#b0a48a', '#f0e8d6', '#c8bca2'], l: ['#8a7c62', '#cabd9e'], e: ['#ddd2ba', '#84765c'] }, { g: '#e8f0fa', t: '#a8c0dc', a: '#cfdcee', b: '#ffffff', p: ['#b8c6da', '#93a4be', '#d8e2f0', '#a4b4cc'], l: ['#8496b4', '#f4f8fd'], e: ['#ffffff', '#a8bcd8'] }, { g: '#7a6a64', t: '#8c3a2c', a: '#62524e', b: '#9a8880', p: ['#a89084', '#7c6860', '#c4ae9e', '#907a70'], l: ['#4a3a38', '#94806e'], e: ['#9a8880', '#3c2e2c'] }];
+  SOL.push(...CZ.SOLS);
   const tGrass = (c, x, y, tall) => { const X = x * 16, Y = y * 16, Q = SOL[bio(x, y)]; if (Q) { R(c, X, Y, 16, 16, tall ? Q.t : Q.g); if (tall) return;
       for (let i = 0; i < 3; i++) { const px = X + 1 + ((hash(x, y, i) * 12) | 0), py = Y + 2 + ((hash(x, y, i + 9) * 11) | 0); R(c, px, py, 2, 1, Q.a); P(c, px + 1, py - 1, Q.b); }
       if (bio(x, y) === 1 && hash(x, y, 41) > 0.35) for (let i = 0; i < 3; i++) { const px = X + 2 + ((hash(x, y, 42 + i) * 11) | 0), py = Y + 2 + ((hash(x, y, 46 + i) * 11) | 0), q = ['#e8542c', '#f08c2c', '#b83a2c'][(hash(x, y, 50 + i) * 3) | 0]; R(c, px, py, 2, 2, q); P(c, px + 2, py + 1, q); P(c, px, py, '#ffb468'); }   // des feuilles mortes
       if (bio(x, y) === 2 && hash(x, y, 41) > 0.6) { const px = X + 3 + ((hash(x, y, 42) * 8) | 0), py = Y + 5 + ((hash(x, y, 46) * 7) | 0); R(c, px, py, 4, 2, '#857860'); R(c, px, py - 1, 3, 1, '#d0c4aa'); }   // des cailloux
       if (bio(x, y) === 4 && hash(x, y, 41) > 0.7) { const px = X + 2 + ((hash(x, y, 42) * 8) | 0), py = Y + 4 + ((hash(x, y, 46) * 8) | 0); R(c, px, py, 5, 1, '#3c2e2c'); R(c, px + 3, py + 1, 3, 1, '#3c2e2c'); P(c, px + 2, py, '#ff8a2c'); P(c, px + 4, py + 1, '#ffd84a'); }   // des fissures où la braise rougeoie
+      CZ.motif && CZ.motif(c, X, Y, x, y, bio(x, y), { R, P, disc, ell, hash });
       return; } R(c, X, Y, 16, 16, tall ? '#36a472' : '#6ad49c'); if (tall) return;
     for (let i = 0; i < 3; i++) { const a = hash(x, y, i), b = hash(x, y, i + 9), px = X + 1 + ((a * 12) | 0), py = Y + 2 + ((b * 11) | 0); P(c, px, py, '#4cba86'); P(c, px + 1, py + 1, '#4cba86'); P(c, px + 2, py, '#4cba86'); if (a > 0.45) P(c, px + 1, py - 1, '#98ecbc'); } };
   const tPath = (c, x, y) => { const X = x * 16, Y = y * 16, o = (x + y) & 1, Q = SOL[bio(x, y)]; if (Q) { const [a, d, l, m] = Q.p; R(c, X, Y, 16, 16, a); R(c, X, Y + 7, 16, 1, d); R(c, X, Y + 15, 16, 1, d); R(c, X, Y + 8, 16, 1, l); R(c, X, Y, 16, 1, l); R(c, X + (o ? 5 : 11), Y, 1, 7, d); R(c, X + (o ? 11 : 4), Y + 8, 1, 7, d); for (let i = 0; i < 4; i++) P(c, X + 2 + ((hash(x, y, i + 30) * 12) | 0), Y + 2 + ((hash(x, y, i + 40) * 12) | 0), m); return; } R(c, X, Y, 16, 16, '#f0e8d8'); R(c, X, Y + 7, 16, 1, '#cfc2aa'); R(c, X, Y + 15, 16, 1, '#cfc2aa'); R(c, X, Y + 8, 16, 1, '#fbf7ee'); R(c, X, Y, 16, 1, '#fbf7ee');
     R(c, X + (o ? 5 : 11), Y, 1, 7, '#cfc2aa'); R(c, X + (o ? 11 : 4), Y + 8, 1, 7, '#cfc2aa'); for (let i = 0; i < 2; i++) P(c, X + 2 + ((hash(x, y, i + 30) * 12) | 0), Y + 2 + ((hash(x, y, i + 40) * 12) | 0), '#e2d8c4'); };
-  const tPlaza = (c, x, y) => { const X = x * 16, Y = y * 16, Q = SOL[bio(x, y)]; if (Q) { const [a, d, l, m] = Q.p; R(c, X, Y, 16, 16, l); R(c, X, Y, 16, 1, d); R(c, X, Y, 1, 16, d); R(c, X + 1, Y + 1, 15, 1, '#fffdf4'); if ((x + y) & 1) { R(c, X + 4, Y + 4, 9, 9, a); R(c, X + 4, Y + 4, 9, 1, m); R(c, X + 4, Y + 4, 1, 9, m); } else { disc(c, X + 8, Y + 8, 3, '#c8483c'); disc(c, X + 8, Y + 8, 1, l); } return; } R(c, X, Y, 16, 16, '#f6f1e6'); R(c, X, Y, 16, 1, '#dbd1bd'); R(c, X, Y, 1, 16, '#dbd1bd'); R(c, X + 1, Y + 1, 15, 1, '#fffdf7');
+  const tPlaza = (c, x, y) => { const X = x * 16, Y = y * 16, Q = SOL[bio(x, y)]; if (Q) { const [a, d, l, m] = Q.p; R(c, X, Y, 16, 16, l); R(c, X, Y, 16, 1, d); R(c, X, Y, 1, 16, d); R(c, X + 1, Y + 1, 15, 1, '#fffdf4'); if ((x + y) & 1) { R(c, X + 4, Y + 4, 9, 9, a); R(c, X + 4, Y + 4, 9, 1, m); R(c, X + 4, Y + 4, 1, 9, m); } else if (Q.or) { R(c, X + 8, Y + 4, 1, 9, Q.or[0]); R(c, X + 4, Y + 8, 9, 1, Q.or[0]); R(c, X + 7, Y + 7, 3, 3, Q.or[0]); R(c, X + 6, Y + 8, 5, 1, Q.or[1]); R(c, X + 8, Y + 6, 1, 5, Q.or[1]); P(c, X + 8, Y + 8, '#ffffff'); } else { disc(c, X + 8, Y + 8, 3, '#c8483c'); disc(c, X + 8, Y + 8, 1, l); } return; } R(c, X, Y, 16, 16, '#f6f1e6'); R(c, X, Y, 16, 1, '#dbd1bd'); R(c, X, Y, 1, 16, '#dbd1bd'); R(c, X + 1, Y + 1, 15, 1, '#fffdf7');
     if ((x + y) & 1) { for (let j = -3; j <= 3; j++) R(c, X + 8 - (3 - Math.abs(j)), Y + 8 + j, (3 - Math.abs(j)) * 2 + 1, 1, '#a9d8f6'); R(c, X + 7, Y + 6, 2, 2, '#e9f7ff'); } else { R(c, X + 7, Y + 7, 3, 3, '#edc14e'); P(c, X + 7, Y + 7, '#fff0b0'); } };
   const ROCK = ['#5e4028', '#b88858', '#e4bc84', '#8a6238'];
-  const tWater = (c, x, y) => { const X = x * 16, Y = y * 16, lave = bio(x, y) === 4; R(c, X, Y, 16, 16, lave ? '#f0641c' : '#58a4f0'); const w = t => t === WATER || t === BRIDGE;
-    for (let i = 0; i < 2; i++) { const px = X + 3 + ((hash(x, y, 70 + i) * 7) | 0), py = Y + 5 + i * 6; R(c, px, py, 4, 1, lave ? '#ffd84a' : '#8cc8ff'); R(c, px + 4, py + 1, 2, 1, lave ? '#ffb040' : '#8cc8ff'); }
+  const tWater = (c, x, y) => { const X = x * 16, Y = y * 16, lave = bio(x, y) === 4, E9 = CZ.EAU[bio(x, y)]; R(c, X, Y, 16, 16, E9 ? E9[0] : lave ? '#f0641c' : '#58a4f0'); const w = t => t === WATER || t === BRIDGE;
+    for (let i = 0; i < 2; i++) { const px = X + 3 + ((hash(x, y, 70 + i) * 7) | 0), py = Y + 5 + i * 6; R(c, px, py, 4, 1, E9 ? E9[1] : lave ? '#ffd84a' : '#8cc8ff'); R(c, px + 4, py + 1, 2, 1, E9 ? E9[1] : lave ? '#ffb040' : '#8cc8ff'); }
     const N = !w(at(x, y - 1)), S_ = !w(at(x, y + 1)) && land(at(x, y + 1)), Wt = !w(at(x - 1, y)), E = !w(at(x + 1, y)), gap = (p, s) => hash(p, s, 81) > 0.74;
-    if (N) R(c, X, Y + 5, 16, 2, lave ? '#b83a10' : '#3a7cd0'); if (Wt) R(c, X + 4, Y, 1, 16, lave ? '#b83a10' : '#3a7cd0');
+    if (N) R(c, X, Y + 5, 16, 2, E9 ? E9[2] : lave ? '#b83a10' : '#3a7cd0'); if (Wt) R(c, X + 4, Y, 1, 16, E9 ? E9[2] : lave ? '#b83a10' : '#3a7cd0');
     if (N) { R(c, X, Y, 16, 5, ROCK[0]); R(c, X, Y + 1, 16, 2, ROCK[2]); R(c, X, Y + 3, 16, 1, ROCK[1]); for (let p = 0; p < 16; p++) if (gap(x * 16 + p, y)) R(c, X + p, Y + 1, 1, 3, ROCK[3]); }
     if (S_) { R(c, X, Y + 12, 16, 4, ROCK[0]); R(c, X, Y + 13, 16, 1, ROCK[2]); R(c, X, Y + 14, 16, 1, ROCK[1]); for (let p = 0; p < 16; p++) if (gap(x * 16 + p, y + 9)) R(c, X + p, Y + 13, 1, 2, ROCK[3]); }
     if (Wt) { R(c, X, Y, 4, 16, ROCK[0]); R(c, X + 1, Y, 1, 16, ROCK[2]); R(c, X + 2, Y, 1, 16, ROCK[1]); for (let p = 0; p < 16; p++) if (gap(y * 16 + p, x + 31)) R(c, X + 1, Y + p, 2, 1, ROCK[3]); }
@@ -158,35 +172,37 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
     if (top) { const q = SOL[y < 21 ? 3 : 2]; for (let p = 0; p < 16; p++) { const h = 3 + ((hash((x * 16 + p) >> 1, y, 240) * 4) | 0); R(c, X + p, Y, 1, h, q.g); P(c, X + p, Y + h, col[3]); } R(c, X, Y, 16, 1, q.b); } else { R(c, X, Y + 13, 16, 3, col[3]); R(c, X, Y + 12, 16, 1, col[1]); }
     if (at(x - 1, y) === STAIR) { R(c, X, Y, 3, 16, col[2]); R(c, X + 3, Y, 1, 16, col[3]); } if (at(x + 1, y) === STAIR) { R(c, X + 13, Y, 3, 16, col[2]); R(c, X + 12, Y, 1, 16, col[3]); } };
   const tStair = (c, x, y) => { const X = x * 16, Y = y * 16; for (let k = 0; k < 4; k++) { R(c, X, Y + k * 4, 16, 4, '#d8ccb4'); R(c, X, Y + k * 4, 16, 1, '#fbf4e2'); R(c, X, Y + k * 4 + 3, 16, 1, '#8a7c64'); P(c, X + 3 + ((hash(x, y, k) * 9) | 0), Y + k * 4 + 2, '#b8aa90'); } };
-  const tIce = (c, x, y) => { const X = x * 16, Y = y * 16; R(c, X, Y, 16, 16, (x + y) & 1 ? '#a8dcf6' : '#b6e4fa'); for (let p = 0; p < 5; p++) P(c, X + 3 + p, Y + 8 - p, '#ffffff'); if (hash(x, y, 250) > 0.5) for (let p = 0; p < 4; p++) P(c, X + 9 + p, Y + 13 - p, '#eafaff'); if (hash(x, y, 251) > 0.7) { R(c, X + 4, Y + 11, 6, 1, '#78b8e0'); R(c, X + 9, Y + 12, 4, 1, '#78b8e0'); }
+  const tIce = (c, x, y) => { const X = x * 16, Y = y * 16; if (bio(x, y) === 10) { R(c, X, Y, 16, 16, (x + y) & 1 ? '#e8d048' : '#f0dc60'); ell(c, X + 5 + hash(x, y, 252) * 6, Y + 5 + hash(x, y, 253) * 6, 3, 1, '#fff8b8'); if (hash(x, y, 254) > 0.6) disc(c, X + 4 + hash(x, y, 255) * 8, Y + 11, 1, '#b8a01c'); const J = (a, b) => at(x + a, y + b) !== ICE; if (J(0, -1)) R(c, X, Y, 16, 2, '#a88c14'); if (J(0, 1)) R(c, X, Y + 14, 16, 2, '#fff8b8'); if (J(-1, 0)) R(c, X, Y, 2, 16, '#a88c14'); if (J(1, 0)) R(c, X + 14, Y, 2, 16, '#fff8b8'); return; } R(c, X, Y, 16, 16, (x + y) & 1 ? '#a8dcf6' : '#b6e4fa'); for (let p = 0; p < 5; p++) P(c, X + 3 + p, Y + 8 - p, '#ffffff'); if (hash(x, y, 250) > 0.5) for (let p = 0; p < 4; p++) P(c, X + 9 + p, Y + 13 - p, '#eafaff'); if (hash(x, y, 251) > 0.7) { R(c, X + 4, Y + 11, 6, 1, '#78b8e0'); R(c, X + 9, Y + 12, 4, 1, '#78b8e0'); }
     if (at(x, y - 1) !== ICE) { R(c, X, Y, 16, 3, '#f4fafe'); R(c, X, Y + 3, 16, 1, '#7cb8dc'); } if (at(x, y + 1) !== ICE) R(c, X, Y + 13, 16, 3, '#f4fafe'); if (at(x - 1, y) !== ICE) R(c, X, Y, 2, 16, '#f4fafe'); if (at(x + 1, y) !== ICE) R(c, X + 14, Y, 2, 16, '#f4fafe'); };
   // hautes herbes : deux rangs de grands brins sombres par case ; ceux du fond dépassent sur la case du dessus, ceux de devant passent devant les personnages jusqu'à la taille
   const blade = (c, x, base, h, [L, M, D]) => { R(c, x, base - h + 2, 2, h - 2, M); R(c, x + 1, base - h + 3, 1, h - 3, D); P(c, x, base - h, L); P(c, x, base - h + 1, L); P(c, x + 1, base - h + 1, M); };
   const mkTall = (BACK, FRONT, B1, B2) => { const [tall, tx_] = mk(16, 20), [tallF, tf_] = mk(16, 12); R(tx_, 0, 11, 16, 3, B1); [[0, 11], [3, 13], [6, 10], [9, 12], [12, 11], [14, 9]].forEach(([x, h]) => blade(tx_, x, 14, h, BACK));
   for (const [c, oy] of [[tx_, 20], [tf_, 12]]) { R(c, 0, oy - 3, 16, 3, B2); [[1, 8], [4, 6], [7, 9], [10, 7], [13, 8]].forEach(([x, h]) => blade(c, x, oy, h, FRONT)); } return [tall, tallF]; };
   const HERBES = [mkTall(['#7fdc9c', '#2c9668', '#196b4c'], ['#d4ffd2', '#4ccc86', '#1f8258'], '#1c7352', '#196b4c'), mkTall(['#f2a048', '#c8622c', '#8c3a1c'], ['#ffe08a', '#f0903c', '#b4522a'], '#8c4420', '#7c3818'), mkTall(['#b8bc78', '#7c8a4c', '#56623a'], ['#e8e8ac', '#a4ac64', '#6c7844'], '#5c683c', '#505c34'), mkTall(['#e8f4ff', '#9cbcdc', '#6c90b8'], ['#ffffff', '#c4dcf2', '#86a8cc'], '#7c9cc0', '#6c8cb4'), mkTall(['#f08a3c', '#b8482c', '#7c2c20'], ['#ffc46c', '#e8683c', '#a83c28'], '#7c3020', '#6c2818')];
+  for (const h of CZ.HERB) HERBES.push(mkTall(...h));
   // deux variantes (l'une est le miroir de l'autre), tirées au sort case par case pour casser la répétition
   const talls = HERBES.flatMap(([t]) => [t, flip(t)]); C.tallFront = HERBES.flatMap(([, t]) => [t, flip(t)]); C.tallVar = (x, y) => (hash(x, y, 77) < 0.5 ? 0 : 1) + 2 * bio(x, y);
   C.tallTile = talls[0];
 
   /* ===================== calques du monde ===================== */
-  const PW = MW * 16, PH = MH * 16;
-  const [cliff, cg] = mk(PW, PH), [cloud, clg] = mk(PW, PH), [landC, lg] = mk(PW, PH);
+  const PW = C.OW * 16, PH = C.OH * 16;
+  const [cliff, cg0] = mk(PW, PH), [cloud, clg0] = mk(PW, PH), [landC, lg] = mk(PW, PH);
+  const peindre = (cg, clg, lg, X0, X1, Y0, Y1) => {
   // dessous rocheux des îles : plus profond au milieu, déchiqueté
-  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+  for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) {
     if (!land(at(x, y)) || land(at(x, y + 1))) continue; const k = Math.max(0, isl[I(x, y)]), S = ISL[k], y0 = (y + 1) * 16;
     for (let p = 0; p < 16; p++) { const wx = x * 16 + p, u = (wx / 16 - S.cx) / S.rx, dep = Math.round(S.d * Math.sqrt(Math.max(0.04, 1 - u * u)) * 0.72 + 7 * Math.abs(Math.sin(wx * 0.19 + k * 2)) + 6 * hash(wx >> 1, k, 7) + 4);
       for (let q = 0; q < dep; q++) { const f = q / dep, li = hash(wx >> 1, q >> 2, k + 3) > 0.7; P(cg, wx, y0 + q, q < 3 ? '#4a3f86' : f < 0.3 ? (li ? '#c2b8ee' : '#a99ddd') : f < 0.62 ? (li ? '#978bd0' : '#8275c0') : (li ? '#6d61ad' : '#5b4f9a')); } }
   }
   // ponts de nuages
-  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (at(x, y) === CLOUD) {
+  for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) if (at(x, y) === CLOUD) {
     const X = x * 16, Y = y * 16; R(clg, X, Y, 16, 16, '#f6fbff');
     if (at(x, y - 1) === VOID) for (const b of [4, 12]) disc(clg, X + b, Y + 1, 5, '#f6fbff'); if (at(x - 1, y) === VOID) for (const b of [4, 12]) disc(clg, X + 1, Y + b, 5, '#f6fbff'); if (at(x + 1, y) === VOID) for (const b of [4, 12]) disc(clg, X + 14, Y + b, 5, '#f6fbff');
     if (at(x, y + 1) === VOID) { for (const b of [4, 12]) disc(clg, X + b, Y + 15, 5, '#c4e0f8'); for (const b of [4, 12]) disc(clg, X + b, Y + 12, 5, '#f6fbff'); }
     for (let i = 0; i < 2; i++) { const a = hash(x, y, 50 + i), b = hash(x, y, 60 + i); ell(clg, X + 3 + a * 10, Y + 4 + b * 8, 3, 1, '#dcedfb'); }
   }
   const isGreen = t => t === GRASS || t === TALL || t === FLOWER;
-  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+  for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) {
     const t = at(x, y); if (!land(t)) continue; const X = x * 16, Y = y * 16;
     if (t === PATH) tPath(lg, x, y); else if (t === PLAZA) tPlaza(lg, x, y); else if (t === WATER) tWater(lg, x, y); else if (t === BRIDGE) tBridge(lg, x, y); else if (t === CLIFF) tCliff(lg, x, y); else if (t === STAIR) tStair(lg, x, y); else if (t === ICE) tIce(lg, x, y); else { tGrass(lg, x, y, t === TALL); if (t === TALL) lg.drawImage(talls[C.tallVar(x, y)], X, Y - 4); }
     const Q = SOL[bio(x, y)];
@@ -202,6 +218,11 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
     if (n && w) { lg.clearRect(X, Y, 3, 1); lg.clearRect(X, Y + 1, 2, 1); lg.clearRect(X, Y + 2, 1, 1); } if (n && e) { lg.clearRect(X + 13, Y, 3, 1); lg.clearRect(X + 14, Y + 1, 2, 1); lg.clearRect(X + 15, Y + 2, 1, 1); }
     if (s && w) { lg.clearRect(X, Y + 15, 3, 1); lg.clearRect(X, Y + 14, 2, 1); lg.clearRect(X, Y + 13, 1, 1); } if (s && e) { lg.clearRect(X + 13, Y + 15, 3, 1); lg.clearRect(X + 14, Y + 14, 2, 1); lg.clearRect(X + 15, Y + 13, 1, 1); }
   }
+  };
+  peindre(cg0, clg0, lg, 0, C.OW, 0, C.OH);
+  C.zones = CZ.DEF; const ZL = new Map(); for (const z of C.zones) { const w = (z.x1 - z.x0 + 1) * 16, h = (z.y1 - z.y0 + 1) * 16, q = [mk(w, h), mk(w, h), mk(w, h)]; for (const a of q) a[1].translate(-z.x0 * 16, -z.y0 * 16); ZL.set(z, q); z.px = z.x0 * 16; z.py = z.y0 * 16; peindre(q[0][1], q[1][1], q[2][1], z.x0, z.x1 + 1, z.y0, z.y1 + 1); }
+  // repeindre quelques cases d'une île après coup (le lagon vidé, la rivière comblée)
+  C.repeint = (z, x0, y0, x1, y1) => { const c = z.img.getContext('2d'); c.save(); c.translate(1 - z.px, 1 - z.py); c.beginPath(); c.rect(x0 * 16, y0 * 16, (x1 - x0 + 1) * 16, (y1 - y0 + 1) * 16); c.clip(); peindre(c, c, c, x0, x1 + 1, y0, y1 + 1); c.restore(); };
   // plate-forme d'arrivée : cercle gravé
   { const cx = 8 * 16 + 8, cy = 30 * 16 + 8; disc(lg, cx, cy, 21, '#c9a43c'); disc(lg, cx, cy, 20, '#f6dc7a'); disc(lg, cx, cy, 18, '#fdf8e8'); disc(lg, cx, cy, 15, '#8fd4ff'); disc(lg, cx, cy, 13, '#e8f6ff'); for (let j = -6; j <= 6; j++) R(lg, cx - (6 - Math.abs(j)), cy + j, (6 - Math.abs(j)) * 2 + 1, 1, '#f2d368'); for (let j = -3; j <= 3; j++) R(lg, cx - (3 - Math.abs(j)), cy + j, (3 - Math.abs(j)) * 2 + 1, 1, '#fffbe0'); }
   C.pad = { x: 8 * 16 + 8, y: 30 * 16 + 8 };
@@ -212,7 +233,8 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
   /* ===================== objets ===================== */
   const objs = C.objs = [];
   const block = (x, y, w = 1, h = 1) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (inb(x + i, y + j)) solid[I(x + i, y + j)] = 1; };
-  const shadow = (cx, cy, rx, ry) => { lg.globalAlpha = 0.2; ell(lg, cx, cy, rx, ry, '#0c3a30'); lg.globalAlpha = 1; };
+  const shadow = (cx, cy, rx, ry) => { const z = cy >= C.OH * 16 && CZ.at(cx >> 4, cy >> 4), lg = z ? ZL.get(z)[2][1] : shadow.lg; lg.globalAlpha = 0.2; ell(lg, cx, cy, rx, ry, '#0c3a30'); lg.globalAlpha = 1; };
+  shadow.lg = lg;
   // Poké Ball dessinée (enseigne du Centre, tapis, soins)
   const pball = C.pball = (x, cx, cy, r) => { disc(x, cx, cy, r + 1, K); disc(x, cx, cy, r, '#ffffff'); for (let j = -r; j < 0; j++) { const w = Math.floor(Math.sqrt(r * r - j * j)); R(x, cx - w, cy + j, w * 2 + 1, 1, '#e8443c'); } R(x, cx - r, cy - 1, r * 2 + 1, r > 5 ? 2 : 1, K); if (r > 2) { const q = Math.max(1, r >> 2); disc(x, cx, cy, q + 1, K); disc(x, cx, cy, q, '#ffffff'); } };
   const mixb = (a, b, k) => '#' + [1, 3, 5].map(p => Math.round(parseInt(a.substr(p, 2), 16) * (1 - k) + parseInt(b.substr(p, 2), 16) * k).toString(16).padStart(2, '0')).join('');
@@ -373,6 +395,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
     return outline(c); };
   const TREES = [['#ffd2e4', '#ff9cc4', '#d8689c', '#ffffff'], ['#e6fbff', '#aee4f6', '#6cb4d8', '#ffffff'], ['#b8f09c', '#6fd07c', '#3a9a62', '#e6ffc8'], ['#ff9a5c', '#e8582c', '#a8321c', '#ffc890'], ['#ffd66c', '#f2a028', '#b8701c', '#fff0b0'], ['#f07a5c', '#c83a30', '#86202a', '#ffb49c']].map((p, i) => mkTree(p, i + 1));
   const mkPine = snow => { const [c, x] = mk(34, 46), A = snow ? ['#4c7c86', '#356068', '#244650'] : ['#5c8c5c', '#427048', '#2c5238']; R(x, 15, 36, 4, 6, '#6a4630'); R(x, 13, 41, 8, 2, '#5a3a26'); [[2, 15, 5], [10, 15, 8], [19, 17, 12]].forEach(([y0, h, w]) => { for (let j = 0; j < h; j++) { const q = Math.round(1 + w * j / h); R(x, 17 - q, y0 + j, q * 2, 1, A[1]); R(x, 17 - q, y0 + j, q, 1, A[0]); if (j > h - 3) R(x, 17 - q, y0 + j, q * 2, 1, A[2]); if (snow && j < h * 0.55) { R(x, 17 - q, y0 + j, q * 2, 1, '#ffffff'); R(x, 17 + (q >> 1), y0 + j, q - (q >> 1), 1, '#cfe0f2'); } } }); return outline(c); };
+  CZ.arbres({ mk, R, P, ell, disc, hash, outline, mkTree });
   TREES.push(mkPine(false), mkPine(true)); C.arbreImg = TREES[3];
   { const [c, x] = mk(34, 42); R(x, 15, 14, 4, 26, '#3a2c2a'); R(x, 15, 14, 1, 26, '#5c4844'); R(x, 13, 39, 8, 2, '#2c2020'); for (const [a, b, d, l] of [[16, 22, -1, 9], [17, 18, 1, 10], [16, 28, 1, 6], [16, 14, -1, 6]]) for (let k = 0; k < l; k++) { R(x, a + d * k, b - k, 2, 2, '#3a2c2a'); if (k === l - 1) { P(x, a + d * k, b - k - 1, '#ff8a2c'); P(x, a + d * k + d, b - k, '#ffd84a'); } } R(x, 16, 4, 2, 10, '#3a2c2a'); P(x, 16, 3, '#ff8a2c'); TREES.push(outline(c)); }   // l'arbre brûlé de l'Île-Marmite, des braises au bout des branches
   /* ---------- la Prairie des Alizés : la Halte (un Centre et une Boutique au croisement), ses panneaux et ses lampadaires ---------- */
@@ -496,14 +519,70 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
     signAt(302, 12, ['Palais de Givre. Champion : Drake.', 'Sa devise : « La neige et les Dragons ne pardonnent pas. » En dessous, au feutre : « large ».']);
     signAt(303, 21, ['Patinoire municipale', 'On glisse tout droit jusqu\'au bord. C\'est le règlement. Et la physique.']);
     for (const [x, y] of [[289, 21], [298, 24], [298, 13], [302, 14]]) lampAt(x, y); }
+  { const K2 = '#1c2450', C7 = { x: 349, y: 44 };   // le Relais Céleste : un Centre Pokémon qui flotte
+    objs.push({ img: mkCenter(), x: C7.x * 16 - 1, y: (C7.y + 1) * 16 - 117, by: (C7.y + 1) * 16 - 2 }); block(C7.x, C7.y - 4, 7, 5); shadow(C7.x * 16 + 56, (C7.y + 1) * 16, 58, 4); C.alt.push({ room: 0, door: [C7.x + 3, C7.y], out: [C7.x + 3, C7.y + 1] });
+    // les trois Grands Moulins : la tour ; les ailes et la girouette sont dessinées à chaque image (jeu.js)
+    const mkMoulin = () => { const [c, x] = mk(36, 62); for (let j = 0; j < 44; j++) { const w = 9 + j * 0.16; R(x, 18 - w, 18 + j, w * 2, 1, '#e8eefc'); R(x, 18 - w, 18 + j, 4, 1, '#ffffff'); R(x, 18 + w - 5, 18 + j, 5, 1, '#b4c0e0'); if (j % 9 === 8) R(x, 18 - w, 18 + j, w * 2, 1, '#c8d4ee'); } for (let j = 0; j < 14; j++) { const w = 2 + j * 0.75; R(x, 18 - w, 6 + j, w * 2, 1, '#3c7cd0'); R(x, 18 - w, 6 + j, 3, 1, '#7cb4f4'); R(x, 18 + w - 3, 6 + j, 3, 1, '#2858a0'); } R(x, 7, 19, 22, 2, '#f2c84a');
+      R(x, 13, 46, 10, 16, '#27254a'); R(x, 14, 47, 8, 15, '#8c5a38'); P(x, 20, 55, '#f2d368'); R(x, 14, 34, 8, 7, '#27254a'); R(x, 15, 35, 6, 5, '#ffe9a0'); R(x, 4, 58, 28, 4, '#8c9cc8'); R(x, 4, 58, 28, 1, '#dce6f6'); return outline(c, K2); }, MOU = mkMoulin();
+    C.moulins = [[354, 11], [328, 39], [342, 26]]; C.moulins.forEach(([x, y], i) => { objs.push({ img: MOU, x: x * 16 - 2, y: y * 16 + 16 - 64, by: y * 16 + 15, moulin: [x * 16 + 16, y * 16 - 22, i] }); block(x, y, 2, 1); shadow(x * 16 + 16, y * 16 + 15, 16, 4); });
+    // le Temple Céleste : du marbre, des tuiles bleues, deux tours, un dôme et deux ailes de pierre
+    const TX = 428 * 16 + 8, TB = 31 * 16, TW = 400, TH = 356, cx = TW >> 1, MB = ['#4c5c94', '#7c8cc0', '#a8b8dc', '#d0dcf2', '#f2f7ff', '#ffffff'];
+    const mkTemple = () => { const [c, x] = mk(TW, TH), by = TH - 1;
+      // les ailes de pierre, derrière : neuf plumes en éventail de chaque côté
+      for (const d of [-1, 1]) for (let k = 8; k >= 0; k--) { const an = (-0.12 - k * 0.145) * 1, L = 158 - Math.abs(k - 4) * 9, bx = cx + d * 52, byy = 168 - k * 4; for (let q = 0; q <= L; q++) { const u = q / L, X = bx + d * Math.cos(an) * q, Y = byy + Math.sin(an) * q + 26 * u * u - 18 * Math.sin(u * 2.6), r = 9 * Math.pow(1 - u, 0.45) + 1.5; R(x, X, Y - r, 1, r * 2 + 1, MB[2]); R(x, X, Y - r, 1, 2, MB[5]); R(x, X, Y - r + 2, 1, r * 0.9, MB[4]); R(x, X, Y + r - 1, 1, 2, MB[1]); if (q % 13 === 5) R(x, X, Y - r * 0.4, 1, r * 0.9, MB[3]); } }
+      const tuile = (x0, y0, w, h) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i += 1) { const v = (i + ((j >> 2) & 1) * 3) % 6; R(x, x0 + i, y0 + j, 1, 1, (j & 3) === 3 ? '#234e98' : v === 0 ? '#2c62b4' : j < 3 ? '#8cc4fa' : v < 3 ? '#4a90e0' : '#3c7cd0'); } };
+      const col = (X, y0, y1, w) => { R(x, X, y0, w, y1 - y0, MB[3]); R(x, X, y0, Math.max(2, w >> 2), y1 - y0, MB[5]); R(x, X + w - Math.max(2, w >> 2), y0, Math.max(2, w >> 2), y1 - y0, MB[1]); for (let i = 3; i < w - 3; i += 3) R(x, X + i, y0 + 5, 1, y1 - y0 - 10, MB[2]); R(x, X - 2, y0, w + 4, 4, MB[4]); R(x, X - 2, y0 + 4, w + 4, 1, MB[1]); R(x, X - 2, y1 - 5, w + 4, 5, MB[4]); R(x, X - 2, y1 - 1, w + 4, 1, MB[1]); };
+      // le dôme et sa lanterne
+      for (let j = 0; j < 62; j++) { const w = Math.round(60 * Math.sqrt(1 - ((62 - j) / 64) ** 2)); for (let i = -w; i <= w; i++) { const a = i / (w + 0.01), rib = Math.abs((Math.asin(a) * 4.2) % 1) < 0.09; P(x, cx + i, 74 + j, rib ? '#f2c84a' : a < -0.55 ? '#8cc4fa' : a < 0.1 ? '#4a90e0' : a < 0.6 ? '#3c7cd0' : '#2858a0'); } } R(x, cx - 64, 134, 128, 5, '#f2c84a'); R(x, cx - 64, 134, 128, 1, '#fff0a8'); R(x, cx - 64, 138, 128, 1, '#a87c20');
+      R(x, cx - 14, 52, 28, 24, MB[3]); for (const i of [-13, -5, 3, 11]) R(x, cx + i, 54, 3, 20, MB[5]); R(x, cx - 16, 50, 32, 4, '#f2c84a'); for (let j = 0; j < 12; j++) R(x, cx - 14 + j, 49 - j, 28 - j * 2, 1, '#3c7cd0');
+      [1, 3, 5, 7, 9, 9, 9, 7, 7, 5, 5, 3, 3, 1].forEach((w, j) => { R(x, cx - (w >> 1), 22 + j, w, 1, j < 5 ? '#e8fdff' : '#8ce8ff'); R(x, cx + (w >> 1) - 1, 22 + j, 1, 1, '#3cb4e8'); });
+      // les deux tours
+      for (const d of [-1, 1]) { const X = cx + d * 112 - 17; R(x, X, 108, 34, by - 148, MB[3]); R(x, X, 108, 8, by - 148, MB[5]); R(x, X + 24, 108, 10, by - 148, MB[1]); for (let j = 108; j < by - 44; j += 12) R(x, X, j, 34, 1, MB[2]); R(x, X - 4, 104, 42, 6, '#f2c84a'); R(x, X - 4, 104, 42, 1, '#fff0a8'); for (let j = 0; j < 42; j++) { const w = j * 0.52; R(x, X + 17 - w, 62 + j, w * 2, 1, (j & 3) === 3 ? '#234e98' : '#3c7cd0'); R(x, X + 17 - w, 62 + j, w * 0.6, 1, '#7cb4f4'); } R(x, X + 16, 52, 2, 12, '#f2c84a'); disc(x, X + 17, 52, 3, '#ffe98a');
+        for (const y of [124, 164, 204]) { R(x, X + 11, y, 12, 22, K2); disc(x, X + 17, y, 6, K2); R(x, X + 13, y + 1, 8, 20, '#3c6cd8'); disc(x, X + 17, y + 1, 4, '#3c6cd8'); R(x, X + 14, y, 2, 20, '#9fe8ff'); } }
+      // les galeries à colonnes, de chaque côté
+      for (const d of [-1, 1]) { const X0 = d < 0 ? 14 : cx + 100, X1 = X0 + 86; R(x, X0, 226, 86, by - 262, '#2c3c80'); for (let j = 0; j < 8; j++) R(x, X0, 226 + j, 86, 1, '#1c2860'); tuile(X0 - 6, 204, 98, 18); R(x, X0 - 6, 221, 98, 5, '#f2c84a'); R(x, X0 - 6, 221, 98, 1, '#fff0a8'); for (let i = 0; i < 5; i++) col(X0 + 2 + i * 18, 226, by - 36, 10); }
+      // la nef : fronton, six grandes colonnes, porte dorée
+      R(x, cx - 88, 176, 176, by - 212, '#24347c'); for (let j = 0; j < 12; j++) R(x, cx - 88, 176 + j, 176, 1, '#18245c'); for (let j = 0; j < 40; j++) { const w = 10 + j * 2.3; R(x, cx - w, 132 + j, w * 2, 1, MB[3]); R(x, cx - w, 132 + j, 5, 1, MB[5]); R(x, cx + w - 5, 132 + j, 5, 1, MB[1]); } for (let j = 0; j < 28; j++) { const w = j * 2.3; R(x, cx - w, 140 + j, w * 2, 1, '#3c6cc8'); } R(x, cx - 104, 172, 208, 6, '#f2c84a'); R(x, cx - 104, 172, 208, 1, '#fff0a8'); R(x, cx - 104, 177, 208, 1, '#a87c20');
+      // l'emblème : une tête d'oiseau des tempêtes entre deux ailes
+      for (const d of [-1, 1]) for (let k = 0; k < 5; k++) for (let q = 0; q < 34 - k * 5; q++) R(x, cx + d * (5 + q), 158 + k * 3 - q * q * 0.011 * (2 - k * 0.3), 1, 2, k & 1 ? MB[4] : '#ffffff'); disc(x, cx, 157, 5, '#ffffff'); R(x, cx - 2, 160, 4, 8, '#ffffff'); P(x, cx - 2, 156, '#24347c'); P(x, cx + 2, 156, '#24347c');
+      for (const i of [-84, -56, -32, 20, 44, 72]) col(cx + i, 178, by - 36, 13);
+      R(x, cx - 19, by - 102, 38, 66, '#f2c84a'); disc(x, cx, by - 102, 19, '#f2c84a'); R(x, cx - 19, by - 102, 2, 66, '#fff0a8'); R(x, cx - 15, by - 100, 30, 64, '#101838'); disc(x, cx, by - 101, 15, '#101838'); for (let j = 0; j < 40; j++) { x.globalAlpha = j / 90; R(x, cx - 15, by - 76 + j, 30, 1, '#6cc8ff'); } x.globalAlpha = 1;
+      // le grand perron
+      for (let j = 0; j < 36; j++) { const st = j >> 2, w = 152 + st * 5, v = j & 3; R(x, cx - Math.min(w, 198), by - 36 + j, Math.min(w, 198) * 2, 1, v === 0 ? MB[5] : v === 3 ? MB[1] : MB[3]); } for (let j = 0; j < 36; j++) R(x, cx - 22, by - 36 + j, 44, 1, (j & 3) === 0 ? '#8cc4fa' : (j & 3) === 3 ? '#234e98' : '#3c7cd0'); R(x, cx - 24, by - 36, 2, 36, '#f2c84a'); R(x, cx + 22, by - 36, 2, 36, '#f2c84a');
+      for (const d of [-1, 1]) { const X = cx + d * 40; R(x, X - 8, by - 50, 16, 46, MB[2]); R(x, X - 8, by - 50, 4, 46, MB[5]); R(x, X - 10, by - 54, 20, 5, MB[4]); disc(x, X, by - 62, 7, MB[3]); disc(x, X - 1, by - 63, 5, '#ffffff'); for (let q = 0; q < 12; q++) R(x, X + d * (4 + q), by - 66 - q, 2, 5, MB[4]); }   // deux oiseaux de marbre
+      return outline(c, K2); };
+    const tx0 = TX - cx - 1, ty0 = TB - TH - 1; C.templeExt = { x: TX, haut: ty0, door: [428, 30], out: [428, 31] };
+    objs.push({ img: mkTemple(), x: tx0, y: ty0, by: TB - 2, temple: [TX, ty0 + 30] }); for (let y = 18; y <= 30; y++) for (let x = 416; x <= 440; x++) if (Math.abs(x + 0.5 - 428.5) * 16 < (y > 22 ? 196 : y > 19 ? 130 : 90)) { if (at(x, y) === TALL || at(x, y) === FLOWER) set(x, y, GRASS); if (at(x, y) !== VOID) solid[I(x, y)] = 1; } shadow(TX, TB, 190, 6);
+    // des statues, des vasques et des bannières sur l'allée
+    const mkVas = () => { const [c, x] = mk(16, 22); R(x, 5, 10, 6, 10, MB[3]); R(x, 5, 10, 2, 10, MB[5]); R(x, 3, 19, 10, 3, MB[2]); R(x, 1, 5, 14, 5, MB[4]); R(x, 1, 9, 14, 1, MB[1]); ell(x, 8, 5, 6, 2, '#6cc8ff'); R(x, 6, 4, 4, 1, '#ffffff'); return outline(c, K2); }, VAS = mkVas();
+    for (const [x, y] of [[425, 36], [431, 36], [425, 39], [431, 39], [422, 35], [434, 35]]) { objs.push({ img: VAS, x: x * 16 - 1, y: y * 16 + 16 - 24, by: y * 16 + 15, glow: [x * 16 + 8, y * 16 - 2] }); block(x, y); }
+    for (const [x, y] of [[334, 16], [347, 47], [357, 47], [343, 31], [423, 42], [433, 42]]) lampAt(x, y);
+    signAt(326, 14, ['Le Grand Ciel', 'Altitude : beaucoup. Garde tes lacets faits. Si tu tombes : ne tombe pas.']);
+    signAt(357, 10, ['Moulin du Nord', 'Il se souvient du matin. « Je regarde le soleil SE LEVER. Tous les jours. Je ne m\'en lasse pas. »']);
+    signAt(325, 40, ['Moulin de l\'Ouest', 'Il est amoureux. « Je regarde le VOLCAN qui fume, là-bas, d\'où tu viens. Qu\'est-ce qu\'il est grand ! »']);
+    signAt(340, 28, ['Moulin du Milieu', 'Il a le vertige. « Je regarde mes PIEDS. Tout en bas. Je n\'aurais jamais dû. »']);
+    signAt(375, 10, ['Les Anneaux de Zéphyr', 'L\'arc-en-ciel se traverse À L\'ENVERS. Commence par la dernière couleur. Finis par la première.', '(Dessous, au crayon : « rouge, orange, jaune, vert, bleu, violet ». Puis une flèche, dans l\'autre sens.)']);
+    signAt(399, 12, ['Le Couloir des Rafales', 'Le vent souffle, puis il respire. Passe quand il respire. Repose-toi entre deux colonnes.']);
+    signAt(424, 35, ['Temple Céleste', 'Ici dort celui qui chantait pour le ciel. Essuie tes pieds. Coupe ton réacteur.']); }
+  // les murs d'orage : 1 et 2 s'ouvrent quand l'énigme est résolue, 3 borde le couloir des rafales, 4 ferme la route de l'est
+  const orage = C.orage = new Uint8Array(MW * MH), ORG = (x0, x1, y0, y1, g) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (at(x, y) === VOID) orage[I(x, y)] = g; };
+  ORG(361, 362, 0, 57, 5); ORG(361, 362, 25, 34, 1); ORG(385, 386, 0, 57, 5); ORG(385, 386, 24, 33, 2); ORG(404, 411, 0, 25, 5); ORG(404, 411, 32, 57, 5); ORG(412, 420, 0, 12, 5); ORG(412, 418, 50, 57, 5); ORG(448, 449, 0, 57, 4);
+  for (let y = 1; y < 12; y++) for (let x = 405; x < 411; x++) orage[I(x, y)] = 0; for (let y = 46; y < 57; y++) for (let x = 405; x < 411; x++) orage[I(x, y)] = 0;   // seul le bord des murs est dessiné
+  for (let y = 0; y < 58; y++) for (const x of [404, 411]) if ((y < 26 || y > 31) && at(x, y) === VOID) orage[I(x, y)] = 5;
+  C.rafales = [[404, 405], [407, 408], [410, 411]]; C.rafY = [26, 31]; C.anneaux = [[381, 10], [367, 18], [379, 20], [366, 39], [382, 41], [379, 52]];   // violet, bleu, vert, jaune, orange, rouge
+  C.refait = (x, y) => { const z = CZ.at(x, y); if (z) { const q = ZL.get(z); for (const a of q) a[1].save(); for (const a of q) { a[1].beginPath(); a[1].rect(x * 16, y * 16, 16, 16); a[1].clip(); } peindre(q[0][1], q[1][1], q[2][1], x, x + 1, y, y + 1); for (const a of q) a[1].restore(); } };
+  C.deco5 = { ROC: CZ.roc(mk, outline, ell, P, hash) };
+  CZ.objets({ mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C, refait: C.refait });
+  // le Grand Ciel : chaque île a son style (decor-celeste.js) ; on ne pose rien sur les gens ni sur les objets cachés
+  { const PRIS = [[376, 33], [375, 33], [374, 33], [373, 33], [356, 46], [334, 14], [426, 38], [372, 7], [370, 50], [397, 10], [400, 47], [355, 13], [441, 33], [346, 31], [135, 50], [148, 48], [40, 8], [114, 33], [118, 36], [123, 40], [31, 52], [139, 18], [146, 32]]; CZ.celeste({ mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, T: { VOID, GRASS, FLOWER, PLAZA }, C, LAMP, TREES, solide: (x, y) => solid[I(x, y)], pris: (x, y) => kept(x, y) || PRIS.some(p => p[0] === x && p[1] === y) }); }
   const placed = [];
   for (let y = 2; y < MH - 2; y++) for (let x = 2; x < MW - 2; x++) {
-    if (at(x, y) !== GRASS || hash(x, y, 21) < (bio(x, y) === 1 ? 0.6 : bio(x, y) === 4 ? 0.8 : bio(x, y) ? 0.72 : 0.83) || nearHouse(x, y) || kept(x, y, 1) || isl[I(x, y)] === 2 && hash(x, y, 22) < 0.5) continue;
+    if (at(x, y) !== GRASS || hash(x, y, 21) < (bio(x, y) > 4 ? CZ.SEUIL[bio(x, y)] : bio(x, y) === 1 ? 0.6 : bio(x, y) === 4 ? 0.8 : bio(x, y) ? 0.72 : 0.83) || nearHouse(x, y) || kept(x, y, 1) || isl[I(x, y)] === 2 && hash(x, y, 22) < 0.5) continue;
     let ok = true; for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1; i++) { const t = at(x + i, y + j); if (t === PATH || t === PLAZA || t === WATER || t === CLOUD || t === BRIDGE || t === STAIR || t === ICE) { ok = false; break; } }
     for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1; i++) if (solid[I(x + i, y + j)]) { ok = false; break; }
     if (!ok || placed.some(([a, b]) => Math.abs(a - x) < 3 && Math.abs(b - y) < 2)) continue; placed.push([x, y]);
     const k = bio(x, y) === 4 ? 8 : bio(x, y) === 1 ? 3 + ((hash(x, y, 23) * 3) | 0) : bio(x, y) ? (bio(x, y) === 2 ? 6 : 7) : isl[I(x, y)] === 2 ? 2 : hash(x, y, 23) < 0.6 ? 0 : hash(x, y, 24) < 0.6 ? 1 : 2;
-    objs.push({ img: TREES[k], x: x * 16 + 8 - 18, y: y * 16 + 14 - 44, by: y * 16 + 15 }); block(x, y); shadow(x * 16 + 8, y * 16 + 13, 10, 3);
+    objs.push({ img: bio(x, y) > 4 ? CZ.arbre(bio(x, y), hash(x, y, 24)) : TREES[k], x: x * 16 + 8 - 18, y: y * 16 + 14 - 44, by: y * 16 + 15 }); block(x, y); shadow(x * 16 + 8, y * 16 + 13, 10, 3);
   }
   /* ---------- le petit décor : rochers à facettes, obsidienne, mares de lave, cristaux, tas de feuilles ---------- */
   // un rocher : une silhouette bosselée, découpée en facettes qui prennent la lumière d'en haut à gauche
@@ -532,7 +611,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
     const BONH = mkBonh(), OS = mkOs(), CHAMP = mkChamp(), FEU = [mkFeuil(1), mkFeuil(2), mkFeuil(3)], MARE = mkMare(50, 32);
     for (const [x, y] of [[246, 25], [249, 27], [274, 36], [278, 50], [264, 44]]) { let ok = true; for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) if (!libre(x + i, y + j) && !(at(x + i, y + j) === FLOWER && !solid[I(x + i, y + j)])) ok = false; if (!ok) continue; objs.push({ img: MARE, x: x * 16 - 1, y: y * 16, by: y * 16 + 2, mist: [x * 16 + 24, y * 16 - 2] }); block(x, y, 3, 2); loin.push([x + 1, y]); }
     if (libre(305, 14)) { pose(BONH, 305, 14, true); loin.push([305, 14]); }
-    for (let y = 2; y < C.OH - 2; y++) for (let x = 178; x < MW - 2; x++) { if (!libre(x, y)) continue; const z = bio(x, y), h = hash(x, y, 883), g = hash(x, y, 884); if (!z) continue;
+    for (let y = 2; y < C.OH - 2; y++) for (let x = 178; x < C.OW - 2; x++) { if (!libre(x, y)) continue; const z = bio(x, y), h = hash(x, y, 883), g = hash(x, y, 884); if (!z || x >= 320) continue;
         if (z >= 3 && x >= 234) { if (h > 0.5 && g > 0.82 && aere(x, y) && seul(x, y, 3)) { loin.push([x, y]); const q = hash(x, y, 885); if (q < 0.3 && libre(x + 1, y) && aere(x + 1, y)) pose(GROS[z][(h * 97 | 0) & 1], x, y, true, 2); else if (q < 0.62) pose(ROCS[z][(h * 97 | 0) % 3], x, y, true); else if (q < 0.82) pose(PICS[z][(h * 97 | 0) & 1], x, y, true); else if (z === 4 && q > 0.93) pose(OS, x, y, false); else pose(mkGrav(z === 4 ? CENDRE : GRIS, x), x, y, false); } else if (h < 0.05) pose(mkGrav(z === 4 ? BRAISE : GRIS, x + y), x, y, false); }
         else if (x < 234) { if (z === 1 && h < 0.1) pose(FEU[(g * 3) | 0], x, y, false); else if (z === 1 && h > 0.975) pose(CHAMP, x, y, false); else if (h < 0.035) pose(mkGrav(z === 3 ? GRIS : MOUSSE, x + y), x, y, false); } }
     // la rivière de lave tombe de l'île
@@ -543,8 +622,10 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
   C.crystal = outline(cr, '#2a6aa8'); C.crystals = [[17, 24], [58, 22], [57, 39], [18, 38], [26, 12], [50, 12], [76, 20], [3, 23], [47, 47], [27, 47], [70, 42], [81, 23], [103, 35], [79, 38], [104, 26], [109, 22], [112, 51], [171, 22], [172, 44], [140, 55], [111, 40], [182, 27], [229, 30], [231, 49], [184, 12], [228, 9], [180, 52], [172, 37]].filter(([x, y]) => at(x, y) === VOID);
 
   for (let i = 0; i < map.length; i++) if (map[i] === VOID || map[i] === WATER) solid[i] = 1;
-  C.cliffL = outline(cliff, '#2c2460'); C.cloudL = outline(cloud, '#86b6e4'); C.landL = outline(landC, '#1f6b58');
-  { const x0 = 178 * 16, [cut, cx2] = mk(PW - x0, C.OH * 16); cx2.drawImage(landC, -x0, 0); const o = outline(cut, '#5a4450'), l2 = C.landL.getContext('2d'); l2.clearRect(x0, 0, PW, C.OH * 16 + 2); l2.drawImage(o, x0, 0); }   // le contour du bois et du mont n'est pas vert
+  C.cliffL = outline(cliff, '#2c2460');
+  for (const z of C.zones) { const q = ZL.get(z), [o, x] = mk(q[0][0].width + 2, q[0][0].height + 2); x.drawImage(outline(q[0][0], '#2c2460'), 0, 0); x.drawImage(outline(q[1][0], '#86b6e4'), 0, 0); x.drawImage(outline(q[2][0], z.trait), 0, 0); z.img = o; z.px--; z.py--; ZL.delete(z); } C.cloudL = outline(cloud, '#86b6e4'); C.landL = outline(landC, '#1f6b58');
+  { const x0 = 178 * 16, Lg = (319 - 178) * 16, [cut, cx2] = mk(Lg, C.OH * 16); cx2.drawImage(landC, -x0, 0); const o = outline(cut, '#5a4450'), l2 = C.landL.getContext('2d'); l2.clearRect(x0, 0, Lg + 2, C.OH * 16 + 2); l2.drawImage(o, x0, 0); }
+  { const x0 = 320 * 16, Lg = 130 * 16, [cut, cx2] = mk(Lg, C.OH * 16); cx2.drawImage(landC, -x0, 0); const o = outline(cut, '#3c4488'), l2 = C.landL.getContext('2d'); l2.clearRect(x0, 0, Lg + 2, C.OH * 16 + 2); l2.drawImage(o, x0, 0); }   // le contour du bois et du mont n'est pas vert
   C.doors = HOUSES.filter(h => !h.gym && !h.shop).map(h => ({ x: h.x + 2, y: h.y })).concat([{ x: 37, y: 12, temple: true }]);
 
   /* ===================== l'intérieur du Centre Pokémon (rangé loin sous la carte, entouré de noir) ===================== */
@@ -916,7 +997,32 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 320, MH: 100, OH: 58 };   // 
     ICE_G.forEach((r, j) => { for (let i = 0; i < r.length; i++) { const [x, y] = A.abs(3 + i, 7 + j); if (r[i] === 'o') { solid[I(x, y)] = 1; objs.push({ img: GL, x: x * 16 - 1, y: y * 16 + 15 - 21, by: y * 16 + 15 }); } else { slick[I(x, y)] = 1; if (r[i] === 'E') A.ecailles.push([x, y]); } } });
     { const [c, x] = mk(12, 12); [[4, 4], [2, 8], [1, 10], [1, 10], [2, 8], [3, 6], [4, 4], [5, 2]].forEach(([a, w], j) => { R(x, a, 1 + j, w, 1, '#3cc8a8'); R(x, a, 1 + j, w >> 1, 1, '#9ff0d8'); }); P(x, 4, 3, '#ffffff'); C.ecailleImg = outline(c, '#145c58'); }
     C.signs.push({ x: A.x0 + 3, y: A.y0 + 18, txt: ['« Le lac du Palais. Quatre écailles de dragon dorment sur la glace. Rapporte-les toutes, et la porte du fond s\'ouvrira. »', '« On glisse tout droit jusqu\'au prochain glaçon. Coincé ? Reviens au seuil et recommence. » Signé : Drake. Puis, plus bas : « large ».'] }); solid[I(A.x0 + 3, A.y0 + 18)] = 1; }
-  C.rooms = [C.room, C.gymRoom, C.shopRoom, C.cave, C.arena2, C.cave2, C.arena3, C.arena4, C.arena5, C.repaire, C.arena6];
+  // --- la Grotte Céleste, sous le temple : le hall de marbre, les canaux, puis la salle des conques ---
+  { const Wd = 44, Hd = 38, G0 = Array.from({ length: Hd }, () => Array(Wd).fill('#')), cr = (x0, x1, y0, y1, ch) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) G0[y][x] = ch; }, el = (a, b, p, q, ch, sur) => { for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) if (((x - a) / p) ** 2 + ((y - b) / q) ** 2 <= 1 && (!sur || sur.includes(G0[y][x]))) G0[y][x] = ch; };
+    cr(13, 31, 30, 36, 'm'); cr(22, 22, 37, 37, 'M'); cr(21, 23, 27, 29, 'm'); el(13, 22.5, 11, 4.6, 'r'); el(32, 22.5, 10, 4.6, 'r'); cr(10, 34, 19, 26, 'r'); for (const [x, k] of [[26, '1'], [29, '2'], [32, '3'], [35, '4']]) for (let y = 17; y <= 27; y++) if (G0[y][x] === 'r') G0[y][x] = k;
+    cr(38, 39, 14, 19, 'r'); el(33, 10.5, 9, 4.4, 'r'); el(12, 10.5, 10, 4.4, 'r'); cr(8, 36, 7, 13, 'r'); cr(22, 22, 5, 6, 'm'); cr(18, 26, 7, 10, 'm'); cr(22, 22, 4, 4, 'D');
+    el(9, 21.5, 4.2, 2.6, 'g', 'r'); el(16, 24.5, 4, 1.6, 'g', 'r'); el(34, 10.5, 4.6, 2.6, 'g', 'r'); el(8.5, 10.5, 4.6, 2.8, 'g', 'r');
+    const G = G0.map(r => r.join('')), MA = (x, X, Y, i, j) => { dalle(x, X, Y, (i + j) & 1 ? '#d6e2f6' : '#c0d0ec', '#f2f7ff', '#94a6d0'); if (hash(i, j, 931) > 0.8) R(x, X + 4, Y + 7, 7, 1, '#a8b8dc'); };
+    const A = C.grotteC = salle(282, 60, G, { noir: '#0c1234', plein: ['#1c2658', '#18204c'], bord: '#4a6cc0',
+      sol(x, X, Y, ch, i, j) { if (ch === 'm' || ch === 'M' || ch === 'D') { MA(x, X, Y, i, j); if (i === 22 && ch === 'm') { R(x, X + 1, Y, 14, 16, '#3c6cc8'); R(x, X + 1, Y, 1, 16, '#f2c84a'); R(x, X + 14, Y, 1, 16, '#f2c84a'); } if (ch === 'M') { R(x, X + 1, Y + 2, 14, 14, '#3c6cc8'); R(x, X + 1, Y + 2, 14, 1, '#8cc4fa'); } if (ch === 'D') { R(x, X, Y, 16, 16, '#101838'); R(x, X, Y, 2, 16, '#f2c84a'); R(x, X + 14, Y, 2, 16, '#f2c84a'); } return; }
+        const v = hash(i, j, 932); R(x, X, Y, 16, 16, v < 0.5 ? '#4a64a8' : '#4660a2'); for (let k = 0; k < 4; k++) { const px = hash(i, j, 933 + k) * 13 | 0, py = hash(i, j, 937 + k) * 14 | 0; R(x, X + px, Y + py, 3, 1, k & 1 ? '#6484c8' : '#344a88'); } if (v > 0.9) { R(x, X + 6, Y + 6, 2, 3, '#9fe8ff'); P(x, X + 6, Y + 6, '#ffffff'); }
+        if (ch === 'g') { for (let k = 0; k < 5; k++) { const px = 1 + (hash(i, j, 941 + k) * 12 | 0), h = 3 + (hash(i, j, 946 + k) * 5 | 0), py = 4 + k * 2.6; R(x, X + px, Y + py - h + 3, 2, h, k & 1 ? '#8ce8ff' : '#b8a0ff'); R(x, X + px, Y + py - h + 3, 1, h, '#e8fdff'); } }
+        if (ch >= '1' && ch <= '4') { R(x, X, Y, 16, 16, '#2c3c78'); R(x, X, Y, 2, 16, '#8c9cc8'); R(x, X + 14, Y, 2, 16, '#5c6ca0'); R(x, X + 5, Y + 5, 6, 1, '#4660a2'); } },
+      mur(x, X, Y, i, j) { R(x, X, Y - 8, 16, 24, '#2c3c80'); for (let k = 0; k < 5; k++) { const px = hash(i, j, 951 + k) * 12 | 0, py = hash(i, j, 956 + k) * 19 | 0; R(x, X + px, Y - 8 + py, 5, 3, k & 1 ? '#3c50a0' : '#202c64'); } R(x, X, Y + 12, 16, 4, '#18204c'); const v = hash(i, j, 961); if (v > 0.6) for (let k = 0; k < 3; k++) { const h = 8 + k * 4 - (v * 5 | 0), q = X + 3 + k * 4; R(x, q, Y + 12 - h, 3, h, '#7cc8f4'); R(x, q, Y + 12 - h, 1, h, '#e8fdff'); } else if (v < 0.14) for (let q = 0; q < 24; q++) R(x, X + 5, Y - 8 + q, 5, 1, q % 5 < 2 ? '#ffffff' : '#8cd0ff'); } });
+    Object.assign(A, { mat: A.abs(22, 37), door: C.templeExt.door, out: C.templeExt.out, porte: A.abs(22, 5), gongs: [[6, 25], [12, 19], [19, 19], [23, 24]].map(p => A.abs(...p)), conques: [[17, 8], [19, 7], [25, 7], [27, 8]].map(p => A.abs(...p)), harpe: A.abs(22, 11), canaux: [1, 2, 3, 4].map(k => { const L = []; G.forEach((r, j) => { for (let i = 0; i < Wd; i++) if (r[i] === String(k)) L.push(A.abs(i, j)); }); return L; }) });
+    for (let j = 0; j < Hd; j++) for (let i = 0; i < Wd; i++) if (G[j][i] === 'g') map[I(A.x0 + i, A.y0 + j)] = 10;   // des éclats de cristal au sol : des Pokémon y vivent
+    { const { mkAig, GLA } = C.deco5, VIO = ['#4a2c9c', '#7c5cd8', '#b8a0ff', '#ffffff'], P1 = [mkAig(20, 30, [[5, 6, 18, -3], [15, 6, 20, 3], [10, 8, 29, 0]], GLA, '#18306c'), mkAig(16, 20, [[5, 5, 13, -2], [10, 6, 19, 1]], VIO, '#24145c'), mkAig(20, 34, [[5, 6, 16, -3], [15, 6, 24, 3], [10, 8, 33, 0]], VIO, '#24145c')];
+      for (const [i, j, k] of [[4, 22, 0], [8, 25, 1], [14, 19, 2], [21, 22, 1], [24, 19, 0], [28, 25, 1], [31, 19, 0], [34, 25, 2], [37, 24, 0], [40, 22, 1], [40, 10, 2], [30, 7, 0], [28, 13, 1], [15, 13, 0], [13, 7, 2], [4, 12, 1], [4, 9, 0], [37, 8, 1]]) { if (G[j][i] === '#') continue; const [x, y] = A.abs(i, j), im = P1[k]; solid[I(x, y)] = 1; objs.push({ img: im, x: x * 16 + ((16 - im.width) >> 1), y: y * 16 + 15 - im.height, by: y * 16 + 15, glow: [x * 16 + 8, y * 16 - 4] }); }
+      const col = () => { const [c, x] = mk(16, 40); R(x, 2, 4, 12, 34, '#d0dcf2'); R(x, 2, 4, 3, 34, '#ffffff'); R(x, 11, 4, 3, 34, '#7c8cc0'); R(x, 0, 0, 16, 4, '#f2c84a'); R(x, 0, 36, 16, 4, '#a8b8dc'); return outline(c, '#1c2450'); }, CO = col(); for (const [i, j] of [[16, 34], [28, 34], [16, 31], [28, 31], [19, 36], [25, 36]]) { const [x, y] = A.abs(i, j); solid[I(x, y)] = 1; objs.push({ img: CO, x: x * 16 - 1, y: y * 16 + 15 - 41, by: y * 16 + 15 }); } }
+    C.signs.push({ x: A.x0 + 19, y: A.y0 + 29, txt: ['Une fresque : un grand oiseau blanc chante au-dessus des îles. Tout le monde dort bien. Personne ne ronfle.', 'Dessous, une date. Puis l\'oiseau s\'arrête au milieu de sa chanson. Il dort, le bec ouvert. Autour, des petits bonshommes se grattent la tête.'] }, { x: A.x0 + 25, y: A.y0 + 29, txt: ['Gravé dans le marbre : « Quatre gongs, quatre canaux. Chaque gong parle à un canal ou deux. »', '« Celui qui les frappe tous repart mouillé. »'] }); solid[I(A.x0 + 19, A.y0 + 29)] = solid[I(A.x0 + 25, A.y0 + 29)] = 1; }
+  // --- le Nid des Tempêtes : un lac rond, une île de marbre, et celui qui dort ---
+  { const Wd = 25, Hd = 27, G0 = Array.from({ length: Hd }, () => Array(Wd).fill('#')); for (let y = 0; y < 21; y++) for (let x = 0; x < Wd; x++) { const r = Math.hypot((x - 12) / 11.4, (y - 11) / 9.4); if (r <= 1) G0[y][x] = r > 0.86 ? 'm' : Math.hypot((x - 12) / 4.6, (y - 10) / 3.6) <= 1 ? 'i' : 'w'; } for (let y = 12; y < 26; y++) for (let x = 11; x <= 13; x++) G0[y][x] = G0[y][x] === 'i' ? 'i' : 'm'; for (let y = 21; y < 26; y++) for (let x = 9; x <= 15; x++) G0[y][x] = 'm'; G0[26][12] = 'M';
+    const G = G0.map(r => r.join('')), A = C.nid = salle(332, 60, G, { noir: '#080e2c', plein: ['#141c48', '#10183e'], bord: '#4a6cc0',
+      sol(x, X, Y, ch, i, j) { if (ch === 'w') { R(x, X, Y, 16, 16, '#1c4ca8'); for (let k = 0; k < 3; k++) R(x, X + (hash(i, j, 971 + k) * 11 | 0), Y + 2 + k * 5, 5, 1, k & 1 ? '#3c84e0' : '#2c64c4'); return; } dalle(x, X, Y, ch === 'i' ? '#e6eefc' : (i + j) & 1 ? '#c8d6f0' : '#b4c6e8', '#ffffff', '#8c9ecc'); if (i === 12 && j > 13) { R(x, X + 1, Y, 14, 16, '#3c6cc8'); R(x, X + 1, Y, 1, 16, '#f2c84a'); R(x, X + 14, Y, 1, 16, '#f2c84a'); } },
+      mur(x, X, Y, i, j) { R(x, X, Y - 8, 16, 24, '#24347c'); R(x, X, Y - 8, 16, 2, '#f2c84a'); R(x, X, Y + 12, 16, 4, '#141c48'); if (i % 2 === 0) { R(x, X + 3, Y - 6, 10, 20, '#d0dcf2'); R(x, X + 3, Y - 6, 3, 20, '#ffffff'); R(x, X + 10, Y - 6, 3, 20, '#7c8cc0'); } else for (let q = 0; q < 18; q++) R(x, X + 4, Y - 6 + q, 8, 1, q % 5 < 2 ? '#e8fdff' : '#6cb8f4'); },
+      deco(x) { const cx = 200, cy = 168; for (const [r, q] of [[68, '#f2c84a'], [64, '#d0dcf2'], [40, '#8cc4fa']]) for (let a = 0; a < 720; a++) { const u = a / 360 * Math.PI, X = cx + Math.cos(u) * r, Y = cy + Math.sin(u) * r * 0.72; P(x, X, Y, q); P(x, X, Y + 1, q); } } });
+    Object.assign(A, { mat: A.abs(12, 26), door: C.grotteC.abs(22, 4), out: C.grotteC.abs(22, 5), lugia: A.abs(12, 9) }); solid[I(...A.door)] = 0; for (let j = 0; j < Hd; j++) for (let i = 0; i < Wd; i++) if (G[j][i] === 'w') solid[I(A.x0 + i, A.y0 + j)] = 1; }
+  C.rooms = [C.room, C.gymRoom, C.shopRoom, C.cave, C.arena2, C.cave2, C.arena3, C.arena4, C.arena5, C.repaire, C.arena6, C.grotteC, C.nid, ...C.zones];
   C.counter = (x, y) => C.room.counter(x, y) || (y === SY + 3 && x >= SX + 1 && x <= SX + 9);
   C.signs.push({ x: SX, y: SY + 5, txt: ['Un rayon de Potions. Les prix sont écrits très, très petit.'] }, { x: SX + 10, y: SY + 5, txt: ['Des Baies bien rangées. L\'une d\'elles a déjà été croquée.'] }, { x: GX + 13, y: GY + 12, txt: ['Un rocher sans signe doré. Gravé dessus : Max a été ici. Et dessous, plus petit : je crois.'] }, { x: GX + 4, y: GY + 14, txt: ['Un rocher. Il te regarde de travers. Enfin... autant qu\'un rocher le peut.'] },
     { x: GX + 11, y: GY + 10, txt: ['Salle de la Force. Trois rochers au signe doré, trois dalles dorées. Pousse chaque rocher sur une dalle, et la porte s\'ouvrira.', 'Un rocher coincé ? Sors de l\'Arène et reviens : tout se remet en place. Ici, même les rochers oublient où ils étaient.'] },
