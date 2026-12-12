@@ -561,7 +561,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 736, MH: 112, OW: 504, OH: 58
     signAt(357, 10, ['Moulin du Nord', 'S\'il dort, parle-lui : il se réveillera. Il y a 3 moulins à réveiller pour chasser l\'orage.']);
     signAt(325, 40, ['Moulin de l\'Ouest', 'S\'il dort, parle-lui : il se réveillera. Sois gentil. Le matin, il est grognon.']);
     signAt(340, 28, ['Moulin du Milieu', 'S\'il dort, parle-lui : il se réveillera. Ne crie pas. Il a le vertige.']);
-    signAt(375, 10, ['Les Anneaux de Zéphyr', 'L\'arc-en-ciel se traverse À L\'ENVERS. Commence par la dernière couleur. Finis par la première.', '(Dessous, au crayon : « rouge, orange, jaune, vert, bleu, violet ». Puis une flèche, dans l\'autre sens.)']);
+    signAt(375, 10, ['Les Anneaux de Zéphyr', 'Traverse les 6 anneaux en volant, dans l\'ordre que tu veux. L\'orage s\'ouvrira.', '(Dessous, au crayon : « Rentre les coudes. »)']);
     signAt(399, 12, ['Le Couloir des Rafales', 'Le vent souffle, puis il respire. Passe quand il respire. Repose-toi entre deux colonnes.']);
     signAt(424, 35, ['Temple Céleste', 'Ici dort celui qui chantait pour le ciel. Essuie tes pieds. Coupe ton réacteur.']); }
   // les murs d'orage : 1 et 2 s'ouvrent quand l'énigme est résolue, 3 borde le couloir des rafales, 4 ferme la route de l'est
