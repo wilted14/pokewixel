@@ -38,6 +38,8 @@ function move2d(id) {
   if (m.cat !== 'sta' || SKIP_STA.has(id) || m.ail) return null;
   const E = (ex, acc) => { if (m.prio) ex.prio = m.prio; return { n: m.name, type: m.type, cat: 'E', pow: 0, acc: acc || 0, pp: m.pp || 20, ex }; };
   const st = (m.stats || []).filter(([k]) => STATS5.has(k));
+  // les attaques qui font céder la place : Relais (transmet les statistiques), Téléport, Dernier Mot (baisse les stats puis revient)
+  if (id === 'baton-pass') return E({ pas: 'relais' }); if (id === 'teleport') return E({ pas: 1 }); if (id === 'parting-shot') return E({ stat: 'atk', dn: st, pas: 1 }, 100);
   if (st.length && m.self) return E({ up: st });   // Danse Lames, Hâte, Plénitude… : le lanceur monte ses stats
   if (st.length && st.length === m.stats.length && st.every(([, v]) => v < 0)) { const ex = { stat: st[0][0], dn: st }; if (POWDER.has(id)) ex.pw = 1; return E(ex, m.acc || 100); }   // Rugissement (-1), Grincement (-2)…
   if (m.heal) return E(id === 'synthesis' || id === 'morning-sun' || id === 'moonlight' ? { heal: m.heal, wh: 1 } : { heal: m.heal });   // wh : le soin dépend de la météo
