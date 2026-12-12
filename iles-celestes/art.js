@@ -438,7 +438,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 736, MH: 112, OW: 504, OH: 58
     signAt(183, 42, ['Bois Murmure', 'Ici, les arbres parlent. Ne leur confie aucun secret : ils répètent tout. Surtout le gros du milieu.']);
     signAt(198, 39, ['Refuge du Bois', 'Centre Pokémon au toit rouge. Nouilles chaudes à droite. Mont Kiaï au nord-est. Arbres bavards au sud.']);
     signAt(203, 47, ['La Clairière des Commères est en bas, la grande clairière est à l\'est.', 'Attention aux arbres qui éternuent : ce ne sont peut-être pas des arbres.']);
-    signAt(207, 34, ['Mont Kiaï', 'Trois sceaux ouvrent le Dojo : le Calme (au bois), la Force (première terrasse), le Souffle (le lac gelé).', 'Le Maître Kinku n\'ouvre à personne d\'autre. Même pas au facteur.']);
+    signAt(207, 34, ['Mont Kiaï', 'UN sceau ouvre le Dojo. Le plus simple : le Calme, au bois, chez les trois arbres bavards.', 'Le Maître Kinku n\'ouvre à personne d\'autre. Même pas au facteur.']);
     signAt(216, 25, ['Cercle de lutte', 'Ici, on pousse. Celui qui sort du cercle a perdu. Celui qui tombe de l\'île aussi.']);
     signAt(209, 18, ['Lac du Souffle', 'Sur la glace, on glisse tout droit jusqu\'au prochain rocher. Fais sonner la cloche, tout au bout.', 'Coincé ? Ressors par la gauche et recommence. Le Maître dit que c\'est ça, la vie.']);
     signAt(202, 10, ['Dojo des Cieux. Champion : Kinku.', 'Sa devise : « Seule compte la vérité du combat. » Et en dessous : « Essuie tes pieds. »']);

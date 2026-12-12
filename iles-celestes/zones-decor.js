@@ -140,7 +140,7 @@ window.CZ = (() => {
     for (const [p, q] of [[[13, 33], PJ], [[38, 33], PB], [[31, 33], PR], [[20, 38], PB]]) pose(q, z1(...p));
     for (const p of [[17, 31], [34, 32], [22, 13], [29, 25], [14, 25], [33, 24]]) pose(IM.tas, z1(...p), { w: 2 });
     signe(z1(23, 33), ["L'Île des Trucs Perdus", 'Tout ce que les gens oublient finit ici. Les parapluies. Les clés. Les anniversaires.']);
-    signe(z1(28, 23), ['Bureau des Objets Trouvés : droit devant.', 'À gauche, les moutons. À droite, les haies. En haut, les chaussettes. Courage.']);
+    signe(z1(28, 23), ['Bureau des Objets Trouvés : droit devant.', 'À gauche, les moutons et leur berger. Pour tout le reste : courage.']);
     signe(z1(35, 22), ['LE LABYRINTHE', 'Règle du jardinier : un panneau BLEU dit toujours la vérité. Un panneau ROUGE ment toujours.', 'Un panneau vert, c\'est un Mystherbe. Ne lui parle pas, il est timide.']);
     const teint = q => im(14, 15, x => { R(x, 6, 8, 2, 7, '#7a5236'); R(x, 0, 0, 14, 9, q); R(x, 1, 1, 12, 2, '#ffffff66'); R(x, 3, 3, 8, 1, '#ffffff'); R(x, 3, 5, 6, 1, '#ffffff'); }), SB = teint('#3c6cd8'), SR = teint('#d8382c');
     const pan = (p, q, txt) => { const [x, y] = z1(...p), o = objs.findIndex(o => o.img === IM.haie && o.x === x * 16 && o.y === y * 16 - 8); if (o >= 0) objs.splice(o, 1); pose(q, [x, y]); C.signs.push({ x, y, txt }); };
@@ -152,12 +152,12 @@ window.CZ = (() => {
     signe(z2(20, 13), ['DALLES DE SÉCURITÉ', 'Marche une fois sur chaque dalle. Une SEULE fois. Deux fois, et tes cheveux seront à la mode.']);
     signe(z2(13, 17), ['DORTOIR DES VOLTORBE', 'Réveil : du plus PETIT au plus GROS. Le plus gros est du matin, mais seulement en dernier.']);
     signe(z2(41, 19), ['GÉNÉRATEUR N° 3', 'Propulsé par un Dedenne. En grève depuis mardi. Motif : « le fromage, c\'était du plastique ».']);
-    signe(z2(29, 17), ['BOÎTE À FUSIBLES', 'Il faut trois fusibles. Ne mets pas les doigts. Ne mets pas la langue. (Oui, quelqu\'un l\'a fait.)']);
+    signe(z2(29, 17), ['BOÎTE À FUSIBLES', 'Il faut UN fusible. Ne mets pas les doigts. Ne mets pas la langue. (Oui, quelqu\'un l\'a fait.)']);
     // 3
     pose(IM.robinet, z3(26, 13), { w: 2 }); pose(IM.chaine, z3(27, 30)); C.zbonde = z3(26, 22);
     for (let j = 13; j <= 29; j++) for (const i of [5, 9]) { const [x, y] = z3(i, j); if (at(x, y) === T.VOID) continue; set(x, y, T.GRASS); pose(arbre(9, 0), [x, y], { dy: -1 }); }
     signe(z3(23, 33), ['La Baignoire du Titan', 'Un géant prenait son bain ici. Il a oublié de vider l\'eau. Il a aussi oublié ses canards.']);
-    signe(z3(28, 31), ['LA BONDE', 'Pour vider le bain : remets les trois poignées sur le robinet, puis tire sur la chaîne. Prends une grande inspiration.']);
+    signe(z3(28, 31), ['LA BONDE', 'Pour vider le bain : trouve une poignée de robinet, puis tire sur la chaîne. Prends une grande inspiration.']);
     signe(z3(12, 30), ['UN, DEUX, TROIS... SOLEIL !', 'Avance quand il te tourne le dos. Quand il te regarde, ne bouge plus. Même les cils.']);
     signe(z3(41, 24), ['PERDU : cinq bébés canards.', 'Ils suivent n\'importe qui. C\'est bien le problème.']);
     signe(z3(23, 13), ['GEYSERS : MODE D\'EMPLOI', 'Monte dessus. Attends. Crie. Le ROUGE ramène toujours ici. Enfin, presque toujours.']);
@@ -167,15 +167,15 @@ window.CZ = (() => {
     signe(z4(15, 24), ['NAPPE D\'HUILE D\'OLIVE', 'Ça glisse. Tout droit, jusqu\'à la prochaine olive. La cuillère est tout à gauche. Coincé ? Parle au Goinfrex.']);
     signe(z4(39, 24), ['RIVIÈRE DE CHOCOLAT', 'Pour traverser : pousse deux meules dedans. Les boire ? Non. On a essayé.']);
     signe(z4(19, 13), ['LES TROIS BOCAUX', 'Le couteau est dans le bocal de SUCRE. Attention : ce matin, TOUTES les étiquettes mentent.']);
-    signe(z4(23, 12), ['LE DÉSERT DE SEL', 'Porte fermée. On ne passe pas tant que le couvert n\'est pas mis. Cuillère, fourchette, couteau. On n\'est pas des bêtes.']);
+    signe(z4(23, 12), ['LE DÉSERT DE SEL', 'Porte fermée. On ne passe pas tant que le couvert n\'est pas mis. Un seul suffit. On n\'est pas difficiles.']);
     // 5
     LAC.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'o') pose(C.deco5.ROC, z5(38 + i, 14 + j)); }); for (let i = 38; i <= 48; i++) for (const j of [13, 25]) pose(IM.neige, z5(i, j)); pose(IM.trone, z5(25, 3), { w: 3 });
     for (const p of [[21, 33], [30, 33], [19, 20], [32, 20]]) lampe(z5(...p));
     signe(z5(23, 32), ['Le Royaume de Glagla', 'Ici, le roi, c\'est un Pingoléon. Il n\'a pas été élu. Il s\'est assis en premier.']);
-    signe(z5(32, 17), ['LES TROIS BONHOMMES', 'L\'un d\'eux cache un morceau de laissez-passer sous son chapeau. Un SEUL des trois dit la vérité.']);
+    signe(z5(32, 17), ['LES TROIS BONHOMMES', 'L\'un d\'eux cache le laissez-passer sous son chapeau. Un SEUL des trois dit la vérité.']);
     signe(z5(15, 23), ['SILENCE. DRATTAK DORT.', 'Marche. Ne cours pas. Ne marche pas sur les branches. N\'éternue pas. Ne pense pas trop fort.']);
     signe(z5(36, 23), ['LA PATINOIRE ROYALE', 'On glisse jusqu\'au prochain rocher. Le but est tout à droite. Coincé ? Reviens à gauche, et fais comme si c\'était voulu.']);
-    signe(z5(23, 12), ['PALAIS DE SA MAJESTÉ', 'Laissez-passer obligatoire. En trois morceaux, parce qu\'un secrétaire a éternué dessus.']); }
+    signe(z5(23, 12), ['PALAIS DE SA MAJESTÉ', 'Laissez-passer obligatoire. Voir le secrétaire Moufle, au sud. Attention, il éternue.']); }
 
   // les cases où se tient quelqu'un ou quelque chose : ni arbre, ni fleur, ni herbe haute
   const PLACE = { 1: [[27, 19], [23, 36], [33, 6], [26, 36], [5, 16], [12, 17], [4, 24], [10, 25], [7, 20], [12, 23], [14, 15], [15, 22], [20, 34], [31, 30], [24, 12], [17, 19], [38, 36], [13, 36], [33, 28]], 2: [[24, 14], [22, 36], [33, 6], [18, 29], [34, 25], [39, 27], [40, 27], [22, 28], [17, 24], [36, 21], [29, 29], [12, 24], [44, 26], [28, 36]], 3: [[29, 34], [23, 37], [47, 18], [12, 28], [37, 19], [28, 24], [43, 23], [45, 23], [42, 22], [46, 22], [47, 21], [49, 20], [3, 18], [18, 35], [34, 34], [41, 14], [47, 28], [12, 29], [44, 21], [20, 13], [33, 12], [17, 16], [36, 27], [16, 27], [35, 16], [20, 32], [32, 32]], 4: [[28, 35], [23, 36], [15, 21], [24, 17], [41, 24], [19, 7], [36, 37], [47, 28], [21, 29], [31, 25], [18, 20], [34, 20], [15, 20], [45, 15], [39, 26], [29, 8], [23, 8], [12, 25], [22, 36]], 5: [[28, 35], [22, 36], [15, 21], [12, 25], [9, 17], [36, 22], [33, 7], [18, 36], [21, 24], [31, 24], [16, 20], [35, 20], [9, 17], [4, 13], [36, 20], [49, 18], [49, 19], [23, 8], [28, 8], [21, 36], [12, 23]], 6: [[29, 43], [30, 43], [31, 43], [34, 20], [34, 19], [20, 24], [42, 24], [29, 33], [41, 39], [42, 39], [40, 18], [9, 25], [31, 41], [32, 43], [27, 42], [37, 22], [24, 31], [44, 28], [52, 28], [14, 31], [16, 28], [3, 27], [47, 24], [59, 22], [55, 33], [42, 8], [34, 7], [49, 6], [6, 34], [5, 22], [41, 41], [36, 38], [37, 38], [38, 38], [39, 38], [40, 38], [37, 40], [38, 40], [39, 40], [40, 40]] };
