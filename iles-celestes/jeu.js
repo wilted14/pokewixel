@@ -404,11 +404,12 @@
     const d = q.path.shift(), nx = e.tx + DIRS[d][0], ny = e.ty + DIRS[d][1]; if (e === hero ? !freeAt(nx, ny) || npcs.some(n => n.tx === nx && n.ty === ny) : occupied(nx, ny, e)) { q.path.length = 0; return; }
     if (e === hero) stepHero(nx, ny, q.sp || 2); else startTo(e, nx, ny, q.sp || 2); if (q.keep != null) e.dir = q.keep; };
   // les objets cachés dans les herbes : on les ramasse en marchant dessus ; un petit éclat les trahit
-  const HID = [[115, 26, 'hyperball', 2], [136, 21, 'potionmax', 1], [123, 40, 'rappel', 1], [163, 24, 'ultraball', 1], [147, 43, 'guerison', 1], [157, 43, 'hyperpotion', 2], [135, 50, 'oeuf_chance', 1], [148, 48, 'sitrus', 3], [118, 36, 'superball', 5], [158, 21, 'herbe_blanche', 1]].filter(h => inb(h[0], h[1]) && !solid[I(h[0], h[1])] && at(h[0], h[1]) !== C.VOID);
+  const HID = [[115, 26, 'hyperball', 2], [136, 21, 'potionmax', 1], [123, 40, 'rappel', 1], [163, 24, 'ultraball', 1], [147, 43, 'guerison', 1], [157, 43, 'hyperpotion', 2], [135, 50, 'oeuf_chance', 1], [148, 48, 'sitrus', 3], [118, 36, 'superball', 5], [158, 21, 'herbe_blanche', 1],
+    /* les bonbons : dix recoins seulement, deux ou trois par région (Aubenuée, Antre de Cristal, Mont-Orage, Île-Cascade, Grotte des Brumes, Prairie) */ [40, 8, 'superbonbon', 1], [31, 52, 'bonbon_l', 1], [32, 91, 'superbonbon', 1], [5, 83, 'bonbon_l', 1], [100, 8, 'bonbon_l', 1], [81, 43, 'superbonbon', 1], [66, 84, 'superbonbon', 1], [85, 94, 'bonbon_xl', 1], [114, 33, 'superbonbon', 1], [168, 28, 'bonbon_xl', 1]].filter(h => inb(h[0], h[1]) && !solid[I(h[0], h[1])] && at(h[0], h[1]) !== C.VOID);
   const hidCheck = () => { const h = HID.find(h => h[0] === hero.tx && h[1] === hero.ty && !HIDF[h[0] + '_' + h[1]]); if (!h) return false; HIDF[h[0] + '_' + h[1]] = 1; CB.give(h[2], h[3]); C.sfx('heal'); persist();
-    say(['Tiens ? Quelque chose brille dans l\'herbe...', 'Tu trouves ' + (h[3] > 1 ? h[3] + ' × ' : '') + itemName(h[2]) + ' !']); return true; };
+    say([hero.ty >= C.OH ? 'Tiens ? Quelque chose brille entre les cristaux...' : 'Tiens ? Quelque chose brille dans l\'herbe...', 'Tu trouves ' + (h[3] > 1 ? h[3] + ' × ' : '') + itemName(h[2]) + ' !']); return true; };
   // ce que laisse tomber un Pokémon géant
-  const giantDrop = () => { const r = Math.random(), d = r < 0.05 ? ['masterball', 1] : r < 0.3 ? ['ultraball', 1] : r < 0.55 ? ['potionmax', 1] : r < 0.8 ? ['hyperball', 2] : ['rappel', 1]; CB.give(d[0], d[1]); return (d[1] > 1 ? d[1] + ' × ' : '') + itemName(d[0]); };
+  const giantDrop = () => { const r = Math.random(), d = r < 0.03 ? ['bonbon_xl', 1] : r < 0.1 ? ['bonbon_l', 1] : r < 0.18 ? ['superbonbon', 1] : r < 0.21 ? ['masterball', 1] : r < 0.4 ? ['ultraball', 1] : r < 0.6 ? ['potionmax', 1] : r < 0.8 ? ['hyperball', 2] : ['rappel', 1]; CB.give(d[0], d[1]); return (d[1] > 1 ? d[1] + ' × ' : '') + itemName(d[0]); };
   const pk = (x, y, dex, name, act, o) => ent(x, y, Object.assign({ pk: dex, name, act }, o));
   const tr = (x, y, sh, ch, dir, sight, name, id, team, money, before, lose, after, won) => ent(x, y, { sh, ch, name, dir, tr: { id, sight, team, money, before, lose, after, won } });
   const PRA_T = [
@@ -718,7 +719,7 @@
     const list = [];
     for (const o of C.objs) if (o.x - cx < W && o.x - cx + o.img.width > 0 && o.y - cy < H + 20 && o.y - cy + o.img.height > -20) list.push({ by: o.by, o });
     for (const n of npcs) list.push({ by: n.y + 16, n }); for (const w of wilds) if (w.gone <= 0 || w.out > 0) list.push({ by: w.y + 16, m: w }); for (const f of followers) if (f.on) list.push({ by: f.y + 15, m: f }); if (!hideHero) list.push({ by: hero.y + 16, h: hero });
-    if (!rm) for (const h of HID) if (!HIDF[h[0] + '_' + h[1]] && Math.abs(h[0] * 16 - cx - 160) < 180) list.push({ by: h[1] * 16 + 17, fn: () => { const u = T * 0.55 + hash(h[0], h[1], 3) * 7, k = u % 1; if (k < 0.45) star(c, h[0] * 16 - cx + 8, h[1] * 16 - cy + 4, Math.sin(k / 0.45 * Math.PI)); } });
+    if (!rm || C.inCave() || C.inCave2()) for (const h of HID) if (!HIDF[h[0] + '_' + h[1]] && Math.abs(h[0] * 16 - cx - 160) < 180) list.push({ by: h[1] * 16 + 17, fn: () => { const u = T * 0.55 + hash(h[0], h[1], 3) * 7, k = u % 1; if (k < 0.45) star(c, h[0] * 16 - cx + 8, h[1] * 16 - cy + 4, Math.sin(k / 0.45 * Math.PI)); } });
     C.crystals.forEach(([x, y], i) => list.push({ by: y * 16 + 40, cr: [x * 16 + 4, y * 16 + Math.round(Math.sin(T * 2 + i) * 2), i] }));
     if (rm === G) { for (const [f, p] of [[F.g1, G.gate1], [F.g2, G.gate2]]) if (!f) list.push({ by: p[1] * 16 + 15, g: [G.gateImg, p[0] * 16, p[1] * 16 - 2] }); G.crystals.forEach((k, i) => { const on = lit.includes(i); list.push({ by: k.y * 16 + 14, g: [on ? k.on : k.off, k.x * 16 + 2, k.y * 16 - 4, on ? k.col : null] }); }); }
     if (rm === V) { if (!F.cg) list.push({ by: V.gate[1] * 16 + 15, g: [V.gateImg, V.gate[0] * 16 - 1, V.gate[1] * 16 - 11] });

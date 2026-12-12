@@ -435,6 +435,11 @@ C.Combat = ui => {
     rappel: { n: 'Rappel', g: 'un ', revive: 1, price: 750, d: 'Ranime un Pokémon K.O. avec la moitié de ses PV.', ic: reviveIcon },
     oran: { n: 'Baie Oran', heal: 10, price: 30, d: 'Une baie bleue : rend 10 PV.', ic: berryIcon('#4a7fd8') }, sitrus: { n: 'Baie Sitrus', heal: 30, price: 80, d: 'Une baie rare : rend 30 PV.', ic: berryIcon('#f8d038') },
     framby: { n: 'Baie Framby', bait: 1.5, price: 40, d: 'À lancer à un Pokémon sauvage : il se laisse attraper plus facilement.', ic: berryIcon('#f06088') } };
+  /* les bonbons : pas en vente, seulement cachés à quelques endroits (HID dans jeu.js) ou laissés par un Pokémon géant */
+  const candyIcon = (a, b) => icon(x => { R(x, 0, 4, 3, 6, b); R(x, 11, 4, 3, 6, b); R(x, 1, 5, 1, 4, '#ffffff'); R(x, 12, 5, 1, 4, '#ffffff'); disc(x, 7, 7, 4, a); R(x, 5, 4, 2, 2, '#ffffff'); R(x, 8, 8, 2, 2, b); });
+  ITEM.superbonbon = { n: 'Super Bonbon', candy: 'lv', price: 0, d: 'Un bonbon très rare : le Pokémon gagne un niveau.', ic: candyIcon('#4a9bed', '#e8483c') };
+  ITEM.bonbon_l = { n: 'Bonbon Exp. L', candy: 3000, price: 0, d: "Donne 3000 points d'Exp. à un Pokémon.", ic: candyIcon('#b070e8', '#6a3ab8') };
+  ITEM.bonbon_xl = { n: 'Bonbon Exp. XL', candy: 10000, price: 0, d: "Le plus rare : donne 10000 points d'Exp. à un Pokémon.", ic: candyIcon('#f8c838', '#c07010') };
   const owned = dex => team.some(m => m.dex === dex) || pc.some(m => m.dex === dex);
   const BALLS = [['pokeball', 'Poké Ball', '#e8483c', 200, 1, 'La Ball classique.'], ['superball', 'Super Ball', '#4a7fd8', 600, 1.5, 'Plus efficace (x1,5).'], ['hyperball', 'Hyper Ball', '#f8c838', 1200, 2, 'Très efficace (x2).'], ['honorball', 'Honor Ball', '#bfe6ff', 300, 1, 'Élégante, efficacité normale.'],
     ['filetball', 'Filet Ball', '#2fd0d0', 1000, f => f.types.includes('Eau') || f.types.includes('Insecte') ? 3 : 1, 'Pokémon Eau ou Insecte : x3.'], ['scubaball', 'Scuba Ball', '#3cb4ff', 1000, f => f.types.includes('Eau') ? 3.5 : 1, 'Pokémon Eau : x3,5.'],
@@ -633,6 +638,7 @@ C.Combat = ui => {
       if (it.ball || it.bait) { if (!inBattle) { s.note = 'À utiliser en combat, pas ici.'; continue; } if (B.T) { s.note = it.ball ? "On ne capture pas le Pokémon d'un dresseur !" : 'Garde-la pour un Pokémon sauvage.'; continue; } B.screen = null; return { k: it.ball ? 'ball' : 'bait', it }; }
       if (it.pc) { if (inBattle) { s.note = 'Pas en plein combat !'; continue; } sfx('pop'); yield* pcScreen(); continue; }
       if (it.key) { s.note = it.d; continue; }
+      if (it.candy) { if (inBattle) { s.note = 'Pas en plein combat !'; continue; } const t = yield* partyScreen('Qui mange le bonbon ?', true, j => team[j].hp <= 0 ? "Il est K.O. : ranime-le d'abord." : team[j].lv >= 100 ? 'Il est déjà au niveau 100.' : null); if (t >= 0) { B.screen = null; return { k: 'candy', it, t, i }; } continue; }
       if (it.hold && !it.heal) { s.note = 'Objet à tenir : donne-le depuis la fiche du Pokémon (menu Équipe, bouton Objet).'; continue; }
       if (it.tm) { if (inBattle) { s.note = 'Pas en plein combat !'; continue; } const t = yield* partyScreen('Qui apprend la CT ?', true, j => team[j].moves.some(v => v.n === it.tm) ? 'Il connaît déjà cette attaque.' : null); if (t >= 0) { B.screen = null; return { k: 'tm', it, t, i }; } continue; }
       const t = yield* partyScreen('Sur quel Pokémon ?', true, j => { const m = team[j], sick = !!m.status || (inBattle && j === B.cur && B.me && B.me.cnf > 0); if (it.revive) return m.hp > 0 ? "Il n'est pas K.O." : null; if (m.hp <= 0) return 'Il est K.O. : sans effet.'; if (it.cure && (sick || !it.heal)) return sick ? null : "Il n'a aucun problème de statut."; return m.hp >= m.max ? 'Ses PV sont déjà au maximum.' : null; });
@@ -952,7 +958,9 @@ C.Combat = ui => {
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0) { B.screen = null; return; } s.move(0); } }
   function* pageScreen(kind) { yield* pick({ kind, sel: 0, back: true, move() { } }, 'screen'); B.screen = null; }
   function* soloBag() { let note = null, sel = 0; for (;;) { const a = yield* bagScreen(false, note, sel); if (!a) return; const m = team[a.t]; sel = a.i;
-      if (a.k === 'tm' && !canTM(m.dex, a.it.tm)) note = m.name + ' ne peut pas apprendre ' + a.it.tm + '.';
+      if (a.k === 'candy') { const lv0 = m.lv, nm = m.name; a.it.q--; sfx('potion'); yield* addExp(m, a.it.candy === 'lv' ? (m.lv + 1) ** 3 - m.exp : a.it.candy, false); if (m.lvUp) { m.lvUp = 0; yield* evolve(m); if (C.music) C.music.battle(null); } B.msg = null;
+        note = m.lv > lv0 ? m.name + ' est au niveau ' + m.lv + ' !' : nm + " gagne de l'Exp. !"; }
+      else if (a.k === 'tm' && !canTM(m.dex, a.it.tm)) note = m.name + ' ne peut pas apprendre ' + a.it.tm + '.';
       else if (a.k === 'tm') { const n = a.it.tm; let i = m.moves.length < 4 ? m.moves.length : -1;
         if (i < 0) { i = yield* pick({ kind: 'forget', mon: m, nw: n, sel: 0, move: list(5), back: true }, 'screen'); B.screen = null; }
         if (i < 0 || i === 4) note = m.name + " n'apprend pas " + n + '.'; else { m.moves[i] = { n, pp: MOVES[n][4] }; sfx('heal'); note = m.name + ' apprend ' + n + ' !'; } }
@@ -1175,7 +1183,10 @@ C.Combat = ui => {
   const drawScreen = s => (s.kind === 'evo' ? drawEvo : s.kind === 'gift' ? drawGift : s.kind === 'fiche' ? drawFiche : s.kind === 'hold' ? drawHold : s.kind === 'dex' ? drawDex : s.kind === 'dexinfo' ? drawDexInfo : s.kind === 'pc' ? drawPc : s.kind === 'map' ? drawMap : s.kind === 'card' ? drawCard : s.kind === 'bag' ? drawBag : s.kind === 'shop' ? drawShop : s.kind === 'sell' ? drawSell : s.kind === 'relearn' ? drawRelearn : s.kind === 'opts' ? drawOpts : s.kind === 'forget' ? drawForget : drawParty)(s);
   const HI = C.hi = [];   // images à poser par-dessus, à la pleine résolution de l'écran (jeu.js, present)
   const hiSprite = (im, x, y, w, h, up) => { if (!ok(im)) return; const [bx, by, bw, bh] = trim(im), k = Math.min(w / bw, h / bh), dw = bw * k, dh = bh * k; HI.push([im, bx, by, bw, bh, x + (w - dw) / 2, y + h - dh - (up || 0), dw, dh]); };
-  function draw() { hits = []; HI.length = 0; if (!B) return; if (B.solo) { if (B.screen) drawScreen(B.screen); return; }
+  function drawMsg() {
+    R(g, 0, 134, W, 46, '#27356b'); box(g, 4, 136, 312, 42); const m = B.msg;
+    if (m && !(B.menu && B.menu.kind === 'moves')) { let left = Math.floor(m.n); m.lines.forEach((l, i) => { if (left <= 0) return; text(g, l.slice(0, left), 12, 141 + i * 14, '#303850', '#c8d4e8'); left -= l.length; }); if (m.arrow && Math.sin(time * 8) > 0) for (let j = 0; j < 4; j++) R(g, 298 + j, 166 + j, 7 - j * 2, 1, '#e8483c'); } }
+  function draw() { hits = []; HI.length = 0; if (!B) return; if (B.solo) { if (B.screen) drawScreen(B.screen); if (B.msg && (!B.screen || B.screen.kind === 'evo')) drawMsg(); return; }   /* hors combat, un bonbon peut faire monter de niveau et évoluer : il faut la boîte de texte */
     const sx = B.shake > 0 ? Math.round(Math.sin(time * 70) * 2) : 0; g.save(); g.translate(sx, 0);
     g.drawImage(bgNow(), 0, 0); const fx_ = Math.round(lerp(-90, FOE.cx, B.slide)), mx = Math.round(lerp(420, ME.cx, B.slide));
     plat(fx_, FOE.foot - 6, 56, 11); g.save(); g.translate(fx_ - FOE.cx, 0); drawSpr(B.foe); g.restore();
@@ -1193,8 +1204,7 @@ C.Combat = ui => {
     { const k = wxNow(), X = WX[k]; if (X && B.foe.boxK > 0) { const t = X.n + (B.wt > 0 ? ' ' + B.wt : ''), w = t.length * 8 + 8, x = 144; rbox(x, 3, w, 14, '#27254a'); rbox(x + 1, 4, w - 2, 12, X.c); text(g, t, x + 4, 4, '#ffffff'); B.wxBox = [x, 3, w, 14];   /* le panneau de météo : son nom et les tours restants ; la souris dessus explique ses effets */ } else B.wxBox = null; }
     if (B.foe.boxK > 0) { hpBox(B.foe, 8, 8); if (B.foeTip) foeInfo(B.foe, 8, 38); } if (B.me.mon && B.me.boxK > 0) { hpBox(B.me, 180, 90); if (B.meTip) foeInfo(B.me, 180, 90); }
     if (B.wxTip && B.wxBox && wxNow()) { const L = WX[wxNow()].d, tw = Math.max(...L.map(l => l.length)) * 8 + 10, th = L.length * 12 + 6, tx = Math.max(4, Math.min(B.wxBox[0], W - tw - 4)); rbox(tx, 20, tw, th, 'rgba(16,26,64,.25)'); rbox(tx, 19, tw, th, '#27356b'); rbox(tx + 1, 20, tw - 2, th - 2, '#eef4fc'); L.forEach((l, i) => text(g, l, tx + 5, 22 + i * 12, '#303850')); }
-    R(g, 0, 134, W, 46, '#27356b'); box(g, 4, 136, 312, 42); const m = B.msg;
-    if (m && !(B.menu && B.menu.kind === 'moves')) { let left = Math.floor(m.n); m.lines.forEach((l, i) => { if (left <= 0) return; text(g, l.slice(0, left), 12, 141 + i * 14, '#303850', '#c8d4e8'); left -= l.length; }); if (m.arrow && Math.sin(time * 8) > 0) for (let j = 0; j < 4; j++) R(g, 298 + j, 166 + j, 7 - j * 2, 1, '#e8483c'); }
+    drawMsg();
     const mn = B.menu;
     if (mn && mn.kind === 'act') { box(g, 172, 136, 144, 42); ['Attaque', 'Sac', 'Pokémon', 'Fuite'].forEach((s, i) => { const x = 190 + (i & 1) * 72, y = 141 + (i >> 1) * 14; if (mn.sel === i) tri(x - 9, y + 3); text(g, s, x, y, '#303850', '#c8d4e8'); hits.push([x - 12, y, 70, 14, i]); }); }
     if (mn && mn.kind === 'yn') { box(g, 244, 136, 72, 42); ['Oui', 'Non'].forEach((s, i) => { const x = 266, y = 141 + i * 14; if (mn.sel === i) tri(x - 9, y + 3); text(g, s, x, y, '#303850', '#c8d4e8'); hits.push([x - 12, y, 56, 14, i]); }); }
