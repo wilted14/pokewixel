@@ -41,6 +41,7 @@ function move2d(id) {
   const E = (ex, acc) => { if (m.prio) ex.prio = m.prio; return { n: m.name, type: m.type, cat: 'E', pow: 0, acc: acc || 0, pp: m.pp || 20, ex }; };
   const st = (m.stats || []).filter(([k]) => STATS5.has(k));
   // les attaques qui font céder la place : Relais (transmet les statistiques), Téléport, Dernier Mot (baisse les stats puis revient)
+  if (id === 'transform') return E({ morph: 1 });   // Morphing : le combat en pixels sait le jouer depuis le 2026-12-12
   if (id === 'baton-pass') return E({ pas: 'relais' }); if (id === 'teleport') return E({ pas: 1 }); if (id === 'parting-shot') return E({ stat: 'atk', dn: st, pas: 1 }, 100);
   if (st.length && m.self) return E({ up: st });   // Danse Lames, Hâte, Plénitude… : le lanceur monte ses stats
   if (st.length && st.length === m.stats.length && st.every(([, v]) => v < 0)) { const ex = { stat: st[0][0], dn: st }; if (POWDER.has(id)) ex.pw = 1; return E(ex, m.acc || 100); }   // Rugissement (-1), Grincement (-2)…
