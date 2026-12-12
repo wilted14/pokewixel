@@ -189,7 +189,7 @@
 
     /* ================= les cinq maîtres, dessinés à la main ================= */
     const PERSO = window.CZ_PERSOS({ mk });   // persos-ligue.js
-    C.ligue = { voie, comete, parvis, hall, r1, r2, r3, r4, trone, panth, salles, liste: [voie, comete, parvis, hall, r1, r2, r3, r4, trone, panth], perso: PERSO, BR, halo, flamme, etoile4, mix, OR, MA, BL, COUL,
+    C.ligue = { voie, comete, parvis, hall, r1, r2, r3, r4, trone, panth, salles, liste: [voie, comete, parvis, hall, r1, r2, r3, r4, trone, panth], perso: PERSO, outils: { piece, im, vie, cyl, bloc, boule, tuile, dessous, grille, partout, degrade, nuit }, BR, halo, flamme, etoile4, mix, OR, MA, BL, COUL,
       de: (x, y) => C.ligue.liste.find(r => x >= r.x0 - 1 && x <= r.x1 + 1 && y >= r.y0 && y <= r.y1 + 1) || null,
       vide: (x, y) => x >= comete.x0 && x <= comete.x1 && y >= comete.y0 && y <= comete.y1 }; };
 })();

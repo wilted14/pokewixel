@@ -21,7 +21,7 @@ C.CarteVol = g => {
     ['Relais Céleste', 352, 46, 'Centre et étal', () => org(2)],
     ['Anneaux de Zéphyr', 374, 11, 'Les six anneaux', () => org(4)],
     ['Temple Céleste', 428, 32, 'Lugia, et un étal', () => F.lug || F.badge7],
-    ['Portail de la Nuit', 444, 25, 'Vers MC RK9 et la Ligue', () => F.badge7]].map(([n, x, y, d, v], i) => ({ n, x, y, d, v, i }));
+    ['Portail de la Nuit', 444, 25, 'MC RK9, 8e Arène, Ligue', () => F.badge7]].map(([n, x, y, d, v], i) => ({ n, x, y, d, v, i }));
   // F.vl : les lieux déjà visités. Une partie d'avant : on les devine avec les badges et le dernier Centre visité.
   if (!F.vl) { F.vl = {}; for (const p of L) if (p.v() || Object.values(F.ex || {}).some(e => Math.abs(e[0] - p.x) < 9 && Math.abs(e[1] - p.y) < 9)) F.vl[p.i] = 1; }
   const vu = p => !!F.vl[p.i], dehors = () => !g.roomOf(), cs = () => CB.bag.some(b => b.id === 'ct:Vol' && b.q > 0), sait = m => m.moves.some(v => v.n === 'Vol'), oiseau = () => CB.team.find(sait);

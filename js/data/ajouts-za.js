@@ -1,5 +1,12 @@
 /* Écrit par outils/generer-especes-za.mjs : espèces du jeu en pixels pour les Méga de Légendes Z-A. Le jeu 3D ne les utilise pas. */
 export const ZA = {
+  "624": {"name":"Scalpion","types":["Ténèbres","Acier"],"stats":{"pv":45,"atk":85,"def":70,"spa":40,"spd":40,"spe":60},"exp":68,"catch":120,"learn":[[1,"scratch"],[1,"leer"],[5,"fury-cutter"],[10,"metal-claw"],[15,"torment"],[20,"scary-face"],[25,"assurance"],[30,"metal-sound"],[35,"slash"],[40,"night-slash"],[45,"iron-defense"],[48,"iron-head"],[55,"swords-dance"]],"evo":[{"to":625,"level":40}]},
+  "625": {"name":"Scalproie","types":["Ténèbres","Acier"],"stats":{"pv":65,"atk":125,"def":100,"spa":60,"spd":70,"spe":70},"exp":172,"catch":45,"learn":[[1,"scratch"],[1,"leer"],[10,"metal-claw"],[20,"scary-face"],[25,"assurance"],[35,"slash"],[40,"night-slash"],[45,"iron-defense"],[50,"iron-head"],[54,"swords-dance"]],"evo":[{"to":983,"level":56}]},
+  "696": {"name":"Ptyranidur","types":["Roche","Dragon"],"stats":{"pv":58,"atk":89,"def":77,"spa":45,"spd":45,"spe":48},"exp":72,"catch":45,"learn":[[1,"tackle"],[1,"tail-whip"],[6,"roar"],[10,"stomp"],[15,"bide"],[18,"bite"],[22,"stealth-rock"],[26,"ancient-power"],[30,"dragon-tail"],[34,"crunch"],[37,"dragon-claw"],[40,"thrash"],[44,"earthquake"],[49,"rock-slide"]],"evo":[{"to":697,"level":39}]},
+  "697": {"name":"Rexillius","types":["Roche","Dragon"],"stats":{"pv":82,"atk":121,"def":119,"spa":69,"spd":59,"spe":71},"exp":182,"catch":45,"learn":[[1,"tackle"],[1,"roar"],[10,"stomp"],[18,"bite"],[26,"ancient-power"],[30,"dragon-tail"],[34,"crunch"],[37,"dragon-claw"],[42,"thrash"],[47,"earthquake"],[53,"rock-slide"],[58,"iron-head"],[64,"head-smash"],[68,"dragon-dance"]],"evo":[]},
+  "884": {"name":"Duralugon","types":["Acier","Dragon"],"stats":{"pv":70,"atk":95,"def":115,"spa":120,"spd":50,"spe":85},"exp":187,"catch":45,"learn":[[1,"metal-claw"],[1,"leer"],[6,"rock-smash"],[12,"hone-claws"],[18,"metal-sound"],[30,"dragon-tail"],[36,"iron-defense"],[42,"flash-cannon"],[46,"dragon-claw"],[50,"dragon-pulse"],[56,"hyper-beam"]],"evo":[{"to":1018,"level":55}]},
+  "983": {"name":"Scalpereur","types":["Ténèbres","Acier"],"stats":{"pv":100,"atk":135,"def":120,"spa":60,"spd":85,"spe":50},"exp":275,"catch":25,"learn":[[1,"scratch"],[1,"leer"],[10,"metal-claw"],[20,"scary-face"],[25,"assurance"],[35,"slash"],[40,"night-slash"],[45,"iron-defense"],[50,"iron-head"],[54,"swords-dance"],[57,"sucker-punch"],[60,"foul-play"]],"evo":[]},
+  "1018": {"name":"Pondralugon","types":["Acier","Dragon"],"stats":{"pv":90,"atk":105,"def":130,"spa":125,"spd":65,"spe":85},"exp":300,"catch":10,"learn":[[1,"metal-claw"],[1,"leer"],[6,"rock-smash"],[12,"hone-claws"],[18,"metal-sound"],[30,"dragon-tail"],[36,"iron-defense"],[42,"flash-cannon"],[46,"dragon-claw"],[50,"dragon-pulse"],[55,"thunderbolt"],[60,"hyper-beam"]],"evo":[]},
   "527": {"name":"Chovsourir","types":["Psy","Vol"],"stats":{"pv":65,"atk":45,"def":43,"spa":55,"spd":43,"spe":72},"exp":65,"catch":190,"learn":[[1,"gust"],[1,"attract"],[5,"confusion"],[10,"endeavor"],[15,"air-cutter"],[20,"imprison"],[25,"assurance"],[30,"amnesia"],[35,"air-slash"],[40,"psychic"],[45,"calm-mind"],[50,"future-sight"],[55,"simple-beam"]],"evo":[{"to":528,"level":35}]},
   "529": {"name":"Rototaupe","types":["Sol"],"stats":{"pv":60,"atk":85,"def":40,"spa":30,"spd":45,"spe":68},"exp":66,"catch":120,"learn":[[1,"mud-slap"],[1,"rapid-spin"],[4,"scratch"],[8,"hone-claws"],[12,"fury-swipes"],[16,"metal-claw"],[20,"sandstorm"],[24,"crush-claw"],[28,"rock-slide"],[32,"dig"],[36,"swords-dance"],[40,"drill-run"],[44,"earthquake"],[48,"fissure"]],"evo":[{"to":530,"level":31}]},
   "546": {"name":"Doudouvet","types":["Plante","Fée"],"stats":{"pv":40,"atk":27,"def":60,"spa":37,"spd":50,"spe":66},"exp":56,"catch":190,"learn":[[1,"absorb"],[1,"helping-hand"],[3,"fairy-wind"],[6,"stun-spore"],[12,"mega-drain"],[15,"razor-leaf"],[18,"growth"],[21,"poison-powder"],[24,"giga-drain"],[27,"charm"],[30,"leech-seed"],[33,"cotton-spore"],[36,"energy-ball"],[39,"sunny-day"],[42,"endeavor"],[45,"cotton-guard"],[48,"solar-beam"]],"evo":[{"to":547,"level":40}]},
@@ -41,6 +48,13 @@ export const ZA = {
   "978": {"name":"Nigirigon","types":["Dragon","Eau"],"stats":{"pv":68,"atk":50,"def":60,"spa":120,"spd":95,"spe":82},"exp":166,"catch":100,"learn":[[1,"water-gun"],[1,"splash"],[6,"harden"],[12,"helping-hand"],[17,"water-pulse"],[23,"soak"],[28,"taunt"],[34,"memento"],[39,"muddy-water"],[43,"nasty-plot"],[47,"mirror-coat"],[52,"dragon-pulse"]],"evo":[]}
 };
 export const ZA_TAL = {
+  "624": {"n":["defiant","inner-focus"],"h":"pressure"},
+  "625": {"n":["defiant","inner-focus"],"h":"pressure"},
+  "696": {"n":["strong-jaw"],"h":"sturdy"},
+  "697": {"n":["strong-jaw"],"h":"rock-head"},
+  "884": {"n":["light-metal","heavy-metal"],"h":"stalwart"},
+  "983": {"n":["defiant","supreme-overlord"],"h":"pressure"},
+  "1018": {"n":["stamina","sturdy"],"h":"stalwart"},
   "527": {"n":["unaware","klutz"],"h":"simple"},
   "529": {"n":["sand-rush","sand-force"],"h":"mold-breaker"},
   "546": {"n":["prankster","infiltrator"],"h":"chlorophyll"},
@@ -82,6 +96,10 @@ export const ZA_TAL = {
   "978": {"n":["commander"],"h":"storm-drain"}
 };
 export const ZA_NOMS = {
+  "stamina": {"name":"Endurance","desc":""},
+  "supreme-overlord": {"name":"Général Suprême","desc":""},
+  "stalwart": {"name":"Nerfs d'Acier","desc":""},
+  "dancer": {"name":"Danseuse","desc":""},
   "aura-break": {"name":"Aura Inversée","desc":"Inverse l’effet des talents « Aura » afin que ceux-ci baissent la puissance des capacités affectées au lieu de l’augmenter."},
   "wimp-out": {"name":"Escampette","desc":"Le Pokémon perd confiance quand ses PV tombent à la moitié et s’enfuit dans sa Poké Ball."},
   "emergency-exit": {"name":"Repli Tactique","desc":"Le Pokémon évite les situations inutilement dangereuses. Quand ses PV tombent à la moitié, il se réfugie dans sa Poké Ball."},
