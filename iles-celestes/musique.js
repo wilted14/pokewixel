@@ -337,7 +337,7 @@
   /** la musique du lieu (jouée quand aucun combat ne passe devant) */
   const ILES = ['pixel-battler'], NEAR = { zone1: ILES, zone2: ILES, zone3: ILES, zone4: ILES, zone5: ILES, grandciel: ILES, grotte: ['legendaire', 'pflicht'], arene: ['champion-max', 'champion-k6'] };   // les combats propres à un lieu se chargent dès qu'on y entre
   /** les Pokémon sauvages des îles à énigmes et du Grand Ciel ont leur musique à eux (Pixel Battler) */
-  C.musSauvage = () => /^(zone|grandciel)/.test(M.place || '') ? 'sauvage:iles' : 'sauvage';
+  C.musSauvage = () => M.place === 'val-matin' ? 'sauvage:matin' : /^(zone|grandciel)/.test(M.place || '') ? 'sauvage:iles' : 'sauvage';
   M.set = k => { M.place = k && TUNES[k] ? k : null; start(); if (ctx) for (const n of NEAR[M.place] || []) fileEl(n); };
   /** une musique qui passe devant celle du lieu (combat, victoire) ; null : on revient au lieu */
   /* les combats de dresseur tournent sur six morceaux, tirés comme des cartes : jamais deux fois le même de suite, et le suivant se charge d'avance */

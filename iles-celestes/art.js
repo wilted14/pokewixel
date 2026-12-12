@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 1176, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 1276, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
 //   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
   const { MW, MH } = C, CZ = window.CZ;
@@ -396,7 +396,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1176, MH: 112, OW: 504, OH: 5
   const TREES = [['#ffd2e4', '#ff9cc4', '#d8689c', '#ffffff'], ['#e6fbff', '#aee4f6', '#6cb4d8', '#ffffff'], ['#b8f09c', '#6fd07c', '#3a9a62', '#e6ffc8'], ['#ff9a5c', '#e8582c', '#a8321c', '#ffc890'], ['#ffd66c', '#f2a028', '#b8701c', '#fff0b0'], ['#f07a5c', '#c83a30', '#86202a', '#ffb49c']].map((p, i) => mkTree(p, i + 1));
   const mkPine = snow => { const [c, x] = mk(34, 46), A = snow ? ['#4c7c86', '#356068', '#244650'] : ['#5c8c5c', '#427048', '#2c5238']; R(x, 15, 36, 4, 6, '#6a4630'); R(x, 13, 41, 8, 2, '#5a3a26'); [[2, 15, 5], [10, 15, 8], [19, 17, 12]].forEach(([y0, h, w]) => { for (let j = 0; j < h; j++) { const q = Math.round(1 + w * j / h); R(x, 17 - q, y0 + j, q * 2, 1, A[1]); R(x, 17 - q, y0 + j, q, 1, A[0]); if (j > h - 3) R(x, 17 - q, y0 + j, q * 2, 1, A[2]); if (snow && j < h * 0.55) { R(x, 17 - q, y0 + j, q * 2, 1, '#ffffff'); R(x, 17 + (q >> 1), y0 + j, q - (q >> 1), 1, '#cfe0f2'); } } }); return outline(c); };
   CZ.arbres({ mk, R, P, ell, disc, hash, outline, mkTree });
-  TREES.push(mkPine(false), mkPine(true)); C.arbreImg = TREES[3];
+  TREES.push(mkPine(false), mkPine(true)); C.arbreImg = TREES[3]; C.arbresImg = TREES;
   { const [c, x] = mk(34, 42); R(x, 15, 14, 4, 26, '#3a2c2a'); R(x, 15, 14, 1, 26, '#5c4844'); R(x, 13, 39, 8, 2, '#2c2020'); for (const [a, b, d, l] of [[16, 22, -1, 9], [17, 18, 1, 10], [16, 28, 1, 6], [16, 14, -1, 6]]) for (let k = 0; k < l; k++) { R(x, a + d * k, b - k, 2, 2, '#3a2c2a'); if (k === l - 1) { P(x, a + d * k, b - k - 1, '#ff8a2c'); P(x, a + d * k + d, b - k, '#ffd84a'); } } R(x, 16, 4, 2, 10, '#3a2c2a'); P(x, 16, 3, '#ff8a2c'); TREES.push(outline(c)); }   // l'arbre brûlé de l'Île-Marmite, des braises au bout des branches
   /* ---------- la Prairie des Alizés : la Halte (un Centre et une Boutique au croisement), ses panneaux et ses lampadaires ---------- */
   { const C2 = { x: 132, y: 28 }, M2 = { x: 143, y: 28 };
@@ -1035,6 +1035,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1176, MH: 112, OW: 504, OH: 5
   if (CZ.salleL) CZ.salleL({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // la Ligue Pokémon (decor-ligue.js)
   if (CZ.salle8 && C.ligue) CZ.salle8({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // la 8e Arène, l'Arène d'Acier (decor-acier.js)
   if (CZ.salle9 && C.acier) CZ.salle9({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // les nuages au-dessus de la 8e Arène et leurs deux grottes (decor-nues.js)
+  if (CZ.salle10 && C.ligue) CZ.salle10({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C, mkBuild, win, woodDoor, mkMail } });   // Val-Matin, la maison après le générique (decor-matin.js)
   C.rooms = [C.room, C.gymRoom, C.shopRoom, C.cave, C.arena2, C.cave2, C.arena3, C.arena4, C.arena5, C.repaire, C.arena6, C.grotteC, C.nid, ...C.zones, C.arena7, ...(C.ligue ? C.ligue.liste : [])];   // toujours ajouter à la fin : F.ex garde le numéro de la salle
   C.counter = (x, y) => C.room.counter(x, y) || (y === SY + 3 && x >= SX + 1 && x <= SX + 9);
   C.signs.push({ x: SX, y: SY + 5, txt: ['Un rayon de Potions. Les prix sont écrits très, très petit.'] }, { x: SX + 10, y: SY + 5, txt: ['Des Baies bien rangées. L\'une d\'elles a déjà été croquée.'] }, { x: GX + 13, y: GY + 12, txt: ['Un rocher sans signe doré. Gravé dessus : Max a été ici. Et dessous, plus petit : je crois.'] }, { x: GX + 4, y: GY + 14, txt: ['Un rocher. Il te regarde de travers. Enfin... autant qu\'un rocher le peut.'] },
