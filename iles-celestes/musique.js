@@ -184,6 +184,32 @@
             f6 - d6 bb5 f6 - bb6 - | g6 - e6 c6 g6 - c7 - | a6 c7 a6 f6 c6 f6 a6 - | f6 - d6 a5 d6 f6 a6 - |
             g6 bb6 g6 d6 bb5 d6 g6 - | f6 a6 f6 d6 a5 d6 f6 - | e6 g6 e6 c#6 a5 c#6 e6 g6 | a6 - a6 - a6 - . .` },
     // Drake : la glace, les ailes, et un cri au bout
+    // le Cimetière Qui Danse : d'abord le silence, presque ; puis, une fois le concert relancé, la même mélodie qui danse
+    zone6: { bpm: 84, lead: 'tri', bass: 'half', comp: 'arp8', drums: null, echo: 0.5, leadVol: 1.5, compVol: 0.8,
+      chords: 'Dm Dm Bb A Dm Gm A Dm',
+      mel: `d5 - - - f5 - - - | a5 - - - g#5 - a5 - | bb5 - - a5 f5 - d5 - | c#5 - - - e5 - - . |
+            d5 - - f5 a5 - d6 - | bb5 - - g5 d5 - g5 - | e5 - c#5 - a5 - g5 e5 | d5 - - - . . . .` },
+    zone6b: { bpm: 114, lead: 'p25', fat: true, bass: 'gallop', comp: 'off', drums: 'k.h.s.hkk.hks.hh', echo: 0.22, leadVol: 0.85,
+      chords: 'Dm Dm Bb A Dm Gm A Dm  F C Gm Bb Dm Bb A A',
+      mel: `d5 . d5 f5 . d5 a5 . | a5 g#5 a5 . f5 . d5 . | bb5 . a5 f5 . d5 f5 . | e5 . c#5 . a4 . c#5 e5 |
+            d5 . f5 a5 . d6 . a5 | bb5 a5 g5 . d5 . g5 . | a5 . g5 e5 c#5 . e5 a5 | d6 . . a5 d5 . . . |
+            c6 - a5 f5 a5 - c6 . | e6 - c6 g5 e5 - g5 . | d6 - bb5 g5 bb5 - d6 . | f6 - d6 bb5 f5 - bb5 . |
+            a5 d6 f6 d6 a5 . f5 . | bb5 d6 f6 d6 bb5 . f5 . | a5 c#6 e6 . g6 . e6 . | a6 . e6 . c#6 . a5 .` },
+    // l'Arène sous la terre : le pas lourd, la basse qui cogne
+    arene7: { bpm: 114, lead: 'p12', bass: 'root8', comp: 'pad', drums: 'k...s..kk.k.s...', echo: 0.34, leadVol: 1.1, oct: -1,
+      chords: 'Cm Cm Ab G Cm Cm Fm G  Ab Bb Cm Cm Fm Cm G G',
+      mel: `c5 . c5 eb5 . c5 g5 . | f#5 - g5 . eb5 . c5 . | ab5 . g5 eb5 . c5 eb5 . | d5 - b4 . g4 . b4 d5 |
+            c5 . c5 eb5 . g5 c6 . | bb5 - g5 . eb5 . c5 . | f5 . ab5 c6 . ab5 f5 . | g5 - f#5 . g5 - . . |
+            c6 - ab5 eb5 c6 - ab5 . | d6 - bb5 f5 d6 - bb5 . | eb6 - c6 g5 eb5 . g5 c6 | g6 - - - eb6 - c6 . |
+            f6 - c6 ab5 f5 . ab5 . | eb6 - c6 g5 eb5 . g5 . | d6 . b5 . g5 . b5 . | f6 - d6 - b5 - g5 .` },
+    // MC RK9 : la basse d'outre-tombe, en plein visage
+    'champion:rk9': { bpm: 150, lead: 'p25', fat: true, bass: 'gallop', comp: 'arp16', drums: 'k.hkk.h.s.hkk.hs', echo: 0.2, leadVol: 0.95,
+      intro: { chords: 'Cm Cm Ab G', drums: 'k...k...k.k.kkkk', mel: 'c5 - - - . . . . | c5 . c5 . f#5 - g5 - | ab5 - g5 - eb5 - c5 - | b4 d5 f5 ab5 b5 d6 f6 ab6' },
+      chords: 'Cm Cm Ab Bb Cm Eb Ab G  Fm Cm Ab Bb Cm Ab G G',
+      mel: `g6 - c6 . eb6 - c6 . | g6 . ab6 g6 f#6 - g6 . | c7 - ab6 . eb6 - ab6 . | d7 - bb6 . f6 - bb6 . |
+            c6 eb6 g6 . c7 - bb6 g6 | bb6 - g6 . eb6 - g6 . | ab6 g6 f6 eb6 c6 - eb6 . | d6 - g6 - b6 - d7 . |
+            c7 . ab6 f6 c6 . f6 ab6 | g6 . eb6 c6 g5 . c6 eb6 | eb6 . ab6 c7 . ab6 eb7 . | d7 . bb6 f6 . bb6 d7 . |
+            eb7 - d7 c7 g6 - c7 . | c7 - bb6 ab6 eb6 - ab6 . | b6 . g6 . d6 . g6 b6 | d7 - b6 g6 f6 g6 b6 d7` },
     'champion:drake': { bpm: 170, lead: 'p25', fat: true, bass: 'root8', comp: 'arp16', drums: 'k.hks.hkk.hhs.hs', echo: 0.24, leadVol: 0.95,
       intro: { chords: 'F#m F#m C# C#', drums: 'k.......k.......', mel: 'f#5 - - - c#6 - - - | f#6 - - - a6 - g#6 f#6 | c#6 f6 g#6 c#7 g#6 f6 c#6 f6 | g#6 - - - c#7 - - .' },
       chords: 'F#m D E C# F#m D Bm C#  D E F#m A Bm D C# C#',
