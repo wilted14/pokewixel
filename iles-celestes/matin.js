@@ -50,10 +50,10 @@ C.MatinInit = (g, X) => {
     ZONE_T[z] = [...a.map(d => [d, 10]), ...b.map(d => [d, 3])]; a.concat(b).forEach(d => ESP.add(d));
     a.concat(b.slice(0, 1)).slice(0, 5).forEach((dex, i) => wilds.push(ent(0, 0, { dex, name: C.DEX[dex][0], wild: true, wait: 0.5 + i * 0.3, gone: 0, zone: z, life: 0, out: 0, pop: 0, shiny: false })));
   };
-  zone('va', (i, j) => i < 20 && j < 24, [61, 64], [12, 15, 168, 47, 49, 455], [3, 154, 254, 389, 497, 652, 724]);            // le Bois des Câlins
-  zone('vb', (i, j) => i > 36 && j > 16 && j < 34, [62, 65], [31, 34, 508, 663, 916, 930], [6, 157, 257, 392, 500, 655]);     // le Pré des Bâillements
-  zone('vc', (i, j) => i > 36 && j < 16, [63, 66], [28, 51, 464, 232, 450], [248, 612, 980]);                                // la Colline qui Gratte
-  zone('vd', (i, j) => j > 34, [62, 65], [91, 87, 224, 222, 319, 211], [9, 160, 260, 395, 503, 658]);                        // la plage
+  zone('va', (i, j) => i < 20 && j < 24, [70, 73], [12, 15, 168, 47, 49, 455], [3, 154, 254, 389, 497, 652, 724]);            // le Bois des Câlins
+  zone('vb', (i, j) => i > 36 && j > 16 && j < 34, [71, 74], [31, 34, 508, 663, 916, 930], [6, 157, 257, 392, 500, 655]);     // le Pré des Bâillements
+  zone('vc', (i, j) => i > 36 && j < 16, [73, 76], [28, 51, 464, 232, 450], [248, 612, 980]);                                // la Colline qui Gratte
+  zone('vd', (i, j) => j > 34, [72, 75], [91, 87, 224, 222, 319, 211], [9, 160, 260, 395, 503, 658]);                        // la plage
   for (const [i, j, id, q] of [[4, 22, 'superbonbon', 1], [51, 32, 'rappel_max', 1], [49, 3, 'superbonbon', 2], [33, 46, 'hyperball', 10], [18, 40, 'guerison', 2], [13, 4, 'masterball', 1], [33, 6, 'potionmax', 3]]) {
     const p = v(i, j); if (solid[I(...p)] || !'cskPmp'.includes(val.g(i, j))) console.error('objet caché mal placé', i, j, val.g(i, j)); else g.HID.push([...p, id, q]); }
 
@@ -73,7 +73,7 @@ C.MatinInit = (g, X) => {
         : ['Espèces dans le Carnet du Matin : ' + c + ' sur ' + ESP.size + '.', 'Ho-Oh te suit ! C\'est dans mon carnet ! Page une ! J\'ai déplacé ma liste de courses !'], n.name);
   }
   met(v(29, 23), { sh: 0, ch: 1, tint: 'rosee', name: RO, dir: 0, act: carnet });
-  montre(pk(...val.clairiere, 250, 'Ho-Oh', () => scn([[null, '(Il est posé au centre du soleil de pierre. Ses plumes ont toutes les couleurs du matin.)', '(Lugia avait endormi les souvenirs. Lui, il les réveille. Ce matin, c\'était toi.)', '(HO-OH déploie ses ailes. Il veut voir si tu as vraiment les yeux ouverts !)']], () => wildX(250, { lv: 70, music: 'legendaire', reset: 1 }, res => {
+  montre(pk(...val.clairiere, 250, 'Ho-Oh', () => scn([[null, '(Il est posé au centre du soleil de pierre. Ses plumes ont toutes les couleurs du matin.)', '(Lugia avait endormi les souvenirs. Lui, il les réveille. Ce matin, c\'était toi.)', '(HO-OH déploie ses ailes. Il veut voir si tu as vraiment les yeux ouverts !)']], () => wildX(250, { lv: 80, music: 'legendaire', reset: 1 }, res => {
     if (res === 'capture') { F.mai.ho = 1; C.sfx('shiny'); g.flash(0.6); sync5(); persist(); say(['Ho-Oh a choisi de voyager avec toi !', 'Un arc-en-ciel traverse tout le ciel de Val-Matin. Au loin, Maman crie : « C\'est TOI qui as fait ça ?! »']); }
     else if (res === 'victoire') say(['(Ho-Oh se relève dans un tourbillon d\'or. Il reste là : tu pourras retenter ta chance.)']); })), { big: 1.5 }), () => K().r && !K().ho);
 
@@ -97,10 +97,10 @@ C.MatinInit = (g, X) => {
   /* ---------- les dresseurs : peu nombreux, jamais dans le passage ---------- */
   const seul = (id, i, j, sh, ch, dir, nom, team, money, before, lose, after) => { const p = v(i, j); if (solid[I(...p)] || !'cms'.includes(val.g(i, j))) console.error('dresseur mal placé', nom, val.g(i, j));
     npcs.push(ent(...p, { sh, ch, name: nom, dir, tr: { id, sight: 3, team, money, before, lose, after, music: 'dresseur:matin', won: () => { C.sfx('heal'); persist(); say(after[0], nom); } } })); };
-  seul('maA', 8, 19, 0, 6, 0, 'Bûcheron Pantoufle', [[508, 65], [15, 65], [464, 66]], 9800, ['Chut. Les arbres dorment. Je les coupe avec douceur.', 'Enfin, je n\'en ai jamais coupé un seul. Je n\'ose pas. Bats-toi, ça me changera les idées !'], 'Timber. Tout doucement.', [['Les arbres du Bois font des câlins. Reste immobile. Voilà. Non, ça, c\'est juste un arbre.'], ['Tout droit au nord, il y a une clairière. Les ronces n\'aiment pas les inconnus. Moi non plus, mais je le cache mieux.']]);
-  seul('maB', 47, 25, 1, 12, 1, 'Gamin Croquette', [[663, 65], [916, 65], [6, 67]], 9800, ['Tu as vraiment HUIT badges ? Moi j\'en ai neuf. J\'ai fait le neuvième en pâte à sel !'], 'Mon badge s\'est émietté...', [['Dans le Pré, il y a des Pokémon de départ. Oui, des VRAIS. Ils se cachent. Il faut être patient. Ou très bruyant.'], ['Je refais un badge. Celui-là sera en pâte à crêpe.']]);
-  seul('maC', 49, 8, 0, 5, 1, 'Géologue Gravier', [[51, 66], [450, 66], [248, 68]], 11200, ['Tu entends ? Scritch, scritch. La Colline se gratte !', 'C\'est un Hippodocus. Ou une ampoule au pied. Voyons ça !'], 'Pierre qui roule... m\'a roulé dessus.', [['Un Tyranocif vit ici. Il est rare. Il est grognon. C\'est mon héros.'], ['J\'ai un caillou porte-bonheur. Tout le monde me dit que c\'est un Racaillou. Il ne m\'a rien dit, lui.']]);
-  seul('maD', 25, 39, 1, 3, 0, 'Pêcheur Épuisette', [[91, 65], [319, 66], [9, 67]], 9800, ['CHUUUT ! Tu vas faire fuir les poissons ! Comment ça, je pêche dans le sable ?', 'C\'est une technique. Elle est secrète. Même pour moi.'], 'Ça a mordu. C\'était moi.', [['Les hautes herbes poussent même dans le sable. Le sable ne comprend pas non plus.'], ['Le bateau du Capitaine ne coule jamais. Il ne navigue jamais, non plus. C\'est lié.']]);
+  seul('maA', 8, 19, 0, 6, 0, 'Bûcheron Pantoufle', [[508, 74], [15, 74], [464, 75]], 9800, ['Chut. Les arbres dorment. Je les coupe avec douceur.', 'Enfin, je n\'en ai jamais coupé un seul. Je n\'ose pas. Bats-toi, ça me changera les idées !'], 'Timber. Tout doucement.', [['Les arbres du Bois font des câlins. Reste immobile. Voilà. Non, ça, c\'est juste un arbre.'], ['Tout droit au nord, il y a une clairière. Les ronces n\'aiment pas les inconnus. Moi non plus, mais je le cache mieux.']]);
+  seul('maB', 47, 25, 1, 12, 1, 'Gamin Croquette', [[663, 74], [916, 74], [6, 76]], 9800, ['Tu as vraiment HUIT badges ? Moi j\'en ai neuf. J\'ai fait le neuvième en pâte à sel !'], 'Mon badge s\'est émietté...', [['Dans le Pré, il y a des Pokémon de départ. Oui, des VRAIS. Ils se cachent. Il faut être patient. Ou très bruyant.'], ['Je refais un badge. Celui-là sera en pâte à crêpe.']]);
+  seul('maC', 49, 8, 0, 5, 1, 'Géologue Gravier', [[51, 75], [450, 75], [248, 77]], 11200, ['Tu entends ? Scritch, scritch. La Colline se gratte !', 'C\'est un Hippodocus. Ou une ampoule au pied. Voyons ça !'], 'Pierre qui roule... m\'a roulé dessus.', [['Un Tyranocif vit ici. Il est rare. Il est grognon. C\'est mon héros.'], ['J\'ai un caillou porte-bonheur. Tout le monde me dit que c\'est un Racaillou. Il ne m\'a rien dit, lui.']]);
+  seul('maD', 25, 39, 1, 3, 0, 'Pêcheur Épuisette', [[91, 74], [319, 75], [9, 76]], 9800, ['CHUUUT ! Tu vas faire fuir les poissons ! Comment ça, je pêche dans le sable ?', 'C\'est une technique. Elle est secrète. Même pour moi.'], 'Ça a mordu. C\'était moi.', [['Les hautes herbes poussent même dans le sable. Le sable ne comprend pas non plus.'], ['Le bateau du Capitaine ne coule jamais. Il ne navigue jamais, non plus. C\'est lié.']]);
 
   /* ---------- le fil des images ---------- */
   let dern = 0, bn = 0, pret = false;
