@@ -152,6 +152,7 @@
   const TUNES = {}; for (const k in SONGS) TUNES[k] = compile(SONGS[k]);
   // les morceaux qui n'existent qu'en fichier (dossier musiques/) : si le fichier ne se charge pas, un air écrit ici le remplace
   TUNES.grotte = TUNES.arene; TUNES.legendaire = TUNES['champion:k6'] = TUNES['champion:max'];
+  for (let i = 2; i <= 6; i++) TUNES['dresseur:' + i] = TUNES.dresseur;   // six morceaux de combat de dresseur : un autre à chaque rencontre
 
   /* ---------- le synthétiseur ---------- */
   const waves = new WeakMap(), noises = new WeakMap();
@@ -190,7 +191,7 @@
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.2; master = ctx.createGain(); master.gain.value = level(); master.connect(comp); comp.connect(ctx.destination); return true; }
   /* les morceaux du créateur du jeu (dossier musiques/) : lus en continu, en boucle ; le morceau d'un lieu reprend où il en était, celui d'un combat repart du début.
      Les petits airs « un dresseur t'a vu » et « victoire » restent ceux joués par le code. Un fichier qui ne se charge pas : on rejoue l'air codé du même nom. */
-  const FILES = { ville: 'ville', voyage: 'ville', route: 'route', centre: 'centre', boutique: 'boutique', arene: 'arene', grotte: 'grotte', sauvage: 'sauvage', dresseur: 'dresseur', pflicht: 'pflicht', 'champion:max': 'champion-max', 'champion:k6': 'champion-k6', legendaire: 'legendaire' }, FV = 0.8, TV = 0.6;   // TV : les airs écrits ici sonnent plus fort que les fichiers (mesuré : 5 dB de trop), on les baisse pour qu'ils se suivent sans saut de volume
+  const FILES = { ville: 'ville', voyage: 'ville', route: 'route', centre: 'centre', boutique: 'boutique', arene: 'arene', grotte: 'grotte', sauvage: 'sauvage', dresseur: 'dresseur', 'dresseur:2': 'dresseur-2', 'dresseur:3': 'dresseur-3', 'dresseur:4': 'dresseur-4', 'dresseur:5': 'dresseur-5', 'dresseur:6': 'dresseur-6', pflicht: 'pflicht', 'champion:max': 'champion-max', 'champion:k6': 'champion-k6', legendaire: 'legendaire' }, FV = 0.8, TV = 0.6;   // TV : les airs écrits ici sonnent plus fort que les fichiers (mesuré : 5 dB de trop), on les baisse pour qu'ils se suivent sans saut de volume
   const els = {}, bad = {}; M.files = FILES;
   function fileEl(n) { if (els[n]) return els[n]; const a = new Audio(); a.src = 'musiques/' + n + '.mp3'; a.loop = true; a.preload = 'auto'; const g = ctx.createGain(); g.gain.value = 0; ctx.createMediaElementSource(a).connect(g); g.connect(ctx.destination);
     a.addEventListener('error', () => { bad[n] = performance.now(); if (els[n] && els[n].a === a) delete els[n];   /* un fichier qui n'a pas pu se charger : l'air codé le remplace un moment, puis on réessaie */ if (cur && cur.el && cur.el.n === n) { cur = null; M.key = null; tick(); } }); return els[n] = { a, g, n }; }
@@ -213,11 +214,16 @@
   const NEAR = { grotte: ['legendaire', 'pflicht'], arene: ['champion-max', 'champion-k6'] };   // les combats propres à un lieu se chargent dès qu'on y entre
   M.set = k => { M.place = k && TUNES[k] ? k : null; start(); if (ctx) for (const n of NEAR[M.place] || []) fileEl(n); };
   /** une musique qui passe devant celle du lieu (combat, victoire) ; null : on revient au lieu */
+  /* les combats de dresseur tournent sur six morceaux, tirés comme des cartes : jamais deux fois le même de suite, et le suivant se charge d'avance */
+  const TR = ['dresseur', 'dresseur:2', 'dresseur:3', 'dresseur:4', 'dresseur:5', 'dresseur:6']; let trBag = [], trLast = null;
+  const drawTr = () => { if (!trBag.length) { trBag = TR.slice(); for (let i = trBag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [trBag[i], trBag[j]] = [trBag[j], trBag[i]]; } if (trBag[0] === trLast) trBag.push(trBag.shift()); } return trBag.shift(); };
+  let trNext = drawTr(); M.trainerNext = () => trNext;
   M.battle = k => {   // la victoire et la capture ont leur air de fête : il remplace la musique du combat
     let o = k ? (TUNES[k] ? k : 'dresseur') : null; const same = (a, b) => (FILES[a] || a) === (FILES[b] || b);
     if (o && o !== 'victoire' && M.place && same(o, M.place)) o = ['dresseur', 'sauvage'].find(x => !same(x, M.place));   // un combat change toujours la musique : jamais le morceau du lieu
-    M.over = o; start(); };
-  let timer = 0; function start() { if (!ensure()) return; if (!timer) { timer = setInterval(tick, 120); for (const n of ['sauvage', 'dresseur']) fileEl(n); } tick(); }   // les musiques de combat se chargent d'avance : elles doivent partir tout de suite
+    if (o === 'dresseur') { if (/^dresseur/.test(M.over || '')) o = M.over;   /* la même rencontre (regard, dialogue, combat) : le morceau continue */ else { o = trLast = trNext; trNext = drawTr(); } }
+    M.over = o; start(); if (ctx && useFile(trNext)) fileEl(FILES[trNext]); };
+  let timer = 0; function start() { if (!ensure()) return; if (!timer) { timer = setInterval(tick, 120); for (const n of ['sauvage', FILES[trNext]]) fileEl(n); } tick(); }   // les musiques de combat se chargent d'avance : elles doivent partir tout de suite
   const wake = () => { if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => { }); if (want()) start(); };
   for (const ev of ['keydown', 'pointerdown', 'touchstart']) addEventListener(ev, wake, { passive: true });
   /** pour les essais : joue un morceau hors du temps et mesure son niveau (crête et moyenne) */
