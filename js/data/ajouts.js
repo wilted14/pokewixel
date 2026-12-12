@@ -18,6 +18,13 @@ const ADD = {
     learn: [[1, 'thunder-shock'], [1, 'tackle'], [1, 'growl'], [6, 'nuzzle'], [9, 'quick-attack'], [12, 'charge'], [15, 'spark'], [18, 'arm-thrust'], [22, 'mach-punch'], [26, 'agility'], [30, 'brick-break'], [34, 'thunder-punch'], [38, 'wild-charge']], evo: [{ to: 923, level: 34 }], from: 921 },
   923: { name: 'Pohmarmotte', types: ['Électrik', 'Combat'], stats: { pv: 70, atk: 115, def: 70, spa: 70, spd: 60, spe: 105 }, exp: 245, h: 0.9, kg: 41, growth: 'moyen', catch: 45, gender: 4,
     learn: [[0, 'thunder-punch'], [1, 'thunder-shock'], [1, 'tackle'], [1, 'nuzzle'], [1, 'quick-attack'], [1, 'spark'], [18, 'arm-thrust'], [22, 'mach-punch'], [26, 'agility'], [30, 'brick-break'], [36, 'drain-punch'], [40, 'bulk-up'], [44, 'wild-charge'], [48, 'volt-switch'], [54, 'close-combat']], from: 922 },
+  // Frigodo → Cryodo → Glaivodo : la lignée du Champion Drake (Cimes de Givre)
+  996: { name: 'Frigodo', types: ['Dragon', 'Glace'], stats: { pv: 65, atk: 75, def: 45, spa: 35, spd: 45, spe: 55 }, exp: 64, h: 0.5, kg: 17, growth: 'lent', catch: 45, gender: 4,
+    learn: [[1, 'tackle'], [1, 'leer'], [6, 'icy-wind'], [12, 'dragon-tail'], [18, 'bite'], [24, 'ice-fang'], [29, 'dragon-claw'], [32, 'take-down'], [36, 'crunch'], [40, 'icicle-crash'], [44, 'swords-dance']], evo: [{ to: 997, level: 35 }] },
+  997: { name: 'Cryodo', types: ['Dragon', 'Glace'], stats: { pv: 90, atk: 95, def: 66, spa: 45, spd: 65, spe: 62 }, exp: 144, h: 0.8, kg: 30, growth: 'lent', catch: 25, gender: 4,
+    learn: [[1, 'tackle'], [1, 'leer'], [1, 'icy-wind'], [12, 'dragon-tail'], [18, 'bite'], [24, 'ice-fang'], [29, 'dragon-claw'], [32, 'take-down'], [38, 'crunch'], [44, 'icicle-crash'], [50, 'swords-dance']], evo: [{ to: 998, level: 54 }], from: 996 },
+  998: { name: 'Glaivodo', types: ['Dragon', 'Glace'], stats: { pv: 115, atk: 145, def: 92, spa: 75, spd: 86, spe: 87 }, exp: 300, h: 2.1, kg: 210, growth: 'lent', catch: 10, gender: 4,
+    learn: [[1, 'tackle'], [1, 'leer'], [1, 'icy-wind'], [1, 'ice-shard'], [12, 'dragon-tail'], [18, 'bite'], [24, 'ice-fang'], [29, 'dragon-claw'], [32, 'take-down'], [38, 'crunch'], [44, 'icicle-crash'], [50, 'swords-dance'], [56, 'earthquake'], [62, 'avalanche']], from: 997 },
 };
 const TAL = {
   648: { n: ['serene-grace'] },
@@ -25,6 +32,7 @@ const TAL = {
   921: { n: ['static', 'natural-cure'], h: 'iron-fist' },
   922: { n: ['volt-absorb', 'natural-cure'], h: 'iron-fist' },
   923: { n: ['volt-absorb', 'natural-cure'], h: 'iron-fist' },
+  996: { n: ['ice-body'] }, 997: { n: ['ice-body'] }, 998: { n: ['ice-body'] },
 };
 /* starters des générations 6 et 8 (choix du starter par génération) */
 const S68 = (name, types, st, exp, h, kg, learn, extra = {}) => ({ name, types, stats: { pv: st[0], atk: st[1], def: st[2], spa: st[3], spd: st[4], spe: st[5] }, exp, h, kg, growth: 'parabolique', catch: 45, gender: 1, learn, ...extra });

@@ -115,6 +115,41 @@
       chords: 'Dm Dm Gm A Dm Bb Gm A',
       mel: `d5 - - a5 - - bb5 a5 | g5 - a5 - d5 - - . | g5 - bb5 - d6 - c6 bb5 | a5 - - e5 a5 - - . |
             d6 - - c6 a5 - g5 a5 | bb5 - - f5 bb5 - d6 - | g6 - f6 d6 bb5 - g5 - | a5 - c#6 - e6 - a5 .` },
+    // l'Île-Marmite : une danse de village, avec une marmite qui bat la mesure
+    marmite: { bpm: 132, lead: 'p50', bass: 'walk', comp: 'off', drums: 'k.h.s.h.k.k.s.hh', echo: 0.16, leadVol: 0.9,
+      chords: 'D D G A D Bm Em A  G D G A Bm G A D',
+      mel: `d5 f#5 a5 f#5 d5 f#5 a5 - | b5 a5 f#5 a5 d5 - f#5 - | g5 b5 d6 b5 g5 b5 d6 - | c#6 b5 a5 - e5 - . . |
+            d5 f#5 a5 f#5 d6 - a5 - | b5 d6 f#6 - d6 b5 f#5 - | g5 b5 e6 - d6 b5 g5 - | a5 - c#6 - e6 - . . |
+            d6 - b5 g5 d6 - b5 g5 | a5 f#5 d5 f#5 a5 - . . | b5 - g5 b5 d6 b5 g5 b5 | c#6 e6 c#6 a5 e5 - a5 - |
+            f#6 - d6 b5 f#5 b5 d6 f#6 | g6 - d6 b5 g5 b5 d6 - | e6 c#6 a5 c#6 e6 g6 e6 c#6 | d6 - - a5 d6 - . .` },
+    // le Repaire du Réveil : tic, tac, sur la pointe des pieds
+    repaire: { bpm: 116, lead: 'p12', bass: 'sneak', comp: 'pad', drums: 'h...h...h...h.s.', echo: 0.34, oct: -1,
+      chords: 'Cm Cm Ab G Cm Fm G G',
+      mel: `c5 . c6 . c5 . c6 . | eb5 . d5 c5 g5 - - . | ab5 . ab6 . ab5 . g5 f5 | g5 - - . b5 . d6 . |
+            c6 . c5 . eb6 . d6 c6 | ab5 - f5 - c5 - f5 ab5 | g5 . g6 . f5 . eb5 . | d5 - b4 - g4 - - .` },
+    // les Cimes de Givre : une boîte à musique dans la neige
+    cimes: { bpm: 92, lead: 'tri', bass: 'half', comp: 'arp16', drums: '....h.......h...', echo: 0.42, leadVol: 1.45, compVol: 0.95,
+      chords: 'Am F C G Am F Dm E  F G Em Am F G E E',
+      mel: `e6 - - c6 a5 - b5 c6 | a5 - - f5 c6 - - . | g5 - c6 e6 d6 - c6 - | b5 - - d6 g5 - - . |
+            e6 - - c6 a5 - c6 e6 | f6 - e6 c6 a5 - f5 - | d6 - f6 - e6 d6 a5 - | g#5 - b5 - e6 - - . |
+            f6 - c6 a5 f6 - g6 a6 | g6 - d6 b5 g6 - - . | e6 - b5 g5 e6 - g6 - | a6 - - e6 c6 - a5 - |
+            a5 c6 f6 - e6 - c6 - | b5 d6 g6 - f6 - d6 - | e6 - b5 g#5 b5 - e6 - | g#6 - - - e6 - - .` },
+    // Merguez : une cuisine en plein coup de feu
+    'champion:merguez': { bpm: 160, lead: 'p50', fat: true, bass: 'gallop', comp: 'off', drums: 'k.hks.hkk.hks.hs', echo: 0.16, leadVol: 0.95,
+      intro: { chords: 'Dm Dm A A', drums: 'k...k...k.k.k.k.', mel: 'd5 . d5 . f5 . a5 . | d6 . d6 . f6 . a6 . | g6 f6 e6 c#6 a5 c#6 e6 g6 | a6 - . a5 c#6 e6 a6 -' },
+      chords: 'Dm Dm Bb C Dm Gm A A  Bb C F Dm Gm Dm A A',
+      mel: `d6 a5 d6 f6 - e6 d6 - | a5 d6 f6 a6 - g6 f6 e6 | d6 - f6 bb6 - a6 f6 - | g6 e6 c6 e6 g6 - c7 - |
+            a6 - f6 d6 a6 - f6 d6 | bb6 - g6 d6 g6 - bb6 - | a6 g6 e6 c#6 e6 g6 a6 - | c#6 e6 a6 - . a5 c#6 e6 |
+            f6 - d6 bb5 f6 - bb6 - | g6 - e6 c6 g6 - c7 - | a6 c7 a6 f6 c6 f6 a6 - | f6 - d6 a5 d6 f6 a6 - |
+            g6 bb6 g6 d6 bb5 d6 g6 - | f6 a6 f6 d6 a5 d6 f6 - | e6 g6 e6 c#6 a5 c#6 e6 g6 | a6 - a6 - a6 - . .` },
+    // Drake : la glace, les ailes, et un cri au bout
+    'champion:drake': { bpm: 170, lead: 'p25', fat: true, bass: 'root8', comp: 'arp16', drums: 'k.hks.hkk.hhs.hs', echo: 0.24, leadVol: 0.95,
+      intro: { chords: 'F#m F#m C# C#', drums: 'k.......k.......', mel: 'f#5 - - - c#6 - - - | f#6 - - - a6 - g#6 f#6 | c#6 f6 g#6 c#7 g#6 f6 c#6 f6 | g#6 - - - c#7 - - .' },
+      chords: 'F#m D E C# F#m D Bm C#  D E F#m A Bm D C# C#',
+      mel: `f#6 - - c#6 f#6 g#6 a6 - | a6 - f#6 d6 a5 - d6 f#6 | g#6 - - e6 b5 e6 g#6 b6 | g#6 - f6 - c#6 - - . |
+            f#6 a6 c#7 - b6 a6 f#6 - | d6 f#6 a6 - f#6 - d6 - | b5 d6 f#6 b6 - a6 f#6 - | f6 - g#6 - c#7 - - . |
+            a6 - f#6 a6 d7 - c#7 a6 | b6 - g#6 e6 b6 - e6 g#6 | a6 - f#6 c#6 a6 - c#7 - | e7 - c#7 a6 e6 - a6 - |
+            d7 - b6 f#6 d7 - c#7 b6 | a6 - f#6 d6 a6 - f#6 d6 | g#6 f6 c#6 f6 g#6 c#7 g#6 f6 | c#7 - b6 g#6 f6 g#6 c#7 .` },
     // un dresseur t'a vu : le petit air pressant qui tourne pendant qu'il s'approche et qu'il parle
     regard: { bpm: 172, lead: 'p50', bass: 'root8', comp: 'off', drums: 'k.h.s.h.k.h.s.hh', echo: 0.08,
       chords: 'E E Am Am E E Am G',
