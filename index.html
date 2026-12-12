@@ -283,7 +283,7 @@ function jouer(m, state, start, heros) {
     ready() { f.style.opacity = '1'; try { f.focus(); f.contentWindow.focus(); } catch (e) { } },
     back() { note('Bon retour à Bourg-Pépère ! Ta partie est sauvegardée.', 3500); fermer(); },
   };
-  f.src = 'iles-celestes/index.html?h=' + Math.floor(Date.now() / 36e5);
+  f.src = 'iles-celestes/index.html?h=' + Date.now();
   document.body.appendChild(f);
 }
 addEventListener('focus', () => { const f = $('jeu'); if (f) try { f.contentWindow.focus(); } catch (e) { } });
