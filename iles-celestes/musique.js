@@ -271,6 +271,7 @@
       bars.push(ev); });
     const T = { S, beats, bars, ch }; if (S.intro) T.intro = compile(Object.assign({}, S, { bpm: S.bpm * 2, bass: 'walk', comp: 'none', echo: 0, intro: null }, S.intro)); return T;
   }
+  Object.assign(SONGS, C.songsLigue || {});   // les airs de la Ligue Pokémon : musique-ligue.js
   SONGS.zone1 = SONGS.zone4 = SONGS.zone3; SONGS['sauvage:iles'] = SONGS.sauvage;   // la doublure, si le MP3 ne se charge pas
   const TUNES = {}; for (const k in SONGS) TUNES[k] = compile(SONGS[k]);
   // les morceaux qui n'existent qu'en fichier (dossier musiques/) : si le fichier ne se charge pas, un air écrit ici le remplace
