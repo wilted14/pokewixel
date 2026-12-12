@@ -757,7 +757,7 @@
     present();
   }
   const present = () => { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height); if (bars > 0) { ctx.fillStyle = 'rgba(255,255,255,' + clamp(bars) + ')'; ctx.fillRect(0, 0, cv.width, cv.height); } ctx.imageSmoothingEnabled = false; ctx.drawImage(buf, vx, vy, vw, vh);
-    if (CB.active && C.hi) for (const h of C.hi) ctx.drawImage(h[0], h[1], h[2], h[3], h[4], vx + h[5] * S, vy + h[6] * S, h[7] * S, h[8] * S); };   // les Pokémon des fiches, nets à la taille de l'écran
+    if (CB.active && C.hi) for (const h of C.hi) { ctx.imageSmoothingEnabled = !!h[9]; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(h[0], h[1], h[2], h[3], h[4], vx + h[5] * S, vy + h[6] * S, h[7] * S, h[8] * S); } ctx.imageSmoothingEnabled = false; }; C.scale = () => S;   // les Pokémon des fiches, nets à la taille de l'écran
 
   /* ---------- la ville d'Aubenuée ---------- */
   function upVille(dt) { if (fade > 0) fade -= dt * 2.5; if (flash > 0) flash -= dt * 1.1;
