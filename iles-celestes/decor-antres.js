@@ -109,5 +109,6 @@
       /* une souche ou un rocher fleuri, posé seulement là où il ne bouche rien */ const N8 = [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]]; let mis = 0; for (const [a, b] of [[2, -1], [-2, -1], [2, 1], [-2, 1], [1, -2], [-1, -2]]) { if (mis > 1) break; const p = [jx + a, jy + b]; if (N8.concat([[0, 0]]).some(([m, q]) => !vert(p[0] + m, p[1] + q) || solid[I(p[0] + m, p[1] + q)])) continue; pose(mis ? rocher(n) : souche(n), p); mis++; } });
 
     for (const r of [tonnerre, braises, aurore]) solid[I(...r.door)] = 0;
+    CZ.kitAntres = { signe, mod, add, aig, bouquet, scint, eclair, gueule, entree, lire };   // pour decor-antres2.js
     C.antres = { tonnerre, braises, aurore, liste: [tonnerre, braises, aurore], eclair, aig, JA, BR, GL }; LG.liste.push(tonnerre, braises, aurore); };
 })();

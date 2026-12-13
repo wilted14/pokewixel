@@ -26,7 +26,10 @@ C.CarteVol = g => {
     ['Grotte de Rubis', 339, 54, 'Le nid de Latias', () => false],
     ['Grotte du Tonnerre', 103, 9, 'L\'antre de Raikou', () => false],
     ['Antre des Braises', 280, 24, 'L\'antre d\'Entei', () => false],
-    ['Source de l\'Aurore', 91, 54, 'L\'antre de Suicune', () => false]].map(([n, x, y, d, v], i) => ({ n, x, y, d, v, i }));
+    ['Source de l\'Aurore', 91, 54, 'L\'antre de Suicune', () => false],
+    ['Forge Profonde', 259, 55, 'L\'antre de Heatran', () => false],
+    ['Racines du Monde', 430, 50, 'L\'antre de Zygarde', () => false],
+    ['Nid de l\'Orage', 417, 47, 'L\'antre de Zeraora', () => false]].map(([n, x, y, d, v], i) => ({ n, x, y, d, v, i }));
   // F.vl : les lieux déjà visités. Une partie d'avant : on les devine avec les badges et le dernier Centre visité.
   if (!F.vl) { F.vl = {}; for (const p of L) if (p.v() || Object.values(F.ex || {}).some(e => Math.abs(e[0] - p.x) < 9 && Math.abs(e[1] - p.y) < 9)) F.vl[p.i] = 1; }
   const vu = p => !!F.vl[p.i], dehors = () => !g.roomOf(), cs = () => CB.bag.some(b => b.id === 'ct:Vol' && b.q > 0), sait = m => m.moves.some(v => v.n === 'Vol'), oiseau = () => CB.team.find(sait);

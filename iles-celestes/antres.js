@@ -6,8 +6,8 @@ C.AntresInit = (g, X) => {
   const { montre, sync5, say, ask, scn, burst, warp, persist, F, hero, held, text, hash, R, P, disc, ell, clamp, solid, I, CB, ent, wildX } = g, { soin, herbe } = X;
   const N = C.antres, { tonnerre, braises, aurore, eclair, aig, GL } = N, { halo, flamme, etoile4, OR } = C.ligue, A = F.an = F.an || {}, T = () => g.T, bits = (v, n) => { let k = 0; for (let i = 0; i < n; i++) k += v >> i & 1; return k; };
   A.t |= 0; A.b |= 0; A.r |= 0; F.leg |= 0;
-  const FINI = { tonnerre: () => A.t === 15, braises: () => A.b === 31, aurore: () => !!A.p };
-  const sync = () => { for (const r of N.liste) { const o = FINI[r.antre](); r.cases('g').forEach(q => { solid[I(...q)] = o ? 0 : 1; }); } braises.braise.forEach((p, k) => { solid[I(...p)] = 0; }); }; tonnerre.rods.forEach(p => { solid[I(...p)] = 1; }); sync();
+  const LOT = [tonnerre, braises, aurore], FINI = { tonnerre: () => A.t === 15, braises: () => A.b === 31, aurore: () => !!A.p };
+  const sync = () => { for (const r of LOT) { const o = FINI[r.antre](); r.cases('g').forEach(q => { solid[I(...q)] = o ? 0 : 1; }); } braises.braise.forEach((p, k) => { solid[I(...p)] = 0; }); }; tonnerre.rods.forEach(p => { solid[I(...p)] = 1; }); sync();
 
   /* ---------- les gens, les Pokémon qu'on ne trouve que là, les objets cachés ---------- */
   soin([tonnerre.soin[0] + 3, tonnerre.soin[1]], 1, ['Bonjour ! Ne touche pas mes cheveux. Ils font ça tout seuls, ici.', 'Allez, je recharge ton équipe. C\'est le cas de le dire.'], ['Voilà, à cent pour cent ! Conseil d\'amie : les Pokémon Sol rient très fort de la foudre.']);
@@ -48,12 +48,12 @@ C.AntresInit = (g, X) => {
   /* ---------- le fil des images ---------- */
   // avant Drake : d'abord la cage, puis le repos. La porte dit toujours pourquoi c'est fermé, et quoi faire.
   const FERME = { tonnerre: ['La grotte est barrée par des éclairs. Dessus, une affichette : « FERMÉ. »', 'Raikou'], braises: ['Un mur de cendre bouche l\'entrée. Dessus, une affichette : « FERMÉ. »', 'Entei'], aurore: ['L\'entrée est gelée, dure comme du verre. Dessus, une affichette : « FERMÉ. »', 'Suicune'] };
-  const porte = r => { if (F.badge6) return null; const [a, n] = FERME[r.antre]; return [a, (F.lib | 0) & r.leg ? n + ' vient de rentrer. Il dort. Il ne reçoit que les dresseurs qui ont battu Drake, au Palais de Givre.' : n + ' n\'est pas chez lui. On dit que la Team Pflicht l\'a mis en cage, quelque part du côté du volcan...']; };
+  const porte = r => { if (F.badge6 || !FERME[r.antre]) return null; const [a, n] = FERME[r.antre]; return [a, (F.lib | 0) & r.leg ? n + ' vient de rentrer. Il dort. Il ne reçoit que les dresseurs qui ont battu Drake, au Palais de Givre.' : n + ' n\'est pas chez lui. On dit que la Team Pflicht l\'a mis en cage, quelque part du côté du volcan...']; };
   function ko(nom) { const r = C.ligue.de(hero.tx, hero.ty), p = r && r.antre ? r.soin : tonnerre.soin; CB.heal(); warp(...p, 1); say([(nom ? nom + ' te fait dire que c\'était serré. ' : '') + 'Doucement, doucement ! Tes Pokémon sont soignés.', 'Regarde tes Guérisons et tes Balls avant d\'y retourner. Et si tu veux un chromatique, la touche R relance la rencontre.'], 'Infirmière Astra'); }
   let dernier = null;
-  function tick(dt, r) { if (r !== dernier) { dernier = r; et = 0; pas = -1; } if (chaud > 0) chaud -= dt; if (!r) return false; if (et > 0) { et -= dt; if (et <= 0) { et = 0; C.sfx('flee'); if (!A.e2) { A.e2 = 1; persist(); held.length = 0; say(['Pffft. L\'étincelle s\'est éteinte. Retourne en prendre une au grand cristal, et prends le chemin le plus court !']); } } }
+  function tick(dt, r) { if (r !== dernier) { dernier = r; et = 0; pas = -1; } if (chaud > 0) chaud -= dt; if (B2 && B2.tick(dt, r)) return true; if (!r || !LOT.includes(r)) return false; if (et > 0) { et -= dt; if (et <= 0) { et = 0; C.sfx('flee'); if (!A.e2) { A.e2 = 1; persist(); held.length = 0; say(['Pffft. L\'étincelle s\'est éteinte. Retourne en prendre une au grand cristal, et prends le chemin le plus court !']); } } }
     if (r === braises && A.b !== 31 && brule()) return true; if (hero.mv > 0) return false; if (r === braises) ramasse(); if (r === aurore) marche(); return false; }
-  function act(fx, fy, r) { const est = p => p[0] === fx && p[1] === fy, ch = r.g(fx - r.x0, fy - r.y0), k = N.liste.indexOf(r);
+  function act(fx, fy, r) { const est = p => p[0] === fx && p[1] === fy, ch = r.g(fx - r.x0, fy - r.y0), k = LOT.indexOf(r); if (B2 && k < 0) return B2.act(fx, fy, r);
     if (est(r.nid) && F.leg & (1 << k)) { say([['Le lit d\'orage est vide. Un nuage fait encore « bzz », tout seul.', 'Le cratère est vide. Les braises gardent la place au chaud.', 'Le miroir est vide. L\'eau garde encore la forme de ses pattes.'][k]]); return true; }
     if (r === tonnerre) { if (est(tonnerre.source)) { prend(); return true; } const q = tonnerre.rods.findIndex(est); if (q >= 0) { plante(q); return true; } if (A.t !== 15 && ch === 'g') { say(['Une barrière d\'éclairs. Elle claque des dents.', 'Prends une étincelle au GRAND CRISTAL, et porte-la aux quatre paratonnerres.', 'Paratonnerres allumés : ' + bits(A.t, 4) + ' sur 4.']); return true; } if (ch === 'w') { say(['Un trou sans fond. De temps en temps, un éclair passe, tout en bas. Il a l\'air pressé.']); return true; } }
     if (r === braises) { if (A.b !== 31 && ch === 'g') { say(['Un mur de feu. Même le mur a chaud.', 'Ramasse les cinq braises éternelles entre les grilles. Passe quand elles sont éteintes.', 'Braises éternelles : ' + bits(A.b, 5) + ' sur 5.']); return true; } if (ch === 'l') { say(['De la lave. Elle fait « blop ». C\'est une invitation. Dis non.']); return true; } }
@@ -64,7 +64,8 @@ C.AntresInit = (g, X) => {
   /* ---------- le dessin de ce qui bouge ---------- */
   const compteur = (c, devant, t, a, b) => devant(() => { const w = t.length * 8 + 12, x = (320 - w) >> 1; R(c, x, 160, w, 15, a); R(c, x + 1, 161, w - 2, 13, '#fffaf4'); text(c, t, x + 6, 164, b); });
   const mod = (v, m) => ((v % m) + m) % m, CU = ['#3c1c10', '#7c4020', '#b8682c', '#e8a050', '#ffd89c'];
-  function dessin(c, cx, cy, rm, list, o) { (rm === tonnerre ? dT : rm === braises ? dB : dA)(c, cx, cy, list, o); }
+  const B2 = C.Antres2Init && C.antres.forge ? C.Antres2Init(g, X, { bits, compteur, mod }) : null;   // Heatran, Zygarde et Zeraora (antres2.js)
+  function dessin(c, cx, cy, rm, list, o) { if (B2 && !LOT.includes(rm)) return B2.dessin(c, cx, cy, rm, list, o); (rm === tonnerre ? dT : rm === braises ? dB : dA)(c, cx, cy, list, o); }
   function dT(c, cx, cy, list, { sol, devant, lum }) { const t = T(), r = tonnerre, fini = A.t === 15, S = [r.source[0] * 16 + 8 - cx, r.source[1] * 16 + 10 - cy];
     for (const p of r.cases('w')) sol(p, (X, Y) => { const k = hash(p[0], p[1], 971), u = mod(t * 0.5 + k * 9, 3); if (u < 0.12) { R(c, X + 2 + k * 8, Y + 6, 1, 8, '#ffe05c'); R(c, X + 3 + k * 8, Y + 9, 2, 1, '#ffffff'); } }, -900);
     // les fils : ils s'allument avec leur paratonnerre, et de petites lumières y courent
@@ -103,5 +104,5 @@ C.AntresInit = (g, X) => {
     // l'aurore : des rideaux de lumière, tout en haut de l'écran, et la neige fine
     devant(() => { for (const [a, b, q, k] of [[0, 14, '#4cf0b8', 0.13], [1.7, 26, '#7c9cff', 0.1], [3.4, 8, '#c07cff', 0.09]]) lum(k, () => { for (let x = 0; x < 320; x += 4) { const y = b + Math.sin((x + cx * 0.5) * 0.02 + t * 0.6 + a) * 11, h = 34 + Math.sin((x + cx * 0.5) * 0.05 + t * 0.9 + a) * 13; R(c, x, y, 4, h * 0.6, q); R(c, x, y, 4, h, q); } }); for (let i = 0; i < 22; i++) { const u = mod(t * (0.05 + (i % 3) * 0.02) + hash(i, 1, 978), 1), x = mod(hash(i, 2, 978) * 400 - cx * 0.8, 350) - 15 + Math.sin(t * 1.4 + i) * 9; c.globalAlpha = Math.sin(u * Math.PI); if (i % 5) R(c, x, u * 180, 1, 1, '#ffffff'); else etoile4(c, x, u * 180, 1, '#ffffff'); } c.globalAlpha = 1; }); }
 
-  return { tick, act, porte, ko, mus, dessin, test: { A, prend, plante, feu, defi, sync, sync5, get et() { return et; }, get pas() { return pas; } } };
+  return { tick, act, porte, ko, mus, dessin, test: { A, prend, plante, feu, defi, sync, sync5, b2: B2 && B2.test, get et() { return et; }, get pas() { return pas; } } };
 };
