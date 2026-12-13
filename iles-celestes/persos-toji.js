@@ -5,5 +5,5 @@ window.CZ_PERSOS_TOJI = ({ mk }) => {
   const im = ([w, h, pal, d]) => { const [c, x] = mk(w, h); for (let i = 0; i < w * h; i++) { const k = A.indexOf(d[i]); if (k > 0) { x.fillStyle = '#' + pal.substr(k * 6 - 6, 6); x.fillRect(i % w, i / w | 0, 1, 1); } } return c; };
   const g = im(D.grand), [grand, x] = mk(64, 64); x.drawImage(g, (64 - g.width) >> 1, 64 - g.height);
   const hd = new Image(); hd.src = 'pnj/toji-hd.png'; const vues = D.vues.map(im);   // face, gauche, droite, dos
-  return { petit: vues[0], vues, grand, hd: { im: hd, r: [0, 0, 165, 240], k: 1 / 3 } };
+  return { petit: vues[0], vues, grand, hd: { im: hd, r: [0, 0, 144, 210], k: 1 / 3 } };
 };
