@@ -28,7 +28,7 @@ C.MANUEL = u => {
   const M4 = ['up', 'left', 'down', 'right'].map(k), marche = M4.join(M4.every(t => t.length === 1) ? '' : ' ');
   return [
     { n: 'Les touches', d: 'Marcher, parler, ouvrir le menu.', ic: 'ctrl', P: [
-      ...(doigt ? [['Avec les doigts', '- Croix : marcher.', '- A : parler et valider.', '- B : revenir en arrière.', '- B gardé enfoncé : courir.', '- Petits boutons : Menu, Carte', '! Dans les listes, touche la ligne voulue.']]
+      ...(doigt ? [['La croix', 'Tu la veux plus grande ?', '- Va dans Menu, puis Options.', '- Touche « Taille de la croix ».', '! Normale, Grande ou Géante.'], ['Avec les doigts', '- Croix : marcher.', '- A : parler et valider.', '- B : revenir en arrière.', '- B gardé enfoncé : courir.', '- Petits boutons : Menu, Carte', '! Dans les listes, touche la ligne voulue.']]
         : [['Au clavier', '- Marcher : flèches ou ' + marche, '- Parler, valider : ' + k('act') + ' ou Entrée', '- Courir : garde ' + k('run') + ' enfoncé', '- Menu et retour : Échap'],
           ['Raccourcis', '- Sac : ' + k('bag'), '- Équipe : ' + k('team'), '- Carte : Tab', '- Les changer : Options', '! À la souris, tout se clique : lignes, onglets, flèches.']]),
       ['Avec une manette', '- A : parler et valider', '- B : retour, ou courir', '- Y : Sac', '- L : Équipe', '- Start : Menu', '- Select : Carte']] },

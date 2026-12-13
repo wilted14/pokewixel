@@ -51,15 +51,14 @@
     body.tactile { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
     body.tactile #aide { display: none !important; }
     /* couché (le cas normal) : l'image prend toute la hauteur, les boutons flottent sur les marges, à hauteur de pouce */
-    #tac { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; display: none; pointer-events: none; font: 700 15px system-ui, sans-serif; color: #fff; --c: min(50vh, 230px); --b: min(21vh, 80px); }
+    #tac { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; display: none; pointer-events: none; font: 700 15px system-ui, sans-serif; color: #fff; --c: min(35vh, 134px); --b: min(21vh, 80px); }
     body.tactile #tac { display: block; }
     #tac .zone { position: absolute; pointer-events: auto; touch-action: none; }
-    #tac-croix { left: calc(10px + var(--sl)); bottom: calc(10px + var(--sb)); transition: opacity .2s; width: var(--c); height: var(--c); border-radius: 50%; background: rgba(16, 26, 64, .34); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .34); }
-    #tac-croix::before { content: ''; position: absolute; inset: -12px; }   /* le doigt a le droit de déborder un peu */
-    #tac-croix i { position: absolute; background: rgba(253, 249, 238, .74); }
-    #tac-croix i.h { left: 34%; width: 32%; top: 4%; height: 32%; border-radius: 12px 12px 0 0; } #tac-croix i.b { left: 34%; width: 32%; bottom: 4%; height: 32%; border-radius: 0 0 12px 12px; }
-    #tac-croix i.g { top: 34%; height: 32%; left: 4%; width: 32%; border-radius: 12px 0 0 12px; } #tac-croix i.d { top: 34%; height: 32%; right: 4%; width: 32%; border-radius: 0 12px 12px 0; }
-    #tac-croix i.m { left: 34%; top: 34%; width: 32%; height: 32%; } #tac-croix i.m::after { content: ''; position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; border-radius: 50%; background: rgba(39, 53, 107, .35); }
+    #tac-croix { left: calc(10px + var(--sl)); bottom: calc(10px + var(--sb)); transition: opacity .2s; width: var(--c); height: var(--c); border-radius: 50%; background: rgba(16, 26, 64, .3); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .26); }
+    #tac-croix i { position: absolute; background: rgba(253, 249, 238, .62); }
+    #tac-croix i.h { left: 36%; width: 28%; top: 9%; height: 34%; border-radius: 9px 9px 0 0; } #tac-croix i.b { left: 36%; width: 28%; bottom: 9%; height: 34%; border-radius: 0 0 9px 9px; }
+    #tac-croix i.g { top: 36%; height: 28%; left: 9%; width: 34%; border-radius: 9px 0 0 9px; } #tac-croix i.d { top: 36%; height: 28%; right: 9%; width: 34%; border-radius: 0 9px 9px 0; }
+    #tac-croix i.m { left: 36%; top: 36%; width: 28%; height: 28%; } #tac-croix i.m::after { content: ''; position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; border-radius: 50%; background: rgba(39, 53, 107, .35); }
     #tac-croix i.on { background: #f2d368; }
     #tac-ab { right: calc(10px + var(--sr)); top: 54%; transform: translateY(-50%); width: calc(var(--b) * 1.4); height: calc(var(--b) * 2.12); }
     #tac .rond { position: absolute; width: var(--b); height: var(--b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: calc(var(--b) * .36); box-sizing: border-box; border: 3px solid rgba(255, 255, 255, .7); text-shadow: 0 2px 0 rgba(0, 0, 0, .35); touch-action: none; pointer-events: auto; }
@@ -68,20 +67,29 @@
     #tac #tac-x.vu { display: flex; }
     #tac .rond.on, #tac .pilule.on { background: #f2d368; color: #27356b; text-shadow: none; }
     #tac-m { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; right: calc(6px + var(--sr)); bottom: calc(6px + var(--sb)); }
-    body.lit:not(.portrait) #tac-croix { opacity: .2; }   /* un texte à lire : la croix s'efface, elle est posée sur le coin de la boîte */
+    body.lit:not(.portrait) #tac-croix { opacity: .3; }   /* un texte à lire : la croix s'efface, elle est posée sur le coin de la boîte */
     /* l'équipe à gauche (equipe.js) : plus petite, rangée en haut, au-dessus de la croix */
-    body.tactile #equipe { --eqw: min(140px, 30vh); top: calc(6px + var(--st)); transform: none; left: calc(var(--eqw) * 0.27 + 6px + var(--sl)); }
-    body.portrait #equipe { display: none; }   /* debout, l'image est trop petite pour la porter : l'équipe reste dans le Menu */
+    body.tactile #equipe { --eqw: min(140px, 37vh); top: calc(6px + var(--st)); transform: none; left: calc(var(--eqw) * 0.27 + 6px + var(--sl)); }
+    body.portrait #equipe { display: none !important; }
+    /* la taille de la croix se choisit dans Menu, Options (C.croix, plus bas). croix0 : celle de base, rien ne change. Plus grande, elle reprend sa taille de base dans les menus et les combats, pour ne pas cacher les lignes
+       (sauf dans Options, où on la règle). Géante : l'équipe passe sur deux colonnes au-dessus ; debout, A et B s'empilent */
+    body.croix1:not(.portrait):not(.aumenu) #tac, body.croix1.auxopt:not(.portrait) #tac { --c: min(52vh, 240px); } body.croix2:not(.portrait):not(.aumenu) #tac, body.croix2.auxopt:not(.portrait) #tac { --c: min(71vh, 340px); }
+    body.croix1.lit:not(.portrait) #tac-croix, body.croix2.lit:not(.portrait) #tac-croix { opacity: .2; } body.croix1.auxopt:not(.portrait) #tac-croix, body.croix2.auxopt:not(.portrait) #tac-croix { opacity: .45; }
+    body.tactile.croix1:not(.aumenu) #equipe, body.tactile.croix2:not(.aumenu) #equipe { --eqw: min(140px, 29vh); }
+    body.tactile.croix2:not(.aumenu):not(.portrait) #equipe:not(.cache) { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: calc(var(--eqw) * .3); pointer-events: none; }   /* debout, l'image est trop petite pour la porter : l'équipe reste dans le Menu */
     #tac .pilule { display: none; font-size: 11px; padding: 7px 10px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .55); background: rgba(39, 53, 107, .72); white-space: nowrap; touch-action: none; pointer-events: auto; }
     body.tourne #tac .p-debout, body.pleinok:not(.plein):not(.portrait) #tac .p-plein { display: block; }
     /* debout : l'image en haut, les boutons sur un tableau de bord dessous */
     body.tactile.portrait #ecran { height: 56.25vw; margin-top: var(--st); }
-    body.portrait #tac { top: calc(56.25vw + var(--st)); background: linear-gradient(#1c2654, #0c1030); box-shadow: inset 0 3px 0 #27356b, inset 0 5px 0 #f2d368; --c: min(52vw, 260px, 42vh); --b: min(18.5vw, 86px, 16vh); }
+    body.portrait #tac { top: calc(56.25vw + var(--st)); background: linear-gradient(#1c2654, #0c1030); box-shadow: inset 0 3px 0 #27356b, inset 0 5px 0 #f2d368; --c: min(40vw, 180px, 32vh); --b: min(20vw, 86px, 16vh); }
     body.portrait #tac-mot { top: calc(56.25vw + var(--st) + 14px); }
-    body.portrait #tac-croix { left: 3vw; top: 46%; bottom: auto; transform: translateY(-50%); background: rgba(255, 255, 255, .06); }
-    body.portrait #tac-ab { right: 3vw; top: 46%; width: calc(var(--b) * 2.1); height: calc(var(--b) * 1.8); }
+    body.portrait #tac-croix { left: 5vw; top: 46%; bottom: auto; transform: translateY(-50%); background: rgba(255, 255, 255, .06); }
+    body.portrait #tac-ab { right: 5vw; top: 46%; width: calc(var(--b) * 2.1); height: calc(var(--b) * 1.8); }
+    body.portrait.croix1 #tac { --c: min(52vw, 260px, 42vh); --b: min(18.5vw, 86px, 16vh); } body.portrait.croix2 #tac { --c: min(70vw, 340px, 46vh); --b: min(18.5vw, 86px, 16vh); }
+    body.portrait.croix1 #tac-croix, body.portrait.croix2 #tac-croix { left: 3vw; } body.portrait.croix1 #tac-ab, body.portrait.croix2 #tac-ab { right: 3vw; }
+    body.portrait.croix2 #tac-ab { width: var(--b); height: calc(var(--b) * 2.2); }
     body.portrait #tac-a { background: #d8483c; } body.portrait #tac-b { background: #3f88d8; }
-    body.portrait #tac #tac-x { left: 0; top: calc(var(--b) * -.52); }
+    body.portrait #tac #tac-x { left: 0; top: calc(var(--b) * -.52); } body.portrait.croix2 #tac #tac-x { left: calc(var(--b) * .19); top: calc(var(--b) * -.8); }
     body.portrait #tac-m { flex-direction: row; align-items: center; left: 0; right: 0; bottom: calc(14px + var(--sb)); justify-content: center; gap: 12px; }
     body.portrait #tac .pilule { font-size: 13px; padding: 9px 15px; background: rgba(39, 53, 107, .9); }
     body.portrait #tac .p-carte, body.portrait #tac .p-menu, body.portrait #tac .p-grand { display: block; }
@@ -94,6 +102,10 @@
   const bGrand = el('div', null, 'pilule p-grand', 'Grand écran ⟳'), bCarte = el('div', null, 'pilule p-carte', 'Carte'), bMenu = el('div', null, 'pilule p-menu', 'Menu'), bDebout = el('div', null, 'pilule p-debout', 'Debout'), bPlein = el('div', null, 'pilule p-plein', 'Plein écran');
   ab.append(X, A, B); pil.append(bGrand, bCarte, bMenu, bDebout, bPlein); tac.append(croix, ab, pil); document.body.appendChild(tac);
   const vibre = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { } };
+  // sa taille : un réglage du menu Options (combat.js), gardé sur ce téléphone
+  const TAILLES = ['Normale', 'Grande', 'Géante'], CLE_CROIX = 'pokewixel-croix'; let taille = 0; try { const v = localStorage.getItem(CLE_CROIX); if (v && TAILLES[+v]) taille = +v; } catch (e) { }
+  const mets = () => TAILLES.forEach((_, i) => document.body.classList.toggle('croix' + i, i === taille)); mets();
+  C.croix = { nom: () => TAILLES[taille], regle(d) { taille = (taille + d + TAILLES.length) % TAILLES.length; try { localStorage.setItem(CLE_CROIX, taille); } catch (e) { } mets(); } };
   // la croix : la direction suit le doigt, même s'il glisse d'un bras à l'autre sans se lever
   let cd = null, cid = null;
   const versOu = e => { const r = croix.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2); if (Math.hypot(x, y) < r.width * 0.1) return cd; return Math.abs(x) > Math.abs(y) ? (x < 0 ? 'ArrowLeft' : 'ArrowRight') : (y < 0 ? 'ArrowUp' : 'ArrowDown'); };
@@ -109,7 +121,7 @@
   for (const z of [croix, ab, pil]) { z.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); z.addEventListener('contextmenu', e => e.preventDefault()); }   // ni loupe, ni menu « copier », ni zoom au double appui
   addEventListener('gesturestart', e => e.preventDefault());   // iPhone : pas de zoom à deux doigts sur le jeu
   // le petit bouton rond : « Jet » une fois le jetpack reçu, « R » pendant un combat (relancer une rencontre de légendaire)
-  let ctxAvant = ''; const contexte = () => { if (!actif) return; const m = M(), t = enCombat() ? 'R' : enMenu() ? '' : m && m.flags && m.flags.jet ? 'Jet' : ''; document.body.classList.toggle('lit', !!(m && m.dlg)); if (t === ctxAvant) return; ctxAvant = t; X.textContent = t; X.classList.toggle('vu', !!t); };
+  let ctxAvant = ''; const contexte = () => { if (!actif) return; const m = M(), t = enCombat() ? 'R' : enMenu() ? '' : m && m.flags && m.flags.jet ? 'Jet' : ''; document.body.classList.toggle('lit', !!(m && m.dlg)); { const e = enMenu(), s = e && m.combat && m.combat.state && m.combat.state.screen; document.body.classList.toggle('aumenu', e); document.body.classList.toggle('auxopt', !!(s && s.kind === 'opts')); } if (t === ctxAvant) return; ctxAvant = t; X.textContent = t; X.classList.toggle('vu', !!t); };
 
   /* ---------- la place à l'écran : couché en grand, ou debout ---------- */
   const cadre = (() => { try { return window.frameElement || null; } catch (e) { return null; } })(), hote = cadre ? parent : window;   // le jeu tourne dans un cadre de la page d'accueil : c'est lui qu'on tourne
