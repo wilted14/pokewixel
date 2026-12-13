@@ -1,0 +1,66 @@
+// Les Pokémon dominants : des Pokémon normaux, costauds, postés au bout des îles (trois par zone).
+// Ils méga-évoluent en plein combat, la touche R relance la rencontre, et on reçoit leur Méga-Gemme à la capture.
+// Leur image est celle du jeu, entourée d'une aura. Quand une image de Méga est fournie, la ranger dans mega-images/
+// (128-face.png, 128-dos.png, et les chromatiques 128-face-s.png, 128-face-ss.png, pareil de dos) puis ajouter son numéro dans IMAGES : elle remplace l'image normale pendant la Méga.
+'use strict';
+(() => {
+  const { sin, cos, PI, floor, round } = Math, mod = (v, m) => ((v % m) + m) % m, has = (i, s) => { const v = sin(i * 127.1 + s * 311.7) * 43758.5453; return v - floor(v); };
+  // dex, case, niveau, aura, couleurs [sombre, vive, claire], types en Méga (null : les mêmes), bonus [PV, Att, Déf, AttSpé, DéfSpé, Vit], talent en Méga
+  const L = [
+    { dex: 128, p: [130, 15], lv: 30, aura: 'roche', col: ['#7c3c14', '#ff9a3c', '#ffe8b0'], types: ['Normal', 'Sol'], plus: [0, 40, 25, 0, 15, 20], ab: 'sand-force' },
+    { dex: 335, p: [111, 27], lv: 30, aura: 'lames', col: ['#8c1430', '#ff4c6c', '#ffd8e0'], types: null, plus: [0, 45, 15, 0, 15, 25], ab: 'tough-claws' },
+    { dex: 405, p: [138, 52], lv: 31, aura: 'foudre', col: ['#1c50b4', '#ffe04c', '#fffbd8'], types: ['Électrik', 'Ténèbres'], plus: [0, 40, 15, 20, 15, 10], ab: 'strong-jaw' },
+    { dex: 275, p: [206, 54], lv: 36, aura: 'feuilles', col: ['#1c6434', '#6ce070', '#e8ffc8'], types: null, plus: [0, 35, 15, 25, 15, 10], ab: 'chlorophyll' },
+    { dex: 286, p: [178, 43], lv: 36, aura: 'spores', col: ['#5c2c8c', '#b4f05c', '#f8ffd0'], types: null, plus: [0, 40, 25, 0, 20, 15], ab: 'iron-fist' },
+    { dex: 217, p: [190, 28], lv: 37, aura: 'rage', col: ['#6c1c14', '#ffb43c', '#fff4c0'], types: ['Normal', 'Combat'], plus: [0, 40, 30, 0, 20, 10], ab: 'no-guard' },
+    // Île de Cristal et Île des Foudres (après Max)
+    { dex: 135, p: [64, 14], lv: 22, aura: 'foudre', col: ['#a86c10', '#ffe04c', '#fffbd8'], types: null, plus: [0, 0, 15, 35, 15, 35], ab: 'volt-absorb' },
+    { dex: 462, p: [61, 6], lv: 23, aura: 'foudre', col: ['#34508c', '#8cd4ff', '#f0fcff'], types: null, plus: [0, 0, 35, 40, 25, 0], ab: 'levitate' },
+    { dex: 466, p: [87, 18], lv: 24, aura: 'foudre', col: ['#8c5c00', '#ffd020', '#fff8c8'], types: ['Électrik', 'Combat'], plus: [0, 45, 20, 0, 15, 20], ab: 'iron-fist' },
+    // Île des Brumes et Île-Cascade (après K6)
+    { dex: 426, p: [82, 42], lv: 29, aura: 'spores', col: ['#4c2c84', '#b48cf0', '#f4e8ff'], types: null, plus: [0, 0, 30, 35, 25, 10], ab: 'levitate' },
+    { dex: 169, p: [97, 31], lv: 30, aura: 'lames', col: ['#3c1c6c', '#38c8c8', '#d8ffff'], types: null, plus: [0, 40, 15, 0, 15, 30], ab: 'infiltrator' },
+    { dex: 468, p: [101, 40], lv: 31, aura: 'feuilles', col: ['#4878c8', '#b8d8ff', '#ffffff'], types: null, plus: [0, 0, 25, 35, 20, 20], ab: 'serene-grace' },
+    // Île-Marmite et Volcan Ronfleur (après Kinku)
+    { dex: 78, p: [243, 30], lv: 41, aura: 'rage', col: ['#b83010', '#ff8c24', '#ffe878'], types: ['Feu', 'Vol'], plus: [0, 35, 15, 15, 15, 20], ab: 'flash-fire' },
+    { dex: 76, p: [254, 22], lv: 42, aura: 'roche', col: ['#4c4818', '#c89c3c', '#fff0b8'], types: null, plus: [0, 40, 40, 0, 20, 0], ab: 'solid-rock' },
+    { dex: 467, p: [272, 26], lv: 43, aura: 'rage', col: ['#8c1410', '#ff5c20', '#ffd848'], types: null, plus: [0, 10, 25, 45, 15, 5], ab: 'flame-body' },
+    // Cimes de Givre (après Merguez)
+    { dex: 461, p: [288, 6], lv: 46, aura: 'lames', col: ['#24245c', '#f0508c', '#e0fcff'], types: null, plus: [0, 45, 15, 0, 15, 25], ab: 'tough-claws' },
+    { dex: 365, p: [315, 17], lv: 47, aura: 'spores', col: ['#1c4c8c', '#8cd0f8', '#ffffff'], types: null, plus: [0, 10, 35, 30, 25, 0], ab: 'thick-fat' },
+    { dex: 473, p: [314, 8], lv: 48, aura: 'roche', col: ['#3c2418', '#9cdcf8', '#ffffff'], types: null, plus: [0, 45, 35, 0, 20, 0], ab: 'thick-fat' },
+    // Le Cimetière Qui Danse (avant MC RK9)
+    { dex: 571, p: [693, 77], lv: 53, aura: 'rage', col: ['#3c0c1c', '#e0204c', '#58f0d8'], types: null, plus: [0, 30, 15, 30, 10, 15], ab: 'tough-claws' },
+    { dex: 429, p: [645, 97], lv: 54, aura: 'spores', col: ['#3c1c64', '#c060d8', '#ffd8ff'], types: ['Spectre', 'Fée'], plus: [0, 0, 20, 40, 20, 20], ab: 'levitate' },
+    { dex: 477, p: [655, 76], lv: 55, aura: 'rage', col: ['#28242c', '#f0c030', '#b8fff0'], types: null, plus: [0, 40, 25, 10, 25, 0], ab: 'iron-fist' },
+    // La Carrière des Titans (avant Brandish)
+    { dex: 469, p: [974, 66], lv: 57, aura: 'lames', col: ['#1c4c24', '#f05038', '#e8fff0'], types: ['Insecte', 'Dragon'], plus: [0, 10, 20, 40, 10, 20], ab: 'tinted-lens' },
+    { dex: 430, p: [959, 68], lv: 58, aura: 'feuilles', col: ['#141c44', '#c83040', '#f0f4ff'], types: null, plus: [0, 45, 20, 5, 20, 10], ab: 'super-luck' },
+    { dex: 472, p: [1000, 80], lv: 59, aura: 'lames', col: ['#34306c', '#a090f0', '#ffe070'], types: null, plus: [0, 40, 35, 0, 15, 10], ab: 'tough-claws' } ];
+  const IMAGES = [76, 78, 135, 169, 217, 286, 335, 365, 405, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 571];   // les numéros dont l'image de Méga est dans mega-images/ (il manque 128 et 275)
+  const D = window.C.dominants = { L, IMAGES, de: {} }; for (const q of L) D.de[q.dex] = q;
+
+  /* ---------- l'aura : un contour de lumière, puis des éclats propres à chacun ; devant = false : derrière le Pokémon ---------- */
+  const teintes = new Map(), teinte = (im, col) => { const k = col, M = teintes.get(im) || teintes.set(im, {}).get(im); if (M[k]) return M[k]; const c = document.createElement('canvas'); c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return M[k] = c; };
+  D.aura = (g, dex, im, [x, y, w, h], cx, pied, haut, devant) => { const q = D.de[dex]; if (!q) return; const t = performance.now() / 1000, [a, b, c] = q.col, R = (X, Y, W, H, f) => { g.fillStyle = f; g.fillRect(round(X), round(Y), W, H); }, larg = 40, H = pied - haut; g.save();
+    if (!devant) { const k = 0.5 + 0.5 * sin(t * 5); g.globalAlpha = 0.45 + 0.25 * k; for (const [u, v] of [[-2, 0], [2, 0], [0, -2], [-1, -2], [1, -2], [0, 1]]) g.drawImage(teinte(im, a), x + u, y + v, w, h); g.globalAlpha = 0.9; for (const [u, v] of [[-1, 0], [1, 0], [0, -1]]) g.drawImage(teinte(im, b), x + u, y + v, w, h); g.globalAlpha = 1; }
+    const N = devant ? 7 : 13; for (let i = 0; i < N; i++) { const s = i + (devant ? 50 : 0), u = mod(t * (0.45 + has(s, 1) * 0.35) + has(s, 2), 1), X = cx + (has(s, 3) - 0.5) * 2 * larg, Y = pied - u * (H + 12), f = sin(u * PI); g.globalAlpha = f;
+      if (q.aura === 'roche') { const r = 2 + floor(has(s, 4) * 3), X2 = X + sin(u * 4 + s) * 3; R(X2 - 1, Y - 1, r + 2, r + 2, '#1c1014'); R(X2, Y, r, r, i & 1 ? a : b); R(X2, Y, r, 1, c); }
+      else if (q.aura === 'lames') { const n = 9, v = u * 1.6 - 0.3, s0 = i & 1 ? 1 : -1; for (let m = 0; m < n; m++) R(X + s0 * m, haut + H * 0.25 + has(s, 5) * H * 0.6 + m - v * 6, m < 2 || m > 6 ? 1 : 2, 1, m & 3 ? b : c); }
+      else if (q.aura === 'foudre') { if (mod(t * 3 + has(s, 6), 1) > 0.45) continue; g.globalAlpha = 1; let X2 = X, Y2 = haut + has(s + floor(t * 3), 7) * H; for (let m = 0; m < 4; m++) { const d = m & 1 ? -3 : 4; for (let e = 0; e < 4; e++) { R(X2 + d * e / 4 - 1, Y2 + e, 3, 1, b); R(X2 + d * e / 4, Y2 + e, 1, 1, c); } X2 += d; Y2 += 4; } }
+      else if (q.aura === 'feuilles') { const an = t * 1.6 + s * 0.9, r = larg * (0.7 + 0.3 * f), X2 = cx + cos(an) * r; if ((sin(an) > 0) !== devant) continue; const Y2 = Y + sin(an) * 6; R(X2 - 2, Y2, 5, 2, a); R(X2 - 1, Y2 - 1, 4, 2, b); R(X2, Y2 - 1, 2, 1, c); }
+      else if (q.aura === 'spores') { const X2 = X + sin(t * 1.5 + s) * 5, r = 1 + floor(has(s, 8) * 2); R(X2 - r, Y - 1, r * 2 + 1, 3, i % 3 ? b : a); R(X2 - 1, Y - r, 3, r * 2 + 1, i % 3 ? b : a); R(X2, Y, 1, 1, c); }
+      else { const l = 5 + floor(has(s, 9) * 6); for (let m = 0; m < l; m++) R(X + sin(t * 7 + m * 0.6 + s) * 1.5, Y + m, m < 2 ? 1 : 3 - (m > l - 3), 1, m < l * 0.35 ? c : m < l * 0.7 ? b : a); } }
+    g.globalAlpha = 1; g.restore(); };
+
+  /* ---------- les rencontres sur la carte (appelé par ligue.js) ---------- */
+  window.C.DomInit = g => { const { montre, ent, say, ask, burst, persist, F, hero, held, solid, I, CB, sync5 } = g, C = window.C, Z = F.dom = F.dom || {}, vu = F.domv = F.domv || {};
+    const le = n => /^[AEIOUYÉÈÊ]/.test(n) ? "l'" : 'la ';
+    function defi(q) { for (const v of [0, 1, 2]) for (const dos of [false, true]) CB.sprite('d' + q.dex, dos, v);   /* les images de la Méga se chargent pendant le dialogue */ const nom = C.spec(q.dex)[0], gem = C.MEGA[q.dex].gem; ask([...(vu[q.dex] ? ['(' + nom + ' te reconnaît. Il tape du pied : on recommence ?)'] : ['(Un ' + nom + ' énorme garde ce coin de l\'île. Une pierre brille contre lui.)', '(C\'est un Pokémon DOMINANT : le plus fort de la zone. Et il le sait.)']), 'Défier ' + nom + ' dominant (N.' + q.lv + ') ?'], null, ['Oui', 'Pas encore'], s => { if (s) return; vu[q.dex] = 1;
+      g.enc('dominant', () => CB.boss({ dex: q.dex, lv: q.lv, name: nom, hp: 1.5, music: 'dominant', capt: 45, item: 'mega:' + q.dex, evo: 0.66 }, res => { g.fade(1); held.length = 0; g.suivants(); persist();
+        if (res === 'capture') { Z[q.dex] = 1; C.sfx('bravo'); g.flash(0.5); burst(...q.p, q.col[1], '#ffffff'); sync5(); persist(); return say([nom + ' dominant t\'a choisi !', 'Il tient déjà ' + le(gem) + gem + ' : en combat, il peut méga-évoluer pour toi.']); }
+        if (res === 'ko') return g.perdu();
+        if (res === 'victoire') say(['(' + nom + ' se relève et secoue la tête. Il garde sa Méga-Gemme, et sa place : tu pourras revenir.)']); })); }); }
+    for (const q of L) { if (!C.spec(q.dex)) continue; if (solid[I(...q.p)]) { console.error('dominant mal placé', q.dex); continue; } CB.preload(q.dex, false); montre(ent(...q.p, { boss: q.dex, spr: q.dex, halo: q.col[1], awake: true, name: C.spec(q.dex)[0] + ' dominant', act: () => defi(q) }), () => !Z[q.dex]); } sync5();
+    return { defi }; };
+})();

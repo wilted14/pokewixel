@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 1620, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 1644, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
 //   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
   const { MW, MH } = C, CZ = window.CZ;
@@ -52,8 +52,8 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1620, MH: 112, OW: 504, OH: 5
     { cx: 331, cy: 15, rx: 6.5, ry: 4.8, d: 34 }, { cx: 344, cy: 28, rx: 7.5, ry: 4.8, d: 36 }, { cx: 329, cy: 41, rx: 7.5, ry: 5.2, d: 38 }, { cx: 352, cy: 45, rx: 9, ry: 6, d: 42 }, { cx: 353, cy: 11, rx: 7, ry: 4.6, d: 36 },
     { cx: 372, cy: 9, rx: 5.8, ry: 4.2, d: 32 }, { cx: 374, cy: 30, rx: 8, ry: 5.6, d: 40 }, { cx: 370, cy: 48, rx: 6.2, ry: 4.2, d: 32 }, { cx: 396, cy: 13, rx: 7.5, ry: 5, d: 38 }, { cx: 396, cy: 45, rx: 8, ry: 5, d: 38 },
     { cx: 428, cy: 31, rx: 18, ry: 14.5, d: 74 }];   // l'Île-Marmite et son volcan, puis les Cimes de Givre   // le Bois Murmure, et le Mont Kiaï qui le domine : les deux se touchent   // la dixième : la Prairie des Alizés, tout à l'est   // la huitième : l'Île des Brumes ; la neuvième : l'Île-Cascade   // la septième : l'Île des Foudres, à l'est de l'Île de Cristal   // la sixième : l'Île de Cristal, au nord du Jardin des Nuées
-  const ZI = ISL.length; ISL.push(...CZ.isl); const ZC = ISL.length; ISL.push(...(CZ.islCiel || []));   // ZC : les deux îles de Latios et Latias (decor-lati.js)
-  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) for (let k = y < 58 ? 0 : ZI; k < (y < 58 ? ISL.length : ZC); k = y < 58 && k === ZI - 1 ? ZC : k + 1) {
+  const ZI = ISL.length; ISL.push(...CZ.isl); const ZC = ISL.length; ISL.push(...(CZ.islCiel || [])); const ZB = ISL.length; ISL.push(...(CZ.islZone || []));   // ZB : les bouts d'île ajoutés aux îles du bas (decor-antres3.js) ; ZC : les deux îles de Latios et Latias (decor-lati.js)
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) for (let k = y < 58 ? 0 : ZI; k < (y < 58 ? ZB : ISL.length); k = y < 58 ? (k === ZI - 1 ? ZC : k + 1) : k === ZC - 1 ? ZB : k + 1) {
     const S = ISL[k], dx = (x + 0.5 - S.cx) / S.rx, dy = (y + 0.5 - S.cy) / S.ry, a = Math.atan2(dy, dx), lim = 1 + 0.06 * Math.sin(a * 3 + k * 1.7) + 0.045 * Math.sin(a * 7 + k);
     if (dx * dx + dy * dy < lim * lim) { map[I(x, y)] = GRASS; isl[I(x, y)] = k; break; }
   }
@@ -233,7 +233,8 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1620, MH: 112, OW: 504, OH: 5
   /* ===================== objets ===================== */
   const objs = C.objs = [];
   const block = (x, y, w = 1, h = 1) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (inb(x + i, y + j)) solid[I(x + i, y + j)] = 1; };
-  const shadow = (cx, cy, rx, ry) => { const z = cy >= C.OH * 16 && CZ.at(cx >> 4, cy >> 4), lg = z ? ZL.get(z)[2][1] : shadow.lg; lg.globalAlpha = 0.2; ell(lg, cx, cy, rx, ry, '#0c3a30'); lg.globalAlpha = 1; };
+  const shadow = (cx, cy, rx, ry) => { const z = cy >= C.OH * 16 && CZ.at(cx >> 4, cy >> 4), lz = z && ZL.get(z); if (z && !lz) { const x = z.img.getContext('2d'); x.save(); x.translate(-z.px, -z.py); x.globalAlpha = 0.2; ell(x, cx, cy, rx, ry, '#0c3a30'); x.restore(); return; }   /* l'île est déjà peinte (les antres arrivent à la fin) */
+    const lg = lz ? lz[2][1] : shadow.lg; lg.globalAlpha = 0.2; ell(lg, cx, cy, rx, ry, '#0c3a30'); lg.globalAlpha = 1; };
   shadow.lg = lg;
   // Poké Ball dessinée (enseigne du Centre, tapis, soins)
   const pball = C.pball = (x, cx, cy, r) => { disc(x, cx, cy, r + 1, K); disc(x, cx, cy, r, '#ffffff'); for (let j = -r; j < 0; j++) { const w = Math.floor(Math.sqrt(r * r - j * j)); R(x, cx - w, cy + j, w * 2 + 1, 1, '#e8443c'); } R(x, cx - r, cy - 1, r * 2 + 1, r > 5 ? 2 : 1, K); if (r > 2) { const q = Math.max(1, r >> 2); disc(x, cx, cy, q + 1, K); disc(x, cx, cy, q, '#ffffff'); } };

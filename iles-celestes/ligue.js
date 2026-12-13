@@ -189,6 +189,7 @@ C.LigueInit = (g, Z) => {
   const AC8 = C.AcierInit && C.acier ? C.AcierInit(g, { met, soin, paire, herbe, tourne, bits, combat }) : null;   // la 8e Arène (acier.js)
   const LA = C.LatiInit && C.lati ? C.LatiInit(g, { met, soin }) : null;   // les grottes de Latios et de Latias (lati.js)
   const AN = C.AntresInit && C.antres ? C.AntresInit(g, { soin, herbe }) : null;   // les antres de Raikou, d'Entei et de Suicune (antres.js)
+  if (C.DomInit) C.DomInit(g);   // les Pokémon dominants, au bout des îles (dominants.js)
   syncL(); sync5();
   npcs.filter(e => e.ty >= C.OH && LG.de(e.tx, e.ty) && solid[I(e.tx, e.ty)]).forEach(e => console.error('Ligue : quelqu\'un dans un mur', e.name, e.tx, e.ty));
   return { tick, act, porte, sortie, dessin, ko, mus, ici: lieu, film: () => !!film || !!(C.gen && C.gen.plein) || !!(MT && MT.scene()), test: { la: LA && LA.test, an: AN && AN.test, ac8: AC8 && AC8.test, paires, CO, wi, ceremonie, photo, generique, L, film: () => film, COM, ou, syncL } };
