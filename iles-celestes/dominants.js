@@ -37,8 +37,9 @@
     { dex: 469, p: [974, 66], lv: 57, aura: 'lames', col: ['#1c4c24', '#f05038', '#e8fff0'], types: ['Insecte', 'Dragon'], plus: [0, 10, 20, 40, 10, 20], ab: 'tinted-lens' },
     { dex: 430, p: [959, 68], lv: 58, aura: 'feuilles', col: ['#141c44', '#c83040', '#f0f4ff'], types: null, plus: [0, 45, 20, 5, 20, 10], ab: 'super-luck' },
     { dex: 472, p: [1000, 80], lv: 59, aura: 'lames', col: ['#34306c', '#a090f0', '#ffe070'], types: null, plus: [0, 40, 35, 0, 15, 10], ab: 'tough-claws' } ];
-  const IMAGES = [76, 78, 135, 169, 217, 286, 335, 365, 405, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 571];   // les numéros dont l'image de Méga est dans mega-images/ (il manque 128 et 275)
-  const D = window.C.dominants = { L, IMAGES, de: {} }; for (const q of L) D.de[q.dex] = q;
+  const IMAGES = [76, 78, 128, 135, 169, 217, 275, 286, 335, 365, 405, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 571];   // les numéros dont l'image de Méga est dans mega-images/
+  const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
+  const D = window.C.dominants = { L, IMAGES, SANS_DOS, de: {} }; for (const q of L) D.de[q.dex] = q;
 
   /* ---------- l'aura : un contour de lumière, puis des éclats propres à chacun ; devant = false : derrière le Pokémon ---------- */
   const teintes = new Map(), teinte = (im, col) => { const k = col, M = teintes.get(im) || teintes.set(im, {}).get(im); if (M[k]) return M[k]; const c = document.createElement('canvas'); c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return M[k] = c; };

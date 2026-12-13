@@ -366,6 +366,9 @@
     { id: 'za_golemastoc', at: [691, 81], sh: 0, ch: 0, name: 'Archéologue Tesson', g: ['623'],
       hi: ['J\'ai retiré le sceau sur la poitrine du golem. C\'était écrit « NE PAS RETIRER ». En tout petit.', 'Golemastoc a fait trois fois le tour du cimetière en volant. Il a perdu cette Golemastocite au deuxième.'],
       after: [['Les Gringolem rôdent dans ce cimetière. Au niveau 43, ils deviennent des Golemastoc.'], ['Prochaine fois, je lis les petits caractères.']] },
+    { id: 'ectoplasma', at: [643, 82], sh: 3, ch: 9, name: 'Gouvernante Plumeau', g: ['94'],
+      hi: ['Je fais la poussière du cimetière. Ce matin, mon ombre m\'a tiré la langue. Je l\'ai grondée.', 'C\'était un Ectoplasma, caché dans mon ombre ! Il a ri, puis il a laissé tomber cette Ectoplasmite. Je l\'ai astiquée.'],
+      after: [['Les Ectoplasma rôdent dans les hautes herbes, au sud de cette île. Ils sont rares. Un Fantominus devient Spectrum au niveau 25, puis Ectoplasma au niveau 32.', 'Avec cette gemme, il s\'enfonce à moitié dans le sol et ses attaques spéciales font très mal. Et qui va reboucher les trous ? Moi.'], ['J\'ai deux ombres, aujourd\'hui. Je fais semblant de ne pas l\'avoir vue. Ça l\'énerve.']] },
     // la gemme du roi des fossiles, loin de la Carrière où il vit (acier.js)
     { id: 'rexillius', at: [247, 46], sh: 0, ch: 13, name: 'Paléontologue Osselet', g: ['697'],
       hi: ['Chut. Je réchauffe un fossile. Le volcan fait la moitié du travail. L\'autre moitié, c\'est la patience.', 'Cette gemme était coincée entre deux dents. Des GRANDES dents. C\'est une Rexillite. Elle est pour un Rexillius.'],
