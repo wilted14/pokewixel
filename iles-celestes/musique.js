@@ -358,7 +358,7 @@
     M.over = o; start(); if (ctx && useFile(trNext)) fileEl(FILES[trNext]); if (ctx && useFile(svNext)) fileEl(FILES[svNext]); };
   let timer = 0; function start() { if (!ensure()) return; if (!timer) { timer = setInterval(tick, 120); for (const n of [FILES[svNext], FILES[trNext]]) if (n) fileEl(n); } tick(); }   // les musiques de combat se chargent d'avance : elles doivent partir tout de suite
   const wake = () => { if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => { }); if (want()) start(); };
-  for (const ev of ['keydown', 'pointerdown', 'touchstart']) addEventListener(ev, wake, { passive: true });
+  for (const ev of ['keydown', 'pointerdown', 'touchstart', 'touchend', 'pointerup', 'click', 'manette']) addEventListener(ev, wake, { passive: true });   // sur iPhone, le son ne part que dans un doigt qu'on RELÈVE (touchend) ou un clic
   /** pour les essais : joue un morceau hors du temps et mesure son niveau (crête et moyenne) */
   M.measure = async (k, bars = 4) => { const T = TUNES[k], spb = 60 / T.S.bpm, len = (bars + (T.intro ? T.intro.bars.length / 2 : 0)) * T.beats * spb + 0.6, off = new OfflineAudioContext(1, Math.ceil(len * 44100), 44100), dk = deck(off, off.destination, T.S);
     let t = 0.05; if (T.intro) for (let b = 0; b < T.intro.bars.length; b++) t += playBar(off, dk, T.intro, b, t); for (let b = 0; b < bars; b++) t += playBar(off, dk, T, b % T.bars.length, t); const d = (await off.startRendering()).getChannelData(0); let pk = 0, sq = 0; for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > pk) pk = a; sq += a * a; }

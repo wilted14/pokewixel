@@ -5,8 +5,9 @@
   const cv = document.getElementById('ecran'), ctx = cv.getContext('2d');
   const [buf, g] = mk(W, H), [ovl, og] = mk(W, H), [tmp, tg] = mk(W, H), [mz, mg] = mk(24, 66), aide = document.getElementById('aide');
   let vx = 0, vy = 0, vw = W, vh = H, S = 1;
-  const resize = () => { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); S = Math.min(cv.width / W, cv.height / H); if (S >= 1) S = Math.floor(S); vw = W * S; vh = H * S; vx = Math.round((cv.width - vw) / 2); vy = Math.round((cv.height - vh) / 2); };
-  addEventListener('resize', resize); resize();
+  /* sur un téléphone (manette.js pose la classe « tactile ») : l'image prend toute la place, même à une échelle pas ronde, et on ne dessine pas plus fin que 2 points par pixel d'écran (les écrans à 3 points coûtent cher pour rien) */
+  const resize = () => { const tac = document.body.classList.contains('tactile'), dpr = Math.min(window.devicePixelRatio || 1, tac ? 2 : 9), r = cv.getBoundingClientRect(), cw = r.width || innerWidth, ch = r.height || innerHeight; cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); S = Math.min(cv.width / W, cv.height / H); if (S >= 1 && !tac) S = Math.floor(S); vw = W * S; vh = H * S; vx = Math.round((cv.width - vw) / 2); vy = Math.round((cv.height - vh) / 2); };
+  addEventListener('resize', resize); resize(); C.resize = resize;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = k => k * k * (3 - 2 * k), easeOut = k => 1 - (1 - k) * (1 - k), lerp = (a, b, k) => a + (b - a) * k;
   const img = src => { const i = new Image(); if (/^https?:/.test(src)) { i.crossOrigin = 'anonymous'; let n = 0; i.addEventListener('error', () => { if (n < 3) setTimeout(() => { i.src = src + '?r=' + n; }, [1500, 5000, 15000][n++]); }); }   // le serveur d'images rate parfois une image : on la redemande
     i.src = src; return i; };
@@ -59,7 +60,8 @@
   /* ---------- commandes ---------- */
   // les flèches et Entrée marchent toujours ; les autres touches (E pour valider, au départ) sont celles du monde 3D et se règlent dans Menu, Options
   const held = [], ARROWS = { ArrowDown: 0, ArrowLeft: 1, ArrowRight: 2, ArrowUp: 3 }, DIRACT = { down: 0, left: 1, right: 2, up: 3 };
-  const keyOf = e => { const a = C.keyAct(e.code); return { a, d: ARROWS[e.code] != null ? ARROWS[e.code] : DIRACT[a] != null ? DIRACT[a] : null, yes: a === 'act' || (!a && (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter')) }; };
+  const PAD = { PadRun: 'run', PadJet: 'jet', PadBag: 'bag', PadTeam: 'team' };   // les boutons de la manette et de l'écran tactile (manette.js) : des touches à eux, qu'on ne peut pas dérégler
+  const keyOf = e => { const a = PAD[e.code] || C.keyAct(e.code); return { a, d: ARROWS[e.code] != null ? ARROWS[e.code] : DIRACT[a] != null ? DIRACT[a] : null, yes: a === 'act' || (!a && (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter')) }; };
   const quick = a => { if (scene !== 'ville' || intro !== 2 || dlg || enc || healFx || spot || menu || CB.active || hero.mv > 0) return; held.length = 0; CB.open(a, () => { syncFollowers(); persist(); }); };   // la touche du sac ou de l'équipe : ouverture directe
   let act = false, run = false, CV = null;   // CV : la mini-carte transparente (carte-vol.js)
   function carteKey() { if (menu && menu.carte) { menu = null; C.hi.length = 0; CV.oublie(); C.sfx('menuClose'); return; } if (!CV || scene !== 'ville' || intro !== 2 || dlg || enc || healFx || spot || menu || seq || cine || regard || CB.active) return; menu = CV.ouvre(); }
@@ -70,6 +72,8 @@
   addEventListener('keydown', kd);
   const ku = e => { const { a, d } = keyOf(e); if (d != null) { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); } if (a === 'run') run = false; };
   addEventListener('keyup', ku);
+  /** manette et écran tactile : une touche qu'on enfonce (bas) ou qu'on lâche, comme au clavier */
+  C.touche = (code, bas) => { if (CB.capturing) { if (bas && code === 'Escape') CB.key(code); return; } (bas ? kd : ku)({ code, key: '', repeat: false, preventDefault() { } }); };
   // les boutons de la souris (sauf le clic gauche) marchent comme des touches : Courir avec un bouton sur le côté, par exemple.
   // Les boutons du côté ne font plus « page précédente / suivante » pendant le jeu, et le clic droit n'ouvre plus de menu.
   const mouseKey = e => ({ code: 'Mouse' + e.button, key: '', repeat: false, preventDefault() { } }), side = e => e.button > 0 && e.button < 5;

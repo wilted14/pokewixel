@@ -2,7 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PokeWixel">
+<meta name="theme-color" content="#000000">
 <title>PokeWixel — Les Îles Célestes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,17 +15,17 @@
 <style>
   /* PokeWixel : le jeu en pixels tout seul. Une bande-annonce au lancement, un écran titre, puis les Îles Célestes
      (la même page que dans PokeWiwi), avec leur propre sauvegarde dans ce navigateur. */
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Press Start 2P", monospace; color: #fff; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Press Start 2P", monospace; color: #fff; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
   #film { position: fixed; inset: 0; margin: auto; image-rendering: pixelated; }
-  .ecran { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; }
+  .ecran { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   .ecran.on { display: flex; }
   #lancer { cursor: pointer; background: #000; }
   #lancer p { font-size: clamp(10px, 1.6vw, 16px); animation: clic 1.1s steps(2) infinite; text-shadow: 0 3px 0 #27356b; }
   #lancer small { font-size: 9px; color: #8da4d8; }
   #bande { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; background: #000; }
   @keyframes clic { 50% { opacity: 0.25; } }
-  #passer { position: fixed; right: 18px; bottom: 16px; display: none; font: inherit; font-size: 10px; color: #fff; background: rgba(16, 26, 64, 0.65); border: 2px solid #f2d368; padding: 8px 10px; cursor: pointer; }
-  #titre { justify-content: flex-end; padding-bottom: 6vh; box-sizing: border-box; pointer-events: none; }
+  #passer { position: fixed; right: calc(18px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: none; font: inherit; font-size: 10px; color: #fff; background: rgba(16, 26, 64, 0.65); border: 2px solid #f2d368; padding: 8px 10px; cursor: pointer; }
+  #titre { justify-content: flex-end; padding-bottom: calc(6vh + env(safe-area-inset-bottom)); pointer-events: none; }
   #titre .menu, #choix .cartes, #choix .bas, #choix .regions { pointer-events: auto; }
   .menu { display: flex; flex-direction: column; gap: 10px; min-width: min(420px, 86vw); }
   .bouton { font: inherit; font-size: clamp(10px, 1.4vw, 14px); color: #303850; background: #fdf9ee; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368, 0 4px 0 rgba(16, 26, 64, 0.5); padding: 12px 16px; cursor: pointer; text-align: left; }
@@ -57,11 +62,33 @@
   .skin:hover, .skin:focus { outline: none; border-color: #f2d368; filter: none; }
   .skin.on { background: linear-gradient(#fff3c4, #f2d368); border-color: #fff; box-shadow: 0 0 0 3px #27356b, 0 8px 0 rgba(0, 0, 0, .35); transform: translateY(-10px); filter: none; }
   #jeu { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s ease; background: #000; }
+  /* ----- téléphone : des boutons qu'un pouce attrape, et tout doit tenir sans défiler ----- */
+  @media (max-width: 700px), (max-height: 520px) {
+    #lancer p { font-size: 12px; text-align: center; line-height: 1.9; padding: 0 16px; }
+    .bouton { font-size: 11px; padding: 13px 14px; }
+    .carte { width: 104px; font-size: 8px; padding: 6px 4px 9px; line-height: 1.3; } .carte img { width: 84px; height: 84px; margin-bottom: 4px; }
+    .cartes { gap: 8px; } .region { font-size: 8px; padding: 7px 7px; }
+    #choix h2, #heros h2 { font-size: 11px; }
+  }
+  @media (max-width: 700px) and (orientation: portrait) {   /* debout : le titre remonte, les héros sur deux rangs */
+    #film { top: 0; bottom: auto; margin-top: calc(12vh + env(safe-area-inset-top)); } #bande { top: calc(12vh + env(safe-area-inset-top)); transform: translateX(-50%); }
+    #titre { justify-content: flex-start; padding-top: calc(12vh + 56.25vw + 26px + env(safe-area-inset-top)); }
+    .skins { flex-wrap: wrap; max-width: 320px; gap: 14px 10px; } .skin { height: min(21vh, 44vw); }
+    #heros .haut { gap: 12px; padding: 0 14px; box-sizing: border-box; max-width: 100vw; } #nom { width: 9em; font-size: 16px; }
+  }
+  @media (max-height: 520px) {   /* couché : peu de hauteur, on serre et on met le menu en ligne */
+    .ecran { gap: 7px; }
+    #titre { padding-bottom: calc(3vh + env(safe-area-inset-bottom)); }
+    .menu { flex-direction: row; min-width: 0; width: min(94vw, 760px); gap: 8px; } .menu .bouton { flex: 1; padding: 10px 10px; font-size: 10px; } .menu .bouton small { font-size: 7px; }
+    #heros h2 { display: none; } #heros label { margin-bottom: 4px; } #apercu { padding: 2px 10px; } #nom { font-size: 16px; padding: 7px 10px; }
+    .skin { height: min(30vh, 250px, 30vw); } .skin.on { transform: translateY(-5px); }
+    #choix h2 br { display: none; } .carte img { width: 72px; height: 72px; } .bas .bouton { padding: 9px 14px; }
+  }
   #note { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); font-size: 10px; background: #fdf9ee; color: #303850; border: 3px solid #27356b; padding: 10px 14px; display: none; z-index: 5; }
 </style>
 </head>
 <body>
-<video id="bande" src="pokewixel/bande-annonce.mp4" preload="auto" muted playsinline disablepictureinpicture></video>
+<video id="bande" src="pokewixel/bande-annonce.mp4" preload="metadata" muted playsinline disablepictureinpicture></video>
 <canvas id="film" width="640" height="360"></canvas>
 <div id="lancer" class="ecran on"><p>Appuie sur une touche</p><small>(ou clique) pour lancer PokeWixel</small></div>
 <button id="passer">Passer ▶</button>
@@ -81,7 +108,7 @@
   <div class="bas"><button class="bouton" id="bHerosRetour">Retour</button><button class="bouton" id="bSuivant">Suivant ▶</button></div>
 </div>
 <div id="choix" class="ecran">
-  <h2>Qui part avec toi<br>vers les Îles Célestes ?</h2>
+  <h2>Qui part avec toi <br>vers les Îles Célestes ?</h2>
   <div class="regions" id="regions"></div>
   <div class="cartes" id="cartes"></div>
   <div class="bas"><button class="bouton" id="bRetour">Retour</button></div>
@@ -97,6 +124,9 @@ const cv = $('film'), g = cv.getContext('2d'), W = 640, H = 360;
 g.imageSmoothingEnabled = false;
 const fit = () => { const k = Math.min(innerWidth / W, innerHeight / H); for (const e of [cv, $('bande')]) { e.style.width = W * k + 'px'; e.style.height = H * k + 'px'; } };
 addEventListener('resize', fit); fit();
+// téléphone ou tablette : on le dit autrement, et la bande-annonce (15 Mo) ne se charge que si on la lance
+const TACTILE = navigator.maxTouchPoints > 0 && !!window.matchMedia && matchMedia('(pointer: coarse)').matches;
+if (TACTILE) $('lancer').innerHTML = '<p>Touche l’écran</p><small>pour lancer PokeWixel</small>'; else $('bande').preload = 'auto';
 
 /* ---------- la sauvegarde de PokeWixel (à part de celle de PokeWiwi) ---------- */
 const lire = () => { try { const s = JSON.parse(localStorage.getItem(SAVE) || 'null'); return s && s.team && s.team.length ? s : null; } catch (e) { return null; } };
@@ -109,10 +139,14 @@ const P = n => img('pokewixel/' + n + '.png');
 const IM = { fond: P('07-fond') };
 // « Pixel Battle » accompagne la bande-annonce puis l'écran titre, sans coupure. VOL : le volume, exprès bas (le morceau est enregistré fort)
 const VOL = 0.16, musique = new Audio('pokewixel/ouverture.mp3'); musique.loop = true; musique.volume = VOL;
+// iPhone : le volume d'un son ne se règle pas (il reste à fond). On le fait donc passer par notre propre réglage, branché au premier geste du joueur.
+{ let fixe = false; try { const a = new Audio(); a.volume = 0.5; fixe = a.volume !== 0.5; } catch (e) { }
+  if (fixe) { let v = VOL, gain = null; Object.defineProperty(musique, 'volume', { configurable: true, get: () => v, set: x => { v = x; if (gain) gain.gain.value = x; } });
+    musique.branche = c => { if (gain) return; try { const s = c.createMediaElementSource(musique); gain = c.createGain(); gain.gain.value = v; s.connect(gain); gain.connect(c.destination); } catch (e) { gain = null; } }; } }
 // le « schling » : une lame qu'on tire, faite par le code (un souffle qui monte, puis le métal qui tinte)
 let ac = null;
 function schling(v = 0.36) {
-  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { return; }
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (musique.branche) musique.branche(ac); } catch (e) { return; }
   const t = ac.currentTime + 0.01, out = ac.createGain(); out.gain.value = v; out.connect(ac.destination);
   const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; n.buffer = b;
   const bp = ac.createBiquadFilter(), gn = ac.createGain(); bp.type = 'bandpass'; bp.Q.value = 2.2; bp.frequency.setValueAtTime(1800, t); bp.frequency.exponentialRampToValueAtTime(9000, t + 0.17);
@@ -205,7 +239,8 @@ function film() {
   mode = 'film'; parti = false; t0 = performance.now(); titreFond.b = 0; $('lancer').classList.remove('on'); $('titre').classList.remove('on'); $('passer').style.display = 'block';
   if (bande.error) return versTitre();   // la vidéo n'est pas arrivée : on va droit à l'écran titre
   bande.currentTime = 0; musique.pause(); musique.currentTime = 0; musique.volume = VOL;
-  if (bande.readyState >= 3) musique.play().catch(() => { });   // la vidéo est prête : la musique part dans le même geste ; sinon elle l'attend
+  if (bande.readyState >= 3) musique.play().catch(() => { });
+  else musique.play().then(() => { if (mode === 'film' && !parti) { musique.pause(); musique.currentTime = 0; } }).catch(() => { });   // la vidéo charge encore : la musique l'attend, mais on la lance une fois dans le geste du joueur (sinon l'iPhone la refuse ensuite)   // la vidéo est prête : la musique part dans le même geste ; sinon elle l'attend
   bande.play().then(() => { if (mode !== 'film') return bande.pause(); t0 = performance.now() - bande.currentTime * 1000; if (musique.paused) musique.play().catch(() => { }); parti = true; }).catch(() => { if (mode === 'film') versTitre(); });
 }
 function versTitre() {
@@ -275,6 +310,19 @@ $('bContinuer').onclick = () => { const s = lire(); if (s) schling(); if (s) jou
 $('bNouvelle').onclick = () => { if (lire() && !confirm('Commencer une nouvelle partie ? L’ancienne partie de PokeWixel sera effacée.')) return; schling(); montreHeros(); };
 $('bRetour').onclick = montreHeros;
 $('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; localStorage.removeItem(SAVE); schling(); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }, { name: $('nom').value.trim(), skin: SKINS[choixSkin] }); };
+for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, () => { try { if (ac && ac.state !== 'running') ac.resume(); } catch (e) { } }, { passive: true });   // le son se rendort quand on quitte la page (téléphone)
+/* ---------- la manette, hors du jeu (dans le jeu, c'est iles-celestes/manette.js) : croix = changer de bouton, A = valider, B = retour ---------- */
+const bouge = sens => { const L = [...document.querySelectorAll('.ecran.on button:not([disabled]), .ecran.on input')], i = L.indexOf(document.activeElement); if (L.length) L[(i + sens + L.length) % L.length].focus(); };
+let padAvant = null;
+(function manette() { requestAnimationFrame(manette); if (mode === 'jeu') { padAvant = null; return; }
+  let pads = []; try { pads = navigator.getGamepads ? navigator.getGamepads() : []; } catch (e) { } const now = {};
+  for (const p of pads) { if (!p || !p.connected) continue; const b = i => !!(p.buttons[i] && p.buttons[i].pressed), x = p.axes[0] || 0, y = p.axes[1] || 0;
+    if (b(0) || b(9)) now.a = 1; if (b(1)) now.b = 1; if (b(12) || b(14) || y < -0.6 || x < -0.6) now.prec = 1; if (b(13) || b(15) || y > 0.6 || x > 0.6) now.suiv = 1; }
+  const neuf = k => now[k] && padAvant && !padAvant[k];
+  if (neuf('a')) { if (mode === 'attente' || mode === 'film') go(); else { const e = document.activeElement; if (e === $('nom')) $('bSuivant').click(); else if (e && e.click && e.closest && e.closest('.ecran.on')) e.click(); else bouge(1); } }
+  if (neuf('b')) { if (mode === 'film') versTitre(); else if ($('heros').classList.contains('on')) $('bHerosRetour').click(); else if ($('choix').classList.contains('on')) $('bRetour').click(); }
+  if (mode === 'titre') { if (neuf('suiv')) bouge(1); if (neuf('prec')) bouge(-1); }
+  padAvant = now; })();
 addEventListener('keydown', e => {   // flèches pour passer d'un bouton à l'autre sur l'écran titre et le choix
   if (mode !== 'titre') return; if (document.activeElement === $('nom') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const L = [...document.querySelectorAll('.ecran.on button:not([disabled]), .ecran.on input')], i = L.indexOf(document.activeElement);
   if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); L[(i + 1) % L.length].focus(); } else if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); L[(i - 1 + L.length) % L.length].focus(); }
