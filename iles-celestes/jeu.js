@@ -43,7 +43,7 @@
 
   /* ---------- texte en pixels (police Press Start 2P, rendue nette) ---------- */
   let FONT = '8px "Press Start 2P", monospace'; const glyphs = {};
-  const ACC = { 'É': ['E', 0], 'È': ['E', 1], 'Ê': ['E', 2], 'À': ['A', 1], 'Î': ['I', 2], 'Ô': ['O', 2] }, ACCENT = [[[4, 0, 2], [3, 1, 2]], [[1, 0, 2], [2, 1, 2]], [[2, 0, 3], [1, 1, 2], [4, 1, 2]]];
+  const ACC = { 'É': ['E', 0], 'È': ['E', 1], 'Ê': ['E', 2], 'À': ['A', 1], 'Â': ['A', 2], 'Û': ['U', 2], 'Ù': ['U', 1], 'Î': ['I', 2], 'Ô': ['O', 2] }, ACCENT = [[[4, 0, 2], [3, 1, 2]], [[1, 0, 2], [2, 1, 2]], [[2, 0, 3], [1, 1, 2], [4, 1, 2]]];
   const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
   // chaque lettre est tracée quatre fois plus grande, puis on ne garde que le centre de chaque carré : des pixels francs, sans bavure
   const glyph = (ch, col) => { const k = ch + col; if (glyphs[k]) return glyphs[k];

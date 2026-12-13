@@ -68,12 +68,13 @@ C.MANUEL = u => {
       ['Trouver les gemmes', 'Des personnes les donnent, un peu partout.', 'Parle à tout le monde ! Quand une gemme est donnée, on te dit souvent où chercher la suite.', '! Une seule Méga par combat.']] },
     { n: 'Carte et voyage', d: 'Se repérer et voler.', ic: 'ct:Vol', P: [
       ['La carte', '- Ouvre-la avec ' + carte + '.', '- Le rond rouge, c\'est toi.', '- En blanc : les lieux déjà visités.', '! Choisis un lieu : la carte dit ce qu\'on y trouve.'],
-      ...(ou.o ? [['Les Terres Oubliées', 'La carte a une DEUXIÈME page !', '- Va à gauche, au bout de la carte.', '- Ou touche « < Terres Oubliées ».', '! Un morceau avec « ? » : pas encore visité.']] : []),
+      ...(ou.o ? [['Les Terres Oubliées', 'La carte a une DEUXIÈME page !', '- Va au bout, à GAUCHE.', '- Ou touche « < Terres Oubliées ».', '! Avec un « ? » : pas encore visité.']] : []),
       ['Voler', '- Gagne le 1er badge.', '- Parle à l\'infirmière d\'un Centre : CS Vol !', '- Sac, onglet CT : apprends-la à un Pokémon.', '- Sur la carte, choisis un lieu et valide.'],
       ...(F.jet ? [['Le jetpack', doigt ? 'Touche le bouton Jet pour décoller.' : 'Touche ' + k('jet') + ' : décoller, et se poser.', 'Il sert à passer d\'île en île dans le Grand Ciel.']] : [])] },
     ...(ou.o ? [{ n: 'Safari et Tour', d: 'Les jeux des Terres Oubliées.', ic: 'safariball', P: [
-      ['Le Safari', '- 50 Safari Balls et 15 minutes.', '- Pas de combat : Ball, Appât ou Blague.', '- Le pourcentage est écrit en haut.', '- Cinq étages. Les champions ouvrent les suivants.', '! À chaque étage, un ROI garde une Méga-Gemme.'],
-      ['La Tour de Combat', ou.fin ? 'Elle est ouverte, à l\'est du Domaine.' : 'Elle ouvre à la toute fin de l\'histoire.', '- Cinquante étages, puis sans fin.', '- Tous les 5 étages : un souvenir de champion, puis un soin.', '- Les Jetons s\'échangent à l\'entrée.']] }] : []),
+      ['Le Safari', '- 50 Safari Balls et 15 minutes.', '- L\'APPÂT aide la prochaine Ball.', '- La BLAGUE évite la fuite.', '- La chance est écrite à l\'écran.'],
+      ['Les étages', '- Il y en a cinq.', '- Les champions ouvrent les suivants.', '! Sur chacun, un ROI garde une Méga-Gemme.'],
+      ['La Tour de Combat', ou.fin ? 'Elle est ouverte, à l\'est du Domaine.' : 'Elle ouvre à la toute fin de l\'histoire.', '- Cinquante étages, puis sans fin.', '- Un soin tous les 5 étages.', '- Échange tes Jetons à l\'entrée.']] }] : []),
     { n: 'Où aller ?', d: 'Ta prochaine étape.', ic: 'carte', P: [
       [F.ligue ? 'Bravo !' : 'Ta prochaine étape', ...(nb < 8 ? ['Badges : ' + nb + ' sur 8'] : []), '! ' + but[0], but[1]],
       ['Pour t\'amuser', '- Les Pokémon dominants : une aura les entoure.', '- Les grottes des légendaires.', '- Les énigmes des îles.', '! Perdu ? Lis les panneaux et parle aux gens.']] },
