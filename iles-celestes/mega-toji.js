@@ -70,7 +70,7 @@ window.C.megasToji = KIT => {
         // le tourbillon : deux anneaux d'eau autour des pieds
         const remous = (cx, cy) => { for (const [rx, ry, e] of [[34, 5, 0], [25, 3, 1]]) for (let t = 0; t < 400; t++) { const a = t / 400 * Math.PI * 2; if ((t + e * 30) % 50 < 6) continue; const x = Math.round(cx + Math.cos(a) * rx), y = Math.round(cy + Math.sin(a) * ry); back(x, y, Math.sin(a) < -0.2 ? 'c' : 'C'); if (Math.sin(a) > 0.5) back(x, y + 1, 'c'); } };
         // une épaulière d'or, avec sa pointe. s = côté de la pointe
-        const epaule = (x, y, s) => { poly([[x - 5, y + 3], [x - 5, y - 1], [x - 1, y - 3], [x + 4, y - 2], [x + 5, y + 3]], 'G'); row(x - 3, y + 1, 'ggggggg'); px(x - 2, y - 1, 'y'); px(x - 1, y - 1, 'y'); poly([[x + 2 * s, y - 2], [x + 8 * s, y - 9], [x + 5 * s, y - 1]], 'G'); px(x + 7 * s, y - 8, 'W'); };
+        const epaule = (x, y, s, w = 5) => { poly([[x - w, y + 3], [x - w, y - 1], [x - 1, y - 3], [x + w - 1, y - 2], [x + w, y + 3]], 'G'); row(x - w + 2, y + 1, 'ggggggg'.slice(0, 2 * w - 3)); px(x - 2, y - 1, 'y'); px(x - 1, y - 1, 'y'); poly([[x + 2 * s, y - 2], [x + 8 * s, y - 9], [x + 5 * s, y - 1]], 'G'); px(x + 7 * s, y - 8, 'W'); };
         if (rear) {
           aile(40, 47, -1); aile(56, 47, 1); remous(46, 73); trident(69, 6, 76);
           for (let Y = 19; Y <= 26; Y++) for (let X = 37; X <= 58; X++) px(X, Y, '_');
@@ -87,7 +87,7 @@ window.C.megasToji = KIT => {
         // le bout de la queue en éventail de lames
         lame(69, 35, 6, -0.5, k => k < 3 ? 2 : 1); lame(71, 33, 9, 0.1, k => k < 5 ? 2 : 1); lame(74, 35, 6, 0.5, k => k < 3 ? 2 : 1);
         // l'armure d'or : épaulières, collier et son rubis
-        epaule(31, 38, -1); epaule(55, 40, 1);
+        epaule(27, 37, -1, 4); epaule(55, 40, 1);
         row(41, 45, 'gGGGGGGGGg'); row(42, 46, 'gGyGGGGg'); row(44, 47, 'GrG'); row(44, 48, 'gRg'); px(45, 49, 'g');
         // les marques lumineuses : queue, bras, cuisses
         row(70, 38, 'CC'); row(70, 42, 'CCC'); row(68, 46, 'CCC');
