@@ -54,52 +54,47 @@ window.C.megasToji = KIT => {
       // chromatique : le drap blanc de fantôme, les ombres restent violettes. Pas de super chromatique pour lui (demande) : il garde ces couleurs
       sh: (h, s, l, v, n) => h > 0.1 && h < 0.2 && s > 0.25 ? [0.62, 0.1, Math.min(0.94, l * 1.25)] : [h, s, l],
       sup: (h, s, l, v, n) => h > 0.1 && h < 0.2 && s > 0.25 ? [0.62, 0.1, Math.min(0.94, l * 1.25)] : [h, s, l] },
-    // ---------- Méga-Akwakwak : le dieu des abysses. Corps de nuit à marques lumineuses, couronne de lames d'eau, armure d'or, ailes d'eau, trident ----------
+    // ---------- Méga-Akwakwak : le dragon des mers. Corps saphir, ventre à plaques crème, deux cornes d'or, crinière d'eau, plumet au bout de la queue ----------
     m55: { dex: 55,
-      swap: { '8bacd5': '27306e', a4c5ff: '4050a8', '7b7bb4': '181b48', '31526a': '0a0b22', ffffa4: 'ffe9a0' },
-      pal: { '#': '101010', D: '0a0b22', B: '27306e', L: '4050a8', S: '181b48', C: '7ff6ff', c: '2fb4ee', k: '1878c8', W: 'ffffff', G: 'ffd23f', g: 'b8860b', y: 'fff2a8', R: '8b0000', r: 'de1818', p: 'ff8a9a' },
-      draw(row, px, back, rear) { const { ln, poly } = KIT(px, back);
-        // une lame d'eau : base (x0, yb), longueur, pente, largeur selon la hauteur ; pointe blanche
-        const lame = (x0, yb, len, sl, W) => { let top = x0; for (let k = 0; k < len; k++) { const Y = yb - k, w = W(k), L = x0 + Math.floor(k * sl), tip = k >= len - 3; top = L; px(L - 1, Y, 'D'); for (let q = 0; q < w; q++) px(L + q, Y, tip ? (k === len - 1 ? 'W' : 'C') : q === 0 ? 'C' : q === w - 1 && w > 2 ? 'k' : 'c'); px(L + w, Y, 'D'); } px(top, yb - len, 'D'); };
-        // une aile d'eau : quatre plumes en éventail, derrière le corps. s = 1 à droite, -1 à gauche
-        const aile = (bx, by, s) => { for (const [tx, ty, e] of [[34, -30, 4], [40, -17, 4], [38, -3, 3], [30, 9, 3]]) { const X = bx + tx * s, Y = by + ty; poly([[bx, by - e], [X, Y], [bx + 2 * s, by + e]], 'c', 'k', back); ln(bx + 6 * s, by + (ty >> 2), bx + Math.round(tx * 0.7) * s, by + Math.round(ty * 0.72), (x, y) => back(x, y, 'C')); back(X, Y, 'W'); back(X - s, Y + (ty < 0 ? 1 : -1), 'W'); } };
-        // le trident d'or, tenu derrière la main
-        const trident = (x, y0, y1) => { for (let y = y0 + 9; y <= y1; y++) { back(x, y, 'G'); back(x + 1, y, 'g'); back(x - 1, y, '#'); back(x + 2, y, '#'); }
-          for (let X = x - 5; X <= x + 6; X++) { back(X, y0 + 9, 'g'); back(X, y0 + 8, 'G'); back(X, y0 + 10, '#'); }
-          for (const [dx, h] of [[-5, 7], [0, 10], [5, 7]]) for (let k = 0; k <= h; k++) { const Y = y0 + 8 - k; back(x + dx, Y, k >= h - 1 ? 'W' : k >= h - 3 ? 'C' : 'G'); back(x + dx + 1, Y, k >= h - 1 ? 'C' : 'g'); back(x + dx - 1, Y, '#'); back(x + dx + 2, Y, '#'); if (k === h) { back(x + dx, Y - 1, '#'); back(x + dx + 1, Y - 1, '#'); } } };
-        // le tourbillon : deux anneaux d'eau autour des pieds
-        const remous = (cx, cy) => { for (const [rx, ry, e] of [[34, 5, 0], [25, 3, 1]]) for (let t = 0; t < 400; t++) { const a = t / 400 * Math.PI * 2; if ((t + e * 30) % 50 < 6) continue; const x = Math.round(cx + Math.cos(a) * rx), y = Math.round(cy + Math.sin(a) * ry); back(x, y, Math.sin(a) < -0.2 ? 'c' : 'C'); if (Math.sin(a) > 0.5) back(x, y + 1, 'c'); } };
-        // une épaulière d'or, avec sa pointe. s = côté de la pointe
-        const epaule = (x, y, s, w = 5) => { poly([[x - w, y + 3], [x - w, y - 1], [x - 1, y - 3], [x + w - 1, y - 2], [x + w, y + 3]], 'G'); row(x - w + 2, y + 1, 'ggggggg'.slice(0, 2 * w - 3)); px(x - 2, y - 1, 'y'); px(x - 1, y - 1, 'y'); poly([[x + 2 * s, y - 2], [x + 8 * s, y - 9], [x + 5 * s, y - 1]], 'G'); px(x + 7 * s, y - 8, 'W'); };
+      swap: { '8bacd5': '3f74e0', a4c5ff: '6fa8ff', '7b7bb4': '2a3fa8', '31526a': '141c5c' },
+      pal: { '#': '101010', D: '141c5c', C: '9ff4ff', c: '43c2f2', k: '1878c8', W: 'ffffff', G: 'ffd23f', g: 'b8860b', y: 'fff2a8', R: '8b0000', r: 'de1818', p: 'ff8a9a', V: 'fff6dc', v: 'f0deb0', u: 'c9b182', t: '9a8458' },
+      draw(row, px, back, rear, org) { const { ln, poly } = KIT(px, back);
+        // une corne d'or : une suite de points (x, y, épaisseur) de la base à la pointe ; reflet clair d'un côté, ombre de l'autre
+        const corne = pts => { for (let n = 0; n + 1 < pts.length; n++) { const [ax, ay, aw] = pts[n], [bx, by, bw] = pts[n + 1], N = Math.max(Math.abs(bx - ax), Math.abs(by - ay)); for (let q = 0; q <= N; q++) { const x = Math.round(ax + (bx - ax) * q / N), y = Math.round(ay + (by - ay) * q / N), w = Math.max(1, Math.round(aw + (bw - aw) * q / N)); px(x - 1, y, '#'); for (let e = 0; e < w; e++) px(x + e, y, w > 2 && y % 4 === 0 ? 'g' : e === 0 && w > 1 ? 'y' : e === w - 1 && w > 2 ? 'g' : 'G'); px(x + w, y, '#'); } } const [tx, ty] = pts[pts.length - 1]; px(tx, ty - 1, '#'); px(tx, ty, 'W'); };
+        // une mèche d'eau : un triangle plein, cœur clair, bord bleu, pointe blanche
+        const meche = (pts, paint = px) => { poly(pts, 'c', 'k', paint); const [a, t, b] = pts, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; ln(Math.round(mx), Math.round(my), Math.round(mx + (t[0] - mx) * 0.6), Math.round(my + (t[1] - my) * 0.6), (x, y) => paint(x, y, 'C')); paint(t[0], t[1], 'W'); };
+        // le tourbillon discret aux pieds
+        const remous = (cx, cy) => { for (let t = 0; t < 400; t++) { const a = t / 400 * Math.PI * 2; if (t % 50 < 8) continue; const x = Math.round(cx + Math.cos(a) * 30), y = Math.round(cy + Math.sin(a) * 4); back(x, y, Math.sin(a) < -0.2 ? 'c' : 'C'); } };
         if (rear) {
-          aile(40, 47, -1); aile(56, 47, 1); remous(46, 73); trident(69, 6, 76);
+          remous(47, 73);
           for (let Y = 19; Y <= 26; Y++) for (let X = 37; X <= 58; X++) px(X, Y, '_');
-          lame(38, 27, 7, -0.55, k => k < 3 ? 2 : 1); lame(41, 27, 13, -0.4, k => k < 5 ? 3 : k < 10 ? 2 : 1); lame(45, 27, 19, -0.25, k => k < 8 ? 4 : k < 13 ? 3 : k < 16 ? 2 : 1); lame(50, 27, 13, -0.1, k => k < 5 ? 3 : k < 10 ? 2 : 1); lame(54, 27, 8, 0.1, k => k < 4 ? 2 : 1); px(57, 26, 'D');
-          lame(22, 36, 6, -0.5, k => k < 3 ? 2 : 1); lame(25, 34, 9, 0, k => k < 5 ? 2 : 1); lame(28, 36, 6, 0.4, k => k < 3 ? 2 : 1);
-          epaule(37, 41, -1); epaule(53, 42, 1);
-          row(24, 38, 'CC'); row(24, 42, 'CCC'); row(25, 46, 'CCC');
-          for (const Y of [44, 48, 52, 56]) row(44, Y, 'CCCCC'); row(45, 46, 'ccc'); row(45, 50, 'ccc'); row(45, 54, 'ccc');
+          for (let X = 39; X <= 56; X++) if (!org(X, 27)) px(X, 27, 'D');
+          // la crinière : une rangée de mèches le long du dos, de la tête à la queue
+          meche([[44, 29], [46, 13], [51, 29]]); for (const y of [34, 42, 50, 57]) meche([[44, y + 4], [40, y - 8], [51, y + 2]]);
+          corne([[41, 27, 5], [36, 21, 5], [33, 15, 4], [31, 10, 3], [31, 6, 2], [32, 3, 1]]); corne([[53, 27, 5], [50, 21, 5], [48, 15, 4], [47, 10, 3], [47, 6, 2], [48, 3, 1]]);
+          meche([[21, 36], [17, 28], [25, 33]]); meche([[29, 36], [34, 28], [26, 33]]); meche([[22, 35], [26, 17], [30, 35]]);
           return; }
-        aile(38, 46, -1); aile(57, 46, 1); remous(46, 75); trident(20, 4, 78);
-        // la couronne : les petites pointes de la tête laissent la place à cinq longues lames d'eau
+        remous(46, 75);
+        // la crête d'origine s'en va
         for (let Y = 16; Y <= 24; Y++) for (let X = 36; X <= 54; X++) px(X, Y, '_');
-        lame(55, 26, 9, 1, k => k < 4 ? 2 : 1); lame(50, 24, 13, 0.8, k => k < 5 ? 3 : k < 10 ? 2 : 1); lame(45, 24, 19, 0.5, k => k < 8 ? 4 : k < 13 ? 3 : k < 16 ? 2 : 1); lame(41, 24, 14, 0.3, k => k < 6 ? 3 : k < 11 ? 2 : 1); lame(37, 24, 8, 0.12, k => k < 4 ? 2 : 1);
-        // le bout de la queue en éventail de lames
-        lame(69, 35, 6, -0.5, k => k < 3 ? 2 : 1); lame(71, 33, 9, 0.1, k => k < 5 ? 2 : 1); lame(74, 35, 6, 0.5, k => k < 3 ? 2 : 1);
-        // l'armure d'or : épaulières, collier et son rubis
-        epaule(27, 37, -1, 4); epaule(55, 40, 1);
-        row(41, 45, 'gGGGGGGGGg'); row(42, 46, 'gGyGGGGg'); row(44, 47, 'GrG'); row(44, 48, 'gRg'); px(45, 49, 'g');
-        // les marques lumineuses : queue, bras, cuisses
-        row(70, 38, 'CC'); row(70, 42, 'CCC'); row(68, 46, 'CCC');
-        for (const X of [57, 61]) for (let Y = 42; Y <= 43; Y++) px(X, Y, 'C'); for (const X of [25, 28]) for (let Y = 41; Y <= 42; Y++) px(X, Y, 'C');
-        row(35, 59, 'CCCC'); row(35, 61, 'CCC'); row(51, 58, 'CCCC'); row(52, 60, 'CCCC'); row(43, 52, 'C'); row(42, 54, 'CCC'); row(43, 56, 'C');
-        // le troisième œil, énorme ; le regard laisse une traînée
-        row(39, 28, 'R'); row(38, 29, 'RrR'); row(37, 30, 'RrWrR'); row(37, 31, 'RprrR'); row(38, 32, 'RrR'); row(39, 33, 'R');
-        px(47, 32, 'C'); px(48, 31, 'C'); px(49, 30, 'c'); px(50, 29, 'c');
+        for (let X = 37; X <= 52; X++) if (!org(X, 25)) px(X, 25, 'D');
+        // la crinière d'eau, derrière la tête et le long de la nuque
+        meche([[50, 25], [64, 16], [54, 31]]); meche([[52, 29], [68, 27], [53, 36]]); meche([[52, 34], [64, 39], [51, 40]]);
+        meche([[43, 26], [47, 12], [50, 26]]);
+        // les deux cornes d'or, couchées vers l'arrière
+        corne([[37, 25, 5], [41, 19, 5], [44, 13, 4], [46, 8, 3], [46, 4, 2], [45, 1, 1]]); corne([[48, 26, 5], [53, 20, 5], [57, 14, 4], [59, 9, 3], [59, 5, 2], [58, 2, 1]]);
+        // le ventre : des plaques crème, comme un dragon
+        for (let Y = 44; Y <= 63; Y++) for (let X = 39; X <= 53; X++) { const dx = (X - 45.5) / 6.2, dy = (Y - 53.5) / 9.8; if (dx * dx + dy * dy > 1) continue; const o = org(X, Y), ch = o === 'a4c5ff' ? 'V' : o === '8bacd5' ? 'v' : o === '7b7bb4' ? 'u' : ''; if (ch) px(X, Y, (Y - 44) % 4 === 3 ? (ch === 'u' ? 't' : 'u') : ch); }
+        // le plumet au bout de la queue
+        meche([[68, 35], [63, 27], [72, 32]]); meche([[76, 35], [81, 27], [72, 32]]); meche([[68, 34], [72, 16], [76, 34]]);
+        // la nageoire de l'avant-bras
+        meche([[20, 41], [14, 30], [27, 38]], back);
+        // le troisième œil, serti d'or
+        row(39, 27, 'G'); row(38, 28, 'GrG'); row(37, 29, 'GrWrG'); row(37, 30, 'GprrG'); row(38, 31, 'GrG'); row(39, 32, 'G');
       },
-      // chromatique : le dieu de jade. Corps vert sombre, lames et ailes inchangées
-      sh: (h, s, l, v, n) => h > 0.6 && h < 0.72 ? [0.44, Math.min(0.6, s), l * 1.15] : [h, s, l],
-      // SUPER chromatique : un beau bleu azur, doux. Corps bleu ciel, le troisième œil devient d'or
-      sup: (h, s, l, v, n) => rose(h) && s > 0.4 ? [0.13, 0.7, Math.min(0.8, l * 1.25)] : h > 0.6 && h < 0.72 ? [0.585, Math.min(0.75, s + 0.15), Math.min(0.82, l * 1.7 + 0.14)] : [h, s, l] },
+      // chromatique : le dragon de jade. Corps vert, crinière d'eau inchangée
+      sh: (h, s, l, v, n) => h > 0.592 && h < 0.72 ? [0.44, Math.min(0.62, s), l] : [h, s, l],
+      // SUPER chromatique : un beau bleu ciel, doux. Corps azur lumineux, la gemme devient rose
+      sup: (h, s, l, v, n) => rose(h) && s > 0.4 ? [0.96, 0.6, Math.min(0.82, l * 1.35)] : h > 0.592 && h < 0.72 ? [0.545, 0.85, Math.min(0.86, l * 1.1 + 0.1)] : h > 0.48 && h <= 0.592 && s > 0.5 ? [0.52, 0.55, Math.min(0.96, l * 1.12 + 0.14)] : [h, s, l] },
   };
 };
