@@ -1,5 +1,5 @@
-// Les Méga de Toji, du Conseil des 4, dessinées à la main sur les sprites du jeu (comme mega-ligue.js) : Méga-Owen (Chaffreux) et Méga-Mimiqui.
-// Méga-Akwakwak reste celle de la 3e Arène (combat.js) ; ce fichier ne donne que sa couleur super chromatique (sup55).
+// Les Méga de Toji, du Conseil des 4, dessinées à la main sur les sprites du jeu (comme mega-ligue.js) : Méga-Owen (Chaffreux), Méga-Mimiqui
+// et Méga-Akwakwak (elle remplace celle de la 3e Arène, écrite dans combat.js).
 // Chaque Méga : couleurs remplacées (swap), palette des ajouts (pal), puis draw(row, px, back, rear) ; back ne peint que là où le sprite est vide.
 window.C.megasToji = KIT => {
   // une flamme qui monte, derrière le Pokémon : bord e, cœur c, centre w
@@ -54,7 +54,33 @@ window.C.megasToji = KIT => {
       // chromatique : le drap blanc de fantôme, les ombres restent violettes. Pas de super chromatique pour lui (demande) : il garde ces couleurs
       sh: (h, s, l, v, n) => h > 0.1 && h < 0.2 && s > 0.25 ? [0.62, 0.1, Math.min(0.94, l * 1.25)] : [h, s, l],
       sup: (h, s, l, v, n) => h > 0.1 && h < 0.2 && s > 0.25 ? [0.62, 0.1, Math.min(0.94, l * 1.25)] : [h, s, l] },
-    // ---------- Méga-Akwakwak (celle de combat.js) en super chromatique : un beau bleu azur, doux, la gemme et les yeux en or pâle ----------
-    sup55: (h, s, l, v, n) => rose(h) && s > 0.4 ? [0.13, 0.7, Math.min(0.8, l * 1.25)] : h > 0.45 && h < 0.75 ? [0.575, Math.min(0.85, s * 0.95 + 0.1), Math.min(0.9, l * 1.22 + 0.06)] : [h, s, l],
+    // ---------- Méga-Akwakwak : le dieu des marées. Corps bleu roi, grand halo de lumière derrière la tête, trident d'or, troisième œil, tourbillon aux pieds ----------
+    m55: { dex: 55,
+      swap: { '8bacd5': '2f55c8', a4c5ff: '5c8cf0', '7b7bb4': '1e2f8a', '31526a': '0e1650', ffffa4: 'ffe9a0' },
+      pal: { '#': '101010', C: '7ff6ff', c: '2fb4ee', W: 'ffffff', G: 'ffd23f', g: 'b8860b', R: '8b0000', r: 'de1818', p: 'ff8a9a', D: '0e1650' },
+      draw(row, px, back, rear) {
+        // le halo : un anneau de lumière derrière la tête, avec huit rayons
+        const halo = (cx, cy) => { for (let y = cy - 30; y <= cy + 30; y++) for (let x = cx - 30; x <= cx + 30; x++) { const d = Math.hypot(x - cx, y - cy); if (d >= 18.5 && d < 21.5) back(x, y, d < 19.5 ? 'c' : d < 20.5 ? 'W' : 'C'); }
+          for (let k = 0; k < 8; k++) { const a = (k + 0.5) * Math.PI / 4; for (let r = 24; r <= 28; r++) back(Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r), r === 28 ? 'W' : r === 24 ? 'c' : 'C'); } };
+        // le trident d'or, tenu derrière la main : manche à la colonne x, trois pointes en haut
+        const trident = (x, y0, y1) => { for (let y = y0 + 9; y <= y1; y++) { back(x, y, 'G'); back(x + 1, y, 'g'); back(x - 1, y, '#'); back(x + 2, y, '#'); }
+          for (let X = x - 5; X <= x + 6; X++) { back(X, y0 + 9, 'g'); back(X, y0 + 8, 'G'); back(X, y0 + 10, '#'); }
+          for (const [dx, h] of [[-5, 7], [0, 10], [5, 7]]) for (let k = 0; k <= h; k++) { const Y = y0 + 8 - k; back(x + dx, Y, k >= h - 1 ? 'W' : k >= h - 3 ? 'C' : 'G'); back(x + dx + 1, Y, k >= h - 1 ? 'C' : 'g'); back(x + dx - 1, Y, '#'); back(x + dx + 2, Y, '#'); if (k === h) { back(x + dx, Y - 1, '#'); back(x + dx + 1, Y - 1, '#'); } } };
+        // le tourbillon : deux anneaux d'eau autour des pieds
+        const remous = (cx, cy) => { for (const [rx, ry, e] of [[34, 5, 0], [25, 3, 1]]) for (let t = 0; t < 400; t++) { const a = t / 400 * Math.PI * 2; if ((t + e * 30) % 50 < 6) continue; const x = Math.round(cx + Math.cos(a) * rx), y = Math.round(cy + Math.sin(a) * ry); back(x, y, Math.sin(a) < -0.2 ? 'c' : 'C'); if (Math.sin(a) > 0.5) back(x, y + 1, 'c'); } for (const [x, y] of [[cx - 30, cy - 5], [cx + 31, cy - 6], [cx - 19, cy + 5], [cx + 22, cy + 6]]) back(x, y, 'W'); };
+        const bulle = (x, y, r) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const d = Math.hypot(i, j); if (d <= r + 0.3) back(x + i, y + j, d > r - 0.7 ? 'c' : i < 0 && j < 0 && d < r - 1 ? 'W' : 'C'); } };
+        if (rear) { halo(48, 29); remous(46, 73); trident(69, 6, 76); bulle(10, 20, 3); bulle(6, 66, 2); bulle(88, 30, 2);
+          for (const [x, y] of [[40, 20], [47, 19], [56, 24]]) { px(x, y, 'W'); px(x, y + 1, 'C'); }
+          return; }
+        halo(46, 29); remous(46, 75); trident(20, 4, 78); bulle(86, 22, 3); bulle(90, 62, 2); bulle(8, 66, 2);
+        // les pointes de la crête s'allument, le troisième œil grossit et flambe, le regard laisse une traînée
+        for (const [x, y] of [[45, 19], [52, 20], [38, 21]]) { px(x, y, 'W'); px(x, y + 1, 'C'); }
+        row(39, 28, 'R'); row(38, 29, 'RrR'); row(37, 30, 'RrWrR'); row(37, 31, 'RprrR'); row(38, 32, 'RrR'); row(39, 33, 'R');
+        px(47, 32, 'C'); px(48, 31, 'C'); px(49, 30, 'c'); px(50, 29, 'c');
+      },
+      // chromatique : le dieu de jade. Corps vert jade, halo et trident inchangés
+      sh: (h, s, l, v, n) => h > 0.56 && h < 0.72 ? [0.45, Math.min(0.75, s), l] : [h, s, l],
+      // SUPER chromatique : un beau bleu azur, doux. Le troisième œil devient d'or
+      sup: (h, s, l, v, n) => rose(h) && s > 0.4 ? [0.13, 0.7, Math.min(0.8, l * 1.25)] : h > 0.56 && h < 0.72 ? [0.575, Math.min(0.8, s + 0.08), Math.min(0.86, l * 1.22 + 0.06)] : [h, s, l] },
   };
 };
