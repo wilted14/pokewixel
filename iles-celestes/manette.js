@@ -71,10 +71,10 @@
     /* l'équipe à gauche (equipe.js) : plus petite, rangée en haut, au-dessus de la croix */
     body.tactile #equipe { --eqw: min(140px, 37vh); top: calc(6px + var(--st)); transform: none; left: calc(var(--eqw) * 0.27 + 6px + var(--sl)); }
     body.portrait #equipe { display: none !important; }
-    /* la taille de la croix se choisit dans Menu, Options (C.croix, plus bas). croix0 : celle de base, rien ne change. Plus grande, elle reprend sa taille de base dans les menus et les combats, pour ne pas cacher les lignes
-       (sauf dans Options, où on la règle). Géante : l'équipe passe sur deux colonnes au-dessus ; debout, A et B s'empilent */
-    body.croix1:not(.portrait):not(.aumenu) #tac, body.croix1.auxopt:not(.portrait) #tac { --c: min(52vh, 240px); } body.croix2:not(.portrait):not(.aumenu) #tac, body.croix2.auxopt:not(.portrait) #tac { --c: min(71vh, 340px); }
-    body.croix1.lit:not(.portrait) #tac-croix, body.croix2.lit:not(.portrait) #tac-croix { opacity: .2; } body.croix1.auxopt:not(.portrait) #tac-croix, body.croix2.auxopt:not(.portrait) #tac-croix { opacity: .45; }
+    /* la taille de la croix se choisit dans Menu, Options (C.croix, plus bas). croix0 : celle de base, rien ne change. Plus grande, elle reprend sa taille de base dans les menus, pour ne pas cacher les lignes
+       (sauf dans Options, où on la règle) ; en combat elle garde la taille choisie (demandé le 2026-12-13), en plus pâle. Géante : l'équipe passe sur deux colonnes au-dessus ; debout, A et B s'empilent */
+    body.croix1:not(.portrait):not(.aumenu) #tac, body.croix1.auxopt:not(.portrait) #tac, body.croix1.encombat:not(.portrait) #tac { --c: min(52vh, 240px); } body.croix2:not(.portrait):not(.aumenu) #tac, body.croix2.auxopt:not(.portrait) #tac, body.croix2.encombat:not(.portrait) #tac { --c: min(71vh, 340px); }
+    body.croix1.lit:not(.portrait) #tac-croix, body.croix2.lit:not(.portrait) #tac-croix { opacity: .2; } body.croix1.auxopt:not(.portrait) #tac-croix, body.croix2.auxopt:not(.portrait) #tac-croix, body.croix1.encombat:not(.portrait) #tac-croix, body.croix2.encombat:not(.portrait) #tac-croix { opacity: .45; }
     body.tactile.croix1:not(.aumenu) #equipe, body.tactile.croix2:not(.aumenu) #equipe { --eqw: min(140px, 29vh); }
     body.tactile.croix2:not(.aumenu):not(.portrait) #equipe:not(.cache) { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: calc(var(--eqw) * .3); pointer-events: none; }   /* debout, l'image est trop petite pour la porter : l'équipe reste dans le Menu */
     #tac .pilule { display: none; font-size: 11px; padding: 7px 10px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .55); background: rgba(39, 53, 107, .72); white-space: nowrap; touch-action: none; pointer-events: auto; }
@@ -121,7 +121,7 @@
   for (const z of [croix, ab, pil]) { z.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); z.addEventListener('contextmenu', e => e.preventDefault()); }   // ni loupe, ni menu « copier », ni zoom au double appui
   addEventListener('gesturestart', e => e.preventDefault());   // iPhone : pas de zoom à deux doigts sur le jeu
   // le petit bouton rond : « Jet » une fois le jetpack reçu, « R » pendant un combat (relancer une rencontre de légendaire)
-  let ctxAvant = ''; const contexte = () => { if (!actif) return; const m = M(), t = enCombat() ? 'R' : enMenu() ? '' : m && m.flags && m.flags.jet ? 'Jet' : ''; document.body.classList.toggle('lit', !!(m && m.dlg)); { const e = enMenu(), s = e && m.combat && m.combat.state && m.combat.state.screen; document.body.classList.toggle('aumenu', e); document.body.classList.toggle('auxopt', !!(s && s.kind === 'opts')); } if (t === ctxAvant) return; ctxAvant = t; X.textContent = t; X.classList.toggle('vu', !!t); };
+  let ctxAvant = ''; const contexte = () => { if (!actif) return; const m = M(), t = enCombat() ? 'R' : enMenu() ? '' : m && m.flags && m.flags.jet ? 'Jet' : ''; document.body.classList.toggle('lit', !!(m && m.dlg)); { const e = enMenu(), s = e && m.combat && m.combat.state && m.combat.state.screen; document.body.classList.toggle('aumenu', e); document.body.classList.toggle('auxopt', !!(s && s.kind === 'opts')); document.body.classList.toggle('encombat', enCombat()); } if (t === ctxAvant) return; ctxAvant = t; X.textContent = t; X.classList.toggle('vu', !!t); };
 
   /* ---------- la place à l'écran : couché en grand, ou debout ---------- */
   const cadre = (() => { try { return window.frameElement || null; } catch (e) { return null; } })(), hote = cadre ? parent : window;   // le jeu tourne dans un cadre de la page d'accueil : c'est lui qu'on tourne
