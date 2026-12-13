@@ -42,7 +42,7 @@ C.CarteVol = g => {
   const image = k => { const q = k * C.scale(); return iles()[q > 0.3 ? 0 : q > 0.16 ? 1 : 2]; };
 
   /* ---------- ouvrir, choisir, valider ---------- */
-  let M = null; const [OV, o] = C.mk(W, H), touche = () => C.touche ? C.touche('act') : 'E';
+  let M = null; const [OV, o] = C.mk(W, H), touche = () => document.body.classList.contains('tactile') ? 'A' : C.nomTouche('act');
   const ouvre = () => { const q = ici(), L2 = L.filter(vu); let s = L2[0]; for (const p of L2) if (loin(p, q) < loin(s, q)) s = p; M = { carte: true, t: 0, sel: s.i, ox: null, non: 0 }; C.sfx('menu'); held.length = 0; return M; };
   // la flèche va vers le lieu le plus proche de ce côté-là ; au bout de la carte, on repart de l'autre bout
   function move(d) { const a = L[M.sel], D = [[0, 1], [-1, 0], [1, 0], [0, -1]][d], L2 = L.filter(p => vu(p) && p !== a); let m = null, best = 1e9; for (const p of L2) { const al = (p.x - a.x) * D[0] + (p.y - a.y) * D[1], ac = Math.abs((p.x - a.x) * D[1]) + Math.abs((p.y - a.y) * D[0]); if (al <= 0 || (d === 0 || d === 3) && ac > 34) continue; const c = d === 0 || d === 3 ? al + ac * 1.6 : al + ac * 0.15; if (c < best) { best = c; m = p; } }

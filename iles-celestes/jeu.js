@@ -94,11 +94,11 @@
   let regard = null;   // la caméra part regarder au loin : { x, y, k, fin }
   let healFx = null, scene = 'bourg', st = 0, T = 0, dlg = null, enc = null, intro = 0, camX = 0, camY = 0, streamY = 0, spin = 0, menu = null, fade = 0;
   // le menu : les mêmes entrées que celui du monde 3D, en plus simple ; le choix n° 9 est le grand bouton « Retourner dans le monde 3D »
-  const MENU = ['Équipe', 'Pokédex', 'Sac', 'Carte', 'Dresseur', 'Options', 'Sauver', 'Boîte PC', 'Titre'], MENU_3D = 'Retourner dans le monde 3D';
-  const tileRect = i => i === 9 ? [42, 149, 236, 20] : [42 + (i % 3) * 80, 40 + ((i / 3) | 0) * 36, 76, 32];
-  const menuHit = (bx, by) => { for (let i = 0; i < (SEUL ? 9 : 10); i++) { const [x, y, w, h] = tileRect(i); if (bx >= x && bx < x + w && by >= y && by < y + h) return i; } return -1; };
+  const MENU = ['Équipe', 'Pokédex', 'Sac', 'Carte', 'Dresseur', 'Options', 'Sauver', 'Boîte PC', 'Titre'], MENU_3D = 'Retour en 3D';
+  const tileRect = i => i === 10 ? [42, 149, SEUL ? 236 : 94, 20] : i === 9 ? [140, 149, 138, 20] : [42 + (i % 3) * 80, 40 + ((i / 3) | 0) * 36, 76, 32];
+  const menuHit = (bx, by) => { for (const i of [0, 1, 2, 3, 4, 5, 6, 7, 8, ...BAS]) { const [x, y, w, h] = tileRect(i); if (bx >= x && bx < x + w && by >= y && by < y + h) return i; } return -1; };
   function toggleMenu() { if (scene !== 'ville' || intro !== 2 || dlg || enc || healFx || spot || CB.active) return; menu = menu ? null : { sel: 0, t: 0 }; C.sfx(menu ? 'menu' : 'menuClose'); }
-  function menuMove(d) { let s = menu.sel; if (SEUL) { if (d === 1) s = s % 3 ? s - 1 : s + 2; else if (d === 2) s = s % 3 === 2 ? s - 2 : s + 1; else if (d === 3) s = (s + 6) % 9; else s = (s + 3) % 9; menu.sel = s; return; } if (s === 9) { if (d === 3) s = 7; } else if (d === 1) s = s % 3 ? s - 1 : s + 2; else if (d === 2) s = s % 3 === 2 ? s - 2 : s + 1; else if (d === 3) s = s >= 3 ? s - 3 : 9; else s = s >= 6 ? 9 : s + 3; menu.sel = s; }
+  function menuMove(d) { let s = menu.sel; const bas = BAS.indexOf(s), n = BAS.length; if (bas >= 0) s = d === 3 ? (bas ? 8 : 6) : d === 0 ? (bas ? 2 : 0) : BAS[(bas + 1) % n]; else if (d === 1) s = s % 3 ? s - 1 : s + 2; else if (d === 2) s = s % 3 === 2 ? s - 2 : s + 1; else if (d === 3) s = s >= 3 ? s - 3 : BAS[s % 3 ? n - 1 : 0]; else s = s >= 6 ? BAS[s % 3 ? n - 1 : 0] : s + 3; menu.sel = s; }
   const DIRS = [[0, 1], [-1, 0], [1, 0], [0, -1]];
   const ent = (tx, ty, o) => Object.assign({ tx, ty, x: tx * 16, y: ty * 16, dir: 0, mv: 0, sp: 1, step: 0, turn: 0, cont: 0 }, o);
   const hero = ent(8, 30), shOf = m => m.shiny === 2 ? 2 : m.shiny ? 1 : 0, followers = C.follow ? [ent(7, 30, { dex: C.follow.dex, shiny: shOf(C.follow), on: false, pop: 0, dir: 2 })] : [];   // le Pokémon sorti de sa Ball suit le héros (on le choisit dans le menu Équipe)
@@ -109,6 +109,7 @@
   const SH = [img('pnj/foret.png'), img('pnj/eau.png'), img('pnj/ville.png'), img('pnj/ville2.png'), img('pnj/heros.png')], BS = [img('pnj/foret-combat.png'), img('pnj/eau-combat.png'), img('pnj/ville-combat.png'), img('pnj/ville2-combat.png')];   // 2 et 3 : les gens des villes ; 4 : les six héros au choix (pas de pose de face en combat)
   // PokeWixel : le prénom et l'apparence choisis au début (une des 32 personnes des planches, ou le héros d'origine) ; pas de retour au monde 3D
   const SEUL = C.seul = !!(BR && BR.seul), HERO = BR && BR.hero || null; C.heroName = HERO && HERO.name || null;
+  const BAS = SEUL ? [10] : [10, 9];   // le bas du menu : 10 = le Manuel, 9 = le retour au monde 3D
   if (HERO && HERO.skin) { const [hs, hc] = HERO.skin, im = SH[hs], ox = (hc % 4) * 54, oy = (hc >> 2) * 104;
     const apply = () => { if (!ok(im)) return; const cut = (d, k) => { const [c, x] = mk(18, 26); x.drawImage(im, ox + k * 18, oy + d * 26, 18, 26, 0, 0, 18, 26); return c; };
       for (let d = 0; d < 4; d++) { const fr = [1, 0, 1, 2].map(k => cut(d, k)); C.heroF[d].splice(0, 4, ...fr); heroW[d].splice(0, 4, ...fr.map(whiteOf)); }
@@ -1103,6 +1104,7 @@
   // ceux qui ont des lunettes noires sur leur dessin : s'ils ne soignent pas, on leur dessine des yeux à la place
   const YEUX = { '1,2': ['#edb08d', '#d68f71', [[11, 5, 7], [11, 10, 12], [12, 5, 12], [13, 5, 7], [13, 10, 12]], 12, [[12, 4, 8], [13, 5, 7], [14, 6, 6]], 12, 17], '1,6': ['#f8be97', '#d9936c', [[11, 4, 7], [11, 10, 13], [12, 4, 13], [13, 5, 7], [13, 10, 12]], 12, [[11, 4, 7], [12, 4, 9], [13, 5, 7]], 12, 16],
     '1,8': ['#f2b28d', '#c18063', [[10, 4, 7], [10, 9, 13], [11, 4, 13], [12, 5, 7], [12, 10, 12]], 11, [[10, 4, 7], [11, 5, 9], [12, 5, 7]], 11, 17], '1,9': ['#f2b28d', '#c18063', [[11, 5, 12], [12, 5, 12], [13, 6, 7], [13, 10, 11]], 12, [[12, 4, 7], [13, 5, 5]], 12, 17] };
+C.figPnj = (c, nom, x, y) => { const n = npcs.find(n => n.name === nom), im = n && sheet(SH, n.sh, n.tint); if (!n || !ok(im)) return; c.drawImage(im, (n.ch % 4) * 54 + 18, (n.ch >> 2) * 104, 18, 26, x, y, 18, 26); verres(c, x, y, { sh: n.sh, ch: n.ch, dir: 0, cure: n.cure, heal: n.heal, soin: n.soin }); };   // une personne de face, pour le Manuel
   function verres(c, X, Y, n) { const d = n.dir, k = n.sh + ',' + n.ch; if (d === 3 || d == null) return; const soin = n.cure || n.heal || n.soin, N = '#14121f', V = '#5f86d8', mir = (m, a, b) => d === 2 ? [m - b, m - a] : [a, b], ln = (m, y, a, b, col) => { const [p, q] = mir(m, a, b); R(c, X + p, Y + y, q - p + 1, 1, col); };
     if (!soin) { const q = YEUX[k]; if (!q) return; const [p1, p2, F0, e0, S0, e1, m] = q; if (d === 0) { for (const [y, a, b] of F0) R(c, X + a, Y + y, b - a + 1, 1, p1); R(c, X + 5, Y + e0 + 1, 1, 1, p2); R(c, X + 12, Y + e0 + 1, 1, 1, p2); R(c, X + 7, Y + e0, 1, 2, '#2a1c26'); R(c, X + 10, Y + e0, 1, 2, '#2a1c26'); } else { for (const [y, a, b] of S0) ln(m, y, a, b, p1); ln(m, e1, 6, 6, '#2a1c26'); ln(m, e1 + 1, 6, 6, '#2a1c26'); } return; }
     const q = LUN[k]; if (!q) return; const [a, b, m, w] = q;
@@ -1364,6 +1366,7 @@
     if (menu && menu.carte) { if (act) { act = false; CV.ok(); } if (menu && menu.carte) CV.update(dt); } else if (menu) { menu.t += dt; if (act) { const s = menu.sel; menu = null; act = false; C.sfx('sel'); if (s === 9 && !SEUL) { persist(); scene = 'retour'; st = 0; spin = 0; parts.length = 0; return; } if (s === 0 || s === 2) { CB.open(s ? 'bag' : 'team', () => { syncFollowers(); persist(); menu = { sel: s, t: 1 }; }); return; }
       if (s === 6) { if (BR) { persist(); BR.save(); say(['Partie sauvegardée ! Ton aventure des Îles Célestes est bien gardée.']); } else say(['Dans le jeu, ce bouton sauvegarde ta partie.']); }
       else if (s === 8) { if (BR) BR.title(); else say(['Dans le jeu, ce bouton ramène à l\'écran titre.']); }
+      else if (s === 10) { F.manuel = 1; CB.manuel(() => { held.length = 0; persist(); menu = { sel: 10, t: 1 }; }); }
       else if (s === 5) CB.options(() => { held.length = 0; menu = { sel: 5, t: 1 }; });
       else { const back = () => { held.length = 0; syncFollowers(); persist(); menu = { sel: s, t: 1 }; }; if (s === 1) CB.dex(back); else if (s === 3) CB.map(back); else if (s === 4) CB.card(back); else if (s === 7) CB.pcBox(back); } } }
     for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx * dt; p.y += p.vy * dt; if ((p.life -= dt) <= 0) parts.splice(i, 1); }
@@ -1603,6 +1606,9 @@
     MENU.forEach((s, i) => { const [x, y0, w, h] = tileRect(i), y = y0 + oy, on = menu.sel === i;
       rbox(g, x, y, w, h, on ? '#c98a10' : '#9fc0ea'); rbox(g, x + 1, y + 1, w - 2, h - 2, on ? '#f8d038' : '#f6faff'); if (on) rbox(g, x + 2, y + 2, w - 4, h - 4, '#fff8dc'); else R(g, x + 1, y + h - 4, w - 2, 3, '#e0ebfa');
       const ic = C.menuIcons[i]; g.drawImage(ic, x + ((w - ic.width) >> 1), y + 2 - (on && Math.sin(T * 9) > 0 ? 1 : 0)); text(g, s, x + ((w - s.length * 8) >> 1), y + 18, on ? '#8a5a00' : '#303850'); });
+    { const [x, y0, w, h] = tileRect(10), y = y0 + oy, on = menu.sel === 10, s = SEUL ? 'Manuel du jeu' : 'Manuel', L = s.length * 8 + 20, X = x + ((w - L) >> 1);   // le Manuel : un petit livre, et un point rouge tant qu'on ne l'a jamais ouvert
+      rbox(g, x, y, w, h, on ? '#c98a10' : '#9fc0ea'); rbox(g, x + 1, y + 1, w - 2, h - 2, on ? '#f8d038' : '#f6faff'); if (on) rbox(g, x + 2, y + 2, w - 4, h - 4, '#fff8dc'); else R(g, x + 1, y + h - 4, w - 2, 3, '#e0ebfa');
+      g.drawImage(C.menuIcons[10], X, y + 2 - (on && Math.sin(T * 9) > 0 ? 1 : 0)); text(g, s, X + 20, y + 4, on ? '#8a5a00' : '#303850'); if (!F.manuel) { disc(g, x + w - 2, y + 1, 4, '#ffffff'); disc(g, x + w - 2, y + 1, 3, Math.sin(T * 5) > 0 ? '#e8483c' : '#ff8a7a'); } }
     if (!SEUL) { const [x, y0, w, h] = tileRect(9), y = y0 + oy, on = menu.sel === 9;   // le grand bouton du retour
       rbox(g, x, y, w, h, on ? '#f8d038' : '#16306e'); rbox(g, x + 1, y + 1, w - 2, h - 2, on ? '#3f8fe8' : '#2c5cc0'); R(g, x + 2, y + 2, w - 4, 1, on ? '#a4d9fd' : '#5a8ae0'); R(g, x + 1, y + h - 4, w - 2, 3, on ? '#2c6fd0' : '#234aa6');
       g.drawImage(C.menuIcons[9], x + 6, y + 2 - (on && Math.sin(T * 9) > 0 ? 1 : 0)); text(g, MENU_3D, x + 26, y + 4, on ? '#fff6c0' : '#ffffff', '#16306e'); }

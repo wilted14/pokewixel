@@ -1,0 +1,76 @@
+// Le Manuel du menu (2026-12-13) : un petit guide pour savoir où cliquer, qui vend quoi et où aller.
+// Ici, seulement les textes et les petits dessins ; l'écran (liste des chapitres, pages, flèches) est dans combat.js (manuelScreen, drawManuel).
+// Une page = un titre et des lignes. Une ligne qui commence par « - » a une puce, par « ! » est un conseil (fond jaune). { f, h } : un dessin de h pixels de haut.
+// Place : 28 lettres par ligne, une page ne doit pas dépasser la hauteur (outils/essai-manuel.js le vérifie).
+'use strict';
+C.MANUEL = u => {
+  const { g, text, rbox, R, ITEM } = u, F = C.flags || {}, doigt = document.body.classList.contains('tactile'), k = a => C.nomTouche(a), px = id => ITEM[id].price + ' ₽';
+  const clic = doigt ? 'Touche' : 'Clique sur', carte = doigt ? 'le bouton Carte' : 'Tab';
+  /* ---------- les petits dessins ---------- */
+  const carton = (y, h) => { rbox(40, y, 240, h, '#9fc0ea'); rbox(41, y + 1, 238, h - 2, '#eaf3ff'); };
+  // une personne du jeu, avec son nom et l'endroit où elle se tient
+  const pnj = (nom, ou, montre) => ({ h: 34, f: y => { carton(y, 34); C.figPnj && C.figPnj(g, nom, 48, y + 4); text(g, montre || nom, 74, y + 5, '#8a5a00'); text(g, ou, 74, y + 18, '#303850'); } });
+  // le haut de la boutique, avec un doigt qui montre le filtre
+  const filtre = { h: 36, f: (y, t) => { carton(y, 36); const x = 60, w = 160, on = Math.sin(t * 5) > 0; rbox(x - 2, y + 4, w + 4, 22, on ? '#e8483c' : '#f8d038'); rbox(x, y + 6, w, 18, '#2456b0'); rbox(x + 1, y + 7, w - 2, 16, '#fdf9ee'); const s = 'Balls malignes'; text(g, s, x + ((w - s.length * 8) >> 1), y + 9, '#8a5a00');
+    for (let j = 0; j < 4; j++) { R(g, x + 5 + j, y + 14 - j, 1, 2 + j * 2, '#e8483c'); R(g, x + w - 6 - j, y + 14 - j, 1, 2 + j * 2, '#e8483c'); }
+    const a = x + w + 8 + (on ? 0 : 2); for (let j = 0; j < 6; j++) R(g, a + j, y + 14 - j, 1, 2 + j * 2, '#e8483c'); R(g, a + 6, y + 12, 18, 6, '#e8483c'); } };
+  // les trois comptoirs de la boutique
+  const rayons = { h: 34, f: y => { carton(y, 34); [['pokeball', 'Balls'], ['potion', 'Soins'], ['ct:Surf', 'CT']].forEach(([id, n], i) => { const cx = 80 + i * 80; g.drawImage(ITEM[id].ic, cx - 8, y + 2); text(g, n, cx - n.length * 4, y + 19, '#303850'); if (i) R(g, 40 + i * 80, y + 4, 1, 26, '#9fc0ea'); }); } };
+  const balls = L => ({ h: L.length * 17, f: y => L.forEach(([id, t], i) => { g.drawImage(ITEM[id].ic, 43, y + i * 17 - 1); text(g, ITEM[id].n, 63, y + i * 17 + 1, '#303850'); text(g, t, 278 - t.length * 8, y + i * 17 + 1, '#2c4a9a'); }) });
+  const mega = { h: 22, f: (y, t) => { const x = 114, RB = ['#ff5a6a', '#ffb040', '#ffe860', '#6fe08a', '#5ac8ff', '#b07cff']; rbox(x, y + 2, 92, 17, '#27254a'); for (let p = 0; p < 88; p++) R(g, x + 2 + p, y + 4, 1, 13, RB[(((p + t * 40) / 15) | 0) % 6]); text(g, 'MÉGA !', x + 22, y + 5, '#ffffff', '#27254a'); } };
+
+  /* ---------- où aller : la prochaine étape, d'après les badges ---------- */
+  const ETAPES = [["L'Arène de Max", 'À Aubenuée, au nord-ouest de la fontaine.'], ["L'Arène de K6", "Sur l'Île des Foudres, au nord-est d'Aubenuée."], ["L'Arène de Toji", "Sur l'Île-Cascade, au sud de l'Île des Brumes."], ["L'Arène de Kinku", "Au Dojo des Cieux, en haut du Mont Kiaï."], ["L'Arène de Merguez", "Sur l'Île-Marmite, au sud du volcan."], ["L'Arène de Drake", 'Au Palais de Givre, dans les Cimes de Givre.'], ["L'Arène de MC RK9", 'Au Portail de la Nuit, au bout du Grand Ciel.'], ["L'Arène de Brandish", 'Dans la Carrière des Titans. Escalier près du Portail de la Nuit.'], ['La Ligue Pokémon', 'Soigne-toi et fais tes achats avant : on ne redescend pas !']];
+  let nb = 0; while (nb < 8 && F['badge' + (nb ? nb + 1 : '')]) nb++;
+  const but = F.ligue ? ['Tu as battu la Ligue !', 'Il reste des légendaires et des Pokémon dominants à trouver.'] : nb === 6 && !F.lug ? ['Le Temple Céleste', 'Au bout du Grand Ciel. Attrape le géant qui y ronfle : il ouvre le portail vers la 7e Arène.'] : ETAPES[nb];
+
+  const M4 = ['up', 'left', 'down', 'right'].map(k), marche = M4.join(M4.every(t => t.length === 1) ? '' : ' ');
+  return [
+    { n: 'Les touches', d: 'Marcher, parler, ouvrir le menu.', ic: 'ctrl', P: [
+      ...(doigt ? [['Avec les doigts', '- Croix : marcher.', '- A : parler et valider.', '- B : revenir en arrière.', '- B gardé enfoncé : courir.', '- Petits boutons : Menu, Carte', '! Dans les listes, touche la ligne voulue.']]
+        : [['Au clavier', '- Marcher : flèches ou ' + marche, '- Parler, valider : ' + k('act') + ' ou Entrée', '- Courir : garde ' + k('run') + ' enfoncé', '- Menu et retour : Échap'],
+          ['Raccourcis', '- Sac : ' + k('bag'), '- Équipe : ' + k('team'), '- Carte : Tab', '- Les changer : Options', '! À la souris, tout se clique : lignes, onglets, flèches.']]),
+      ['Avec une manette', '- A : parler et valider', '- B : retour, ou courir', '- Y : Sac', '- L : Équipe', '- Start : Menu', '- Select : Carte']] },
+    { n: 'Soigner ses Pokémon', d: 'C\'est gratuit, au Centre Pokémon.', ic: 'potion', P: [
+      ['Au Centre', pnj('Infirmière Iluna', 'Centre, au comptoir'), 'Le Centre a un toit rouge. Parle à l\'infirmière : elle soigne tout, gratuitement.', '! Tous K.O. ? Tu reviens au Centre, déjà soigné.'],
+      ['Où sont les Centres', '- Aubenuée', '- Halte des Alizés', '- Refuge du Bois', '- Île-Marmite', '- Cimes de Givre', '- Relais Céleste'],
+      ['Sur la route', 'Des soigneurs attendent aussi sur les îles et près des Arènes.', 'Tu les reconnais à leurs lunettes de soleil.', '! Eux aussi, c\'est gratuit !']] },
+    { n: 'Acheter des Balls', d: 'Et trouver les Balls normales.', ic: 'pokeball', P: [
+      ['À la Boutique', pnj('Vendeuse Marine', 'Boutique, à gauche'), 'La Boutique a un toit bleu. Les Balls sont au comptoir de gauche.'],
+      ['Où est la Poké Ball ?', filtre, 'Il ne reste que des Chrono ou des Rapide Balls ? Un filtre cache les autres.', '! ' + clic + ' son nom, tout en haut : choisis « Tout ».'],
+      ['Laquelle choisir ?', balls([['pokeball', px('pokeball')], ['superball', px('superball')], ['hyperball', px('hyperball')]]), 'La plus chère attrape mieux.', '! Les trois sont dans le filtre « Simples ».'],
+      ['Où sont les Boutiques', '- Aubenuée', '- Halte des Alizés', '- Île-Marmite', '- Cimes de Givre', '! Le toit est bleu, et les trois comptoirs sont partout les mêmes.'],
+      ['Les petits étals', 'Un seul marchand, mais il vend tout :', '- Île des Foudres', '- Refuge du Bois', '- Dojo des Cieux', '- Relais Céleste', '- Temple Céleste']] },
+    { n: 'Acheter des soins', d: 'Potions, Rappels et Baies.', ic: 'potion', P: [
+      ['À la Boutique', pnj('Herboriste Flora', 'Boutique, au milieu'), '- Potion : rend des PV', '- Rappel : ranime un K.O.', '- Élixir : rend des PP', '- Guérison : soigne tout'],
+      ['Trouver plus vite', 'Le rayon est long. Sers-toi du filtre, tout en haut :', '- PV, Statut, Rappels', '- PP, Boosts, Baies', '! Pour t\'en servir : Menu, Sac, puis l\'onglet Soins.']] },
+    { n: 'CT, pierres, objets', d: 'Le comptoir de droite.', ic: 'ct:Surf', P: [
+      ['Acheter une CT', pnj('Vendeur Marius', 'Boutique, à droite'), 'Une CT apprend une attaque. Elle sert autant de fois que tu veux !', '! Filtre « Équipe » : les CT utiles à ton équipe.'],
+      ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],
+      ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
+    { n: 'Réapprendre', d: 'Retrouver une attaque oubliée.', ic: 'elixir', P: [
+      ['Voir Mémoria', pnj('Mémoria', 'Centre, à droite'), 'Elle est dans tous les Centres Pokémon, et c\'est gratuit !', 'Elle rend les attaques oubliées.'],
+      ['Les étoiles', 'Dans la liste de Mémoria, une étoile montre une attaque signature.', 'C\'est une attaque qu\'un seul Pokémon peut avoir.', '! Pour une CT, pas besoin d\'elle : ouvre ton Sac.']] },
+    { n: 'Vendre des Pokémon', d: 'Gagner de l\'argent.', ic: 'masterball', P: [
+      ['Le revendeur', pnj('Revendeur Gédéon', 'Boutique, à droite'), 'Il achète les Pokémon de ta Boîte PC, jamais ceux de ton équipe.', '- Coche, puis « Vendre la sélection », deux fois.'],
+      ['Et en acheter ?', 'Personne ne vend de Pokémon ici.', 'Il faut les attraper : marche dans les hautes herbes.', '! Rares et chromatiques : ils se vendent très cher. Réfléchis bien !']] },
+    { n: 'Attraper', d: 'Les bons gestes.', ic: 'superball', P: [
+      ['Pas à pas', '- Fais baisser ses PV.', '- Endors-le si tu peux.', '- Choisis Sac, onglet Balls.', '- Le pourcentage vert montre tes chances.', '! Ceux des dresseurs ne s\'attrapent pas.'],
+      ['Le bouton Reset', 'Contre un légendaire, le bouton Reset recommence la rencontre.', 'Utile si tu l\'as mis K.O. trop vite, ou pour chercher un chromatique.']] },
+    { n: 'Équipe et Boîte PC', d: 'Ranger, échanger, équiper.', ic: 'pc_portable', P: [
+      ['Ton équipe', '- 6 Pokémon au maximum.', '- Glisse une ligne pour changer l\'ordre.', '- Valide un Pokémon pour voir sa fiche.', '- Bouton Suivre : il marche derrière toi.'],
+      ['La Boîte PC', 'Les Pokémon en trop vont dans la Boîte.', 'Elle s\'ouvre partout : Menu, puis Boîte PC.'],
+      ['Donner un objet', '- Menu, puis Équipe.', '- Choisis un Pokémon.', '- Bouton Objet, en bas.', '! Un objet revient toujours après le combat.'],
+      ['Il ne monte plus ?', 'Chaque badge fait monter la limite de niveau.', 'Ta limite : niveau ' + C.capLv() + '.', ...(C.capLv() < 100 ? ['! ' + (nb < 8 ? 'Gagne le prochain badge pour aller plus haut.' : 'Bats la Ligue pour aller plus haut.')] : [])]] },
+    { n: 'Méga-Évolution', d: 'La gemme et le bouton.', ic: 'megaball', P: [
+      ['Comment faire', '- Trouve la Méga-Gemme de ton Pokémon.', '- Donne-la-lui : Équipe, sa fiche, bouton Objet.', '- En combat : Attaque, puis ce bouton.', mega],
+      ['Trouver les gemmes', 'Des personnes les donnent, un peu partout.', 'Parle à tout le monde ! Quand une gemme est donnée, on te dit souvent où chercher la suite.', '! Une seule Méga par combat.']] },
+    { n: 'Carte et voyage', d: 'Se repérer et voler.', ic: 'ct:Vol', P: [
+      ['La carte', '- Ouvre-la avec ' + carte + '.', '- Le rond rouge, c\'est toi.', '- En blanc : les lieux déjà visités.', '! Choisis un lieu : la carte dit ce qu\'on y trouve.'],
+      ['Voler', '- Gagne le 1er badge.', '- Parle à l\'infirmière d\'un Centre : CS Vol !', '- Sac, onglet CT : apprends-la à un Pokémon.', '- Sur la carte, choisis un lieu et valide.'],
+      ...(F.jet ? [['Le jetpack', doigt ? 'Touche le bouton Jet pour décoller.' : 'Touche ' + k('jet') + ' : décoller, et se poser.', 'Il sert à passer d\'île en île dans le Grand Ciel.']] : [])] },
+    { n: 'Où aller ?', d: 'Ta prochaine étape.', ic: 'carte', P: [
+      [F.ligue ? 'Bravo !' : 'Ta prochaine étape', ...(nb < 8 ? ['Badges : ' + nb + ' sur 8'] : []), '! ' + but[0], but[1]],
+      ['Pour t\'amuser', '- Les Pokémon dominants : une aura les entoure.', '- Les grottes des légendaires.', '- Les énigmes des îles.', '! Perdu ? Lis les panneaux et parle aux gens.']] },
+  ];
+};
