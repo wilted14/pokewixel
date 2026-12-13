@@ -242,7 +242,7 @@ C.Combat = ui => {
       } } };
   if (C.megasAcier) { const L = C.megasAcier(KIT); for (const k in L) { MADE[k] = L[k]; MADE_SH[k] = L[k].sh; } }   // les trois Méga de Bandish : mega-acier.js
   if (C.megasLigue) { const L = C.megasLigue(KIT); for (const k in L) { MADE[k] = L[k]; MADE_SH[k] = L[k].sh; } }   // les cinq Méga de la Ligue : mega-ligue.js
-  if (C.megasToji) { const L = C.megasToji(KIT); for (const k in L) { MADE[k] = L[k]; MADE_SH[k] = L[k].sh; } }   // les trois Méga de Toji (Méga-Owen, Méga-Akwakwak, Méga-Mimiqui) : mega-toji.js, d'après la planche de l'utilisateur
+  if (C.megasToji) { const L = C.megasToji(KIT); for (const k in L) if (k[0] === 'm') { MADE[k] = L[k]; MADE_SH[k] = L[k].sh; } if (L.sup55) MADE.m55.sup = L.sup55; }   // les trois Méga de Toji (Méga-Owen, Méga-Akwakwak, Méga-Mimiqui) : mega-toji.js, dessinées à la main sur les sprites du jeu
   const madeIms = {}, madeIm = (id, back) => { const key = id + (back ? 'b' : 'f'); if (madeIms[key]) return madeIms[key]; const A = MADE[id], c = madeIms[key] = document.createElement('canvas'); c.width = c.height = 0; const src = sprite(A.dex, back, false);
     const done = () => { const w = src.naturalWidth, h = src.naturalHeight; if (!w) return; c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(src, 0, 0);
       try { const d = x.getImageData(0, 0, w, h), p = d.data, p0 = new Uint8ClampedArray(p), org = (X, Y) => { if (X < 0 || Y < 0 || X >= w || Y >= h) return ''; const i = (Y * w + X) * 4; return p0[i + 3] ? ((1 << 24) | (p0[i] << 16) | (p0[i + 1] << 8) | p0[i + 2]).toString(16).slice(1) : ''; }, put = (i, s) => { p[i] = parseInt(s.slice(0, 2), 16); p[i + 1] = parseInt(s.slice(2, 4), 16); p[i + 2] = parseInt(s.slice(4, 6), 16); p[i + 3] = 255; };
