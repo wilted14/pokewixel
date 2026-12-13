@@ -623,7 +623,7 @@
   const hidCheck = () => { const h = HID.find(h => h[0] === hero.tx && h[1] === hero.ty && !HIDF[h[0] + '_' + h[1]]); if (!h) return false; HIDF[h[0] + '_' + h[1]] = 1; CB.give(h[2], h[3]); C.sfx('heal'); persist();
     say([hero.ty >= C.OH && hero.tx < 360 ? 'Tiens ? Quelque chose brille entre les cristaux...' : 'Tiens ? Quelque chose brille dans l\'herbe...', 'Tu trouves ' + (h[3] > 1 ? h[3] + ' × ' : '') + itemName(h[2]) + ' !']); return true; };
   // ce que laisse tomber un Pokémon géant
-  const giantDrop = () => { const r = Math.random(), d = r < 0.03 ? ['bonbon_xl', 1] : r < 0.1 ? ['bonbon_l', 1] : r < 0.18 ? ['superbonbon', 1] : r < 0.21 ? ['masterball', 1] : r < 0.4 ? ['ultraball', 1] : r < 0.6 ? ['potionmax', 1] : r < 0.8 ? ['hyperball', 2] : ['rappel', 1]; CB.give(d[0], d[1]); return (d[1] > 1 ? d[1] + ' × ' : '') + itemName(d[0]); };
+  const giantDrop = () => { const r = Math.random(), d = r < 0.03 ? ['bonbon_xl', 1] : r < 0.1 ? ['bonbon_l', 1] : r < 0.18 ? ['superbonbon', 1] : r < 0.21 ? ['masterball', 1] : r < 0.4 ? ['ultraball', 1] : r < 0.6 ? ['potionmax', 1] : r < 0.8 ? ['hyperball', 2] : r < 0.9 ? [['p_feu', 'p_eau', 'p_foudre', 'p_plante', 'p_glace', 'p_lune', 'p_eclat', 'p_nuit', 'p_aube'][(Math.random() * 9) | 0], 1] : ['rappel', 1];   /* une fois sur dix : une pierre d'évolution */ CB.give(d[0], d[1]); return (d[1] > 1 ? d[1] + ' × ' : '') + itemName(d[0]); };
   const pk = (x, y, dex, name, act, o) => ent(x, y, Object.assign({ pk: dex, name, act }, o));
   const tr = (x, y, sh, ch, dir, sight, name, id, team, money, before, lose, after, won) => ent(x, y, { sh, ch, name, dir, tr: { id, sight, team, money, before, lose, after, won } });
   const PRA_T = [
