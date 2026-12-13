@@ -385,7 +385,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1350, MH: 112, OW: 504, OH: 5
   signAt(94, 26, ['Île des Brumes', 'À l\'ouest : la Grotte des Brumes. On y entend l\'eau gronder, même sans pluie. Surtout sans pluie.']);
   signAt(94, 40, ['Île-Cascade', 'Ici, la pluie tombe d\'un nuage... qui est en dessous. Ne cherche pas à comprendre. Prends un parapluie.']);
   signAt(94, 46, ['Arène des Flots. Champion : Toji.', 'Sa devise : "L\'eau est calme. Moi aussi. OWEN, DESCENDS !!"']);
-  for (const [x, y] of [[90, 25], [94, 31], [90, 39], [94, 44], [101, 49]]) lampAt(x, y);
+  for (const [x, y] of [[90, 25], [94, 31], [90, 39], [94, 44]]) lampAt(x, y);   /* plus de lampadaire en 101,49 : avec la bulle de la Baignoire du Titan posée juste à côté, il enfermait le joueur au retour de l'île (2026-12-13) */
   C.seal2 = [[91, 21], [92, 21], [93, 21]];   // le rideau d'orage, sur le pont du sud : le Badge Déclic l'écarte
   C.seal3 = [[91, 35], [92, 35], [93, 35]];   // le mur de brume, sur la Cascade des Nuages : il tombe quand Latias est libre
   const mkTree = (p, seed) => { const [c, x] = mk(34, 46); R(x, 15, 28, 4, 14, '#7a5236'); R(x, 15, 28, 1, 14, '#9a6c48'); R(x, 18, 28, 1, 14, '#5a3a26'); R(x, 13, 41, 8, 2, '#5a3a26');
