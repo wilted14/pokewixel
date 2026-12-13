@@ -1512,7 +1512,7 @@ C.Combat = ui => {
   /* à partir de MC RK9 (T.sup) : autant de super chromatiques en face que dans mon équipe, pour un combat équilibré. La Méga d'abord, puis les plus hauts niveaux. */
   // la Potion d'un dresseur : une Super Potion (60 PV, sous 30 %) ; s'il a T.hyper (Brandish), une Hyper Potion, et seulement quand la barre est ROUGE (20 %, comme bar())
   // à partir de la 7e Arène (T.gue), les dresseurs et les champions sortent parfois une Guérison : tous les PV et plus aucun problème de statut. Pas à chaque combat : une chance sur deux pour ceux qui ont déjà une Potion, une sur trois pour les autres.
-  const gueT = (T, pots) => { if (!T || !T.gue || T.hyper) return pots; if (pots > 0) { if (rnd() < 0.5) B.gue = 1; return pots; } if (rnd() < 0.34) { B.gue = 1; return 1; } return 0; };
+  const gueT = (T, pots) => { if (!T || !T.gue || T.hyper) return pots; if (T.gue === 2) { B.gue = 1; return Math.max(pots, 1); }   /* le Conseil des 4 et le Maître : toujours une Guérison */ if (pots > 0) { if (rnd() < 0.5) B.gue = 1; return pots; } if (rnd() < 0.34) { B.gue = 1; return 1; } return 0; };
   const soinT = T => B && B.gue ? { pv: 9999, n: 'Guérison', sous: 0.25, tout: 1 } : T && T.hyper ? { pv: ITEM.hyperpotion.heal, n: 'Hyper Potion', sous: 0.2 } : { pv: 60, n: 'Super Potion', sous: 0.3 };
   const miroir = (T, foes) => { const n = T && T.sup ? team.filter(m => m.shiny === 2).length : 0; if (!n) return 0; const L = foes.filter(m => m.dex !== 778).sort((a, b) => (b.megaFoe ? 1 : 0) - (a.megaFoe ? 1 : 0) || b.lv - a.lv).slice(0, n); for (const m of L) { m.shiny = 2; calc(m); m.hp = m.max; } return L.length; };
   const SUP_DIT = T => T.supLine || 'Tes Pokémon brillent fort ? Les miens aussi !';
