@@ -4,7 +4,7 @@
 /* LE GÉNÉRIQUE : une ligne par élément. h : petit titre doré · t : texte blanc · '' : un espace · PHOTOS : deux souvenirs côte à côte · EQUIPE : les six Pokémon du Panthéon · CHIFFRES : l'aventure en chiffres.
    {nom} est remplacé par le nom du joueur. 36 lettres au maximum par ligne. */
 C.GENERIQUE = [['h', 'UN JEU IMAGINÉ PAR'], ['t', 'WiWi'], '', ['h', 'LE BÊTA-TESTEUR'], ['t', 'Brandish'], '', ['PHOTOS'], ['h', 'LES CHAMPIONS'], ['t', 'Max'], ['t', 'K6'], ['t', 'Toji'], ['t', 'Kinku'], ['t', 'Merguez'], ['t', 'Drake'], ['t', 'MC RK9'], ['t', window.NOM8 || 'Brandish'], '', ['PHOTOS'],
-  ['h', 'LE CONSEIL DES 4'], ['t', 'Andoni'], ['t', 'Elisa'], ['t', '« Suicune »'], ['t', 'Axel'], '', ['h', 'LE MAÎTRE DE LA LIGUE'], ['t', 'WiWi'], '', ['PHOTOS'], ['h', 'L\'ÉQUIPE DU PANTHÉON'], ['EQUIPE'], '', ['h', 'TON AVENTURE EN CHIFFRES'], ['CHIFFRES'], '', ['PHOTOS'],
+  ['h', 'LE CONSEIL DES 4'], ['t', 'Andoni'], ['t', 'Elisa'], ['t', 'Toji, et Owen'], ['t', 'Axel'], '', ['h', 'DUEL AMICAL PERDU CONTRE UN CHAT'], ['t', '« Suicune »'], '', ['h', 'LE MAÎTRE DE LA LIGUE'], ['t', 'WiWi'], '', ['PHOTOS'], ['h', 'L\'ÉQUIPE DU PANTHÉON'], ['EQUIPE'], '', ['h', 'TON AVENTURE EN CHIFFRES'], ['CHIFFRES'], '', ['PHOTOS'],
   ['h', 'ONT AUSSI JOUÉ'], ['t', 'Owen, sur le plongeoir'], ['t', 'L\'arbre qui éternue'], ['t', 'Robert, mannequin'], ['t', 'Le monsieur du ménage, le mardi'], '', ['h', 'DESSINS DES POKÉMON'], ['t', 'PokéAPI, et des Méga inventées'], ['t', 'pour ce jeu'], '', ['h', 'LE HÉROS'], ['t', 'd\'après « Trainer Red »'], ['t', 'de MatiasH290 (CC-BY-4.0)'], '', ['PHOTOS'],
   ['h', 'UN JEU DE FAN, GRATUIT'], ['t', 'Pokémon appartient à Nintendo,'], ['t', 'Creatures et GAME FREAK.'], '', '', ['h', 'ET SURTOUT...'], ['t', 'Merci à {nom},'], ['t', 'qui est allé jusqu\'aux étoiles.'], '', ''];
 
@@ -19,7 +19,7 @@ C.GenInit = (g, X) => {
   const OR3 = ['#fff6bc', '#f0a028', '#5c2c08'];
 
   /* ================= 1. LE FILM : on déplace le héros le temps d'une image, on filme le vrai monde, puis on le remet à sa place ================= */
-  const CLES = ['tx', 'ty', 'x', 'y', 'dir', 'mv', 'step', 'vol', 'alt', 'hop', 'vr', 'porte', 'glide', 'pousse', 'sl'], champ = n => npcs.find(e => e.name === n && e.tr && e.ty >= C.OH) || npcs.find(e => e.name === n);
+  const CLES = ['tx', 'ty', 'x', 'y', 'dir', 'mv', 'step', 'vol', 'alt', 'hop', 'vr', 'porte', 'glide', 'pousse', 'sl'], champ = n => n[0] === '~' ? npcs.find(e => e.name === n.slice(1) && e.tr && e.ty < C.OH) : npcs.find(e => e.name === n && e.tr && e.ty >= C.OH) || npcs.find(e => e.name === n);
   // q : { h: [case du héros, y en cases], dir, marche, vol, mons: [...], vise: [x, y] en pixels, dx }
   function filme(c, q) { const av = CLES.map(k => hero[k]), suivi = followers.map(f => f.on), P0 = npcs.length, v8 = C.vue8, loin = []; let dirC = null;
     try { followers.forEach(f => { f.on = false; }); Object.assign(hero, { tx: round(q.h[0]), ty: round(q.h[1]), x: q.h[0] * 16, y: q.h[1] * 16, dir: q.dir, mv: q.marche ? 12 : 0, step: floor(g.T * 6) & 1, vol: !!q.vol, alt: q.vol ? 1 : 0, hop: 0, vr: 0, porte: false, glide: false, pousse: false, sl: null });
@@ -45,7 +45,7 @@ C.GenInit = (g, X) => {
     balade('AUBENUÉE', 'Un matin, une île dans les nuages.', () => [38, 26], { n: 'Aubenuée' }),
     duel('Max', 'MAX', 'Ton premier badge. Il a oublié lequel.', { n: 'Max' }),
     duel('K6', 'K6', 'Tes cheveux s\'en souviennent encore.', { ox: -1 }),
-    duel('Toji', 'TOJI', 'Owen est toujours sur le plongeoir.', { n: 'Toji' }),
+    duel('~Toji', 'TOJI', 'Owen est toujours sur le plongeoir.', { n: 'Toji' }),
     balade('LA PRAIRIE DES ALIZÉS', 'De l\'herbe haute, jusqu\'au ciel.', () => [126, 34], { n: 'Les Alizés' }),
     duel('Kinku', 'KINKU', 'Regarde le poing. Jamais la bouche.', { n: 'Kinku' }),
     duel('Merguez', 'MERGUEZ', 'Un combat qui sentait très, très bon.', { n: 'Merguez' }),
@@ -55,7 +55,7 @@ C.GenInit = (g, X) => {
     duel(N8, N8.toUpperCase(), 'Le marteau, les titans, et un grand V.', { n: N8, ok: () => F.badge8 }),
     balade('LA VOIE DES ÉTOILES', 'Trois étoiles, un pont, pas de rampe.', () => LG.voie.abs(14, 34), { n: 'Les Étoiles', sx: 0, sy: -1 }),
     duel('Andoni', 'ANDONI', 'Le soleil dans les yeux.', { n: 'Andoni', d: 2.6, vite: 1 }), duel('Elisa', 'ELISA', 'La marée jusqu\'aux genoux.', { n: 'Elisa', d: 2.6, vite: 1 }),
-    duel('« Suicune »', '« SUICUNE »', 'Le sablier, à l\'endroit, à l\'envers.', { n: '« Suicune »', d: 2.6, vite: 1 }), duel('Axel', 'AXEL', 'L\'ouragan, et tu es resté debout.', { n: 'Axel', d: 2.6, vite: 1 }),
+    duel('Toji', 'TOJI ET OWEN', 'Owen a pris le fauteuil. Pas toi.', { n: 'Toji et Owen', d: 2.6, vite: 1 }), duel('Axel', 'AXEL', 'L\'ouragan, et tu es resté debout.', { n: 'Axel', d: 2.6, vite: 1 }),
     duel('Maître WiWi', 'MAÎTRE WIWI', 'Il a tout créé. Et il a perdu.', { n: 'WiWi', d: 4.6 }),
     groupe];
   for (const p of PLANS) if (p.l.length > 38 || p.n.length > 12) console.error('film : texte trop long', p.l, p.l.length, p.n);
