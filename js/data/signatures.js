@@ -47,7 +47,7 @@ export const SIG_MOVES = {
   'meteor-beam': {"n":"Laser Météore","type":"Roche","cat":"S","pow":120,"acc":90,"pp":10,"ex":{"chg":["accumule de l'énergie cosmique !",0,"spa"]}},
   'mortal-spin': {"n":"Toupie Éclat","type":"Poison","cat":"P","pow":30,"acc":100,"pp":15,"ex":{"ail":"PSN","p":100}},
   'needle-arm': {"n":"Poing Dard","type":"Plante","cat":"P","pow":60,"acc":100,"pp":15,"ex":{"fl":30}},
-  'nihil-light': {"n":"Lux Nihilum","type":"Dragon","cat":"S","pow":100,"acc":100,"pp":10,"ex":{"nf":1}},
+  'nihil-light': {"n":"Lux Nihilum","type":"Dragon","cat":"S","pow":200,"acc":100,"pp":10,"ex":{"nf":1}},
   'no-retreat': {"n":"Ultime Bastion","type":"Combat","cat":"E","pow":0,"acc":0,"pp":5,"ex":{"up":[["atk",1],["def",1],["spa",1],["spd",1],["spe",1]]}},
   'obstruct': {"n":"Blocage","type":"Ténèbres","cat":"E","pow":0,"acc":0,"pp":10,"ex":{"prot":1,"prio":4,"pk":{"sx":["def",-2]}}},
   'plasma-fists': {"n":"Plasma Punch","type":"Électrik","cat":"P","pow":100,"acc":100,"pp":15,"ex":{}},
