@@ -51,14 +51,15 @@
     body.tactile { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
     body.tactile #aide { display: none !important; }
     /* couché (le cas normal) : l'image prend toute la hauteur, les boutons flottent sur les marges, à hauteur de pouce */
-    #tac { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; display: none; pointer-events: none; font: 700 15px system-ui, sans-serif; color: #fff; --c: min(35vh, 134px); --b: min(21vh, 80px); }
+    #tac { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; display: none; pointer-events: none; font: 700 15px system-ui, sans-serif; color: #fff; --c: min(50vh, 230px); --b: min(21vh, 80px); }
     body.tactile #tac { display: block; }
     #tac .zone { position: absolute; pointer-events: auto; touch-action: none; }
-    #tac-croix { left: calc(10px + var(--sl)); bottom: calc(10px + var(--sb)); transition: opacity .2s; width: var(--c); height: var(--c); border-radius: 50%; background: rgba(16, 26, 64, .3); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .26); }
-    #tac-croix i { position: absolute; background: rgba(253, 249, 238, .62); }
-    #tac-croix i.h { left: 36%; width: 28%; top: 9%; height: 34%; border-radius: 9px 9px 0 0; } #tac-croix i.b { left: 36%; width: 28%; bottom: 9%; height: 34%; border-radius: 0 0 9px 9px; }
-    #tac-croix i.g { top: 36%; height: 28%; left: 9%; width: 34%; border-radius: 9px 0 0 9px; } #tac-croix i.d { top: 36%; height: 28%; right: 9%; width: 34%; border-radius: 0 9px 9px 0; }
-    #tac-croix i.m { left: 36%; top: 36%; width: 28%; height: 28%; } #tac-croix i.m::after { content: ''; position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; border-radius: 50%; background: rgba(39, 53, 107, .35); }
+    #tac-croix { left: calc(10px + var(--sl)); bottom: calc(10px + var(--sb)); transition: opacity .2s; width: var(--c); height: var(--c); border-radius: 50%; background: rgba(16, 26, 64, .34); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .34); }
+    #tac-croix::before { content: ''; position: absolute; inset: -12px; }   /* le doigt a le droit de déborder un peu */
+    #tac-croix i { position: absolute; background: rgba(253, 249, 238, .74); }
+    #tac-croix i.h { left: 34%; width: 32%; top: 4%; height: 32%; border-radius: 12px 12px 0 0; } #tac-croix i.b { left: 34%; width: 32%; bottom: 4%; height: 32%; border-radius: 0 0 12px 12px; }
+    #tac-croix i.g { top: 34%; height: 32%; left: 4%; width: 32%; border-radius: 12px 0 0 12px; } #tac-croix i.d { top: 34%; height: 32%; right: 4%; width: 32%; border-radius: 0 12px 12px 0; }
+    #tac-croix i.m { left: 34%; top: 34%; width: 32%; height: 32%; } #tac-croix i.m::after { content: ''; position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; border-radius: 50%; background: rgba(39, 53, 107, .35); }
     #tac-croix i.on { background: #f2d368; }
     #tac-ab { right: calc(10px + var(--sr)); top: 54%; transform: translateY(-50%); width: calc(var(--b) * 1.4); height: calc(var(--b) * 2.12); }
     #tac .rond { position: absolute; width: var(--b); height: var(--b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: calc(var(--b) * .36); box-sizing: border-box; border: 3px solid rgba(255, 255, 255, .7); text-shadow: 0 2px 0 rgba(0, 0, 0, .35); touch-action: none; pointer-events: auto; }
@@ -67,18 +68,18 @@
     #tac #tac-x.vu { display: flex; }
     #tac .rond.on, #tac .pilule.on { background: #f2d368; color: #27356b; text-shadow: none; }
     #tac-m { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; right: calc(6px + var(--sr)); bottom: calc(6px + var(--sb)); }
-    body.lit:not(.portrait) #tac-croix { opacity: .3; }   /* un texte à lire : la croix s'efface, elle est posée sur le coin de la boîte */
+    body.lit:not(.portrait) #tac-croix { opacity: .2; }   /* un texte à lire : la croix s'efface, elle est posée sur le coin de la boîte */
     /* l'équipe à gauche (equipe.js) : plus petite, rangée en haut, au-dessus de la croix */
-    body.tactile #equipe { --eqw: min(140px, 37vh); top: calc(6px + var(--st)); transform: none; left: calc(var(--eqw) * 0.27 + 6px + var(--sl)); }
+    body.tactile #equipe { --eqw: min(140px, 30vh); top: calc(6px + var(--st)); transform: none; left: calc(var(--eqw) * 0.27 + 6px + var(--sl)); }
     body.portrait #equipe { display: none; }   /* debout, l'image est trop petite pour la porter : l'équipe reste dans le Menu */
     #tac .pilule { display: none; font-size: 11px; padding: 7px 10px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .55); background: rgba(39, 53, 107, .72); white-space: nowrap; touch-action: none; pointer-events: auto; }
     body.tourne #tac .p-debout, body.pleinok:not(.plein):not(.portrait) #tac .p-plein { display: block; }
     /* debout : l'image en haut, les boutons sur un tableau de bord dessous */
     body.tactile.portrait #ecran { height: 56.25vw; margin-top: var(--st); }
-    body.portrait #tac { top: calc(56.25vw + var(--st)); background: linear-gradient(#1c2654, #0c1030); box-shadow: inset 0 3px 0 #27356b, inset 0 5px 0 #f2d368; --c: min(40vw, 180px, 32vh); --b: min(20vw, 86px, 16vh); }
+    body.portrait #tac { top: calc(56.25vw + var(--st)); background: linear-gradient(#1c2654, #0c1030); box-shadow: inset 0 3px 0 #27356b, inset 0 5px 0 #f2d368; --c: min(52vw, 260px, 42vh); --b: min(18.5vw, 86px, 16vh); }
     body.portrait #tac-mot { top: calc(56.25vw + var(--st) + 14px); }
-    body.portrait #tac-croix { left: 5vw; top: 46%; bottom: auto; transform: translateY(-50%); background: rgba(255, 255, 255, .06); }
-    body.portrait #tac-ab { right: 5vw; top: 46%; width: calc(var(--b) * 2.1); height: calc(var(--b) * 1.8); }
+    body.portrait #tac-croix { left: 3vw; top: 46%; bottom: auto; transform: translateY(-50%); background: rgba(255, 255, 255, .06); }
+    body.portrait #tac-ab { right: 3vw; top: 46%; width: calc(var(--b) * 2.1); height: calc(var(--b) * 1.8); }
     body.portrait #tac-a { background: #d8483c; } body.portrait #tac-b { background: #3f88d8; }
     body.portrait #tac #tac-x { left: 0; top: calc(var(--b) * -.52); }
     body.portrait #tac-m { flex-direction: row; align-items: center; left: 0; right: 0; bottom: calc(14px + var(--sb)); justify-content: center; gap: 12px; }

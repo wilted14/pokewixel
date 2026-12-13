@@ -7,36 +7,36 @@
   const { sin, cos, PI, floor, round } = Math, mod = (v, m) => ((v % m) + m) % m, has = (i, s) => { const v = sin(i * 127.1 + s * 311.7) * 43758.5453; return v - floor(v); };
   // dex, case, niveau, aura, couleurs [sombre, vive, claire], types en Méga (null : les mêmes), bonus [PV, Att, Déf, AttSpé, DéfSpé, Vit], talent en Méga
   const L = [
-    { dex: 128, p: [130, 15], lv: 30, aura: 'roche', col: ['#7c3c14', '#ff9a3c', '#ffe8b0'], types: ['Normal', 'Sol'], plus: [0, 40, 25, 0, 15, 20], ab: 'sand-force' },
-    { dex: 335, p: [111, 27], lv: 30, aura: 'lames', col: ['#8c1430', '#ff4c6c', '#ffd8e0'], types: null, plus: [0, 45, 15, 0, 15, 25], ab: 'tough-claws' },
+    { dex: 128, p: [132, 16], lv: 30, aura: 'roche', col: ['#7c3c14', '#ff9a3c', '#ffe8b0'], types: ['Normal', 'Sol'], plus: [0, 40, 25, 0, 15, 20], ab: 'sand-force' },
+    { dex: 335, p: [117, 40], lv: 30, aura: 'lames', col: ['#8c1430', '#ff4c6c', '#ffd8e0'], types: null, plus: [0, 45, 15, 0, 15, 25], ab: 'tough-claws' },
     { dex: 405, p: [138, 52], lv: 31, aura: 'foudre', col: ['#1c50b4', '#ffe04c', '#fffbd8'], types: ['Électrik', 'Ténèbres'], plus: [0, 40, 15, 20, 15, 10], ab: 'strong-jaw' },
     { dex: 275, p: [206, 54], lv: 36, aura: 'feuilles', col: ['#1c6434', '#6ce070', '#e8ffc8'], types: null, plus: [0, 35, 15, 25, 15, 10], ab: 'chlorophyll' },
     { dex: 286, p: [178, 43], lv: 36, aura: 'spores', col: ['#5c2c8c', '#b4f05c', '#f8ffd0'], types: null, plus: [0, 40, 25, 0, 20, 15], ab: 'iron-fist' },
-    { dex: 217, p: [190, 28], lv: 37, aura: 'rage', col: ['#6c1c14', '#ffb43c', '#fff4c0'], types: ['Normal', 'Combat'], plus: [0, 40, 30, 0, 20, 10], ab: 'no-guard' },
+    { dex: 217, p: [192, 28], lv: 37, aura: 'rage', col: ['#6c1c14', '#ffb43c', '#fff4c0'], types: ['Normal', 'Combat'], plus: [0, 40, 30, 0, 20, 10], ab: 'no-guard' },
     // Île de Cristal et Île des Foudres (après Max)
     { dex: 135, p: [64, 14], lv: 22, aura: 'foudre', col: ['#a86c10', '#ffe04c', '#fffbd8'], types: null, plus: [0, 0, 15, 35, 15, 35], ab: 'volt-absorb' },
-    { dex: 462, p: [61, 6], lv: 23, aura: 'foudre', col: ['#34508c', '#8cd4ff', '#f0fcff'], types: null, plus: [0, 0, 35, 40, 25, 0], ab: 'levitate' },
-    { dex: 466, p: [87, 18], lv: 24, aura: 'foudre', col: ['#8c5c00', '#ffd020', '#fff8c8'], types: ['Électrik', 'Combat'], plus: [0, 45, 20, 0, 15, 20], ab: 'iron-fist' },
+    { dex: 462, p: [105, 10], lv: 23, aura: 'foudre', col: ['#34508c', '#8cd4ff', '#f0fcff'], types: null, plus: [0, 0, 35, 40, 25, 0], ab: 'levitate' },
+    { dex: 466, p: [86, 16], lv: 24, aura: 'foudre', col: ['#8c5c00', '#ffd020', '#fff8c8'], types: ['Électrik', 'Combat'], plus: [0, 45, 20, 0, 15, 20], ab: 'iron-fist' },
     // Île des Brumes et Île-Cascade (après K6)
     { dex: 426, p: [82, 42], lv: 29, aura: 'spores', col: ['#4c2c84', '#b48cf0', '#f4e8ff'], types: null, plus: [0, 0, 30, 35, 25, 10], ab: 'levitate' },
-    { dex: 169, p: [97, 31], lv: 30, aura: 'lames', col: ['#3c1c6c', '#38c8c8', '#d8ffff'], types: null, plus: [0, 40, 15, 0, 15, 30], ab: 'infiltrator' },
-    { dex: 468, p: [101, 40], lv: 31, aura: 'feuilles', col: ['#4878c8', '#b8d8ff', '#ffffff'], types: null, plus: [0, 0, 25, 35, 20, 20], ab: 'serene-grace' },
+    { dex: 169, p: [94, 29], lv: 30, aura: 'lames', col: ['#3c1c6c', '#38c8c8', '#d8ffff'], types: null, plus: [0, 40, 15, 0, 15, 30], ab: 'infiltrator' },
+    { dex: 468, p: [88, 54], lv: 31, aura: 'feuilles', col: ['#4878c8', '#b8d8ff', '#ffffff'], types: null, plus: [0, 0, 25, 35, 20, 20], ab: 'serene-grace' },
     // Île-Marmite et Volcan Ronfleur (après Kinku)
     { dex: 78, p: [243, 30], lv: 41, aura: 'rage', col: ['#b83010', '#ff8c24', '#ffe878'], types: ['Feu', 'Vol'], plus: [0, 35, 15, 15, 15, 20], ab: 'flash-fire' },
-    { dex: 76, p: [254, 22], lv: 42, aura: 'roche', col: ['#4c4818', '#c89c3c', '#fff0b8'], types: null, plus: [0, 40, 40, 0, 20, 0], ab: 'solid-rock' },
-    { dex: 467, p: [272, 26], lv: 43, aura: 'rage', col: ['#8c1410', '#ff5c20', '#ffd848'], types: null, plus: [0, 10, 25, 45, 15, 5], ab: 'flame-body' },
+    { dex: 76, p: [274, 46], lv: 42, aura: 'roche', col: ['#4c4818', '#c89c3c', '#fff0b8'], types: null, plus: [0, 40, 40, 0, 20, 0], ab: 'solid-rock' },
+    { dex: 467, p: [273, 32], lv: 43, aura: 'rage', col: ['#8c1410', '#ff5c20', '#ffd848'], types: null, plus: [0, 10, 25, 45, 15, 5], ab: 'flame-body' },
     // Cimes de Givre (après Merguez)
-    { dex: 461, p: [288, 6], lv: 46, aura: 'lames', col: ['#24245c', '#f0508c', '#e0fcff'], types: null, plus: [0, 45, 15, 0, 15, 25], ab: 'tough-claws' },
-    { dex: 365, p: [315, 17], lv: 47, aura: 'spores', col: ['#1c4c8c', '#8cd0f8', '#ffffff'], types: null, plus: [0, 10, 35, 30, 25, 0], ab: 'thick-fat' },
+    { dex: 461, p: [288, 8], lv: 46, aura: 'lames', col: ['#24245c', '#f0508c', '#e0fcff'], types: null, plus: [0, 45, 15, 0, 15, 25], ab: 'tough-claws' },
+    { dex: 365, p: [311, 19], lv: 47, aura: 'spores', col: ['#1c4c8c', '#8cd0f8', '#ffffff'], types: null, plus: [0, 10, 35, 30, 25, 0], ab: 'thick-fat' },
     { dex: 473, p: [314, 8], lv: 48, aura: 'roche', col: ['#3c2418', '#9cdcf8', '#ffffff'], types: null, plus: [0, 45, 35, 0, 20, 0], ab: 'thick-fat' },
     // Le Cimetière Qui Danse (avant MC RK9)
-    { dex: 571, p: [693, 77], lv: 53, aura: 'rage', col: ['#3c0c1c', '#e0204c', '#58f0d8'], types: null, plus: [0, 30, 15, 30, 10, 15], ab: 'tough-claws' },
+    { dex: 571, p: [693, 79], lv: 53, aura: 'rage', col: ['#3c0c1c', '#e0204c', '#58f0d8'], types: null, plus: [0, 30, 15, 30, 10, 15], ab: 'tough-claws' },
     { dex: 429, p: [645, 97], lv: 54, aura: 'spores', col: ['#3c1c64', '#c060d8', '#ffd8ff'], types: ['Spectre', 'Fée'], plus: [0, 0, 20, 40, 20, 20], ab: 'levitate' },
-    { dex: 477, p: [655, 76], lv: 55, aura: 'rage', col: ['#28242c', '#f0c030', '#b8fff0'], types: null, plus: [0, 40, 25, 10, 25, 0], ab: 'iron-fist' },
+    { dex: 477, p: [655, 81], lv: 55, aura: 'rage', col: ['#28242c', '#f0c030', '#b8fff0'], types: null, plus: [0, 40, 25, 10, 25, 0], ab: 'iron-fist' },
     // La Carrière des Titans (avant Brandish)
     { dex: 469, p: [974, 66], lv: 57, aura: 'lames', col: ['#1c4c24', '#f05038', '#e8fff0'], types: ['Insecte', 'Dragon'], plus: [0, 10, 20, 40, 10, 20], ab: 'tinted-lens' },
-    { dex: 430, p: [959, 68], lv: 58, aura: 'feuilles', col: ['#141c44', '#c83040', '#f0f4ff'], types: null, plus: [0, 45, 20, 5, 20, 10], ab: 'super-luck' },
-    { dex: 472, p: [1000, 80], lv: 59, aura: 'lames', col: ['#34306c', '#a090f0', '#ffe070'], types: null, plus: [0, 40, 35, 0, 15, 10], ab: 'tough-claws' } ];
+    { dex: 430, p: [971, 97], lv: 58, aura: 'feuilles', col: ['#141c44', '#c83040', '#f0f4ff'], types: null, plus: [0, 45, 20, 5, 20, 10], ab: 'super-luck' },
+    { dex: 472, p: [999, 83], lv: 59, aura: 'lames', col: ['#34306c', '#a090f0', '#ffe070'], types: null, plus: [0, 40, 35, 0, 15, 10], ab: 'tough-claws' } ];
   /* les Terres Oubliées : trois par biome. Leurs images de Méga ne sont pas encore fournies : image normale + aura en attendant */
   const OB = window.C.oublies; if (OB && OB.savane) L.push(
     { dex: 626, p: OB.savane.abs(60, 36), lv: 79, aura: 'roche', col: ['#4c2c14', '#d88c3c', '#ffe8b8'], types: null, plus: [0, 45, 40, 0, 15, 0], ab: 'sheer-force' },
@@ -50,7 +50,7 @@
     { dex: 637, p: OB.desert.abs(43, 32), lv: 92, aura: 'rage', col: ['#8c2c0c', '#ff9c30', '#ffffff'], types: null, plus: [0, 0, 20, 45, 20, 15], ab: 'flame-body' },
     { dex: 758, p: OB.volcan.abs(14, 38), lv: 91, aura: 'spores', col: ['#3c1440', '#e04ca0', '#ffd8f0'], types: null, plus: [0, 0, 20, 40, 15, 25], ab: 'corrosion' },
     { dex: 839, p: OB.volcan.abs(54, 19), lv: 92, aura: 'roche', col: ['#2c1c18', '#ff7c24', '#ffe08c'], types: null, plus: [0, 40, 45, 0, 15, 0], ab: 'solid-rock' },
-    { dex: 937, p: OB.volcan.abs(27, 27), lv: 93, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
+    { dex: 937, p: OB.volcan.abs(7, 10), lv: 93, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
   /* les mêmes auras, mais sans case : les as de Menthe et de Brook, et les cinq Rois du Safari (oublies-safari.js) */
   const X = [
     { dex: 189, aura: 'feuilles', col: ['#3c6c2c', '#b0f070', '#ffffff'], types: null, plus: [0, 0, 30, 45, 15, 10], ab: 'chlorophyll' },
@@ -85,6 +85,6 @@
         if (res === 'capture') { Z[q.dex] = 1; C.sfx('bravo'); g.flash(0.5); burst(...q.p, q.col[1], '#ffffff'); sync5(); persist(); return say([nom + ' dominant t\'a choisi !', 'Il tient déjà ' + le(gem) + gem + ' : en combat, il peut méga-évoluer pour toi.']); }
         if (res === 'ko') return g.perdu();
         if (res === 'victoire') say(['(' + nom + ' se relève et secoue la tête. Il garde sa Méga-Gemme, et sa place : tu pourras revenir.)']); })); }); }
-    for (const q of L) { if (!C.spec(q.dex)) continue; if (solid[I(...q.p)]) { console.error('dominant mal placé', q.dex); continue; } CB.preload(q.dex, false); montre(ent(...q.p, { boss: q.dex, spr: q.dex, halo: q.col[1], awake: true, name: C.spec(q.dex)[0] + ' dominant', act: () => defi(q) }), () => !Z[q.dex]); } sync5();
+    for (const q of L) { if (!C.spec(q.dex)) continue; if (solid[I(...q.p)]) { console.error('dominant mal placé', q.dex); continue; } CB.preload(q.dex, false); montre(ent(...q.p, { petit: true, boss: q.dex, spr: q.dex, halo: q.col[1], awake: true, name: C.spec(q.dex)[0] + ' dominant', act: () => defi(q) }), () => !Z[q.dex]); } sync5();
     return { defi }; };
 })();
