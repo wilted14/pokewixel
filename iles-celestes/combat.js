@@ -1730,11 +1730,12 @@ C.Combat = ui => {
   // les options : volume des sons, vitesse du texte, et les touches (on valide une ligne, puis on appuie sur la touche voulue)
   const TEXT_V = [[0.5, 'Lente'], [1, 'Normale'], [2.2, 'Rapide']], textStep = d => { const i = Math.max(0, TEXT_V.findIndex(e => e[0] === OPT.text)); setOpt('text', TEXT_V[(i + d + 3) % 3][0]); sfx('tick'); };
   function* capture() { IN.key = null; B.capture = true; yield; while (!IN.key) yield; B.capture = false; const k = IN.key; IN.key = null; return k === 'Escape' ? null : k; }
-  const volAt = (key, bx) => { const v = clamp(Math.round((bx - GX) / GW * 20) * 5, 0, 100); if (v !== OPT[key]) { setOpt(key, v); if (key === 'music') sfx('tick'); } };
-  const volStep = (key, d) => { setOpt(key, clamp(OPT[key] + d, 0, 100)); sfx(key === 'sfx' ? 'pop' : 'tick'); };
-  function* optScreen() { const N = KEY_ACTS.length + 5, s = { kind: 'opts', sel: 0, top: 0, back: true, move(d) { if (d === 0 || d === 3) list(N).call(this, d); else if (this.sel === 0) { setOpt('sfx', clamp(OPT.sfx + (d === 2 ? 5 : -5), 0, 100)); sfx('tick'); } else if (this.sel === 1) setOpt('music', clamp(OPT.music + (d === 2 ? 5 : -5), 0, 100)); else if (this.sel === 2) textStep(d === 2 ? 1 : -1); } };
+  const PAS = { sfx: 5, music: 1 };   /* la musique se règle de 1 % en 1 % (demandé le 2026-12-13), les bruitages de 5 en 5 */
+  const volAt = (key, bx) => { const v = clamp(Math.round((bx - GX) / GW * 100 / PAS[key]) * PAS[key], 0, 100); if (v !== OPT[key]) { setOpt(key, v); if (key === 'music') sfx('tick'); } };
+  const volStep = (key, d) => { setOpt(key, clamp(OPT[key] + d * PAS[key], 0, 100)); sfx(key === 'sfx' ? 'pop' : 'tick'); };
+  function* optScreen() { const N = KEY_ACTS.length + 5, s = { kind: 'opts', sel: 0, top: 0, back: true, move(d) { if (d === 0 || d === 3) list(N).call(this, d); else if (this.sel === 0) { setOpt('sfx', clamp(OPT.sfx + (d === 2 ? 5 : -5), 0, 100)); sfx('tick'); } else if (this.sel === 1) setOpt('music', clamp(OPT.music + (d === 2 ? 1 : -1), 0, 100)); else if (this.sel === 2) textStep(d === 2 ? 1 : -1); } };
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0 || i === N - 1) { B.screen = null; return; }
-      if (i === 0) { setOpt('sfx', OPT.sfx >= 100 ? 0 : OPT.sfx + 5); sfx('pop'); } else if (i === 1) setOpt('music', OPT.music >= 100 ? 0 : OPT.music + 5); else if (i === 2) textStep(1);
+      if (i === 0) { setOpt('sfx', OPT.sfx >= 100 ? 0 : OPT.sfx + 5); sfx('pop'); } else if (i === 1) setOpt('music', OPT.music >= 100 ? 0 : Math.min(100, OPT.music + 5)); else if (i === 2) textStep(1);
       else if (i === N - 2) { KEYS.reset(); sfx('pop'); s.note = 'Les touches sont revenues comme au départ.'; }
       else { const [a, label] = KEY_ACTS[i - 3]; s.note = 'Touche ou bouton de la souris ? (Échap : annuler)'; const code = yield* capture();
         if (!code) s.note = 'Annulé : la touche ne change pas.'; else if (K_RESERVED.has(code)) s.note = 'Cette touche est réservée. Choisis-en une autre.';
@@ -2084,7 +2085,7 @@ C.Combat = ui => {
     // glisser une ligne de l'écran Équipe (hors combat) : on appuie, on déplace, on lâche ; un simple clic valide comme avant
     press(bx, by) { const s = B && B.solo && !B.capture && B.screen;
       if (s && s.kind === 'opts' && s.gauges) for (const key of ['sfx', 'music']) { const y = s.gauges[key]; if (y == null || by < y || by >= y + 19) continue; s.sel = key === 'sfx' ? 0 : 1; s.note = null;
-        if (bx >= GX - 16 && bx < GX - 3) { volStep(key, -5); return true; } if (bx >= GX + GW + 4 && bx < GX + GW + 17) { volStep(key, 5); return true; }
+        if (bx >= GX - 16 && bx < GX - 3) { volStep(key, -1); return true; } if (bx >= GX + GW + 4 && bx < GX + GW + 17) { volStep(key, 1); return true; }
         if (bx >= GX - 4 && bx < GX + GW + 4) { s.slide = key; volAt(key, bx); return true; } }
       if (s && s.kind === 'map' && s.view) { const v = s.view; if (bx < v.VX || bx >= v.VX + v.VW || by < v.VY || by >= v.VY + v.VH) return false; s.pan = { x: bx, y: by, ox: s.ox, oy: s.oy, on: false }; return true; }
       if (s && s.kind === 'fiche' && s.page === 4 && bx >= 122 && bx < 320 && by >= 36 && by < 36 + s.m.moves.length * 32) { const i = Math.floor((by - 36) / 32); s.drag = { i, to: i, y0: by, dy: 0, on: false }; s.note = null; return true; }
