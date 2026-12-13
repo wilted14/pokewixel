@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 1350, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 1620, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
 //   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
   const { MW, MH } = C, CZ = window.CZ;
@@ -1037,6 +1037,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1350, MH: 112, OW: 504, OH: 5
   if (CZ.salle9 && C.acier) CZ.salle9({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // les nuages au-dessus de la 8e Arène et leurs deux grottes (decor-nues.js)
   if (CZ.salle10 && C.ligue) CZ.salle10({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C, mkBuild, win, woodDoor, mkMail } });   // Val-Matin, la maison après le générique (decor-matin.js)
   if (CZ.salle11 && C.ligue) CZ.salle11({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // les grottes de Latios et de Latias (decor-lati.js)
+  if (CZ.salle12 && C.ligue) CZ.salle12({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // les antres des légendaires (decor-antres.js)
   C.rooms = [C.room, C.gymRoom, C.shopRoom, C.cave, C.arena2, C.cave2, C.arena3, C.arena4, C.arena5, C.repaire, C.arena6, C.grotteC, C.nid, ...C.zones, C.arena7, ...(C.ligue ? C.ligue.liste : [])];   // toujours ajouter à la fin : F.ex garde le numéro de la salle
   C.counter = (x, y) => C.room.counter(x, y) || (y === SY + 3 && x >= SX + 1 && x <= SX + 9);
   C.signs.push({ x: SX, y: SY + 5, txt: ['Un rayon de Potions. Les prix sont écrits très, très petit.'] }, { x: SX + 10, y: SY + 5, txt: ['Des Baies bien rangées. L\'une d\'elles a déjà été croquée.'] }, { x: GX + 13, y: GY + 12, txt: ['Un rocher sans signe doré. Gravé dessus : Max a été ici. Et dessous, plus petit : je crois.'] }, { x: GX + 4, y: GY + 14, txt: ['Un rocher. Il te regarde de travers. Enfin... autant qu\'un rocher le peut.'] },

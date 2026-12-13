@@ -23,7 +23,10 @@ C.CarteVol = g => {
     ['Temple Céleste', 428, 32, 'Lugia, et un étal', () => F.lug || F.badge7],
     ['Portail de la Nuit', 444, 25, 'MC RK9, 8e Arène, Ligue', () => F.badge7],
     ['Grotte de Saphir', 341, 9, 'Le nid de Latios', () => false],
-    ['Grotte de Rubis', 339, 54, 'Le nid de Latias', () => false]].map(([n, x, y, d, v], i) => ({ n, x, y, d, v, i }));
+    ['Grotte de Rubis', 339, 54, 'Le nid de Latias', () => false],
+    ['Grotte du Tonnerre', 103, 9, 'L\'antre de Raikou', () => false],
+    ['Antre des Braises', 280, 24, 'L\'antre d\'Entei', () => false],
+    ['Source de l\'Aurore', 91, 54, 'L\'antre de Suicune', () => false]].map(([n, x, y, d, v], i) => ({ n, x, y, d, v, i }));
   // F.vl : les lieux déjà visités. Une partie d'avant : on les devine avec les badges et le dernier Centre visité.
   if (!F.vl) { F.vl = {}; for (const p of L) if (p.v() || Object.values(F.ex || {}).some(e => Math.abs(e[0] - p.x) < 9 && Math.abs(e[1] - p.y) < 9)) F.vl[p.i] = 1; }
   const vu = p => !!F.vl[p.i], dehors = () => !g.roomOf(), cs = () => CB.bag.some(b => b.id === 'ct:Vol' && b.q > 0), sait = m => m.moves.some(v => v.n === 'Vol'), oiseau = () => CB.team.find(sait);
@@ -56,7 +59,7 @@ C.CarteVol = g => {
     o.clearRect(0, 0, W, H); const B = (x, y, w, h, col) => { R(o, x + 1, y, w - 2, 1, col); R(o, x + 1, y + h - 1, w - 2, 1, col); R(o, x, y + 1, 1, h - 2, col); R(o, x + w - 1, y + 1, 1, h - 2, col); };
     B(PX - 3, PY - 3, PW + 6, PH + 6, '#bfe0ff'); B(PX - 3, BY - 2, PW + 6, 35, '#8fb8ec');
     // le haut : où l'on est
-    { let s = L[0]; for (const q of L) if (loin(q, here) < loin(s, here)) s = q; const t = 'Ici : ' + (g.roomOf() && g.roomOf().matin ? 'Val-Matin' : loin(s, here) < 12 ? s.n : 'en route'), w = t.length * 8 + 12; rbox(o, PX - 3, 3, w, 14, '#27356b'); rbox(o, PX - 2, 4, w - 2, 12, '#fdfaf0'); text(o, t, PX + 3, 6, '#c0392c'); const f = 'Tab : fermer', u = f.length * 8 + 10; rbox(o, PX + PW + 3 - u, 3, u, 14, '#27356b'); text(o, f, PX + PW + 8 - u, 6, '#dcecff'); }
+    { let s = L[0]; for (const q of L) if (loin(q, here) < loin(s, here)) s = q; const lieu = g.roomOf() && g.roomOf().matin ? 'Val-Matin' : loin(s, here) < 12 ? s.n : 'en route', t = (lieu.length > 16 ? '' : 'Ici : ') + lieu, w = t.length * 8 + 12; rbox(o, PX - 3, 3, w, 14, '#27356b'); rbox(o, PX - 2, 4, w - 2, 12, '#fdfaf0'); text(o, t, PX + 3, 6, '#c0392c'); const f = 'Tab : fermer', u = f.length * 8 + 10; rbox(o, PX + PW + 3 - u, 3, u, 14, '#27356b'); text(o, f, PX + PW + 8 - u, 6, '#dcecff'); }
     // les lieux : or = on peut y aller, gris = pas encore visité
     const pt = (q, v, on, r) => { disc(o, q[0], q[1], r + 1, '#1c2450'); disc(o, q[0], q[1], r, v ? on ? '#ffd83c' : '#ffffff' : '#7c88a8'); if (r > 1 && v) P(o, q[0] - 1, q[1] - 1, on ? '#ffffff' : '#bfe0ff'); };
     for (const q of L) { const s = sur(q); if (s[0] > PX + 3 && s[0] < PX + PW - 3) pt(s, vu(q), q === p, vu(q) ? 3 : 2); const b = bas(q); R(o, b[0] - 1, b[1] - 1, 3, 3, '#1c2450'); P(o, b[0], b[1], vu(q) ? q === p ? '#ffd83c' : '#ffffff' : '#7c88a8'); }
