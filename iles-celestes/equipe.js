@@ -63,7 +63,7 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
 
   let key = '', drag = null, justDragged = false;
   function render() {
-    const show = M.scene === 'ville' && M.intro === 2 && !CB.active && !M.dlg && !(M.menu && M.menu.carte) && team.length > 0;
+    const show = M.scene === 'ville' && M.intro === 2 && !CB.active && !M.dlg && !(M.menu && M.menu.carte) && !(C.Z && C.Z.lg && C.Z.lg.film()) && team.length > 0;
     box.classList.toggle('cache', !show); if (!show || drag) return;
     const pics = team.map(picOf), k = team.map((m, i) => [m.dex, m.shiny, m.lv, m.hp, m.max, m.name, pics[i] ? 1 : 0].join(':')).join('|') + '|' + innerHeight + '|' + innerWidth + '|' + document.body.classList.contains('tactile') + '|' + team.indexOf(C.follow);   /* la taille des cadres dépend de la fenêtre, et du mode tactile (manette.js) */
     if (k === key) return; key = k; box.innerHTML = '';

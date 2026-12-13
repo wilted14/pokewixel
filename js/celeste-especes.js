@@ -2,6 +2,7 @@
    Utilisé par le jeu 3D (celeste.js) et par la page qui lance directement le jeu en pixels (pixel.html). */
 import { DEX, MOVES } from './data/pokedex.js';
 import { ZA } from './data/ajouts-za.js';   // les espèces des Méga de Légendes Z-A, seulement ici
+import { OUB } from './data/ajouts-oublies.js';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
 import { SIG, SIG_MOVES } from './data/signatures.js';   // les attaques signature, seulement ici
 import './data/ajouts.js';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
@@ -53,9 +54,9 @@ function move2d(id) {
   return null;
 }
 export function species2d(dex) {
-  const s = DEX[dex] || ZA[dex]; if (!s) return null;
+  const s = DEX[dex] || ZA[dex] || OUB[dex]; if (!s) return null;
   const learn = []; for (const [l, id] of s.learn || []) { const v = move2d(id); if (v) learn.push([l, v]); }
   const sig = (SIG[dex] || []).map(([l, id]) => [l, SIG_MOVES[id] || move2d(id)]).filter(e => e[1]);   // ses attaques signature : Mémoria les apprend dès ce niveau
   if (+dex === 718) sig.push([999, SIG_MOVES['nihil-light']]);   // Lux Nihilum : seulement quand il méga-évolue
-  return { sig, name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to]).map(e => ({ ...e })) };
+  return { sig, name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to]).map(e => ({ ...e })) };
 }

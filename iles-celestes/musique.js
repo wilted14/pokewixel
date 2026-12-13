@@ -337,7 +337,7 @@
   /** la musique du lieu (jouée quand aucun combat ne passe devant) */
   const ILES = ['pixel-battler'], NEAR = { zone1: ILES, zone2: ILES, zone3: ILES, zone4: ILES, zone5: ILES, grandciel: ILES, grotte: ['legendaire', 'pflicht'], arene: ['champion-max', 'champion-k6'] };   // les combats propres à un lieu se chargent dès qu'on y entre
   /** les Pokémon sauvages des îles à énigmes et du Grand Ciel ont leur musique à eux (Pixel Battler) */
-  C.musSauvage = () => M.place === 'val-matin' ? 'sauvage:matin' : 'sauvage';
+  C.musSauvage = () => /^oublies/.test(M.place || '') ? 'sauvage:oublies' : M.place === 'val-matin' ? 'sauvage:matin' : 'sauvage';
   /* les lieux qu'on entend le plus ont deux morceaux (musique-lieux.js) : le nouveau d'abord, puis l'autre à la visite suivante, et ainsi de suite */
   const tour = {};
   M.set = k => { const p = k && TUNES[k] ? k : null; if (p !== M.place && p && TUNES[p + ':2']) tour[p] = (tour[p] | 0) + 1; M.place = p; M.air = p && TUNES[p + ':2'] && tour[p] % 2 ? p + ':2' : p; start(); if (ctx) for (const n of NEAR[M.place] || []) fileEl(n); };

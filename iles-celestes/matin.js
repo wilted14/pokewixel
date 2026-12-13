@@ -88,7 +88,7 @@ C.MatinInit = (g, X) => {
   /* ---------- le Nuage-Taxi : entre Val-Matin et les Îles ---------- */
   const PIL = 'Pilote Cumulo'; let nuage = 0;
   const vole = (p, dir, apres) => { let k = 0; C.sfx('jetOn'); held.length = 0; let t = 0; nuage = 0.01; g.cine(dt => { t += dt; if (t < 1.3) { nuage = t; return false; } if (nuage > 0 && !k) { k = 1; warp(...p, dir); g.fade(0); C.sfx('jetOff'); persist(); } nuage = max(0, 2.6 - t); if (t < 2.6) return false; nuage = 0; if (apres) puis(apres); return true; }); };
-  met(v(9, 26), { sh: 1, ch: 15, name: PIL, dir: 2, act: n => ask(['Nuage-Taxi, bonjour ! Il est doux, il est propre, il a peur du vide. On fait avec.', 'On va où ?'], n.name, ['Aubenuée', 'La Ligue', 'Je reste ici'], s => { if (s === 0) vole([49, 27], 0); if (s === 1) vole(C.ligue.hall.abs(6, 7), 3); }) });
+  met(v(9, 26), { sh: 1, ch: 15, name: PIL, dir: 2, act: n => ask(['Nuage-Taxi, bonjour ! Il est doux, il est propre, il a peur du vide. On fait avec.', 'On va où ?'], n.name, ['Aubenuée', 'La Ligue', 'Je reste ici'], s => { if (s === 0) { vole([7, 30], 2); C.sfx('vent'); } if (s === 1) vole(C.ligue.hall.abs(6, 7), 3); }) });
   const pil = met([50, 26], { sh: 1, ch: 15, name: PIL, dir: 0, act: n => K().d
     ? ask(['Nuage-Taxi ! Direction la Grande Terre, tout en bas. On y va ?', 'Je préviens : il chantonne en descendant.'], n.name, ['Val-Matin', 'Je reste ici'], s => { if (!s) vole(v(9, 27), 0); })
     : ask(['Maître ! MAÎTRE ! Je vous cherche partout ! Le Maître WiWi a un FILM à vous montrer. Votre film !', 'Il est au Panthéon. Il a fait du pop-corn. Je vous y dépose ?'], n.name, ['Oui, au Panthéon !', 'Plus tard'], s => { if (!s) vole(panth.abs(9, 10), 3, () => C.gen.film()); }) });
