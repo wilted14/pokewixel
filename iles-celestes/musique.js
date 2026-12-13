@@ -323,7 +323,7 @@
   function stopCur(fade) { if (!cur) return; const c = cur; cur = null; const t = ctx.currentTime;
     if (c.el) { const e = c.el, g = e.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + fade); setTimeout(() => { if (!(cur && cur.el === e)) e.a.pause(); }, fade * 1000 + 60); return; }
     if (!BATTLE(c.key)) pos[c.key] = c.bar; c.dk.out.gain.cancelScheduledValues(t); c.dk.out.gain.setValueAtTime(c.dk.out.gain.value, t); c.dk.out.gain.linearRampToValueAtTime(0.0001, t + fade); setTimeout(() => { try { c.dk.out.disconnect(); } catch (e) { } }, fade * 1000 + 3500); }
-  function want() { return M.over || M.place; }
+  function want() { return M.over || M.air; }   // M.place : le lieu ; M.air : celui de ses deux morceaux qui joue cette fois-ci
   function tick() { if (!ctx) return; if (ctx.state === 'suspended') { ctx.resume().catch(() => { }); return; }
     const k = want(), now = ctx.currentTime; master.gain.setTargetAtTime(level(), now, 0.05);
     if (cur && cur.el && useFile(k) && FILES[k] === cur.el.n && cur.key !== k) { cur.key = k; M.key = k; }   // même morceau sous deux noms (voyage puis ville) : il continue
@@ -337,19 +337,26 @@
   /** la musique du lieu (jouée quand aucun combat ne passe devant) */
   const ILES = ['pixel-battler'], NEAR = { zone1: ILES, zone2: ILES, zone3: ILES, zone4: ILES, zone5: ILES, grandciel: ILES, grotte: ['legendaire', 'pflicht'], arene: ['champion-max', 'champion-k6'] };   // les combats propres à un lieu se chargent dès qu'on y entre
   /** les Pokémon sauvages des îles à énigmes et du Grand Ciel ont leur musique à eux (Pixel Battler) */
-  C.musSauvage = () => M.place === 'val-matin' ? 'sauvage:matin' : /^(zone|grandciel)/.test(M.place || '') ? 'sauvage:iles' : 'sauvage';
-  M.set = k => { M.place = k && TUNES[k] ? k : null; start(); if (ctx) for (const n of NEAR[M.place] || []) fileEl(n); };
+  C.musSauvage = () => M.place === 'val-matin' ? 'sauvage:matin' : 'sauvage';
+  /* les lieux qu'on entend le plus ont deux morceaux (musique-lieux.js) : le nouveau d'abord, puis l'autre à la visite suivante, et ainsi de suite */
+  const tour = {};
+  M.set = k => { const p = k && TUNES[k] ? k : null; if (p !== M.place && p && TUNES[p + ':2']) tour[p] = (tour[p] | 0) + 1; M.place = p; M.air = p && TUNES[p + ':2'] && tour[p] % 2 ? p + ':2' : p; start(); if (ctx) for (const n of NEAR[M.place] || []) fileEl(n); };
   /** une musique qui passe devant celle du lieu (combat, victoire) ; null : on revient au lieu */
   /* les combats de dresseur tournent sur six morceaux, tirés comme des cartes : jamais deux fois le même de suite, et le suivant se charge d'avance */
   const TR = ['dresseur', 'dresseur:2', 'dresseur:3', 'dresseur:4', 'dresseur:5', 'dresseur:6']; let trBag = [], trLast = null;
   const drawTr = () => { if (!trBag.length) { trBag = TR.slice(); for (let i = trBag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [trBag[i], trBag[j]] = [trBag[j], trBag[i]]; } if (trBag[0] === trLast) trBag.push(trBag.shift()); } return trBag.shift(); };
   let trNext = drawTr(); M.trainerNext = () => trNext;
+  /* les rencontres sauvages aussi : quatre thèmes écrits (musique-sauvage.js) et Pixel Battler, tirés comme des cartes ; le même air tient toute la rencontre */
+  const SV = ['sauvage:herbes', 'sauvage:2', 'sauvage:3', 'sauvage:4', 'sauvage:iles'].filter(k => TUNES[k]); let svBag = [], svLast = null;
+  const drawSv = () => { if (!svBag.length) { svBag = SV.slice(); for (let i = svBag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [svBag[i], svBag[j]] = [svBag[j], svBag[i]]; } if (svBag[0] === svLast && svBag.length > 1) svBag.push(svBag.shift()); } return svBag.shift(); };
+  let svNext = drawSv(); M.wildNext = () => svNext;
   M.battle = k => {   // la victoire et la capture ont leur air de fête : il remplace la musique du combat
     let o = k ? (TUNES[k] ? k : 'dresseur') : null; const same = (a, b) => (FILES[a] || a) === (FILES[b] || b);
     if (o && o !== 'victoire' && M.place && same(o, M.place)) o = ['dresseur', 'sauvage'].find(x => !same(x, M.place));   // un combat change toujours la musique : jamais le morceau du lieu
     if (o === 'dresseur') { if (/^dresseur/.test(M.over || '')) o = M.over;   /* la même rencontre (regard, dialogue, combat) : le morceau continue */ else { o = trLast = trNext; trNext = drawTr(); } }
-    M.over = o; start(); if (ctx && useFile(trNext)) fileEl(FILES[trNext]); };
-  let timer = 0; function start() { if (!ensure()) return; if (!timer) { timer = setInterval(tick, 120); for (const n of ['sauvage', FILES[trNext]]) fileEl(n); } tick(); }   // les musiques de combat se chargent d'avance : elles doivent partir tout de suite
+    if (o === 'sauvage' || o === 'sauvage:iles') { if (SV.includes(M.over)) o = M.over; else { o = svLast = svNext; svNext = drawSv(); } }
+    M.over = o; start(); if (ctx && useFile(trNext)) fileEl(FILES[trNext]); if (ctx && useFile(svNext)) fileEl(FILES[svNext]); };
+  let timer = 0; function start() { if (!ensure()) return; if (!timer) { timer = setInterval(tick, 120); for (const n of [FILES[svNext], FILES[trNext]]) if (n) fileEl(n); } tick(); }   // les musiques de combat se chargent d'avance : elles doivent partir tout de suite
   const wake = () => { if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => { }); if (want()) start(); };
   for (const ev of ['keydown', 'pointerdown', 'touchstart']) addEventListener(ev, wake, { passive: true });
   /** pour les essais : joue un morceau hors du temps et mesure son niveau (crête et moyenne) */

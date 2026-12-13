@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 1276, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 1350, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
 //   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
   const { MW, MH } = C, CZ = window.CZ;
@@ -52,8 +52,8 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1276, MH: 112, OW: 504, OH: 5
     { cx: 331, cy: 15, rx: 6.5, ry: 4.8, d: 34 }, { cx: 344, cy: 28, rx: 7.5, ry: 4.8, d: 36 }, { cx: 329, cy: 41, rx: 7.5, ry: 5.2, d: 38 }, { cx: 352, cy: 45, rx: 9, ry: 6, d: 42 }, { cx: 353, cy: 11, rx: 7, ry: 4.6, d: 36 },
     { cx: 372, cy: 9, rx: 5.8, ry: 4.2, d: 32 }, { cx: 374, cy: 30, rx: 8, ry: 5.6, d: 40 }, { cx: 370, cy: 48, rx: 6.2, ry: 4.2, d: 32 }, { cx: 396, cy: 13, rx: 7.5, ry: 5, d: 38 }, { cx: 396, cy: 45, rx: 8, ry: 5, d: 38 },
     { cx: 428, cy: 31, rx: 18, ry: 14.5, d: 74 }];   // l'Île-Marmite et son volcan, puis les Cimes de Givre   // le Bois Murmure, et le Mont Kiaï qui le domine : les deux se touchent   // la dixième : la Prairie des Alizés, tout à l'est   // la huitième : l'Île des Brumes ; la neuvième : l'Île-Cascade   // la septième : l'Île des Foudres, à l'est de l'Île de Cristal   // la sixième : l'Île de Cristal, au nord du Jardin des Nuées
-  const ZI = ISL.length; ISL.push(...CZ.isl);
-  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) for (let k = y < 58 ? 0 : ZI; k < (y < 58 ? ZI : ISL.length); k++) {
+  const ZI = ISL.length; ISL.push(...CZ.isl); const ZC = ISL.length; ISL.push(...(CZ.islCiel || []));   // ZC : les deux îles de Latios et Latias (decor-lati.js)
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) for (let k = y < 58 ? 0 : ZI; k < (y < 58 ? ISL.length : ZC); k = y < 58 && k === ZI - 1 ? ZC : k + 1) {
     const S = ISL[k], dx = (x + 0.5 - S.cx) / S.rx, dy = (y + 0.5 - S.cy) / S.ry, a = Math.atan2(dy, dx), lim = 1 + 0.06 * Math.sin(a * 3 + k * 1.7) + 0.045 * Math.sin(a * 7 + k);
     if (dx * dx + dy * dy < lim * lim) { map[I(x, y)] = GRASS; isl[I(x, y)] = k; break; }
   }
@@ -387,7 +387,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1276, MH: 112, OW: 504, OH: 5
   signAt(94, 46, ['Arène des Flots. Champion : Toji.', 'Sa devise : "L\'eau est calme. Moi aussi. OWEN, DESCENDS !!"']);
   for (const [x, y] of [[90, 25], [94, 31], [90, 39], [94, 44], [101, 49]]) lampAt(x, y);
   C.seal2 = [[91, 21], [92, 21], [93, 21]];   // le rideau d'orage, sur le pont du sud : le Badge Déclic l'écarte
-  C.seal3 = [[91, 35], [92, 35], [93, 35]];   // le mur de brume, sur la Cascade des Nuages : il tombe quand Kyogre est calmé
+  C.seal3 = [[91, 35], [92, 35], [93, 35]];   // le mur de brume, sur la Cascade des Nuages : il tombe quand Latias est libre
   const mkTree = (p, seed) => { const [c, x] = mk(34, 46); R(x, 15, 28, 4, 14, '#7a5236'); R(x, 15, 28, 1, 14, '#9a6c48'); R(x, 18, 28, 1, 14, '#5a3a26'); R(x, 13, 41, 8, 2, '#5a3a26');
     const blobs = [[17, 14, 11], [9, 19, 7], [25, 19, 7], [12, 9, 7], [22, 9, 7], [17, 22, 8]];
     for (const [bx, by, r] of blobs) disc(x, bx, by + 1, r, p[2]); for (const [bx, by, r] of blobs) disc(x, bx - 1, by - 1, r - 1, p[1]); for (const [bx, by, r] of blobs) disc(x, bx - 2, by - 3, Math.max(2, r - 4), p[0]);
@@ -766,7 +766,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1276, MH: 112, OW: 504, OH: 5
   objs.push({ img: mkShopCounter(), x: (SX + 1) * 16 - 1, y: (SY + 3) * 16 - 7, by: (SY + 3) * 16 + 15 });
   C.shopRoom = { img: mkShopRoom(), px: SX * 16 - 1, py: SY * 16 - 1, x0: SX, x1: SX + SW - 1, mat: [SX + 5, SY + 7], door: MART.door, out: MART.out, clerks: [[SX + 2, SY + 2], [SX + 5, SY + 2], [SX + 8, SY + 2]] };
   /* ===================== l'Antre de Cristal : un labyrinthe de quartz. Deux chemins partent du hall d'entrée, se rejoignent dans la grande salle,
-     puis une porte étroite mène à la salle du fond, où dort Méga-Latios. Les éclats au sol sont les « hautes herbes » de la grotte. ===================== */
+     puis une porte étroite mène à la salle du fond, où la Team Pflicht retient Méga-Latios. Les éclats au sol sont les « hautes herbes » de la grotte. ===================== */
   const VX = 2, VY = 76, VW = 34, VH = 22, SHARD = C.SHARD = 10, vg = [];
   for (let j = 0; j < VH; j++) vg.push(new Array(VW).fill('#'));
   const carve = (x0, y0, x1, y1, ch = '.') => { for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) vg[j][i] = ch; };
@@ -796,7 +796,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1276, MH: 112, OW: 504, OH: 5
   for (let j = 0; j < VH; j++) for (let i = 0; i < VW; i++) { const f = vg[j][i]; map[I(VX + i, VY + j)] = f === 'g' ? SHARD : INDOOR; solid[I(VX + i, VY + j)] = f === '#' ? 1 : 0; }
   const vAbs = (i, j) => [VX + i, VY + j];
   C.cave = { img: mkCave(), px: VX * 16, py: VY * 16, x0: VX, x1: VX + VW - 1, y0: VY, y1: VY + VH - 1, mat: vAbs(17, 21), door: [67, 8], out: [67, 9], boss: vAbs(17, 3), gate: vAbs(17, 13), plate: vAbs(17, 7), tA: vAbs(6, 12), tB: vAbs(27, 12), tC: vAbs(18, 8), gateImg: QGATE, barrier: [[66, 19], [67, 19], [68, 19]], grid: vg };
-  C.signs.push({ x: VX + 15, y: VY + 15, txt: ['Gravé dans le quartz : Deux chemins, une seule salle. Les éclats au sol bougent... des Pokémon y vivent.'] }, { x: VX + 19, y: VY + 15, txt: ['Gravé dans le quartz : Celui qui dort au fond garde l\'Éther des îles. Ne le réveille que si ton cœur est prêt.'] });
+  C.signs.push({ x: VX + 15, y: VY + 15, txt: ['Gravé dans le quartz : Deux chemins, une seule salle. Les éclats au sol bougent... des Pokémon y vivent.'] }, { x: VX + 19, y: VY + 15, txt: ['Gravé dans le quartz : Un dragon bleu garde l\'Éther des îles. (Dessous, à la craie violette : « Plus maintenant. Signé : la Team Pflicht. »)'] });
   /* ===================== l'Arène des Foudres : quatre salles autour d'une grande dynamo. Des arcs bleus et des arcs jaunes ferment les passages,
      jamais ensemble : un interrupteur magnétique les inverse. Trois paratonnerres à charger font tomber le rideau d'éclairs de K6. ===================== */
   const KX = 42, KY = 76, KW = 19, KG = ['###################', '###################', '########...########', '########...########', '########FFF########', '##...............##', '##...............##', '##...............##', '###B###########Y###',
@@ -842,7 +842,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1276, MH: 112, OW: 504, OH: 5
   C.signs.push({ x: KX + 7, y: KY + 15, txt: ['Arène des Foudres, règle n° 1 : les arcs BLEUS et les arcs JAUNES ne brillent jamais ensemble.', 'Un interrupteur magnétique les inverse. Il y en a un par salle. Celui du hall est juste à droite.'] },
     { x: KX + 11, y: KY + 15, txt: ['Arène des Foudres, règle n° 2 : trois paratonnerres, trois gardiens. Bats un gardien, puis abaisse la manette de son paratonnerre.', 'Quand les trois brillent, le rideau d\'éclairs de K6 tombe. Signé : K6. Enfin, je crois que c\'est moi.'] });
   /* ===================== la Grotte des Brumes : trois étages reliés par des cascades. Une Pierre des Marées les inverse toutes : elles remontent,
-     et un nuage emporte le dresseur vers le haut. Deux Perles de Brume à réveiller ouvrent la Porte d'Écume ; derrière, le bassin de Kyogre. ===================== */
+     et un nuage emporte le dresseur vers le haut. Deux Perles de Brume à réveiller ouvrent la Porte d'Écume ; derrière, le bassin où la Team Pflicht retient Méga-Latias. ===================== */
   const flow = C.flow = new Uint8Array(MW * MH), slick = C.slick = new Uint8Array(MW * MH); for (let i = 0; i < map.length; i++) if (map[i] === ICE) slick[i] = 1; else if (map[i] === CLIFF) solid[i] = 1;   // courants (1 à 4 : sens fixe ; 5 : cascade, selon la marée) et sol mouillé
   const BX = 64, BY = 77, BW = 33, BH = 22, bg = [];
   for (let j = 0; j < BH; j++) bg.push(new Array(BW).fill('#'));
@@ -1036,6 +1036,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 1276, MH: 112, OW: 504, OH: 5
   if (CZ.salle8 && C.ligue) CZ.salle8({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // la 8e Arène, l'Arène d'Acier (decor-acier.js)
   if (CZ.salle9 && C.acier) CZ.salle9({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // les nuages au-dessus de la 8e Arène et leurs deux grottes (decor-nues.js)
   if (CZ.salle10 && C.ligue) CZ.salle10({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C, mkBuild, win, woodDoor, mkMail } });   // Val-Matin, la maison après le générique (decor-matin.js)
+  if (CZ.salle11 && C.ligue) CZ.salle11({ salle, E: { mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, solid, I, map, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C } });   // les grottes de Latios et de Latias (decor-lati.js)
   C.rooms = [C.room, C.gymRoom, C.shopRoom, C.cave, C.arena2, C.cave2, C.arena3, C.arena4, C.arena5, C.repaire, C.arena6, C.grotteC, C.nid, ...C.zones, C.arena7, ...(C.ligue ? C.ligue.liste : [])];   // toujours ajouter à la fin : F.ex garde le numéro de la salle
   C.counter = (x, y) => C.room.counter(x, y) || (y === SY + 3 && x >= SX + 1 && x <= SX + 9);
   C.signs.push({ x: SX, y: SY + 5, txt: ['Un rayon de Potions. Les prix sont écrits très, très petit.'] }, { x: SX + 10, y: SY + 5, txt: ['Des Baies bien rangées. L\'une d\'elles a déjà été croquée.'] }, { x: GX + 13, y: GY + 12, txt: ['Un rocher sans signe doré. Gravé dessus : Max a été ici. Et dessous, plus petit : je crois.'] }, { x: GX + 4, y: GY + 14, txt: ['Un rocher. Il te regarde de travers. Enfin... autant qu\'un rocher le peut.'] },
