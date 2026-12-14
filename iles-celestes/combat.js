@@ -642,7 +642,7 @@ C.Combat = ui => {
     245: { n: 'Méga-Suicune', spr: 'd245', types: ['Eau', 'Glace'], base: [100, 75, 135, 130, 145, 95], ab: 'snow-warning', gem: 'Suicunite' },
     823: { n: 'Méga-Corvaillus', spr: 'm823', types: ['Vol', 'Acier'], base: [98, 117, 135, 53, 105, 87], ab: 'wind-rider', gem: 'Corvaillusite' },
     493: { n: 'Méga-Arceus', spr: 'm493', types: ['Normal', 'Fée'], base: [120, 130, 135, 135, 135, 125], ab: 'filter', gem: 'Arceusite' },
-    249: { n: 'Méga-Lugia', spr: 'd249', types: ['Psy', 'Vol'], base: [106, 110, 150, 130, 174, 130], ab: 'multiscale', gem: 'Lugianite' },   // inventée pour le Temple Céleste
+    249: { n: 'Méga-Lugia', spr: 'd249', types: ['Eau', 'Vol'], base: [106, 110, 150, 130, 174, 130], ab: 'multiscale', gem: 'Lugianite' },   // inventée pour le Temple Céleste
     998: { n: 'Méga-Glaivodo', spr: 10325, types: ['Dragon', 'Glace'], base: [115, 175, 117, 105, 101, 87], ab: 'thermal-exchange', gem: 'Glaivodoïte' },   // celui de Drake
     323: { n: 'Méga-Camérupt', spr: 10087, types: ['Feu', 'Sol'], base: [70, 120, 100, 145, 105, 20], ab: 'sheer-force', gem: 'Caméruptite' }, 229: { n: 'Méga-Démolosse', spr: 10048, types: ['Ténèbres', 'Feu'], base: [75, 90, 90, 140, 90, 115], ab: 'solar-power', gem: 'Démolossite' },
     373: { n: 'Méga-Drattak', spr: 10089, types: ['Dragon', 'Vol'], base: [95, 145, 130, 120, 90, 120], ab: 'aerilate', gem: 'Drattakite' }, 445: { n: 'Méga-Carchacrok', spr: 10058, types: ['Dragon', 'Sol'], base: [108, 170, 115, 120, 95, 92], ab: 'sand-force', gem: 'Carchacrokite' }, 460: { n: 'Méga-Blizzaroi', spr: 10060, types: ['Plante', 'Glace'], base: [90, 132, 105, 132, 105, 30], ab: 'snow-warning', gem: 'Blizzaroïte' },
