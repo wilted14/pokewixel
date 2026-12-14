@@ -51,7 +51,7 @@
     { dex: 758, p: OB.volcan.abs(14, 38), lv: 82, aura: 'spores', col: ['#3c1440', '#e04ca0', '#ffd8f0'], types: null, plus: [0, 0, 20, 40, 15, 25], ab: 'corrosion' },
     { dex: 880, p: OB.volcan.abs(54, 19), lv: 83, aura: 'foudre', col: ['#1c4c44', '#ffd83c', '#ff5c4c'], types: null, plus: [0, 40, 15, 20, 10, 15], ab: 'volt-absorb' },
     { dex: 937, p: OB.volcan.abs(7, 10), lv: 84, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
-  /* les mêmes auras, mais sans case : les as de Menthe (189) et de Brook (730), les Méga des gros dresseurs et des cadeaux des champions (oublies-champions.js), celle de WiWi (1007), et les cinq Rois du Safari (oublies-safari.js) */
+  /* les mêmes auras, mais sans case : les as de Menthe (189) et de Brook (730), les Méga des gros dresseurs et des cadeaux des champions (oublies-champions.js), celle de WiWi (1007), les deux autres légendaires des sanctuaires (894, 792 : oublies-antres.js), et les cinq Rois du Safari (oublies-safari.js) */
   const X = [
     { dex: 189, aura: 'feuilles', col: ['#3c6c2c', '#b0f070', '#ffffff'], types: null, plus: [0, 0, 30, 45, 15, 10], ab: 'chlorophyll' },
     { dex: 730, aura: 'feuilles', col: ['#1c3c6c', '#70c8e8', '#ffd0d8'], types: null, plus: [0, 0, 20, 44, 20, 16], ab: 'liquid-voice' },
@@ -62,19 +62,19 @@
     { dex: 784, aura: 'rage', col: ['#4c3c0c', '#f0c030', '#ff5c4c'], types: null, plus: [0, 35, 20, 25, 10, 10], ab: 'tough-claws' },
     { dex: 887, aura: 'spores', col: ['#14243c', '#48c8c0', '#ff4c5c'], types: null, plus: [0, 30, 15, 35, 15, 5], ab: 'clear-body' },
     { dex: 1007, aura: 'rage', col: ['#5c0c14', '#f03c34', '#ffffff'], types: null, plus: [0, 35, 15, 25, 15, 10], ab: 'orichalcum-pulse' },
+    { dex: 894, aura: 'foudre', col: ['#1c2c6c', '#ffe04c', '#fffbd8'], types: null, plus: [0, 15, 10, 35, 10, 30], ab: 'transistor' },
+    { dex: 792, aura: 'spores', col: ['#24145c', '#b48cf0', '#ffe9a0'], types: null, plus: [0, 5, 25, 35, 25, 10], ab: 'shadow-shield' },
     { dex: 553, aura: 'roche', col: ['#4c1c14', '#f0644c', '#ffe0b0'], types: null, plus: [0, 45, 25, 0, 15, 15], ab: 'intimidate' },
     { dex: 861, aura: 'lames', col: ['#2c1c4c', '#b070f0', '#e8ffd8'], types: null, plus: [0, 45, 30, 0, 25, 0], ab: 'prankster' },
     { dex: 844, aura: 'roche', col: ['#5c4c14', '#d8c04c', '#fff8c8'], types: ['Sol', 'Dragon'], plus: [0, 40, 45, 0, 15, 0], ab: 'sand-stream' },
     { dex: 975, aura: 'roche', col: ['#2c4c7c', '#b8e4ff', '#ffffff'], types: null, plus: [0, 45, 35, 0, 20, 0], ab: 'thick-fat' },
     { dex: 635, aura: 'rage', col: ['#141c3c', '#e03ca0', '#8cf0ff'], types: null, plus: [0, 10, 20, 45, 15, 10], ab: 'levitate' }];
-  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 169, 184, 189, 217, 235, 275, 286, 289, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 693, 695, 730, 758, 784, 880, 887, 937, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 169, 184, 189, 217, 235, 275, 286, 289, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 693, 695, 730, 758, 784, 792, 880, 887, 894, 937, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q;
 
-  /* ---------- l'aura : un contour de lumière, puis des éclats propres à chacun ; devant = false : derrière le Pokémon ---------- */
-  const teintes = new Map(), teinte = (im, col) => { const k = col, M = teintes.get(im) || teintes.set(im, {}).get(im); if (M[k]) return M[k]; const c = document.createElement('canvas'); c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return M[k] = c; };
+  /* ---------- l'aura : des éclats propres à chacun ; devant = false : derrière le Pokémon. Pas de silhouette colorée autour : la personne n'en veut pas (2026-12-14) ---------- */
   D.aura = (g, dex, im, [x, y, w, h], cx, pied, haut, devant) => { const q = D.de[dex]; if (!q) return; const t = performance.now() / 1000, [a, b, c] = q.col, R = (X, Y, W, H, f) => { g.fillStyle = f; g.fillRect(round(X), round(Y), W, H); }, larg = 40, H = pied - haut; g.save();
-    if (!devant) { const k = 0.5 + 0.5 * sin(t * 5); g.globalAlpha = 0.45 + 0.25 * k; for (const [u, v] of [[-2, 0], [2, 0], [0, -2], [-1, -2], [1, -2], [0, 1]]) g.drawImage(teinte(im, a), x + u, y + v, w, h); g.globalAlpha = 0.9; for (const [u, v] of [[-1, 0], [1, 0], [0, -1]]) g.drawImage(teinte(im, b), x + u, y + v, w, h); g.globalAlpha = 1; }
     const N = devant ? 7 : 13; for (let i = 0; i < N; i++) { const s = i + (devant ? 50 : 0), u = mod(t * (0.45 + has(s, 1) * 0.35) + has(s, 2), 1), X = cx + (has(s, 3) - 0.5) * 2 * larg, Y = pied - u * (H + 12), f = sin(u * PI); g.globalAlpha = f;
       if (q.aura === 'roche') { const r = 2 + floor(has(s, 4) * 3), X2 = X + sin(u * 4 + s) * 3; R(X2 - 1, Y - 1, r + 2, r + 2, '#1c1014'); R(X2, Y, r, r, i & 1 ? a : b); R(X2, Y, r, 1, c); }
       else if (q.aura === 'lames') { const n = 9, v = u * 1.6 - 0.3, s0 = i & 1 ? 1 : -1; for (let m = 0; m < n; m++) R(X + s0 * m, haut + H * 0.25 + has(s, 5) * H * 0.6 + m - v * 6, m < 2 || m > 6 ? 1 : 2, 1, m & 3 ? b : c); }

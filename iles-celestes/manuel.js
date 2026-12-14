@@ -23,7 +23,7 @@ C.MANUEL = u => {
   const ETAPES = [["L'Arène de Max", 'À Aubenuée, au nord-ouest de la fontaine.'], ["L'Arène de K6", "Sur l'Île des Foudres, au nord-est d'Aubenuée."], ["L'Arène de Toji", "Sur l'Île-Cascade, au sud de l'Île des Brumes."], ["L'Arène de Kinku", "Au Dojo des Cieux, en haut du Mont Kiaï."], ["L'Arène de Merguez", "Sur l'Île-Marmite, au sud du volcan."], ["L'Arène de Drake", 'Au Palais de Givre, dans les Cimes de Givre.'], ["L'Arène de MC RK9", 'Au Portail de la Nuit, au bout du Grand Ciel.'], ["L'Arène de Brandish", 'Dans la Carrière des Titans. Escalier près du Portail de la Nuit.'], ['La Ligue Pokémon', 'Soigne-toi et fais tes achats avant : on ne redescend pas !']];
   let nb = 0; while (nb < 8 && F['badge' + (nb ? nb + 1 : '')]) nb++;
   const ou = F.ou || {}, cv = b => !!((ou.b | 0) & b);
-  const but = F.ligue ? (ou.fin ? ['Tu as fini l\'histoire !', 'Il reste la Tour de Combat, les cinq Rois du Safari et les Pokémon dominants.'] : !ou.o ? ['Le grand rond d\'Aubenuée', 'Sur la première île, tout à gauche. Marche dessus, puis prends le pont à GAUCHE.'] : !cv(1) ? ['La Serre de Menthe', 'Terres Oubliées : au nord-ouest de la Savane. Elle garde la Fourchette.'] : !cv(2) ? ['Le Dojo de Brook', 'Dans le Marais, au sud de la Savane. Il garde le Couteau.'] : !cv(4) ? ['Le Fort des deux champions', 'Au Mont Boum, derrière le Désert. Merguez et Drake ont les derniers couverts.'] : ['Le Manoir de l\'Hôte', 'Au Domaine, derrière la grande grille. Soigne-toi avant d\'entrer.']) : nb === 6 && !F.lug ? ['Le Temple Céleste', 'Au bout du Grand Ciel. Attrape le géant qui y ronfle : il ouvre le portail vers la 7e Arène.'] : ETAPES[nb];
+  const but = F.ligue ? (ou.fin ? ['Tu as fini l\'histoire !', 'Il reste la Tour de Combat, les cinq Rois du Safari, trois légendaires et les Pokémon dominants.'] : !ou.o ? ['Le grand rond d\'Aubenuée', 'Sur la première île, tout à gauche. Marche dessus, puis prends le pont à GAUCHE.'] : !cv(1) ? ['La Serre de Menthe', 'Terres Oubliées : au nord-ouest de la Savane. Elle garde la Fourchette.'] : !cv(2) ? ['Le Dojo de Brook', 'Dans le Marais, au sud de la Savane. Il garde le Couteau.'] : !cv(4) ? ['Le Fort des deux champions', 'Au Mont Boum, derrière le Désert. Merguez et Drake ont les derniers couverts.'] : ['Le Manoir de l\'Hôte', 'Au Domaine, derrière la grande grille. Soigne-toi avant d\'entrer.']) : nb === 6 && !F.lug ? ['Le Temple Céleste', 'Au bout du Grand Ciel. Attrape le géant qui y ronfle : il ouvre le portail vers la 7e Arène.'] : ETAPES[nb];
 
   const M4 = ['up', 'left', 'down', 'right'].map(k), marche = M4.join(M4.every(t => t.length === 1) ? '' : ' ');
   return [
@@ -45,7 +45,7 @@ C.MANUEL = u => {
     { n: 'Acheter des soins', d: 'Potions, Rappels et Baies.', ic: 'potion', P: [
       ['À la Boutique', pnj('Herboriste Flora', 'Boutique, au milieu'), '- Potion : rend des PV', '- Rappel : ranime un K.O.', '- Élixir : rend des PP', '- Guérison : soigne tout'],
       ['Trouver plus vite', 'Le rayon est long. Sers-toi du filtre, tout en haut :', '- PV, Statut, Rappels', '- PP, Boosts, Baies', '! Pour t\'en servir : Menu, Sac, puis l\'onglet Soins.'],
-      ...(ou.o ? [['Les Super Bonbons', 'Un bonbon, c\'est un niveau de plus !', '- Dans les magasins des Terres Oubliées.', '- 15 000 ₽ pièce.', '! Pour en donner un : Menu, Sac, onglet Bonbons.']] : [])] },
+      ...(ou.o ? [['Les Super Bonbons', 'Un bonbon, c\'est un niveau de plus !', '- Dans les magasins des Terres Oubliées.', '- 10 000 ₽ pièce.', '! Pour en donner un : Menu, Sac, onglet Bonbons.']] : [])] },
     { n: 'Ranger ton Sac', d: 'Les sept poches.', ic: 'pc_portable', P: [
       ['Les poches', '- Balls, Soins, Combat', '- Bonbons, Méga, CT, Objets', 'Gauche et droite : changer de poche.', '! Combat : les objets à faire tenir, et les boosts.'],
       ['Une longue liste ?', '- Garde haut ou bas enfoncé.', '- Ou tire la liste avec le doigt ou la souris.', '- La molette marche aussi.']] },
@@ -66,7 +66,7 @@ C.MANUEL = u => {
       ['Ton équipe', '- 6 Pokémon au maximum.', '- Glisse une ligne pour changer l\'ordre.', '- Valide un Pokémon pour voir sa fiche.', '- Bouton Suivre : il marche derrière toi.'],
       ['La Boîte PC', 'Les Pokémon en trop vont dans la Boîte.', 'Elle s\'ouvre partout : Menu, puis Boîte PC.'],
       ['Donner un objet', '- Menu, puis Équipe.', '- Choisis un Pokémon.', '- Bouton Objet, en bas.', '! Un objet revient toujours après le combat.'],
-      ['Il ne monte plus ?', 'Chaque badge fait monter la limite de niveau.', 'Ta limite : niveau ' + C.capLv() + '.', ...(C.capLv() < 100 ? ['! ' + (nb < 8 ? 'Gagne le prochain badge pour aller plus haut.' : !F.ligue ? 'Bats la Ligue pour aller plus haut.' : C.capLv() < 93 ? 'Bats le prochain champion des Terres Oubliées.' : 'Va au bout des Terres Oubliées.')] : [])]] },
+      ['Il ne monte plus ?', 'Chaque Arène gagnée fait monter la limite de niveau.', 'Ta limite : niveau ' + C.capLv() + '.', ...(C.capLv() < 100 ? ['! ' + (nb < 8 ? 'Gagne le prochain badge pour aller plus haut.' : !F.ligue ? 'Bats la Ligue pour aller plus haut.' : !ou.o || C.capLv() < 90 ? 'Bats le prochain champion des Terres Oubliées.' : 'Finis l\'histoire des Terres Oubliées.')] : [])]] },
     { n: 'Méga-Évolution', d: 'La gemme et le bouton.', ic: 'megaball', P: [
       ['Comment faire', '- Trouve la Méga-Gemme de ton Pokémon.', '- Donne-la-lui : Équipe, sa fiche, bouton Objet.', '- En combat : Attaque, puis ce bouton.', mega],
       ['Trouver les gemmes', 'Des personnes les donnent, un peu partout.', 'Parle à tout le monde ! Quand une gemme est donnée, on te dit souvent où chercher la suite.', '! Une seule Méga par combat.'],
@@ -74,12 +74,13 @@ C.MANUEL = u => {
     { n: 'Carte et voyage', d: 'Se repérer et voler.', ic: 'ct:Vol', P: [
       ['La carte', '- Ouvre-la avec ' + carte + '.', '- Le rond rouge, c\'est toi.', '- En blanc : les lieux déjà visités.', '! Choisis un lieu : la carte dit ce qu\'on y trouve.'],
       ...(ou.o ? [['Les Terres Oubliées', 'La carte a une DEUXIÈME page !', '- Va au bout, à GAUCHE.', '- Ou touche « < Terres Oubliées ».', '! Avec un « ? » : pas encore visité.']] : []),
-      ['Voler', '- Gagne le 1er badge.', '- Parle à l\'infirmière d\'un Centre : CS Vol !', '- Sac, onglet CT : apprends-la à un Pokémon.', '- Sur la carte, choisis un lieu et valide.'],
+      ['Voler', 'Pas besoin de CS ni de badge !', '- Va dehors et ouvre la carte.', '- Choisis un lieu déjà visité.', '- Valide : tu t\'envoles !', '! Pas de Pokémon Vol ? Bekipan te porte.'],
       ...(F.jet ? [['Le jetpack', doigt ? 'Touche le bouton Jet pour décoller.' : 'Touche ' + k('jet') + ' : décoller, et se poser.', 'Il sert à passer d\'île en île dans le Grand Ciel.']] : [])] },
-    ...(ou.o ? [{ n: 'Safari et Tour', d: 'Les jeux des Terres Oubliées.', ic: 'safariball', P: [
+    ...(ou.o ? [{ n: 'Safari, Tour, légendes', d: 'À faire aux Terres Oubliées.', ic: 'safariball', P: [
       ['Les maisons', 'Une porte ? Entre !', '- Dedans, quelqu\'un a un cadeau.', '- L\'Hôtel soigne, à la réception.', '! L\'Usine s\'ouvre par le sud.'],
       ['Le Safari', '- 50 Safari Balls et 5 minutes.', '- L\'APPÂT aide la prochaine Ball.', '- La BLAGUE évite la fuite.', '- La chance est écrite à l\'écran.'],
       ['Les étages', '- Il y en a cinq.', '- Les champions ouvrent les suivants.', '! Sur chacun, un ROI garde une Méga-Gemme.'],
+      ['Trois légendaires', 'Ils ont chacun leur Méga-Gemme.', '- REGIELEKI : ouest de la Gare.', '- LUNALA : nord du Marais.', '- KORAIDON : milieu du Désert.', '! Une énigme, puis le combat.'],
       ['La Tour de Combat', ou.fin ? 'Elle est ouverte, à l\'est du Domaine.' : 'Elle ouvre à la toute fin de l\'histoire.', '- Cinquante étages, puis sans fin.', '- Un soin tous les 5 étages.', '- Échange tes Jetons à l\'entrée.']] }] : []),
     { n: C.seul ? 'Options, sauvegardes' : 'Les Options', d: C.seul ? 'Réglages, trois parties.' : 'Sons, texte, touches.', ic: C.seul ? 'sauve' : 'ctrl', P: [
       ['Les Options', '- Ouvre le Menu, puis Options.', '- Sons et Musique : le volume.', '- Vitesse du texte.', doigt ? '- Taille de la croix.' : '- Les touches du clavier.', '! ' + (C.seul ? 'Elles sont aussi sur l\'écran titre.' : 'Les réglages restent, même si tu quittes.')],
