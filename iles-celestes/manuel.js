@@ -53,8 +53,9 @@ C.MANUEL = u => {
       ['Acheter une CT', pnj('Vendeur Marius', 'Boutique, à droite'), 'Une CT apprend une attaque. Elle sert autant de fois que tu veux !', '! Filtre « Équipe » : les CT utiles à ton équipe.'],
       ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],
       ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
-    { n: 'Le Statator', d: 'Stats x1,5. 10 achats maximum !', ic: 'statator', P: [
-      ['À quoi ça sert ?', 'Toutes les stats d\'un Pokémon font x1,5. Pour toujours !', 'Aussi fort qu\'un super chroma.', '- Il garde son objet tenu.', '! Un seul par Pokémon.'],
+    { n: 'Le Statator', d: 'Stats ' + window.C.statX + '. 10 achats maximum !', ic: 'statator', P: [
+      ['À quoi ça sert ?', 'Toutes les stats d\'un Pokémon font ' + window.C.statX + '. Pour toujours !', 'Aussi fort qu\'un super chroma.', '- Il garde son objet tenu.', '! Un seul par Pokémon.'],
+      ['La force des couleurs', '- Super chroma : stats ' + window.C.statX + '.', '- Chromatique : stats ' + window.C.shinyX + '.', 'Un chromatique simple est donc plus rare, mais plus faible !'],
       ['Pour quels Pokémon ?', '- Oui : les normaux.', '- Oui : les légendaires.', '- Oui : les fabuleux.', '- Non : les chromatiques.', '- Non : les super chroma.'],
       ['En acheter un', pnj('Docteur Biscoteau', 'Boutique, stand doré'), '- 130 000 ₽ pièce.', '- 10 achats maximum dans toute la partie !', '! Les petits étals en vendent.'],
       ['Le donner', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Statator, puis le Pokémon.', 'Une flèche verte le montre.', '! C\'est définitif. Choisis bien !']] },
@@ -90,11 +91,17 @@ C.MANUEL = u => {
       ['Les maisons', 'Une porte ? Entre !', '- Dedans, quelqu\'un a un cadeau.', '- L\'Hôtel soigne, à la réception.', '! L\'Usine s\'ouvre par le sud.'],
       ['Le Safari', '- 50 Safari Balls et 5 minutes.', '- L\'APPÂT aide la prochaine Ball.', '- La BLAGUE évite la fuite.', '- La chance est écrite à l\'écran.'],
       ['Les étages', '- Il y en a cinq.', '- Les champions ouvrent les suivants.', '! Sur chacun, un ROI garde une Méga-Gemme.'],
+      ['Les introuvables', 'Une ÉTOILE D\'OR brille au-dessus de l\'herbe ?', '- Un starter, par exemple.', '- Plus tu montes, plus c\'est rare.', '! Les plus rares : étage 5.'],
       ['Trois légendaires', 'Ils ont chacun leur Méga-Gemme.', '- REGIELEKI : ouest de la Gare.', '- LUNALA : nord du Marais.', '- KORAIDON : milieu du Désert.', '! Une énigme, puis le combat.'],
       ['Le Ciel Perdu', 'Il faut le jetpack !', '- Domaine, au sud-ouest : la PISTE D\'ENVOL.', '- Au nord : MEW.', '- À l\'ouest : RUGIT-LUNE.', '- À l\'est : FULGURIS.'],
       ['La Tour du Soleil', 'Tout en haut habite HO-OH.', '- Vole dans la colonne dorée, au milieu du Ciel Perdu.', '- Ou prends l\'escalier doré, au dernier étage du Safari.', '! Reste dans le rond de soleil.'],
       ['Sur la terre aussi', '- REGIDRAGO : Crypte du Dragon, au Mont Boum.', '- KRAKOS : Dojo du Poulpe, dans la Savane.', '! Chacun a sa Méga-Gemme.'],
       ['La Tour de Combat', ou.fin ? 'Elle est ouverte, à l\'est du Domaine.' : 'Elle ouvre à la toute fin de l\'histoire.', '- Cinquante étages, puis sans fin.', '- Un soin tous les 5 étages.', '- Échange tes Jetons à l\'entrée.']] }] : []),
+    ...(F.ligue && F.mai && F.mai.d ? [{ n: 'Le mot de Max', d: 'Un temple, un grand W.', ic: 'masterball', P: [
+      ['Le mot de Max', 'Un mot est posé devant son Arène, à Aubenuée.', '- Lis-le.', '- Puis va tout en bas d\'Aubenuée : un portail violet.', '! Il tourne. Saute dedans.'],
+      ['Les 8 adeptes', 'Ils sont bien cachés. Enfin, ils croient.', '- 3 dans les Jardins.', '- 4 dans la Nef.', '- Le dernier devant l\'autel.', '! Les Pokémon rares aiment les herbes violettes.'],
+      ['La Grande Porte', 'Elle est tout au fond.', '- Frappe. Écoute.', '- Il demande du PAPIER.', '! Pas assez épais ? Plie.'],
+      ['Le Grand W', 'Il méga-évolue en plein combat.', '- R relance la rencontre.', '- Tu peux le capturer : il a sa Méga-Gemme.']] }] : []),
     { n: C.seul ? 'Options, sauvegardes' : 'Les Options', d: C.seul ? 'Réglages, trois parties.' : 'Sons, texte, touches.', ic: C.seul ? 'sauve' : 'ctrl', P: [
       ['Les Options', '- Ouvre le Menu, puis Options.', '- Sons et Musique : le volume.', '- Vitesse du texte.', doigt ? '- Taille de la croix.' : '- Les touches du clavier.', '! ' + (C.seul ? 'Elles sont aussi sur l\'écran titre.' : 'Les réglages restent, même si tu quittes.')],
       ...(C.seul ? [['Ta partie', 'Le jeu garde ta partie tout seul, à chaque étape.', '- Menu, Sauver : au cas où.', '- Menu, Titre : pour sortir.'],

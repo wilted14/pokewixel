@@ -76,9 +76,9 @@
     { dex: 844, aura: 'roche', col: ['#5c4c14', '#d8c04c', '#fff8c8'], types: ['Sol', 'Dragon'], plus: [0, 40, 45, 0, 15, 0], ab: 'sand-stream' },
     { dex: 975, aura: 'roche', col: ['#2c4c7c', '#b8e4ff', '#ffffff'], types: null, plus: [0, 45, 35, 0, 20, 0], ab: 'thick-fat' },
     { dex: 635, aura: 'rage', col: ['#141c3c', '#e03ca0', '#8cf0ff'], types: null, plus: [0, 10, 20, 45, 15, 10], ab: 'levitate' }];
-  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 151, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 642, 693, 695, 730, 758, 784, 792, 853, 880, 887, 894, 895, 937, 1005, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 642, 693, 695, 730, 758, 784, 792, 853, 880, 887, 894, 895, 937, 1005, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
-  const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q;
+  const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 
   /* ---------- l'aura : des éclats propres à chacun ; devant = false : derrière le Pokémon. Pas de silhouette colorée autour : la personne n'en veut pas (2026-12-14) ---------- */
   D.aura = (g, dex, im, [x, y, w, h], cx, pied, haut, devant) => { const q = D.de[dex]; if (!q) return; const t = performance.now() / 1000, [a, b, c] = q.col, R = (X, Y, W, H, f) => { g.fillStyle = f; g.fillRect(round(X), round(Y), W, H); }, larg = 40, H = pied - haut; g.save();
