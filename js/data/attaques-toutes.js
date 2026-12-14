@@ -218,7 +218,7 @@ export const AT_MOVES = {
   'trick-room': {"n":"Distorsion","type":"Psy","cat":"E","pow":0,"acc":0,"pp":5,"ex":{"tr":1,"prio":-7}},
   'triple-axel': {"n":"Triple Axel","type":"Glace","cat":"P","pow":20,"acc":90,"pp":10,"ex":{"hits":[3,3],"inc":1}},
   'trump-card': {"n":"Atout","type":"Normal","cat":"S","pow":60,"acc":0,"pp":5,"ex":{}},
-  'upper-hand': {"n":"Prio-Parade","type":"Combat","cat":"P","pow":65,"acc":100,"pp":15,"ex":{"prio":3,"first":1,"fl":100}},
+  'upper-hand': {"n":"Prio-Parade","type":"Combat","cat":"P","pow":65,"acc":100,"pp":15,"ex":{"prio":3,"fl":100}},
   'venom-drench': {"n":"Piège de Venin","type":"Poison","cat":"E","pow":0,"acc":100,"pp":20,"ex":{"venin":1,"vise":1}},
   'water-pledge': {"n":"Aire d'Eau","type":"Eau","cat":"S","pow":80,"acc":100,"pp":10,"ex":{}},
   'water-sport': {"n":"Tourniquet","type":"Eau","cat":"E","pow":0,"acc":0,"pp":15,"ex":{"sport":"Feu","moi":1}},

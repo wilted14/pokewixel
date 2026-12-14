@@ -51,6 +51,7 @@ C.MANUEL = u => {
       ['Une longue liste ?', '- Garde haut ou bas enfoncé.', '- Ou tire la liste avec le doigt ou la souris.', '- La molette marche aussi.']] },
     { n: 'CT, pierres, objets', d: 'Le comptoir de droite.', ic: 'ct:Surf', P: [
       ['Acheter une CT', pnj('Vendeur Marius', 'Boutique, à droite'), 'Une CT apprend une attaque. Elle sert autant de fois que tu veux !', '! Filtre « Équipe » : les CT utiles à ton équipe.'],
+      ['Qui peut l\'apprendre ?', 'Dans le Sac, onglet CT, ton équipe est sous la liste.', '- Oui : il peut l\'apprendre.', '- Déjà : il la connaît.', '- Non : il ne peut pas.', '! Coche verte : utile à ton équipe.'],
       ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],
       ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
     { n: 'Le Statator', d: 'Stats ' + window.C.statX + '. 10 achats maximum !', ic: 'statator', P: [
