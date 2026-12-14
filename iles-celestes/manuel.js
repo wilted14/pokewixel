@@ -62,6 +62,7 @@ C.MANUEL = u => {
     { n: 'Les Pigments', d: 'Choisis la couleur de tes Pokémon.', ic: 'pigment', P: [
       ['À quoi ça sert ?', 'Un Pigment étincelant rend un Pokémon super chroma.', '- Sa couleur est tirée au hasard, parmi 12.', '- Ses stats font ' + window.C.statX + '.', '! On peut retomber sur la même couleur.'],
       ['Les 12 couleurs', '- Dix Types, de I à X.', '- L\'Éclat et l\'Ombre : 3 % chacune.', 'Les super chroma sauvages ont les mêmes couleurs.', '! Éclat et Ombre, dans la nature : 2 % chacune.'],
+      ['Les reconnaître', 'Un signe suit le nom du Pokémon.', '- Étoile rouge : super chroma.', '- Losange nacré, bleu et rose : Éclat.', '- Lune sombre et braise : Ombre.'],
       ['En acheter un', pnj('Coloriste Iris', 'Boutique, tapis violet'), '- 50 000 ₽ pièce.', '- 80 000 ₽ après la Ligue.', '! Autant que tu veux.'],
       ['L\'utiliser', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Pigment, puis le Pokémon.', '- Puis : Tirer une couleur.'],
       ['Changer de couleur', '- Ouvre la fiche du Pokémon.', '- Bouton Couleurs, sous son image.', '- Un cadenas : pas encore débloquée.', '! Une couleur débloquée l\'est pour toujours.']] },
