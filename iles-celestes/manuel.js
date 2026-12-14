@@ -68,7 +68,7 @@ C.MANUEL = u => {
     { n: 'Réapprendre', d: 'Retrouver une attaque oubliée.', ic: 'elixir', P: [
       ['Voir Mémoria', pnj('Mémoria', 'Centre, à droite'), 'Elle est dans tous les Centres Pokémon, et c\'est gratuit !', 'Elle rend les attaques oubliées.'],
       ['Toutes les attaques', 'Un Pokémon peut retrouver toutes celles de son espèce.', '- Même sa signature.', '- Sa fiche, page Attaques : bouton Changer.', '! Il faut le bon niveau.'],
-      ['Les étoiles', 'Dans la liste de Mémoria, une étoile montre une attaque signature.', 'Une petite gemme : le type de sa Méga.', '! Pour une CT, pas besoin d\'elle : ouvre ton Sac.']] },
+      ['Les étoiles', 'Dans la liste de Mémoria, une étoile montre une attaque signature.', 'Une petite gemme : un cadeau de sa Méga.', '! Pour une CT, pas besoin d\'elle : ouvre ton Sac.']] },
     { n: 'Vendre des Pokémon', d: 'Gagner de l\'argent.', ic: 'masterball', P: [
       ['Le revendeur', pnj('Revendeur Gédéon', 'Boutique, à droite'), 'Il achète les Pokémon de ta Boîte PC, jamais ceux de ton équipe.', '- Coche, puis « Vendre la sélection », deux fois.'],
       ['Et en acheter ?', 'Personne ne vend de Pokémon ici.', 'Il faut les attraper : marche dans les hautes herbes.', '! Rares et chromatiques : ils se vendent très cher. Réfléchis bien !']] },
