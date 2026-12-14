@@ -72,6 +72,7 @@ C.MANUEL = u => {
       ['Les étoiles', 'Dans la liste de Mémoria, une étoile montre une attaque signature.', 'Une petite gemme : un cadeau de sa Méga.', '! Pour une CT, pas besoin d\'elle : ouvre ton Sac.']] },
     { n: 'Vendre des Pokémon', d: 'Gagner de l\'argent.', ic: 'masterball', P: [
       ['Le revendeur', pnj('Revendeur Gédéon', 'Boutique, à droite'), 'Il achète les Pokémon de ta Boîte PC, jamais ceux de ton équipe.', '- Coche, puis « Vendre la sélection », deux fois.'],
+      ['Les plus chers', 'L\'Éclat et l\'Ombre valent une fortune ! En plus du prix :', '- Attrapé ainsi : 800 000 ₽.', '- Par un pigment : 400 000 ₽.', '! Une vente ne s\'annule pas.'],
       ['Et en acheter ?', 'Personne ne vend de Pokémon ici.', 'Il faut les attraper : marche dans les hautes herbes.', '! Rares et chromatiques : ils se vendent très cher. Réfléchis bien !']] },
     { n: 'Attraper', d: 'Les bons gestes.', ic: 'superball', P: [
       ['Pas à pas', '- Fais baisser ses PV.', '- Endors-le si tu peux.', '- Choisis Sac, onglet Balls.', '- Le pourcentage vert montre tes chances.'],
