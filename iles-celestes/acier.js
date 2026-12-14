@@ -93,7 +93,7 @@ C.AcierInit = (g, X) => {
   for (const [r, i, j, id, q] of [[carr, 37, 42, 'superbonbon', 1], [carr, 5, 16, 'guerison', 2], [carr, 46, 34, 'rappel_max', 1], [carr, 25, 9, 'superbonbon', 1], [carr, 18, 6, 'rappel_max', 1], [seuil, 23, 21, 'potionmax', 2], [acierie, 18, 13, 'guerison', 2]]) { const p = r.abs(i, j); if (!solid[I(...p)]) g.HID.push([...p, id, q]); else console.error('objet caché mal placé', r.cle, i, j); }
 
   /* ---------- au-dessus : les nuages et les deux grottes (nues.js) ---------- */
-  const NU = C.NuesInit && C.nues ? C.NuesInit(g, { met, soin, paire, bits, npcs, ent, precharge: d => CB.preload(d, false) }) : null, haut = r => NU && C.nues.liste.includes(r);
+  const NU = C.NuesInit && C.nues ? C.NuesInit(g, { met, soin, paire, bits, npcs, ent, precharge: d => CB.preload(d, false) }) : null, haut = r => NU && C.nues.liste.includes(r), CH = C.CuvetteInit && C.cuvette ? C.CuvetteInit(g, { met, herbe }) : null, cuv = r => !!CH && r === C.cuvette.cuv;   // CH : la Cuvette aux Sombreros (cuvette.js)
 
   /* ---------- la grande porte ---------- */
   C.porte8 = A.p || F.ligue ? 1 : 0;
@@ -101,8 +101,8 @@ C.AcierInit = (g, X) => {
     setTimeout(() => say(['(Les huit sceaux s\'allument. La terre tremble. La grande porte s\'ouvre. Derrière, il n\'y a que des étoiles.)', 'La route de la LIGUE POKÉMON est ouverte !']), 0); return true; }); };
 
   /* ---------- le fil des images ---------- */
-  function tick(dt, r) { if (haut(r)) return NU.tick(dt, r); if (r === coeur) for (const n of GAR) { const a = hero.tx - n.tx, b = hero.ty - n.ty; n.dir = Math.abs(a) > Math.abs(b) ? (a < 0 ? 1 : 2) : b < 0 ? 3 : 0; } if (r === acierie) presses(); if (!libre()) return false; if (r === seuil && F.badge8 && !A.p && !F.ligue) { ouvre(); return true; } return false; }
-  function act(fx, fy, r) { if (haut(r)) return NU.act(fx, fy, r); const i = fx - r.x0, j = fy - r.y0, est = p => p[0] === fx && p[1] === fy;
+  function tick(dt, r) { if (haut(r)) return NU.tick(dt, r); if (cuv(r)) return CH.tick(dt, r); if (CH) CH.sort(); if (r === coeur) for (const n of GAR) { const a = hero.tx - n.tx, b = hero.ty - n.ty; n.dir = Math.abs(a) > Math.abs(b) ? (a < 0 ? 1 : 2) : b < 0 ? 3 : 0; } if (r === acierie) presses(); if (!libre()) return false; if (r === seuil && F.badge8 && !A.p && !F.ligue) { ouvre(); return true; } return false; }
+  function act(fx, fy, r) { if (haut(r)) return NU.act(fx, fy, r); if (cuv(r)) return CH.act(fx, fy); const i = fx - r.x0, j = fy - r.y0, est = p => p[0] === fx && p[1] === fy;
     if (r === seuil && j <= 7 && i >= 12 && i <= 14 && !(F.badge8 || F.ligue)) { say(porte(C.ligue.voie)); return true; }
     if (r === carr) { const k = LEV.findIndex(est); if (k >= 0) { if (A.r) { say(['Le levier est bien calé. Le rocher, lui, n\'est plus là pour se plaindre.']); return true; } A.w ^= 1 << k; C.sfx('door'); persist(); say([A.w & (1 << k) ? 'CLONG ! La flèche passe au VERT.' : 'CLONG ! La flèche passe au ROUGE.', bits(A.w, 3) === 3 ? 'Flèches vertes : 3 sur 3. Retourne au wagon et pousse-le !' : 'Flèches vertes : ' + bits(A.w, 3) + ' sur 3.']); return true; }
       if (est(carr.abs(...DEP))) { if (A.r) say(['Un wagon vide. Boulon a dessiné un petit cœur dessus.']); else ask(['Un wagon plein de dynamite. Flèches vertes : ' + bits(A.w, 3) + ' sur 3.', 'On le pousse ?'], null, ['Pousser !', 'Pas encore'], s => { if (!s) setTimeout(lance, 0); }); return true; }
@@ -111,15 +111,15 @@ C.AcierInit = (g, X) => {
     if (r === musee) { const k = musee.stand.findIndex(p => fy === p[1] && Math.abs(fx - p[0]) <= 1); if (k >= 0) { vitrine(k); return true; } if (j <= 7 && (i < 12 || i > 16) && j >= 5) { say([i < 14 ? 'Gaston. Il a soixante-huit millions d\'années. Il ne les fait pas.' : 'Gisèle. Elle a mangé un visiteur, une fois. « Une légende », dit la plaque. La plaque est mordue.']); return true; } }
     if (r === coeur && j <= 7 && i >= 13 && i <= 17) { say(['Le trône de ' + BN + '. Deux défenses, un crâne, et un petit coussin en forme de Victini.']); return true; }
     return false; }
-  function porte(r) { if (haut(r)) return NU.porte(r); if (r === C.ligue.voie) return F.badge8 || F.ligue ? null : ['La grande porte de la Ligue. Huit sceaux. Sept brillent. Le huitième est vide.', '(Il te manque le badge de ' + BN + '. Prends le monte-charge, à GAUCHE de la porte.)'];
+  function porte(r) { if (haut(r)) return NU.porte(r); if (cuv(r)) return null; if (r === C.ligue.voie) return F.badge8 || F.ligue ? null : ['La grande porte de la Ligue. Huit sceaux. Sept brillent. Le huitième est vide.', '(Il te manque le badge de ' + BN + '. Prends le monte-charge, à GAUCHE de la porte.)'];
     if (r === seuil) return F.badge7 || F.ligue ? null : ['Des poussières d\'étoiles flottent ici. Elles dessinent une marche. Puis elles l\'oublient.', '(Il faudrait peut-être d\'abord gagner sept badges.)'];
     if (r === coeur && A.m !== 7) return ['La porte du Cœur d\'Acier est fermée. Trois petites ombres sont gravées dessus.', 'Nomme les trois fossiles des vitrines. Fossiles reconnus : ' + bits(A.m, 3) + ' sur 3.']; return null; }
-  const ou = r => haut(r) ? NU.ou(r) : r === seuil ? seuil.abs(7, 12) : r === carr ? carr.abs(6, 43) : acierie.abs(5, 35), mus = r => haut(r) ? NU.mus(r) : r === seuil ? 'seuil-huit' : r === carr ? 'carriere' : 'arene-acier';
+  const ou = r => haut(r) ? NU.ou(r) : cuv(r) ? CH.ou() : r === seuil ? seuil.abs(7, 12) : r === carr ? carr.abs(6, 43) : acierie.abs(5, 35), mus = r => haut(r) ? NU.mus(r) : cuv(r) ? CH.mus() : r === seuil ? 'seuil-huit' : r === carr ? 'carriere' : 'arene-acier';
 
   /* ---------- le dessin de ce qui bouge ---------- */
   const OMB = {}; const ombre = (d, noir) => { const k = d + (noir ? 'n' : ''); if (OMB[k]) return OMB[k]; const im = CB.sprite(d, false, false); if (!im || !im.naturalWidth) return null; const [c, x] = g.mk(96, 96); x.drawImage(im, 0, 0, 96, 96); if (noir) { x.globalCompositeOperation = 'source-in'; R(x, 0, 0, 96, 96, '#0c0a18'); } return OMB[k] = c; };
   const wagon = (c, X, Y, T, roule, vide) => { const b = roule ? Math.sin(T * 40) > 0 ? 1 : 0 : 0; R(c, X - 3, Y - 4 - b, 22, 12, HE[0]); R(c, X - 2, Y - 3 - b, 20, 10, HE[2]); R(c, X - 2, Y - 3 - b, 20, 2, HE[4]); R(c, X - 2, Y + 4 - b, 20, 2, HE[1]); if (!vide) for (const a of [1, 7, 13]) { R(c, X + a, Y - 11 - b, 4, 9, '#7c1810'); R(c, X + a, Y - 11 - b, 3, 8, '#e8443c'); R(c, X + a, Y - 8 - b, 4, 1, '#ffe9a0'); P(c, X + a + 1, Y - 13 - b, '#fff6c0'); P(c, X + a + 2, Y - 12 - b, '#1c1c24'); } for (const a of [2, 14]) { disc(c, X + a, Y + 9, 4, HE[0]); disc(c, X + a, Y + 9, 2, HE[3]); } if (roule) for (let q = 0; q < 5; q++) R(c, X + Math.random() * 18, Y + 10 + Math.random() * 3, 2, 1, '#ffe05c'); };
-  function dessin(c, cx, cy, rm, list, { sol, devant, lum }) { if (haut(rm)) return NU.dessin(c, cx, cy, rm, list, { sol, devant, lum }); const T = g.T, W = 320, H = 180, X0 = rm.x0 * 16 - cx, Y0 = rm.y0 * 16 - cy, mod = (v, m) => ((v % m) + m) % m;
+  function dessin(c, cx, cy, rm, list, { sol, devant, lum }) { if (haut(rm)) return NU.dessin(c, cx, cy, rm, list, { sol, devant, lum }); if (cuv(rm)) return CH.dessin(c, cx, cy, rm, list, { sol, devant, lum }); const T = g.T, W = 320, H = 180, X0 = rm.x0 * 16 - cx, Y0 = rm.y0 * 16 - cy, mod = (v, m) => ((v % m) + m) % m;
     if (rm === seuil) devant(() => { for (let i = 0; i < 16; i++) { const u = mod(T * 0.09 + i / 16, 1); c.globalAlpha = Math.sin(u * Math.PI) * 0.9; etoile4(c, hash(i, 1, 601) * W + Math.sin(T + i) * 6, H - u * H, 1 + (i % 5 === 0), i % 3 ? '#ffe9a0' : '#8cb4ff'); } c.globalAlpha = 1; });
     if (rm === carr) {
       CROIX.forEach(([i, j], k) => sol(carr.abs(i, j), (X, Y) => { if (A.r) return; const ok = A.w & (1 << k), d = k === 0 ? (ok ? 0 : 1) : k === 1 ? (ok ? 0 : 3) : ok ? 3 : 0, q = ok ? '#3cc85c' : '#e8443c', l = ok ? '#b8ffc0' : '#ffc0a8', b = Math.sin(T * 5) * 1.5; halo(c, X + 8, Y + 8, 13, q, 0.2); disc(c, X + 8, Y + 8, 8, '#1c1c24'); disc(c, X + 8, Y + 8, 7, q); for (let s = 0; s < 6; s++) { const a = -3 + s + b * 0.3, w = 5 - s; if (d === 0) R(c, X + 8 + a, Y + 8 - w, 1, w * 2 + 1, l); if (d === 1) R(c, X + 8 - w, Y + 8 + a, w * 2 + 1, 1, l); if (d === 3) R(c, X + 8 - w, Y + 8 - a, w * 2 + 1, 1, l); } }, -14));
@@ -141,5 +141,5 @@ C.AcierInit = (g, X) => {
       devant(() => { for (let i = 0; i < 30; i++) { const u = mod(T * 0.2 + i / 30, 1), x = hash(i, 1, 605) * W + Math.sin(T * 2 + i) * 7; c.globalAlpha = 1 - u; R(c, x, H - u * H, i % 5 ? 1 : 2, i % 5 ? 1 : 2, i % 3 ? '#ff8a2c' : '#fff0a0'); } c.globalAlpha = 1; }); } }
 
   C.acier.essai = { A, br, EQ, PR, hauteur };
-  return { tick, act, porte, dessin, ou, mus, test: { A, br, EQ, PR, hauteur, lance, trajet, ouvre, LEV, vitrine, FOS, GL, nu: NU && NU.test } };
+  return { tick, act, porte, dessin, ou, mus, test: { A, br, EQ, PR, hauteur, lance, trajet, ouvre, LEV, vitrine, FOS, GL, nu: NU && NU.test, cuv: CH && CH.test } };
 };

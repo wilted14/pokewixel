@@ -15,6 +15,13 @@ Object.assign(C.songsLigue, {
           e5 . b5 . e6 - f#6 g6 | g6 - f#6 - d6 - b5 . | c6 . e6 . a6 - g6 e6 | f#6 - - d#6 b5 - - . |
           g6 - - e6 c6 - e6 - | d6 - - b5 g5 - b5 - | c6 - e6 - a6 - e6 - | g6 - f#6 - e6 - b5 . |
           c6 . e6 . g6 - e6 c6 | d6 . f#6 . a6 - f#6 d6 | e6 - - b5 g5 - b5 - | d#6 - f#6 - a6 - b5 .` },
+  // la Cuvette aux Sombreros : une sérénade de nuit, un peu de travers
+  cuvette: { bpm: 126, lead: 'p25', bass: 'march', comp: 'off', drums: 'k..hs.h.k.khs.hh', echo: 0.24, leadVol: 0.9,
+    chords: 'Am E Am G F C E E  F G C Am Dm Am E Am',
+    mel: `e5 . a5 b5 c6 - b5 a5 | g#5 . b5 . e6 - - . | c6 . b5 a5 e5 - a5 . | b5 - a5 g5 d5 - - . |
+          f5 . a5 c6 f6 - e6 c6 | e6 - d6 c6 g5 - - . | b5 . c6 b5 g#5 - e5 . | g#5 b5 e6 - . e6 e6 . |
+          a5 . c6 . f6 - e6 f6 | g6 - f6 d6 b5 - - . | e6 . g6 . e6 - c6 . | a5 - c6 - e6 - - . |
+          d6 . f6 e6 d6 - a5 . | c6 - b5 a5 e5 - - . | b5 . e6 d6 c6 - b5 g#5 | a5 - . a5 a5 - - .` },
   // l'Arène d'Acier : les presses battent la mesure
   'arene-acier': { bpm: 132, lead: 'p12', fat: true, bass: 'root8', comp: 'arp16', drums: 'k.h.s.hkk.h.s.h.', echo: 0.16, leadVol: 0.9,
     chords: 'Cm Cm Ab Bb Cm Eb Fm G  Ab Bb Gm Cm Ab Fm G G7',

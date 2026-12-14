@@ -113,7 +113,8 @@ export const OUB = {
   "955": {"name":"Flotillon","types":["Psy"],"stats":{"pv":30,"atk":35,"def":30,"spa":55,"spd":30,"spe":75},"exp":51,"catch":120,"learn":[[1,"growl"],[1,"peck"],[5,"confusion"],[8,"baby-doll-eyes"],[11,"disarming-voice"],[15,"quick-attack"],[19,"psybeam"],[24,"pluck"],[29,"agility"],[34,"uproar"]],"evo":[{"to":956,"level":35}]},
   "956": {"name":"Cléopsytra","types":["Psy"],"stats":{"pv":95,"atk":60,"def":60,"spa":101,"spd":60,"spe":105},"exp":168,"catch":60,"learn":[[1,"growl"],[1,"peck"],[1,"drill-peck"],[1,"feather-dance"],[5,"confusion"],[8,"baby-doll-eyes"],[11,"disarming-voice"],[15,"quick-attack"],[19,"psybeam"],[24,"pluck"],[29,"agility"],[34,"uproar"],[43,"dazzling-gleam"],[49,"psychic"],[54,"last-resort"]],"evo":[]},
   "974": {"name":"Piétacé","types":["Glace"],"stats":{"pv":108,"atk":68,"def":45,"spa":30,"spd":40,"spe":43},"exp":67,"catch":150,"learn":[[1,"tackle"],[1,"powder-snow"],[6,"growl"],[9,"echoed-voice"],[12,"ice-shard"],[15,"rest"],[19,"take-down"],[25,"flail"],[27,"avalanche"],[31,"bounce"],[36,"body-slam"],[40,"amnesia"],[49,"double-edge"],[53,"blizzard"]],"evo":[{"to":975,"level":40}]},
-  "975": {"name":"Balbalèze","types":["Glace"],"stats":{"pv":170,"atk":113,"def":65,"spa":45,"spd":55,"spe":73},"exp":182,"catch":50,"learn":[[1,"tackle"],[1,"powder-snow"],[6,"growl"],[9,"echoed-voice"],[12,"ice-shard"],[15,"rest"],[19,"take-down"],[25,"flail"],[27,"avalanche"],[31,"bounce"],[36,"body-slam"],[40,"amnesia"],[49,"double-edge"],[53,"blizzard"]],"evo":[]}
+  "975": {"name":"Balbalèze","types":["Glace"],"stats":{"pv":170,"atk":113,"def":65,"spa":45,"spd":55,"spe":73},"exp":182,"catch":50,"learn":[[1,"tackle"],[1,"powder-snow"],[6,"growl"],[9,"echoed-voice"],[12,"ice-shard"],[15,"rest"],[19,"take-down"],[25,"flail"],[27,"avalanche"],[31,"bounce"],[36,"body-slam"],[40,"amnesia"],[49,"double-edge"],[53,"blizzard"]],"evo":[]},
+  "1006": {"name":"Garde-de-Fer","types":["Fée","Combat"],"stats":{"pv":74,"atk":130,"def":90,"spa":120,"spd":60,"spe":116},"exp":295,"catch":10,"learn":[[1,"disable"],[1,"double-team"],[1,"fury-cutter"],[1,"shadow-sneak"],[7,"hypnosis"],[14,"feint"],[21,"future-sight"],[28,"dazzling-gleam"],[35,"psycho-cut"],[42,"night-slash"],[49,"leaf-blade"],[56,"moonblast"],[63,"close-combat"],[70,"knock-off"],[77,"destiny-bond"],[84,"wide-guard"],[84,"quick-guard"]],"evo":[]}
 };
 export const OUB_TAL = {
   "522": {"n":["lightning-rod","motor-drive"],"h":"sap-sipper"},
@@ -229,28 +230,29 @@ export const OUB_TAL = {
   "955": {"n":["anticipation","frisk"],"h":"speed-boost"},
   "956": {"n":["opportunist","frisk"],"h":"speed-boost"},
   "974": {"n":["thick-fat","snow-cloak"],"h":"sheer-force"},
-  "975": {"n":["thick-fat","slush-rush"],"h":"sheer-force"}
+  "975": {"n":["thick-fat","slush-rush"],"h":"sheer-force"},
+  "1006": {"n":["quark-drive"]}
 };
 export const OUB_NOMS = {
-  "zen-mode": {"name":"Mode Transe","desc":"Le Pokémon change de forme quand il lui reste moins de la moitié de ses PV."},
   "mummy": {"name":"Momie","desc":"Lorsque le Pokémon subit une attaque directe, le talent de l’attaquant est remplacé par Momie."},
+  "zen-mode": {"name":"Mode Transe","desc":"Le Pokémon change de forme quand il lui reste moins de la moitié de ses PV."},
   "slush-rush": {"name":"Chasse-Neige","desc":"Augmente la Vitesse du Pokémon quand il neige."},
-  "mega-launcher": {"name":"Méga Blaster","desc":"Augmente la puissance des capacités qui projettent une aura."},
   "grass-pelt": {"name":"Toison Herbue","desc":"Augmente la Défense du Pokémon si un champ herbu est actif."},
   "stance-change": {"name":"Déclic Tactique","desc":"Le Pokémon prend la Forme Assaut lorsqu’il utilise une capacité offensive, et la Forme Parade lorsqu’il utilise Bouclier Royal."},
+  "mega-launcher": {"name":"Méga Blaster","desc":"Augmente la puissance des capacités qui projettent une aura."},
   "water-bubble": {"name":"Aquabulle","desc":"Réduit la puissance des capacités de type Feu subies\\npar le Pokémon. Il est également immunisé contre\\nles brûlures."},
   "water-compaction": {"name":"Sable Humide","desc":"Augmente beaucoup la Défense du Pokémon quand il subit une capacité de type Eau."},
   "symbiosis": {"name":"Symbiose","desc":"Quand les alliés utilisent l’objet qu’ils tiennent, le Pokémon leur donne l’objet qu’il tient en remplacement."},
   "receiver": {"name":"Receveur","desc":"Le Pokémon reçoit le talent d’un allié mis K.O."},
   "shields-down": {"name":"Bouclier-Carcan","desc":"Lorsque le Pokémon perd la moitié de ses PV,\\nson enveloppe se brise et il adopte une posture\\noffensive."},
-  "sand-spit": {"name":"Expul’Sable","desc":"Le Pokémon déclenche une tempête de sable quand il subit une attaque."},
   "steam-engine": {"name":"Turbine","desc":"Lorsque le Pokémon est touché par des capacités de type Eau ou Feu, sa Vitesse augmente énormément."},
-  "power-spot": {"name":"Cercle d’Énergie","desc":"Augmente la puissance des capacités des Pokémon qui se trouvent à proximité."},
+  "sand-spit": {"name":"Expul’Sable","desc":"Le Pokémon déclenche une tempête de sable quand il subit une attaque."},
   "ice-scales": {"name":"Écailles Glacées","desc":"Le Pokémon est protégé par des écailles de glace. Les dégâts qu’il subit par des capacités spéciales sont divisés par deux."},
   "ice-face": {"name":"Tête de Gel","desc":"Le glaçon sur sa tête encaisse les attaques physiques à la place du Pokémon, mais sa destruction modifie son apparence. Le glaçon se reforme quand il neige."},
+  "power-spot": {"name":"Cercle d’Énergie","desc":"Augmente la puissance des capacités des Pokémon qui se trouvent à proximité."},
   "wind-power": {"name":"Turbine Éolienne","desc":"Si le Pokémon est touché par une capacité faisant appel au vent, il se charge en électricité."},
   "opportunist": {"name":"Opportuniste","desc":"Quand les stats de l’ennemi augmentent, le Pokémon en profite pour augmenter ses stats de la même manière."},
+  "transistor": {"name":"Transistor","desc":"Augmente la puissance des capacités de type Électrik."},
   "shadow-shield": {"name":"Spectro-Bouclier","desc":"Le Pokémon subit moins de dégâts quand ses PV sont au maximum."},
-  "dragons-maw": {"name":"Dent de Dragon","desc":"Augmente la puissance des capacités de type Dragon."},
-  "transistor": {"name":"Transistor","desc":"Augmente la puissance des capacités de type Électrik."}
+  "dragons-maw": {"name":"Dent de Dragon","desc":"Augmente la puissance des capacités de type Dragon."}
 };

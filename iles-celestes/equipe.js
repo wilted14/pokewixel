@@ -59,13 +59,13 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
 
   // l'image du Pokémon : celle du combat (le super chromatique est une image recolorée par le code)
   const supUrl = {};
-  const picOf = m => { const im = CB.sprite(m.dex, false, m.shiny === 2 ? 2 : !!m.shiny); if (m.shiny !== 2) return im.src || ''; if (supUrl[m.dex]) return supUrl[m.dex]; if (!im.width) return null; try { return supUrl[m.dex] = im.toDataURL(); } catch (e) { return null; } };
+  const picOf = m => { const v = C.vue(m), kk = m.dex + ':' + v, im = CB.sprite(m.dex, false, v); if (v < 2) return im.src || ''; if (supUrl[kk]) return supUrl[kk]; if (!im.width) return null; try { return supUrl[kk] = im.toDataURL(); } catch (e) { return null; } };
 
   let key = '', drag = null, justDragged = false;
   function render() {
     const show = M.scene === 'ville' && M.intro === 2 && !CB.active && !M.dlg && !(M.menu && M.menu.carte) && !(C.Z && C.Z.lg && C.Z.lg.film()) && team.length > 0;
     box.classList.toggle('cache', !show); if (!show || drag) return;
-    const pics = team.map(picOf), k = team.map((m, i) => [m.dex, m.shiny, m.lv, m.hp, m.max, m.name, pics[i] ? 1 : 0].join(':')).join('|') + '|' + innerHeight + '|' + innerWidth + '|' + document.body.classList.contains('tactile') + '|' + (C.croix ? C.croix.nom() + document.body.classList.contains('aumenu') : '') + '|' + team.indexOf(C.follow);   /* la taille des cadres dépend de la fenêtre, du mode tactile et de la taille de la croix (manette.js) */
+    const pics = team.map(picOf), k = team.map((m, i) => [m.dex, C.vue(m), m.lv, m.hp, m.max, m.name, pics[i] ? 1 : 0].join(':')).join('|') + '|' + innerHeight + '|' + innerWidth + '|' + document.body.classList.contains('tactile') + '|' + (C.croix ? C.croix.nom() + document.body.classList.contains('aumenu') : '') + '|' + team.indexOf(C.follow);   /* la taille des cadres dépend de la fenêtre, du mode tactile et de la taille de la croix (manette.js) */
     if (k === key) return; key = k; box.innerHTML = '';
     team.forEach((m, i) => {
       const r = Math.max(0, m.hp) / Math.max(1, m.max), cls = r > 0.5 ? '' : r > 0.2 ? 'mid' : 'low', ko = m.hp <= 0, t = m.types[0];

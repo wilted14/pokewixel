@@ -36,7 +36,9 @@
     // La Carrière des Titans (avant Brandish)
     { dex: 469, p: [974, 66], lv: 57, aura: 'lames', col: ['#1c4c24', '#f05038', '#e8fff0'], types: ['Insecte', 'Dragon'], plus: [0, 10, 20, 40, 10, 20], ab: 'tinted-lens' },
     { dex: 430, p: [971, 97], lv: 58, aura: 'feuilles', col: ['#141c44', '#c83040', '#f0f4ff'], types: null, plus: [0, 45, 20, 5, 20, 10], ab: 'super-luck' },
-    { dex: 472, p: [999, 83], lv: 59, aura: 'lames', col: ['#34306c', '#a090f0', '#ffe070'], types: null, plus: [0, 40, 35, 0, 15, 10], ab: 'tough-claws' } ];
+    { dex: 472, p: [999, 83], lv: 59, aura: 'lames', col: ['#34306c', '#a090f0', '#ffe070'], types: null, plus: [0, 40, 35, 0, 15, 10], ab: 'tough-claws' },
+    // La Cuvette aux Sombreros, derrière la faille de la Carrière : après le jeu des trois chapeaux (cuvette.js). Sa case vient du décor
+    { dex: 332, p: window.C.cuvette.cuv.lit, lv: 60, aura: 'feuilles', col: ['#1c5c30', '#ffb43c', '#e8ffc8'], types: null, plus: [0, 45, 30, 15, 25, 5], ab: 'rough-skin' } ];
   /* les Terres Oubliées : trois par biome, avec les Méga dessinées par la personne (2026-12-14) */
   const OB = window.C.oublies; if (OB && OB.savane) L.push(
     { dex: 24, p: OB.savane.abs(60, 36), lv: 73, aura: 'spores', col: ['#3c1c5c', '#a070e0', '#ffc850'], types: ['Poison', 'Ténèbres'], plus: [0, 40, 20, 0, 20, 20], ab: 'intimidate' },
@@ -52,7 +54,10 @@
     { dex: 880, p: OB.volcan.abs(54, 19), lv: 83, aura: 'foudre', col: ['#1c4c44', '#ffd83c', '#ff5c4c'], types: null, plus: [0, 40, 15, 20, 10, 15], ab: 'volt-absorb' },
     { dex: 937, p: OB.volcan.abs(7, 10), lv: 84, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
   // Les Jardins de la Nuit, devant le Temple du Grand W : Mimiqui, sur l'îlot de l'ouest (sa Méga, son talent et sa gemme sont dans combat.js, ceux de Toji)
-  if (OB && OB.mewtwo) L.push({ dex: 778, p: OB.mewtwo.jardin.abs(5, 22), lv: 84, aura: 'spores', col: ['#3c2c6c', '#a078e8', '#8cf4f0'], types: ['Spectre', 'Fée'], plus: [0, 40, 20, 0, 20, 20], ab: 'disguise' });
+  if (OB && OB.mewtwo) L.push({ dex: 778, p: OB.mewtwo.jardin.abs(5, 22), lv: 84, aura: 'spores', col: ['#3c2c6c', '#a078e8', '#8cf4f0'], types: ['Spectre', 'Fée'], plus: [0, 40, 20, 0, 20, 20], ab: 'disguise' },
+    // Porygon-Z sur l'îlot du sud-ouest, Garde-de-Fer sur celui du sud-est
+    { dex: 474, p: OB.mewtwo.jardin.abs(6, 42), lv: 85, aura: 'foudre', col: ['#1c2c6c', '#f0407c', '#8cecff'], types: null, plus: [0, 0, 20, 45, 20, 15], ab: 'adaptability' },
+    { dex: 1006, p: OB.mewtwo.jardin.abs(38, 42), lv: 86, aura: 'lames', col: ['#1c4c3c', '#ff4c90', '#b8fff4'], types: null, plus: [0, 40, 15, 15, 15, 15], ab: 'sharpness', gem: 'Gardeferite' });
   /* les mêmes auras, mais sans case : les as de Menthe (189) et de Brook (730), les Méga des gros dresseurs et des cadeaux des champions (oublies-champions.js), celle de WiWi (1007), les deux autres légendaires des sanctuaires (894, 792 : oublies-antres.js), ceux du ciel et des deux tanières (151, 642, 1005, 895, 853 : oublies-ciel.js), et les cinq Rois du Safari (oublies-safari.js) */
   const X = [
     { dex: 189, aura: 'feuilles', col: ['#3c6c2c', '#b0f070', '#ffffff'], types: null, plus: [0, 0, 30, 45, 15, 10], ab: 'chlorophyll' },
@@ -78,7 +83,7 @@
     { dex: 844, aura: 'roche', col: ['#5c4c14', '#d8c04c', '#fff8c8'], types: ['Sol', 'Dragon'], plus: [0, 40, 45, 0, 15, 0], ab: 'sand-stream' },
     { dex: 975, aura: 'roche', col: ['#2c4c7c', '#b8e4ff', '#ffffff'], types: null, plus: [0, 45, 35, 0, 20, 0], ab: 'thick-fat' },
     { dex: 635, aura: 'rage', col: ['#141c3c', '#e03ca0', '#8cf0ff'], types: null, plus: [0, 10, 20, 45, 15, 10], ab: 'levitate' }];
-  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 642, 693, 695, 730, 758, 778, 784, 792, 853, 880, 887, 894, 895, 937, 1005, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 534, 547, 571, 579, 642, 693, 695, 730, 758, 778, 784, 792, 823, 853, 880, 887, 894, 895, 937, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 

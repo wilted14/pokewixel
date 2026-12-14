@@ -766,6 +766,8 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 3152, MH: 112, OW: 504, OH: 5
     plant(x, 0, 126); plant(x, 160, 126);
     // le tapis du stand du Statator : vert, bordé d'or
     R(x, 126, 94, 34, 22, '#8a5c10'); R(x, 127, 95, 32, 20, '#f2c848'); R(x, 129, 97, 28, 16, '#1c7a48'); R(x, 129, 97, 28, 1, '#34a868');
+    // celui de la Coloriste, à gauche : violet, bordé d'argent
+    R(x, 30, 94, 36, 22, '#4a4c84'); R(x, 31, 95, 34, 20, '#d4d8f4'); R(x, 33, 97, 30, 16, '#6a34a8'); R(x, 33, 97, 30, 1, '#9a60dc'); for (const [i, j] of [[36, 101], [43, 108], [52, 100], [59, 106]]) { R(x, i, j, 1, 1, '#f0c8ff'); }
     // le tapis rouge de l'entrée et le seuil
     R(x, 78, 114, 20, 14, '#a83028'); R(x, 79, 115, 18, 12, '#d84838'); R(x, 81, 117, 14, 8, '#f06a50'); R(x, 81, 117, 14, 1, '#ff9a80'); R(x, 78, 128, 20, 6, '#4a7ade'); R(x, 78, 133, 20, 1, '#3260c4');
     return outline(c); };

@@ -59,6 +59,12 @@ C.MANUEL = u => {
       ['Pour quels Pokémon ?', '- Oui : les normaux.', '- Oui : les légendaires.', '- Oui : les fabuleux.', '- Non : les chromatiques.', '- Non : les super chroma.'],
       ['En acheter un', pnj('Docteur Biscoteau', 'Boutique, stand doré'), '- 130 000 ₽ pièce.', '- 10 achats maximum dans toute la partie !', '! Les petits étals en vendent.'],
       ['Le donner', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Statator, puis le Pokémon.', 'Une flèche verte le montre.', '! C\'est définitif. Choisis bien !']] },
+    { n: 'Les Pigments', d: 'Choisis la couleur de tes Pokémon.', ic: 'pigment', P: [
+      ['À quoi ça sert ?', 'Un Pigment étincelant rend un Pokémon super chroma.', '- Sa couleur est tirée au hasard, parmi 12.', '- Ses stats font ' + window.C.statX + '.', '! On peut retomber sur la même couleur.'],
+      ['Les 12 couleurs', '- Dix Types, de I à X.', '- L\'Éclat et l\'Ombre : 3 % chacune.', 'Les super chroma sauvages ont les mêmes couleurs.', '! Éclat et Ombre, dans la nature : 2 % chacune.'],
+      ['En acheter un', pnj('Coloriste Iris', 'Boutique, tapis violet'), '- 50 000 ₽ pièce.', '- 80 000 ₽ après la Ligue.', '! Autant que tu veux.'],
+      ['L\'utiliser', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Pigment, puis le Pokémon.', '- Puis : Tirer une couleur.'],
+      ['Changer de couleur', '- Ouvre la fiche du Pokémon.', '- Bouton Couleurs, sous son image.', '- Un cadenas : pas encore débloquée.', '! Une couleur débloquée l\'est pour toujours.']] },
     { n: 'Réapprendre', d: 'Retrouver une attaque oubliée.', ic: 'elixir', P: [
       ['Voir Mémoria', pnj('Mémoria', 'Centre, à droite'), 'Elle est dans tous les Centres Pokémon, et c\'est gratuit !', 'Elle rend les attaques oubliées.'],
       ['Toutes les attaques', 'Un Pokémon peut retrouver toutes celles de son espèce.', '- Même sa signature.', '- Sa fiche, page Attaques : bouton Changer.', '! Il faut le bon niveau.'],
