@@ -102,7 +102,7 @@
         tuile(x, X, Y, (i + j) & 1 ? '#4a3a3a' : '#423232', '#6a5450', '#2a1e1e'); if (hash(i, j, 99) > 0.8) { for (let q = 0; q < 6; q++) P(x, X + 3 + q + (hash(i, q, 98) * 2 | 0), Y + 4 + q, q % 3 ? '#ff8a2c' : '#ffd84a'); } },
       mur(x, X, Y, i, j) { mural(x, X, Y, ['#1c0e0a', '#2a1410', '#3a2018', '#4a2a20', '#6a4030']); for (let q = 0; q < 9; q++) P(x, X + 2 + q + (hash(i, q, 97) * 3 | 0), Y - 12 + q * 2.6, q % 2 ? '#ff8a2c' : '#ffd84a'); if (i === 5 || i === 15) { ell(x, X + 8, Y + 2, 7, 9, '#1c0e0a'); ell(x, X + 8, Y + 4, 5, 6, '#ff8a2c'); ell(x, X + 8, Y + 6, 3, 3, '#fff0a0'); } },
       deco(x) { const cx = 168, cy = 200; disc(x, cx, cy, 30, OR[1]); disc(x, cx, cy, 27, '#3a2018'); for (let q = 0; q < 16; q++) { const an = q * PI / 8; for (let r = 13; r < (q & 1 ? 21 : 26); r++) { P(x, cx + cos(an) * r, cy + sin(an) * r, OR[3]); P(x, cx + cos(an) * r + 1, cy + sin(an) * r, OR[2]); } } disc(x, cx, cy, 10, OR[2]); disc(x, cx, cy, 8, OR[4]); disc(x, cx - 2, cy - 2, 3, '#ffffff'); arche(x, 168, 18, '#05040f'); banniere(x, 114, 17, ...COUL[0], 0); banniere(x, 210, 17, ...COUL[0], 0); } });
-    // Elisa : le Bassin des Marées
+    // Lisa : le Bassin des Marées
     const r2 = piece('r2', 'Le Jardin des Marées', 843, 86, base4(G => { G.cv(2, 3, 18, 20, 'w'); G.cv(9, 3, 11, 20, 'm'); G.cv(5, 3, 15, 8, 'm'); G.cv(3, 13, 6, 16, 'm'); G.cv(14, 13, 17, 16, 'm'); G.cv(7, 14, 8, 15, 'm'); G.cv(12, 14, 13, 15, 'm'); }), { noir: '#04101c', plein: ['#103456', '#0e2e4c'], bord: '#8ce8f8',
       sol(x, X, Y, ch, i, j) { if (ch === 'd') return R(x, X, Y, 16, 16, '#05040f'); if (ch === 'w') { R(x, X, Y, 16, 16, (i + j) & 1 ? '#2c7cc8' : '#2a76c0'); for (let n = 0; n < 3; n++) R(x, X + hash(i, j, 101 + n) * 10, Y + 2 + n * 5, 5, 1, n & 1 ? '#6cb8f4' : '#4c98e0'); if (hash(i, j, 105) > 0.9) { ell(x, X + 8, Y + 9, 5, 3, '#3ca878'); ell(x, X + 7, Y + 8, 4, 2, '#6cd89c'); disc(x, X + 9, Y + 7, 1, '#ffc4e4'); } return; }
         tuile(x, X, Y, (i + j) & 1 ? '#f4fbff' : '#e0f0fa', '#ffffff', '#9cc4dc'); if (hash(i, j, 107) > 0.86) { disc(x, X + 8, Y + 8, 2, '#ffffff'); P(x, X + 7, Y + 7, '#bfe6ff'); } },
@@ -165,7 +165,26 @@
     const enceinte = im(14, 26, x => { R(x, 0, 0, 14, 26, '#1c1438'); R(x, 1, 1, 12, 24, '#2e2458'); disc(x, 7, 7, 3, '#05040f'); disc(x, 7, 7, 1, '#8c8cb4'); disc(x, 7, 17, 5, '#05040f'); disc(x, 7, 17, 2, '#8c8cb4'); });
     const sablier = vie(im(30, 46, x => { bloc(x, 2, 0, 26, 5, OR); bloc(x, 2, 41, 26, 5, OR); for (const X of [4, 23]) cyl(x, X, 5, 3, 36, OR); for (let j = 0; j < 36; j++) { const w = 2 + abs(j - 18) * 0.5; R(x, 15 - w, 5 + j, w * 2, 1, '#bfe8fc'); R(x, 15 - w, 5 + j, 1, 1, '#ffffff'); } for (let j = 0; j < 9; j++) { const w = 2 + (17 - j - 8) * 0.5; R(x, 15 - w + 1, 5 + 8 + j, w * 2 - 2, 1, '#e8cc8c'); } for (let j = 0; j < 8; j++) { const w = 2 + (j + 10) * 0.5 - 1; R(x, 15 - w + 1, 5 + 28 + j, w * 2 - 2, 1, j < 2 ? '#fff4cc' : '#e8cc8c'); } }), (c, X, Y, T) => { for (let k = 0; k < 4; k++) P(c, X + 16, Y + 24 + ((T * 14 + k * 3) % 10), '#fff4cc'); });
     const girouette = vie(im(16, 40, x => { cyl(x, 7, 8, 2, 30, MA); bloc(x, 3, 36, 10, 4, OR); disc(x, 8, 6, 2, OR[3]); }), (c, X, Y, T, o) => { const a = sin(T * 2.2 + o.x) * 0.5, L = 12; for (let q = 0; q < L; q++) { const y = Y + 7 + sin(q * 0.5 + T * 6) * (q / L) * 2 + q * a * 0.25; R(c, X + 10 + q, y - (L - q) / 5, 1, max(1, (L - q) / 2.5), q % 4 < 2 ? '#e8443c' : '#ffffff'); } });
-    const escalier = vie(im(60, 96, () => { }, 0), (c, X, Y, T) => { if (!C.flags.badge7) return; for (let k = 0; k < 9; k++) { const a = X + 30 - k * 3 + sin(k * 0.9) * 2, b = Y + 88 - k * 10, w = 22 - k * 1.6, u = 0.5 + 0.5 * sin(T * 2.4 - k * 0.7); c.globalAlpha = (0.95 - k * 0.09); R(c, a - w / 2, b, w, 4, mix('#bcc6ee', '#ffffff', u)); R(c, a - w / 2, b + 4, w, 2, '#8c7cf0'); R(c, a - w / 2, b, w, 1, '#fff6bc'); c.globalAlpha = 1; if (k % 2 === 0) etoile4(c, a + (k % 4 ? -1 : 1) * (w / 2 + 3), b - 2 + sin(T * 3 + k) * 2, 1 + (k % 4 === 0), '#ffe9a0'); } halo(c, X + 8, Y + 6, 12, '#ffe9a0', 0.14 + 0.05 * sin(T * 2)); etoile4(c, X + 8, Y + 6, 3, '#ffffff'); });
+    // l'escalier de la Ligue (refait le 2026-12-14, on ne le voyait pas) : marbre, tapis rouge, rampes d'or, et tout en haut une porte de lumière ; rien avant le septième badge
+    const marches = im(60, 96, x => {
+      for (let k = 7; k >= 0; k--) { const y = 88 - k * 6, w = 14 - k * 0.55 | 0; R(x, 30 - w, y, w * 2, 6, '#8c98c4'); R(x, 30 - w, y, w * 2, 3, '#ffffff'); R(x, 30 - w, y + 2, w * 2, 1, '#d6dcf0'); R(x, 30 - w, y + 5, w * 2, 1, '#5c6498');
+        const t = w - 5; R(x, 30 - t - 1, y, t * 2 + 2, 6, OR[3]); R(x, 30 - t, y, t * 2, 3, '#ff4c5c'); R(x, 30 - t, y, t * 2, 1, '#ff9c9c'); R(x, 30 - t, y + 3, t * 2, 2, '#c41c3c'); R(x, 30 - t, y + 5, t * 2, 1, '#8c1430'); }
+      for (const d of [-1, 1]) { for (let q = 0; q < 46; q++) { const a = 30 + d * (15 - q * 0.087) - (d > 0 ? 1 : 1); R(x, a, 84 - q, 2, 2, OR[2]); P(x, a, 84 - q, OR[4]); } for (let k = 0; k < 4; k++) { const a = round(30 + d * (15 - k * 1.1)) - 1, b = 78 - k * 12; R(x, a, b, 3, 14, OR[1]); R(x, a, b, 1, 14, OR[3]); disc(x, a + 1, b - 1, 2, OR[2]); P(x, a, b - 2, OR[4]); } }
+      // la porte de lumière
+      for (let q = 0; q < 34; q++) { const k = q < 13 ? sqrt(1 - ((13 - q) / 13) ** 2) * 13 : 13; R(x, 30 - k - 3, 8 + q, (k + 3) * 2, 1, OR[2]); } for (let q = 0; q < 31; q++) { const k = q < 11 ? sqrt(1 - ((11 - q) / 11) ** 2) * 11 : 11; R(x, 30 - k - 1, 11 + q, (k + 1) * 2, 1, OR[0]); R(x, 30 - k, 11 + q, k * 2, 1, mix('#fff6bc', '#5cc4ff', min(1, q / 26))); }
+      for (const a of [14, 43]) { R(x, a, 20, 3, 22, OR[3]); R(x, a, 20, 1, 22, OR[4]); bloc(x, a - 1, 18, 5, 4, OR); bloc(x, a - 1, 39, 5, 4, OR); }
+      bloc(x, 24, 5, 12, 7, OR); etoile4(x, 30, 8, 2, '#ffffff'); for (const [a, b] of [[30, 1], [26, 3], [34, 3]]) { R(x, a - 1, b, 2, 4, OR[3]); P(x, a, b, OR[4]); } });
+    const escalier = vie(im(60, 96, () => { }, 0), (c, X, Y, T) => { if (!C.flags.badge7) return; const cx = X + 30, pu = 0.5 + 0.5 * sin(T * 2);
+      // derrière : une colonne de lumière qui monte au ciel
+      c.globalCompositeOperation = 'lighter'; for (const [w, k] of [[22, 0.07], [15, 0.09], [8, 0.1]]) { c.globalAlpha = k + 0.03 * pu; R(c, cx - w, Y - 26, w * 2, 68, '#ffe08c'); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      // devant, au sol : un rond doré et des flèches qui avancent vers les marches
+      c.globalAlpha = 0.5; ell(c, cx, Y + 99, 20, 6, '#b87c1c'); ell(c, cx, Y + 98, 19, 5, '#ffd964'); ell(c, cx, Y + 98, 14, 3, '#fff6bc'); c.globalAlpha = 1;
+      for (let k = 0; k < 3; k++) { const u = (T * 0.9 + k / 3) % 1, y = round(Y + 122 - u * 20); c.globalAlpha = sin(u * PI); for (let q = 0; q < 5; q++) for (const d of [-1, 1]) { R(c, cx + d * q - 1, y + q, 3, 3, '#b87c1c'); R(c, cx + d * q - 1, y + q, 2, 2, '#fff6bc'); } } c.globalAlpha = 1;
+      c.drawImage(marches, X - 1, Y - 1);
+      // un reflet grimpe sur le tapis, la porte respire, des étoiles s'envolent
+      { const k = floor((T * 7) % 13); if (k < 8) { const w = (14 - k * 0.55 | 0) - 5; c.globalAlpha = 0.75; R(c, cx - w, Y + 88 - k * 6, w * 2, 3, '#ffd0c0'); c.globalAlpha = 1; } }
+      halo(c, cx, Y + 26, 15 + pu * 3, '#ffe9a0', 0.2 + 0.1 * pu); halo(c, cx, Y + 26, 7, '#ffffff', 0.25); etoile4(c, cx, Y + 25, 3 + (pu > 0.6 ? 1 : 0), '#ffffff');
+      for (let k = 0; k < 9; k++) { const u = (T * 0.28 + k / 9) % 1, a = cx + sin(k * 2.3 + T * 0.6) * (20 - u * 8), b = Y + 92 - u * 100; c.globalAlpha = sin(u * PI); etoile4(c, a, b, k % 3 ? 1 : 2, k & 1 ? '#ffffff' : '#ffe05c'); } c.globalAlpha = 1; });
     pose(escalier, [441, 25], { mou: true, dy: 2 });
     const signe = (r, i, j, txt) => { const p = r.abs(i, j); pose(SIGN, p); C.signs.push({ x: p[0], y: p[1], txt }); };
     // la Voie
@@ -179,7 +198,7 @@
     for (const [i, j, k] of [[20, 24, 'b'], [23, 24, 'b'], [13, 8, 'r'], [30, 8, 'r'], [15, 47, 'b'], [28, 47, 'b']]) pose(BR[k], comete.abs(i, j));
     // le Parvis
     for (const [i, d] of [[9, 1], [17, -1]]) pose(statue(d), parvis.abs(i, 11), { w: 1 }); for (const [i, j, k] of [[11, 10, 'o'], [15, 10, 'b'], [4, 19, 'b'], [22, 19, 'o'], [4, 13, 'o'], [22, 13, 'b']]) pose(BR[k], parvis.abs(i, j));
-    signe(parvis, 16, 19, ['LE PALAIS DE LA LIGUE POKÉMON. Quatre maîtres : Andoni, Elisa, Toji et Axel. Puis le Maître.', 'Tous les combats se font à DEUX contre DEUX. Entre deux salles, tu peux redescendre te soigner dans le hall.']);
+    signe(parvis, 16, 19, ['LE PALAIS DE LA LIGUE POKÉMON. Quatre maîtres : Andoni, Lisa, Toji et Axel. Puis le Maître.', 'Tous les combats se font à DEUX contre DEUX. Entre deux salles, tu peux redescendre te soigner dans le hall.']);
     // le hall
     for (const i of [4, 20]) for (const j of [8, 13]) pose(colonne, hall.abs(i, j)); for (const [i, k] of [[10, 'o'], [14, 'b']]) pose(BR[k], hall.abs(i, 4));
     // les quatre salles

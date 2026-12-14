@@ -1,4 +1,4 @@
-// Les cinq Méga-Évolutions inventées pour la Ligue : Gromago (Andoni), Milobellus (Elisa), Suicune (« Suicune »), Corvaillus (Axel), Arceus (Maître WiWi).
+// Les cinq Méga-Évolutions inventées pour la Ligue : Gromago (Andoni), Milobellus (Lisa), Suicune (« Suicune »), Corvaillus (Axel), Arceus (Maître WiWi).
 // Chargé avant combat.js, qui donne ses outils de dessin (KIT). sh : la version chromatique ; sup : la version SUPER chromatique.
 'use strict';
 window.C.megasLigue = KIT => ({
@@ -42,7 +42,7 @@ m1000: { dex: 1000, swap: { f1ce47: 'ffe052', ffeb85: 'fffbe0', e6ba37: 'ffc62c'
   sh: (h, s, l, v, n) => n ? [0.9, 0.15, l] : l >= 0.86 ? [0.95, 1, 0.97] : (h < 0.03 || h > 0.9) ? [0.93, 0.6, l * 0.95] : h < 0.085 ? [0.8, 0.6, l < 0.5 ? 0.74 : l < 0.6 ? 0.85 : 0.93] : [0.02 - v * 0.04, 0.62, l + 0.06],
   sup: (h, s, l, v, n) => n ? [0.6, 0.3, l * 0.5] : l >= 0.86 ? [0.53, 1, 0.95] : (h < 0.03 || h > 0.9) ? [0.66, 0.8, l * 0.6] : h < 0.085 ? [0.57, 1, 0.3 + (l - 0.45) * 1.6] : [0.71, 0.42, l > 0.75 ? 0.5 : 0.15 + (l - 0.549) * 1.08] },
 
-// Méga-Milobellus, pour Elisa « la Marée » : la Reine des Marées. Corps de nacre aux reflets rose et turquoise, antennes devenues deux grands voiles
+// Méga-Milobellus, pour Lisa « la Marée » : la Reine des Marées. Corps de nacre aux reflets rose et turquoise, antennes devenues deux grands voiles
 // de sirène qui se referment en cœur (rose, violet, turquoise), diadème d'or à cinq pointes, queue ouverte en immense roue irisée avec une perle
 // au bout de chaque plume, une arche d'eau perlée derrière elle et quelques bulles qui montent
 m350: { dex: 350, swap: { ffe6b4: 'eef2ff', debd8b: 'b9c4ec', ffffe6: 'fbfcff', '7b5252': '464e90', b43952: 'b8308a', e65262: 'e85aae', ee6a7b: 'ff9ad6', '622929': '4c1658', '833939': '74226e', '39acd5': '3fe0c8', '087b9c': '0f9a8c', '313131': '2c2470', '000000': '14102a' },

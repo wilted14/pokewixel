@@ -4,7 +4,7 @@
 /* LE GÉNÉRIQUE : une ligne par élément. h : petit titre doré · t : texte blanc · '' : un espace · PHOTOS : deux souvenirs côte à côte · EQUIPE : les six Pokémon du Panthéon · CHIFFRES : l'aventure en chiffres.
    {nom} est remplacé par le nom du joueur. 36 lettres au maximum par ligne. */
 C.GENERIQUE = [['h', 'UN JEU IMAGINÉ PAR'], ['t', 'WiWi'], '', ['PHOTOS'], ['h', 'LES CHAMPIONS'], ['t', 'Max'], ['t', 'K6'], ['t', 'Toji'], ['t', 'Kinku'], ['t', 'Merguez'], ['t', 'Drake'], ['t', 'MC RK9'], ['t', window.NOM8 || 'Brandish'], '', ['PHOTOS'],
-  ['h', 'LE CONSEIL DES 4'], ['t', 'Andoni'], ['t', 'Elisa'], ['t', 'Toji, et Owen'], ['t', 'Axel'], '', ['h', 'DUEL AMICAL PERDU CONTRE UN CHAT'], ['t', '« Suicune »'], '', ['h', 'LE MAÎTRE DE LA LIGUE'], ['t', 'WiWi'], '', ['PHOTOS'], ['h', 'L\'ÉQUIPE DU PANTHÉON'], ['EQUIPE'], '', ['h', 'TON AVENTURE EN CHIFFRES'], ['CHIFFRES'], '', ['PHOTOS'],
+  ['h', 'LE CONSEIL DES 4'], ['t', 'Andoni'], ['t', 'Lisa'], ['t', 'Toji, et Owen'], ['t', 'Axel'], '', ['h', 'DUEL AMICAL PERDU CONTRE UN CHAT'], ['t', '« Suicune »'], '', ['h', 'LE MAÎTRE DE LA LIGUE'], ['t', 'WiWi'], '', ['PHOTOS'], ['h', 'L\'ÉQUIPE DU PANTHÉON'], ['EQUIPE'], '', ['h', 'TON AVENTURE EN CHIFFRES'], ['CHIFFRES'], '', ['PHOTOS'],
   ['h', 'ONT AUSSI JOUÉ'], ['t', 'Owen, sur le plongeoir'], ['t', 'L\'arbre qui éternue'], ['t', 'Robert, mannequin'], ['t', 'Le monsieur du ménage, le mardi'], '', ['h', 'DESSINS DES POKÉMON'], ['t', 'PokéAPI, et des Méga inventées'], ['t', 'pour ce jeu'], '', ['h', 'LE HÉROS'], ['t', 'd\'après « Trainer Red »'], ['t', 'de MatiasH290 (CC-BY-4.0)'], '', ['PHOTOS'],
   ['h', 'UN JEU DE FAN, GRATUIT'], ['t', 'Pokémon appartient à Nintendo,'], ['t', 'Creatures et GAME FREAK.'], '', '', ['h', 'ET SURTOUT...'], ['t', 'Merci à {nom},'], ['t', 'qui est allé jusqu\'aux étoiles.'], '', '', '', ['h', 'ET MERCI À'], ['t', window.NOM8 || 'Brandish'], ['t', 'd\'avoir testé le jeu en premier.'], '', ''];
 
@@ -55,7 +55,7 @@ C.GenInit = (g, X) => {
     duel('MC RK9', 'MC RK9', 'La basse cogne encore dans ton ventre.'),
     duel(N8, N8.toUpperCase(), 'Le marteau, les titans, et un grand V.', { n: N8, ok: () => F.badge8 }),
     balade('LA VOIE DES ÉTOILES', 'Trois étoiles, un pont, pas de rampe.', () => LG.voie.abs(14, 34), { n: 'Les Étoiles', sx: 0, sy: -1 }),
-    duel('Andoni', 'ANDONI', 'Le soleil dans les yeux.', { n: 'Andoni', d: 2.6, vite: 1 }), duel('Elisa', 'ELISA', 'La marée jusqu\'aux genoux.', { n: 'Elisa', d: 2.6, vite: 1 }),
+    duel('Andoni', 'ANDONI', 'Le soleil dans les yeux.', { n: 'Andoni', d: 2.6, vite: 1 }), duel('Lisa', 'LISA', 'La marée jusqu\'aux genoux.', { n: 'Lisa', d: 2.6, vite: 1 }),
     duel('Toji', 'TOJI ET OWEN', 'Owen a pris le fauteuil. Pas toi.', { n: 'Toji et Owen', d: 2.6, vite: 1 }), duel('Axel', 'AXEL', 'L\'ouragan, et tu es resté debout.', { n: 'Axel', d: 2.6, vite: 1 }),
     duel('Maître WiWi', 'MAÎTRE WIWI', 'Il a tout créé. Et il a perdu.', { n: 'WiWi', d: 4.6 }),
     groupe];

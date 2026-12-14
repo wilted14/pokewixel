@@ -44,7 +44,7 @@ C.songsLigue = {
           a6 . a6 c#7 . a6 f#6 . | a6 . a6 c#7 . e7 c#7 . | d#7 . c7 . g#6 . d#6 . | d#6 . g#6 . c7 . d#7 . |
           c#7 . c#7 c#7 g#6 . e6 . | b6 . b6 b6 f#6 . d#6 . | a6 . a6 a6 e6 . c#6 . | g#6 - c7 - d#7 - c7 g#6 |
           f#6 a6 c#7 - a6 f#6 a6 c#7 | e7 - c#7 g#6 e6 - g#6 c#7 | f#6 a6 d7 - a6 - f#6 a6 | g#6 g#6 g#6 . c7 . d#7 .` },
-  // Elisa, la Marée : une valse rapide sous la pluie, des vagues qui montent et qui retombent (si bémol mineur)
+  // Lisa, la Marée : une valse rapide sous la pluie, des vagues qui montent et qui retombent (si bémol mineur)
   'champion:elisa': { bpm: 174, beats: 3, lead: 'p25', fat: true, bass: 'waltz', comp: 'arp16', drums: 'k..hs.h.s.hk', echo: 0.26, leadVol: 0.95,
     intro: { chords: 'Bbm Bbm Gb Gb Ebm Ebm F F', drums: 'k...s...s.s.', mel: 'f5 bb5 db6 f6 db6 bb5 | f5 bb5 db6 f6 bb6 - | gb5 bb5 db6 gb6 db6 bb5 | gb5 bb5 db6 gb6 bb6 - | eb5 gb5 bb5 eb6 gb6 bb6 | eb7 - bb6 gb6 eb6 - | f6 a6 c7 a6 f6 a6 | c7 - - - . .' },
     chords: 'Bbm Bbm Gb Gb Ab Ab F F  Bbm Bbm Gb Gb Ebm Ebm F7 F  Db Db Ab Ab Ebm Ebm F F  Bbm Gb Ab Db Gb Ebm F F',

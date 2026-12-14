@@ -605,7 +605,7 @@ C.Combat = ui => {
     80: { n: 'Méga-Flagadoss', spr: 10071, types: ['Eau', 'Psy'], base: [95, 75, 180, 130, 80, 30], ab: 'shell-armor', gem: 'Flagadossite' }, 448: { n: 'Méga-Lucario', spr: 10059, types: ['Combat', 'Acier'], base: [70, 145, 88, 140, 70, 112], ab: 'adaptability', gem: 'Lucarite' }, 282: { n: 'Méga-Gardevoir', spr: 10051, types: ['Psy', 'Fée'], base: [68, 85, 65, 165, 135, 100], ab: 'pixilate', gem: 'Gardevoirite' },
     334: { n: 'Méga-Altaria', spr: 10067, types: ['Dragon', 'Fée'], base: [75, 110, 110, 110, 105, 80], ab: 'pixilate', gem: 'Altarite' }, 380: { n: 'Méga-Latias', spr: 10062, types: ['Dragon', 'Psy'], base: [80, 100, 120, 140, 150, 110], ab: 'levitate', gem: 'Latiasite' }, 381: { n: 'Méga-Latios', spr: 10063, types: ['Dragon', 'Psy'], base: [80, 130, 100, 160, 120, 110], ab: 'levitate', gem: 'Latiosite' },
     382: { n: 'Primo-Kyogre', spr: 10077, types: ['Eau'], base: [100, 150, 90, 165, 150, 90], ab: 'primordial-sea', gem: 'Gemme Bleue' }, 260: { n: 'Méga-Laggron', spr: 10064, types: ['Eau', 'Sol'], base: [100, 150, 110, 95, 110, 70], ab: 'swift-swim', gem: 'Laggronite' },
-    330: { n: 'Méga-Libégon', spr: 'm330', types: ['Dragon', 'Électrik'], base: [80, 130, 95, 105, 85, 125], ab: 'speed-boost', gem: 'Libégonite' },   // inventée pour K6
+    330: { n: 'Méga-Libégon', spr: 'd330', types: ['Dragon', 'Électrik'], base: [80, 130, 95, 105, 85, 125], ab: 'speed-boost', gem: 'Libégonite' },   // inventée pour K6
     150: { n: 'Méga-Mewtwo V', spr: 'm150', types: ['Psy', 'Spectre'], base: [106, 150, 95, 165, 100, 140], ab: 'pressure', gem: 'Mewtwoïte V' },   // inventée pour Max
     // les Méga officielles, pour les starters et les Pokémon des îles ; leurs gemmes sont cachées chez des habitants (jeu.js, GEMMES)
     3: { n: 'Méga-Florizarre', spr: 10033, types: ['Plante', 'Poison'], base: [80, 100, 123, 122, 120, 80], ab: 'thick-fat', gem: 'Florizarrite' },
@@ -637,10 +637,10 @@ C.Combat = ui => {
     494: { n: 'Méga-Victini', spr: 'm494', types: ['Psy', 'Feu'], base: [100, 140, 115, 140, 115, 130], ab: 'drought', gem: 'Victinite' },
     1000: { n: 'Méga-Gromago', spr: 'm1000', types: ['Acier', 'Feu'], base: [87, 60, 125, 173, 111, 94], ab: 'drought', gem: 'Gromagoïte' },   // les cinq Méga inventées pour la Ligue (dessins : mega-ligue.js)
     350: { n: 'Méga-Milobellus', spr: 'm350', types: ['Eau', 'Fée'], base: [95, 60, 109, 140, 145, 91], ab: 'drizzle', gem: 'Milobellusite' },
-    245: { n: 'Méga-Suicune', spr: 'm245', types: ['Eau', 'Glace'], base: [100, 75, 135, 130, 145, 95], ab: 'snow-warning', gem: 'Suicunite' },
+    245: { n: 'Méga-Suicune', spr: 'd245', types: ['Eau', 'Glace'], base: [100, 75, 135, 130, 145, 95], ab: 'snow-warning', gem: 'Suicunite' },
     823: { n: 'Méga-Corvaillus', spr: 'm823', types: ['Vol', 'Acier'], base: [98, 117, 135, 53, 105, 87], ab: 'wind-rider', gem: 'Corvaillusite' },
     493: { n: 'Méga-Arceus', spr: 'm493', types: ['Normal', 'Fée'], base: [120, 130, 135, 135, 135, 125], ab: 'filter', gem: 'Arceusite' },
-    249: { n: 'Méga-Lugia', spr: 'm249', types: ['Psy', 'Vol'], base: [106, 110, 150, 130, 174, 130], ab: 'multiscale', gem: 'Lugianite' },   // inventée pour le Temple Céleste
+    249: { n: 'Méga-Lugia', spr: 'd249', types: ['Psy', 'Vol'], base: [106, 110, 150, 130, 174, 130], ab: 'multiscale', gem: 'Lugianite' },   // inventée pour le Temple Céleste
     998: { n: 'Méga-Glaivodo', spr: 10325, types: ['Dragon', 'Glace'], base: [115, 175, 117, 105, 101, 87], ab: 'thermal-exchange', gem: 'Glaivodoïte' },   // celui de Drake
     323: { n: 'Méga-Camérupt', spr: 10087, types: ['Feu', 'Sol'], base: [70, 120, 100, 145, 105, 20], ab: 'sheer-force', gem: 'Caméruptite' }, 229: { n: 'Méga-Démolosse', spr: 10048, types: ['Ténèbres', 'Feu'], base: [75, 90, 90, 140, 90, 115], ab: 'solar-power', gem: 'Démolossite' },
     373: { n: 'Méga-Drattak', spr: 10089, types: ['Dragon', 'Vol'], base: [95, 145, 130, 120, 90, 120], ab: 'aerilate', gem: 'Drattakite' }, 445: { n: 'Méga-Carchacrok', spr: 10058, types: ['Dragon', 'Sol'], base: [108, 170, 115, 120, 95, 92], ab: 'sand-force', gem: 'Carchacrokite' }, 460: { n: 'Méga-Blizzaroi', spr: 10060, types: ['Plante', 'Glace'], base: [90, 132, 105, 132, 105, 30], ab: 'snow-warning', gem: 'Blizzaroïte' },
@@ -684,7 +684,7 @@ C.Combat = ui => {
     '952': { n: "Méga-Scovilain", spr: 10320, types: ["Plante","Feu"], base: [65,138,85,138,85,75], ab: 'spicy-spray', gem: "Scovilainite" },
     '970': { n: "Méga-Floréclat", spr: 10321, types: ["Roche","Poison"], base: [83,90,105,150,96,101], ab: 'adaptability', gem: "Floréclatite" },
     '978': { n: "Méga-Nigirigon", spr: 10322, types: ["Dragon","Eau"], base: [68,65,90,135,125,92], ab: 'special-order', gem: "Nigirigonite" } });
-  const MEGA_PIED = { 250: 30, 887: 20, 1005: 30 };   // les très grandes Méga d'en face : on les descend, sinon leur tête sort de l'écran
+  const MEGA_PIED = { 245: 12, 249: 22, 250: 30, 330: 30, 469: 10, 792: 16, 887: 20, 1005: 30 };   // les très grandes Méga d'en face : on les descend, sinon leur tête sort de l'écran
   const MEGA_FOE = 0.35;   // la Méga d'un champion en garde un peu moins encore (champions adoucis le 2026-12-12)
   const MEGA_K = 0.5;   // une Méga ne garde que la moitié de son bonus de stats (trop fortes sinon)
   if (C.dominants) for (const q of C.dominants.L.concat(C.dominants.X || [])) { const s = spec(q.dex); if (!s || MEGA[q.dex]) continue; MEGA[q.dex] = { n: 'Méga-' + s[0], spr: 'd' + q.dex, types: q.types || s[1], base: s[2].map((v, i) => v + q.plus[i]), ab: q.ab, gem: q.gem || s[0].replace(/[aeiouéê]+$/, '') + 'ite' }; }   // les Pokémon dominants : dominants.js
