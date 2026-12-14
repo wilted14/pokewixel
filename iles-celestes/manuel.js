@@ -44,7 +44,11 @@ C.MANUEL = u => {
       ['Les petits étals', 'Un seul marchand, mais il vend tout :', '- Île des Foudres', '- Refuge du Bois', '- Dojo des Cieux', '- Relais Céleste', '- Temple Céleste']] },
     { n: 'Acheter des soins', d: 'Potions, Rappels et Baies.', ic: 'potion', P: [
       ['À la Boutique', pnj('Herboriste Flora', 'Boutique, au milieu'), '- Potion : rend des PV', '- Rappel : ranime un K.O.', '- Élixir : rend des PP', '- Guérison : soigne tout'],
-      ['Trouver plus vite', 'Le rayon est long. Sers-toi du filtre, tout en haut :', '- PV, Statut, Rappels', '- PP, Boosts, Baies', '! Pour t\'en servir : Menu, Sac, puis l\'onglet Soins.']] },
+      ['Trouver plus vite', 'Le rayon est long. Sers-toi du filtre, tout en haut :', '- PV, Statut, Rappels', '- PP, Boosts, Baies', '! Pour t\'en servir : Menu, Sac, puis l\'onglet Soins.'],
+      ...(ou.o ? [['Les Super Bonbons', 'Un bonbon, c\'est un niveau de plus !', '- Dans les magasins des Terres Oubliées.', '- 15 000 ₽ pièce.', '! Pour en donner un : Menu, Sac, onglet Bonbons.']] : [])] },
+    { n: 'Ranger ton Sac', d: 'Les sept poches.', ic: 'pc_portable', P: [
+      ['Les poches', '- Balls, Soins, Combat', '- Bonbons, Méga, CT, Objets', 'Gauche et droite : changer de poche.', '! Combat : les objets à faire tenir, et les boosts.'],
+      ['Une longue liste ?', '- Garde haut ou bas enfoncé.', '- Ou tire la liste avec le doigt ou la souris.', '- La molette marche aussi.']] },
     { n: 'CT, pierres, objets', d: 'Le comptoir de droite.', ic: 'ct:Surf', P: [
       ['Acheter une CT', pnj('Vendeur Marius', 'Boutique, à droite'), 'Une CT apprend une attaque. Elle sert autant de fois que tu veux !', '! Filtre « Équipe » : les CT utiles à ton équipe.'],
       ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],

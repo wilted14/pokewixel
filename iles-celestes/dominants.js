@@ -39,18 +39,18 @@
     { dex: 472, p: [999, 83], lv: 59, aura: 'lames', col: ['#34306c', '#a090f0', '#ffe070'], types: null, plus: [0, 40, 35, 0, 15, 10], ab: 'tough-claws' } ];
   /* les Terres Oubliées : trois par biome, avec les Méga dessinées par la personne (2026-12-14) */
   const OB = window.C.oublies; if (OB && OB.savane) L.push(
-    { dex: 24, p: OB.savane.abs(60, 36), lv: 79, aura: 'spores', col: ['#3c1c5c', '#a070e0', '#ffc850'], types: ['Poison', 'Ténèbres'], plus: [0, 40, 20, 0, 20, 20], ab: 'intimidate' },
-    { dex: 235, p: OB.savane.abs(37, 29), lv: 80, aura: 'lames', col: ['#5c4c34', '#f0d8a8', '#ff5c5c'], types: ['Normal', 'Fée'], plus: [0, 50, 45, 60, 45, 50], ab: 'protean' },
-    { dex: 289, p: OB.savane.abs(8, 37), lv: 80, aura: 'roche', col: ['#4c3020', '#c89868', '#ffffff'], types: null, plus: [0, 0, 20, 0, 20, 0], ab: 'vital-spirit', gem: 'Monaflèmite' },
-    { dex: 336, p: OB.marais.abs(9, 13), lv: 85, aura: 'spores', col: ['#1c1c2c', '#c03c4c', '#ffe04c'], types: ['Poison', 'Ténèbres'], plus: [0, 35, 15, 25, 15, 10], ab: 'shed-skin' },
-    { dex: 367, p: OB.marais.abs(38, 8), lv: 86, aura: 'lames', col: ['#1c4c5c', '#48b8c8', '#ffb040'], types: ['Eau', 'Ténèbres'], plus: [0, 36, 10, 20, 10, 24], ab: 'strong-jaw' },
-    { dex: 579, p: OB.marais.abs(59, 38), lv: 86, aura: 'spores', col: ['#1c4c2c', '#70d890', '#e8ffd8'], types: null, plus: [0, 0, 25, 35, 25, 15], ab: 'regenerator' },
-    { dex: 695, p: OB.desert.abs(12, 31), lv: 90, aura: 'foudre', col: ['#5c3c0c', '#ffc02c', '#fff8c0'], types: ['Électrik', 'Feu'], plus: [0, 0, 15, 45, 10, 30], ab: 'drought' },
-    { dex: 141, p: OB.desert.abs(38, 8), lv: 91, aura: 'lames', col: ['#4c2c14', '#c08040', '#ffffff'], types: null, plus: [0, 45, 15, 0, 15, 25], ab: 'swift-swim' },
-    { dex: 411, p: OB.desert.abs(43, 32), lv: 92, aura: 'roche', col: ['#2c2c34', '#8c8c98', '#ffa030'], types: null, plus: [0, 30, 32, 0, 32, 6], ab: 'solid-rock' },
-    { dex: 758, p: OB.volcan.abs(14, 38), lv: 91, aura: 'spores', col: ['#3c1440', '#e04ca0', '#ffd8f0'], types: null, plus: [0, 0, 20, 40, 15, 25], ab: 'corrosion' },
-    { dex: 880, p: OB.volcan.abs(54, 19), lv: 92, aura: 'foudre', col: ['#1c4c44', '#ffd83c', '#ff5c4c'], types: null, plus: [0, 40, 15, 20, 10, 15], ab: 'volt-absorb' },
-    { dex: 937, p: OB.volcan.abs(7, 10), lv: 93, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
+    { dex: 24, p: OB.savane.abs(60, 36), lv: 73, aura: 'spores', col: ['#3c1c5c', '#a070e0', '#ffc850'], types: ['Poison', 'Ténèbres'], plus: [0, 40, 20, 0, 20, 20], ab: 'intimidate' },
+    { dex: 235, p: OB.savane.abs(37, 29), lv: 74, aura: 'lames', col: ['#5c4c34', '#f0d8a8', '#ff5c5c'], types: ['Normal', 'Fée'], plus: [0, 50, 45, 60, 45, 50], ab: 'protean' },
+    { dex: 289, p: OB.savane.abs(8, 37), lv: 74, aura: 'roche', col: ['#4c3020', '#c89868', '#ffffff'], types: null, plus: [0, 0, 20, 0, 20, 0], ab: 'vital-spirit', gem: 'Monaflèmite' },
+    { dex: 336, p: OB.marais.abs(9, 13), lv: 77, aura: 'spores', col: ['#1c1c2c', '#c03c4c', '#ffe04c'], types: ['Poison', 'Ténèbres'], plus: [0, 35, 15, 25, 15, 10], ab: 'shed-skin' },
+    { dex: 367, p: OB.marais.abs(38, 8), lv: 78, aura: 'lames', col: ['#1c4c5c', '#48b8c8', '#ffb040'], types: ['Eau', 'Ténèbres'], plus: [0, 36, 10, 20, 10, 24], ab: 'strong-jaw' },
+    { dex: 579, p: OB.marais.abs(59, 38), lv: 78, aura: 'spores', col: ['#1c4c2c', '#70d890', '#e8ffd8'], types: null, plus: [0, 0, 25, 35, 25, 15], ab: 'regenerator' },
+    { dex: 695, p: OB.desert.abs(12, 31), lv: 81, aura: 'foudre', col: ['#5c3c0c', '#ffc02c', '#fff8c0'], types: ['Électrik', 'Feu'], plus: [0, 0, 15, 45, 10, 30], ab: 'drought' },
+    { dex: 141, p: OB.desert.abs(38, 8), lv: 82, aura: 'lames', col: ['#4c2c14', '#c08040', '#ffffff'], types: null, plus: [0, 45, 15, 0, 15, 25], ab: 'swift-swim' },
+    { dex: 411, p: OB.desert.abs(43, 32), lv: 83, aura: 'roche', col: ['#2c2c34', '#8c8c98', '#ffa030'], types: null, plus: [0, 30, 32, 0, 32, 6], ab: 'solid-rock' },
+    { dex: 758, p: OB.volcan.abs(14, 38), lv: 82, aura: 'spores', col: ['#3c1440', '#e04ca0', '#ffd8f0'], types: null, plus: [0, 0, 20, 40, 15, 25], ab: 'corrosion' },
+    { dex: 880, p: OB.volcan.abs(54, 19), lv: 83, aura: 'foudre', col: ['#1c4c44', '#ffd83c', '#ff5c4c'], types: null, plus: [0, 40, 15, 20, 10, 15], ab: 'volt-absorb' },
+    { dex: 937, p: OB.volcan.abs(7, 10), lv: 84, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
   /* les mêmes auras, mais sans case : les as de Menthe (189) et de Brook (730), les Méga des gros dresseurs et des cadeaux des champions (oublies-champions.js), celle de WiWi (1007), et les cinq Rois du Safari (oublies-safari.js) */
   const X = [
     { dex: 189, aura: 'feuilles', col: ['#3c6c2c', '#b0f070', '#ffffff'], types: null, plus: [0, 0, 30, 45, 15, 10], ab: 'chlorophyll' },
