@@ -10,7 +10,7 @@
   const avant = CZ.salle12;
   CZ.salle12 = a => {
     avant(a);
-    const { R, P, ell, disc, hash, C, solid, I } = a.E, LG = C.ligue, { piece, im, vie, cyl, bloc, grille, partout } = LG.outils, { mix, halo, OR } = LG, pose = C.zpose, { signe, mod, aig, bouquet, scint, eclair, gueule, entree, lire } = CZ.kitAntres;
+    const { R, P, ell, disc, hash, C, solid, I, objs } = a.E, LG = C.ligue, { piece, im, vie, cyl, bloc, grille, partout } = LG.outils, { mix, halo, OR } = LG, pose = C.zpose, { signe, mod, aig, bouquet, scint, eclair, gueule, entree, lire } = CZ.kitAntres;
     const FE = ['#12121a', '#2a2c3a', '#4a4e62', '#7a8096', '#c0c8dc'], CU = ['#3c1c10', '#7c4020', '#b8682c', '#e8a050', '#ffd89c'], EC = ['#1c120c', '#3c2818', '#644428', '#8c683c', '#c4a068'], MO = ['#0e2c1a', '#1c5430', '#2c7c40', '#54ac54', '#a8e480'], AR = ['#0c1a28', '#18344c', '#2c5470', '#4c7c98', '#94c4d8'], CY = ['#0c4860', '#1c88ac', '#3cc8e8', '#9cf4ff', '#ffffff'];
     const roue = (x, X, Y, r, p, ph = 0) => { for (let q = 0; q < 8; q++) { const u = q / 8 * PI * 2 + ph; disc(x, X + cos(u) * r, Y + sin(u) * r, 2, p[2]); } disc(x, X, Y, r, p[1]); disc(x, X, Y, r - 1, p[2]); disc(x, X - 1, Y - 1, max(1, r - 3), p[3]); disc(x, X, Y, max(1, r * 0.35), p[0]); };
     // une racine : un tube d'écorce qui serpente d'un point à l'autre, la lumière vient d'en haut à gauche
@@ -44,10 +44,13 @@
       halo(c, X + 43, Y + 56, 11, '#5cf0ff', 0.08 + 0.04 * sin(T * 4)); const n = floor(T / 1.9), u = mod(T, 1.9); if (u < 0.2) { const s = n & 1 ? 1 : -1; eclair(c, X + 43 + s * 10, Y + 8, X + 43 + s * 36, Y + 34, n, '#ffffff', '#5cf0ff', 9); }
       c.globalAlpha = 0.5; for (let q = 0; q < 5; q++) { const v = mod(T * 0.8 + q / 5, 1), A = X - 4 + v * 92, b = Y + 14 + q * 11 + sin(v * 6 + q) * 3; R(c, A, b, 10, 1, '#dff8ff'); R(c, A + 8, b - 1, 4, 1, '#dff8ff'); } c.globalAlpha = 1;
     });
-    const D = [[259, 54], [430, 49], [417, 46]]; entree(G4, D[0]); entree(G5, D[1]); entree(G6, D[2]);
+    const D = [[259, 54], [430, 49], [417, 46]]; entree(G4, D[0]); entree(G6, D[2]);
+    // les Racines du Monde ont déménagé dans un endroit secret du post-game (decor-zygarde.js). Ici, il reste le trou, rebouché à la va-vite.
+    const TROU = im(76, 34, x => { ell(x, 38, 23, 34, 9, '#4c3420'); ell(x, 38, 20, 33, 9.5, '#7c5834'); ell(x, 36, 17, 27, 7.5, '#946c40'); ell(x, 33, 14, 16, 5, '#ac8450'); for (let q = 0; q < 46; q++) { const u = hash(q, 1, 1181) * 6.28, d = sqrt(hash(q, 2, 1181)), X = 37 + cos(u) * d * 29, Y = 18 + sin(u) * d * 8; R(x, X, Y, 2 + (q & 1), 1, q % 3 ? '#68482a' : '#c8a068'); } racine(x, 12, 24, 4, 12, 4, 2, 1, 2); racine(x, 62, 22, 70, 9, 4, 2, 2, -2); racine(x, 48, 14, 53, 5, 3, 1.5, 1, 1); for (const [a, b] of [[24, 12], [40, 11]]) { R(x, a, b - 4, 1, 5, MO[2]); ell(x, a - 2, b - 5, 2, 1, MO[3]); ell(x, a + 3, b - 6, 2, 1, MO[4]); } for (let q = 0; q < 40; q++) { const u = hash(q, 3, 1181) * 6.28, d = 0.55 + hash(q, 4, 1181) * 0.5, X = 37 + cos(u) * d * 33, Y = 19 + sin(u) * d * 9; if (Y < 22) R(x, X, Y, q % 4 ? 1 : 2, 1, q & 1 ? '#ffffff' : '#dceefc'); } });
+    objs.push({ img: TROU, x: D[1][0] * 16 + 8 - (TROU.width >> 1), y: D[1][1] * 16 + 15 - TROU.height, by: D[1][1] * 16 + 12 }); for (let i = -2; i <= 2; i++) solid[I(D[1][0] + i, D[1][1])] = 1; for (let i = -1; i <= 1; i++) solid[I(D[1][0] + i, D[1][1] - 1)] = 1;
     const nom = (p, dex, l1, la, parti) => signe(p, () => [l1, (C.flags.zal || {})[dex] ? parti : la]);
     nom([261, 55], 485, 'LA FORGE PROFONDE. Maison HEATRAN, depuis toujours.', '(En dessous : « Frappez avant d\'entrer. » Au fond, quelqu\'un frappe déjà. Très fort.)', '(En dessous : « Fermé pour congés. Le métal est encore chaud. »)');
-    nom([432, 50], 718, 'LES RACINES DU MONDE. ZYGARDE veille en dessous.', '(Une petite lueur verte sort, te regarde, et rentre en courant.)', '(Les petites lueurs te reconnaissent. Elles font la fête.)');
+    signe([432, 50], () => ['ICI, IL Y AVAIT UNE GROTTE. Elle a déménagé. Elle n\'a pas laissé d\'adresse.', '(En dessous, gravé tout petit : « Je suis parti là où l\'on OUBLIE tout. Je regarde les trains. » À côté, quelqu\'un a dessiné un œil vert.)']);
     nom([419, 47], 807, 'LE NID DE L\'ORAGE. ZERAORA passe ici. Vite.', '(Le temps de lire la pancarte, il est passé trois fois.)', '(Quelqu\'un a ajouté au crayon : « Il court avec quelqu\'un, maintenant. »)');
 
     /* ================= 4. la Forge Profonde : du fer noir, du cuivre, du métal fondu ================= */
@@ -104,7 +107,7 @@
         for (let k = 0; k < 26; k++) { const u = k / 26 * PI * 2, X = cx + cos(u) * 59, Y = cy + sin(u) * 23; for (let q = 0; q < 5; q++) P(x, X + (q - 2) * 0.6, Y - q, MO[2 + (k & 1)]); disc(x, X, Y, 2, MO[2]); }
         for (let k = 0; k < 6; k++) { const u = k / 6 * PI * 2 + PI / 6; for (let q = 0; q < 6; q++) { const v = q / 6; R(x, cx + cos(u) * 20 * (1 - v) + cos(u + PI / 3) * 20 * v, cy + sin(u) * 9 * (1 - v) + sin(u + PI / 3) * 9 * v, 3, 2, '#e8ffd0'); } }
       } });
-    Object.assign(racines, { mat: racines.abs(15, 44), door: D[1], out: [D[1][0], D[1][1] + 1], antre: 'racines', dex: 718, nid: racines.abs(15, 7), soin: racines.abs(13, 40), cellules: CEL.map(([p, q], k) => racines.abs(nx(p) + (k & 1), ny(q) + (k >> 1 & 1))) });
+    Object.assign(racines, { mat: racines.abs(15, 44), door: [-9, -9], out: [D[1][0], D[1][1] + 1], /* la vraie porte : decor-zygarde.js */ antre: 'racines', dex: 718, nid: racines.abs(15, 7), soin: racines.abs(13, 40), cellules: CEL.map(([p, q], k) => racines.abs(nx(p) + (k & 1), ny(q) + (k >> 1 & 1))) });
     const champi = vie(im(24, 26, x => { for (const [u, b, r] of [[8, 10, 7], [18, 15, 5], [4, 18, 3]]) { cyl(x, u - 1, b, 3, 24 - b, ['#4c6c4c', '#88ac80', '#b8d8a8', '#d8f0c8', '#ffffff']); for (let q = 0; q < r; q++) { const w = sqrt(1 - ((r - q) / (r + 1)) ** 2) * r * 2; R(x, u - w / 2 + 0.5, b - r + q + 1, w, 1, q < 2 ? '#c8ffb0' : q < r - 2 ? '#5ce088' : '#2c9c5c'); } P(x, u - 2, b - r + 3, '#ffffff'); P(x, u + 2, b - r + 4, '#ffffff'); } }, MO[0]), (c, X, Y, T, o) => halo(c, X + 9, Y + 9, 12, '#6cff8c', 0.12 + 0.05 * sin(T * 1.8 + o.x)));
     const soucheB = im(34, 30, x => { racine(x, 4, 27, 14, 14, 6, 6, 1, 2); racine(x, 30, 27, 20, 14, 6, 6, 2, 2); cyl(x, 10, 8, 14, 18, EC); ell(x, 17, 8, 8, 3.6, EC[3]); ell(x, 17, 8, 5, 2, EC[4]); ell(x, 17, 8, 2, 1, EC[2]); mousse(x, 9, 12, 16, 4); }, EC[0]);
     for (const [i, j] of [[12, 37], [19, 37], [3, 36], [28, 36], [12, 43], [19, 43], [6, 5], [25, 5], [10, 3], [21, 3]]) pose(champi, racines.abs(i, j)); for (const [i, j] of [[6, 10], [25, 10], [19, 41]]) pose(soucheB, racines.abs(i, j));
@@ -134,7 +137,7 @@
     for (const [i, j] of [[14, 40], [22, 40], [4, 31], [32, 31], [21, 27], [4, 13], [32, 13], [8, 10], [28, 10]]) pose(cC, orage.abs(i, j)); for (const [i, j] of [[13, 31], [23, 31], [13, 38], [23, 38], [12, 3], [24, 3]]) pose(arbreF, orage.abs(i, j));
     signe(orage.abs(16, 27), () => ['DÉFI DU CHAT. ZERAORA saute d\'un perchoir à l\'autre. Va tout près de lui avant qu\'il reparte !', 'Regarde l\'éclair : il montre où il saute. Attrape-le CINQ fois, et la porte du nord s\'ouvre.', 'S\'il t\'échappe, tu ne perds rien. Sauf un peu de souffle.']);
 
-    for (const r of [forge, racines, orage]) solid[I(...r.door)] = 0;
-    Object.assign(C.antres, { forge, racines, orage, FE, CU, EC, MO, AR, CY, roue, racine }); C.antres.liste.push(forge, racines, orage); LG.liste.push(forge, racines, orage);
+    for (const r of [forge, orage]) solid[I(...r.door)] = 0;
+    Object.assign(C.antres, { forge, racines, orage, FE, CU, EC, MO, AR, CY, roue, racine, mousse, champi, facade5: G5 }); C.antres.liste.push(forge, racines, orage); LG.liste.push(forge, racines, orage);
   };
 })();
