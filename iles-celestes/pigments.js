@@ -30,8 +30,12 @@
   C.aTeinte = (m, n) => !!(bits(m) & (1 << n));
   C.estSup = s => s === 2 || s > 20;
   C.natif = m => m.pig ? m.pig - 1 : m.shiny === 2 ? 2 : m.shiny ? 1 : 0;   // ce qu'il était sans pigment (prix de revente, Pokédex)
-  /* le tirage : 3 % pour l'Éclat, 3 % pour l'Ombre, et le reste partagé à égalité entre les dix Types. On peut retomber sur une couleur déjà débloquée. */
-  C.tireTeinte = (a = Math.random(), b = Math.random()) => a < 0.03 ? 11 : a < 0.06 ? 12 : 1 + Math.min(9, (b * 10) | 0);
+  /* le tirage pour le Pokémon m : 3 % pour l'Éclat, 3 % pour l'Ombre, et le reste entre les dix Types. Peu de doublons (demande du 2026-12-15) : tant qu'il reste un Type à débloquer, 1 tirage sur 20 seulement retombe sur un Type déjà là ;
+     une rare déjà débloquée laisse sa place à un Type. L'Éclat et l'Ombre restent à 3 % chacune, TOUJOURS (sa demande). */
+  C.tireTeinte = (m, a = Math.random(), b = Math.random(), c = Math.random()) => { const a_ = n => !!m && C.aTeinte(m, n), dix = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], neufs = dix.filter(n => !a_(n)), vus = dix.filter(a_), k = 0.03;
+    if (a < k && !a_(11)) return 11; if (a >= k && a < 2 * k && !a_(12)) return 12;
+    const L = !neufs.length || vus.length && c < 0.05 ? vus : neufs; return L[Math.min(L.length - 1, (b * L.length) | 0)]; };
+  C.toutesTeintes = m => { for (let n = 1; n < 13; n++) if (!C.aTeinte(m, n)) return false; return true; };
   C.teinteSauvage = (a = Math.random(), b = Math.random()) => a < 0.02 ? 11 : a < 0.04 ? 12 : 1 + Math.min(9, (b * 10) | 0);   // dans la nature : 2 % pour chacune des deux rares
   C.prixPigment = () => C.flags && C.flags.ligue ? 80000 : 50000;
 
