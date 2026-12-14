@@ -51,6 +51,8 @@
     { dex: 758, p: OB.volcan.abs(14, 38), lv: 82, aura: 'spores', col: ['#3c1440', '#e04ca0', '#ffd8f0'], types: null, plus: [0, 0, 20, 40, 15, 25], ab: 'corrosion' },
     { dex: 880, p: OB.volcan.abs(54, 19), lv: 83, aura: 'foudre', col: ['#1c4c44', '#ffd83c', '#ff5c4c'], types: null, plus: [0, 40, 15, 20, 10, 15], ab: 'volt-absorb' },
     { dex: 937, p: OB.volcan.abs(7, 10), lv: 84, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
+  // Les Jardins de la Nuit, devant le Temple du Grand W : Mimiqui, sur l'îlot de l'ouest (sa Méga, son talent et sa gemme sont dans combat.js, ceux de Toji)
+  if (OB && OB.mewtwo) L.push({ dex: 778, p: OB.mewtwo.jardin.abs(5, 22), lv: 84, aura: 'spores', col: ['#3c2c6c', '#a078e8', '#8cf4f0'], types: ['Spectre', 'Fée'], plus: [0, 40, 20, 0, 20, 20], ab: 'disguise' });
   /* les mêmes auras, mais sans case : les as de Menthe (189) et de Brook (730), les Méga des gros dresseurs et des cadeaux des champions (oublies-champions.js), celle de WiWi (1007), les deux autres légendaires des sanctuaires (894, 792 : oublies-antres.js), ceux du ciel et des deux tanières (151, 642, 1005, 895, 853 : oublies-ciel.js), et les cinq Rois du Safari (oublies-safari.js) */
   const X = [
     { dex: 189, aura: 'feuilles', col: ['#3c6c2c', '#b0f070', '#ffffff'], types: null, plus: [0, 0, 30, 45, 15, 10], ab: 'chlorophyll' },
@@ -76,7 +78,7 @@
     { dex: 844, aura: 'roche', col: ['#5c4c14', '#d8c04c', '#fff8c8'], types: ['Sol', 'Dragon'], plus: [0, 40, 45, 0, 15, 0], ab: 'sand-stream' },
     { dex: 975, aura: 'roche', col: ['#2c4c7c', '#b8e4ff', '#ffffff'], types: null, plus: [0, 45, 35, 0, 20, 0], ab: 'thick-fat' },
     { dex: 635, aura: 'rage', col: ['#141c3c', '#e03ca0', '#8cf0ff'], types: null, plus: [0, 10, 20, 45, 15, 10], ab: 'levitate' }];
-  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 642, 693, 695, 730, 758, 784, 792, 853, 880, 887, 894, 895, 937, 1005, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 642, 693, 695, 730, 758, 778, 784, 792, 853, 880, 887, 894, 895, 937, 1005, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 
@@ -97,7 +99,7 @@
     function defi(q) { for (const v of [0, 1, 2]) for (const dos of [false, true]) CB.sprite('d' + q.dex, dos, v);   /* les images de la Méga se chargent pendant le dialogue */ const nom = C.spec(q.dex)[0], gem = C.MEGA[q.dex].gem; ask([...(vu[q.dex] ? ['(' + nom + ' te reconnaît. Il tape du pied : on recommence ?)'] : ['(Un ' + nom + ' énorme garde ce coin. Une pierre brille contre lui.)', '(C\'est un Pokémon DOMINANT : le plus fort de la zone. Et il le sait.)']), 'Défier ' + nom + ' dominant (N.' + q.lv + ') ?'], null, ['Oui', 'Pas encore'], s => { if (s) return; vu[q.dex] = 1;
       g.enc('dominant', () => CB.boss({ dex: q.dex, lv: q.lv, name: nom, hp: 1.5, music: 'dominant', capt: 45, item: 'mega:' + q.dex, evo: 0.66 }, res => { g.fade(1); held.length = 0; g.suivants(); persist();
         if (res === 'capture') { Z[q.dex] = 1; C.sfx('bravo'); g.flash(0.5); burst(...q.p, q.col[1], '#ffffff'); sync5(); persist(); return say([nom + ' dominant t\'a choisi !', 'Il tient déjà ' + le(gem) + gem + ' : en combat, il peut méga-évoluer pour toi.']); }
-        if (res === 'ko') return g.perdu();
+        if (res === 'ko') { if (!(C.Z && C.Z.ko(nom))) g.perdu(); return; }   /* aux Terres Oubliées et aux Jardins, on se réveille sur place */
         if (res === 'victoire') say(['(' + nom + ' se relève et secoue la tête. Il garde sa Méga-Gemme, et sa place : tu pourras revenir.)']); })); }); }
     for (const q of L) { if (!C.spec(q.dex)) continue; if (solid[I(...q.p)]) { console.error('dominant mal placé', q.dex); continue; } CB.preload(q.dex, false); montre(ent(...q.p, { petit: true, boss: q.dex, spr: q.dex, halo: q.col[1], awake: true, name: C.spec(q.dex)[0] + ' dominant', act: () => defi(q) }), () => !Z[q.dex]); } sync5();
     return { defi }; };

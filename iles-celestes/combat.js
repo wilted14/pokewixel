@@ -630,7 +630,7 @@ C.Combat = ui => {
     302: { n: 'Méga-Ténéfix', spr: 10066, types: ['Ténèbres', 'Spectre'], base: [50, 85, 125, 85, 115, 20], ab: 'magic-bounce', gem: 'Ténéfixite' },
     55: { n: 'Méga-Akwakwak', spr: 'd55',   /* l'image de la personne (mega-images/55-*.png), plus mon dessin de mega-toji.js */ types: ['Eau', 'Psy'], base: [80, 92, 88, 135, 100, 105], ab: 'tinted-lens', gem: 'Akwakwakite' },
     432: { n: 'Méga-Owen', spr: 'm432', types: ['Normal', 'Combat'], base: [71, 127, 104, 64, 94, 92], ab: 'thick-fat', gem: 'Owenite' },   // le Chaffreux de Toji, au Conseil des 4
-    778: { n: 'Méga-Mimiqui', spr: 'm778', types: ['Spectre', 'Fée'], base: [55, 130, 100, 50, 125, 116], ab: 'disguise', gem: 'Mimiquite' },
+    778: { n: 'Méga-Mimiqui', spr: 'd778',   /* l'image de la personne (mega-images/778-*.png), plus mon dessin de mega-toji.js */ types: ['Spectre', 'Fée'], base: [55, 130, 100, 50, 125, 116], ab: 'disguise', gem: 'Mimiquite' },
     923: { n: 'Méga-Pohmarmotte', spr: 'm923', types: ['Électrik', 'Combat'], base: [70, 155, 90, 90, 80, 125], ab: 'iron-fist', gem: 'Pohmarmottite' },   // inventée pour Kinku
     149: { n: 'Méga-Dracolosse', spr: 10281, types: ['Dragon', 'Vol'], base: [91, 124, 115, 145, 125, 100], ab: 'multiscale', gem: 'Dracolossite' },   // celui de Merguez
     59: { n: 'Méga-Arcanin', spr: 'm59', types: ['Feu', 'Spectre'], base: [90, 150, 95, 135, 95, 125], ab: 'intimidate', gem: 'Arcaninite' },   // inventée pour MC RK9 : le Cerbère du Mirage
