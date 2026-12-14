@@ -762,6 +762,8 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 3014, MH: 112, OW: 504, OH: 5
     for (const X of [0, 160]) { R(x, X + 1, 30, 14, 18, K); R(x, X + 2, 31, 12, 16, '#e8ecf4'); R(x, X + 2, 31, 12, 7, '#d6f0f8'); goods(x, X + 3, 32, 10, 3, X); R(x, X + 2, 38, 12, 1, '#9ab4c4'); R(x, X + 2, 44, 12, 1, '#b8c0d0'); }
     for (const X of [0, 160]) { R(x, X + 1, 74, 14, 40, K); R(x, X + 2, 75, 12, 38, '#f4f6fa'); R(x, X + 2, 75, 12, 2, '#ffffff'); for (let r = 0; r < 4; r++) { goods(x, X + 3, 78 + r * 9, 10, 3, r + X); R(x, X + 2, 83 + r * 9, 12, 2, '#b8c0d0'); } }
     plant(x, 0, 126); plant(x, 160, 126);
+    // le tapis du stand du Statator : vert, bordé d'or
+    R(x, 126, 94, 34, 22, '#8a5c10'); R(x, 127, 95, 32, 20, '#f2c848'); R(x, 129, 97, 28, 16, '#1c7a48'); R(x, 129, 97, 28, 1, '#34a868');
     // le tapis rouge de l'entrée et le seuil
     R(x, 78, 114, 20, 14, '#a83028'); R(x, 79, 115, 18, 12, '#d84838'); R(x, 81, 117, 14, 8, '#f06a50'); R(x, 81, 117, 14, 1, '#ff9a80'); R(x, 78, 128, 20, 6, '#4a7ade'); R(x, 78, 133, 20, 1, '#3260c4');
     return outline(c); };
@@ -770,6 +772,11 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 3014, MH: 112, OW: 504, OH: 5
       R(x, 38, 0, 18, 8, K); R(x, 39, 1, 16, 6, '#c9d2e4'); R(x, 40, 2, 7, 2, '#58d878'); R(x, 49, 2, 5, 4, '#7d869e'); R(x, 88, 1, 6, 6, '#f0a038'); R(x, 89, 0, 4, 1, '#e8ecf4'); R(x, 98, 2, 5, 5, '#58c8f0'); return outline(c); };
   for (let j = 0; j < SHH; j++) for (let i = 0; i < SW; i++) { map[I(SX + i, SY + j)] = INDOOR; solid[I(SX + i, SY + j)] = j < 2 || j === 3 || (j === 2 && (i < 1 || i > 9)) || ((i === 0 || i === 10) && j >= 5) ? 1 : 0; }
   objs.push({ img: mkShopCounter(), x: (SX + 1) * 16 - 1, y: (SY + 3) * 16 - 7, by: (SY + 3) * 16 + 15 });
+  // le présentoir du Statator : un socle d'or, l'objet qui flotte, des étincelles qui tournent (8 images)
+  C.standImg = [...Array(8)].map((_, k) => { const [c, x] = mk(26, 38), b = [0, -1, -2, -2, -1, 0, 1, 1][k], S = [[2, 6], [8, 1], [18, 1], [23, 7], [22, 15], [17, 20], [8, 20], [3, 15]];
+    R(x, 4, 34, 18, 3, '#7a4c0c'); R(x, 4, 33, 18, 2, '#f2c848'); R(x, 6, 25, 14, 8, '#c98a18'); R(x, 6, 25, 3, 8, '#f8dc78'); R(x, 17, 25, 3, 8, '#9a640e'); R(x, 4, 22, 18, 3, '#f8dc78'); R(x, 4, 24, 18, 1, '#9a640e'); R(x, 12, 27, 2, 5, '#ffffff'); R(x, 11, 28, 4, 1, '#ffffff'); R(x, 10, 29, 6, 1, '#ffffff');
+    const y = 11 + b; disc(x, 13, y, 7, '#12402a'); disc(x, 13, y, 6, '#1f8a4c'); disc(x, 13, y, 5, '#3fc878'); R(x, 9, y - 4, 3, 1, '#d8ffe4'); R(x, 9, y - 3, 1, 2, '#d8ffe4'); for (let j = 0; j < 4; j++) R(x, 13 - j, y - 4 + j, 1 + j * 2, 1, '#ffffff'); R(x, 12, y, 3, 5, '#ffffff'); R(x, 12, y + 4, 3, 1, '#ffd84a');
+    for (let j = 0; j < 8; j += 4) { const [u, v] = S[(k + j) % 8]; R(x, u, v - 1, 1, 3, '#ffe98a'); R(x, u - 1, v, 3, 1, '#ffe98a'); P(x, u, v, '#ffffff'); } return c; });
   C.shopRoom = { img: mkShopRoom(), px: SX * 16 - 1, py: SY * 16 - 1, x0: SX, x1: SX + SW - 1, mat: [SX + 5, SY + 7], door: MART.door, out: MART.out, clerks: [[SX + 2, SY + 2], [SX + 5, SY + 2], [SX + 8, SY + 2]] };
   /* ===================== l'Antre de Cristal : un labyrinthe de quartz. Deux chemins partent du hall d'entrée, se rejoignent dans la grande salle,
      puis une porte étroite mène à la salle du fond, où la Team Pflicht retient Méga-Latios. Les éclats au sol sont les « hautes herbes » de la grotte. ===================== */

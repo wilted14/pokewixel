@@ -53,6 +53,11 @@ C.MANUEL = u => {
       ['Acheter une CT', pnj('Vendeur Marius', 'Boutique, à droite'), 'Une CT apprend une attaque. Elle sert autant de fois que tu veux !', '! Filtre « Équipe » : les CT utiles à ton équipe.'],
       ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],
       ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
+    { n: 'Le Statator', d: 'Stats x1,5. 10 achats maximum !', ic: 'statator', P: [
+      ['À quoi ça sert ?', 'Toutes les stats d\'un Pokémon font x1,5. Pour toujours !', 'Aussi fort qu\'un super chroma.', '- Il garde son objet tenu.', '! Un seul par Pokémon.'],
+      ['Pour quels Pokémon ?', '- Oui : les normaux.', '- Oui : les légendaires.', '- Oui : les fabuleux.', '- Non : les chromatiques.', '- Non : les super chroma.'],
+      ['En acheter un', pnj('Docteur Biscoteau', 'Boutique, stand doré'), '- 130 000 ₽ pièce.', '- 10 achats maximum dans toute la partie !', '! Les petits étals en vendent.'],
+      ['Le donner', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Statator, puis le Pokémon.', 'Une flèche verte le montre.', '! C\'est définitif. Choisis bien !']] },
     { n: 'Réapprendre', d: 'Retrouver une attaque oubliée.', ic: 'elixir', P: [
       ['Voir Mémoria', pnj('Mémoria', 'Centre, à droite'), 'Elle est dans tous les Centres Pokémon, et c\'est gratuit !', 'Elle rend les attaques oubliées.'],
       ['Toutes les attaques', 'Un Pokémon peut retrouver toutes celles de son espèce.', '- Même sa signature.', '- Sa fiche, page Attaques : bouton Changer.', '! Il faut le bon niveau.'],
