@@ -74,7 +74,8 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 2506, MH: 112, OW: 504, OH: 5
   for (let y = 19; y <= 45; y++) for (let x = 140; x <= 141; x++) if (at(x, y) !== VOID) set(x, y, PATH);
   for (let x = 111; x <= 170; x++) for (let y = 30; y <= 31; y++) if (at(x, y) !== VOID) set(x, y, PATH);
   // le Bois Murmure et le Mont Kiaï : un long pont de nuage, puis le bois d'automne, et trois terrasses séparées par des falaises et des escaliers
-  const bio = C.bio = (x, y) => y >= 58 ? CZ.bio(x, y) : x >= 320 ? CZ.ciel(x, y) : x < 176 ? 0 : x >= 234 ? (x >= 284 && y < 29 ? 3 : 4) : y >= 26 ? 1 : y >= 19 ? 2 : 3, MG = (x0, x1, y0, y1, t = PATH) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = at(x, y); if (v === VOID) { if (t === CLOUD) set(x, y, CLOUD); } else if (t !== CLOUD) set(x, y, t); } };
+  let IO = null;   // IO : une salle des Terres Oubliées en train d'être peinte (C.peintIle)
+  const bio = C.bio = (x, y) => IO ? IO.bio : y >= 58 ? CZ.bio(x, y) : x >= 320 ? CZ.ciel(x, y) : x < 176 ? 0 : x >= 234 ? (x >= 284 && y < 29 ? 3 : 4) : y >= 26 ? 1 : y >= 19 ? 2 : 3, MG = (x0, x1, y0, y1, t = PATH) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = at(x, y); if (v === VOID) { if (t === CLOUD) set(x, y, CLOUD); } else if (t !== CLOUD) set(x, y, t); } };
   C.seal4 = []; for (let x = 160; x <= 177; x++) for (let y = 30; y <= 31; y++) if (at(x, y) === VOID) { set(x, y, CLOUD); if (C.seal4.length < 2 && at(x - 2, y) !== VOID) C.seal4.push([x, y]); }
   MG(176, 177, 30, 41, CLOUD); MG(176, 181, 40, 41, CLOUD); MG(177, 202, 40, 41); MG(199, 200, 34, 40); MG(201, 202, 41, 51); MG(190, 203, 50, 51, PLAZA); MG(195, 204, 34, 36, PLAZA); MG(204, 209, 35, 36); MG(208, 209, 28, 35); MG(202, 218, 46, 46); MG(217, 221, 42, 46, PLAZA);
   MG(188, 224, 23, 23); MG(193, 194, 21, 23); MG(208, 209, 23, 25); MG(193, 194, 16, 18); MG(193, 210, 16, 16); MG(208, 209, 14, 16); MG(203, 214, 10, 11, PLAZA);
@@ -191,7 +192,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 2506, MH: 112, OW: 504, OH: 5
   const peindre = (cg, clg, lg, X0, X1, Y0, Y1) => {
   // dessous rocheux des îles : plus profond au milieu, déchiqueté
   for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) {
-    if (!land(at(x, y)) || land(at(x, y + 1))) continue; const k = Math.max(0, isl[I(x, y)]), S = ISL[k], y0 = (y + 1) * 16;
+    if (!land(at(x, y)) || land(at(x, y + 1))) continue; const k = Math.max(0, isl[I(x, y)]), S = IO ? IO.S : ISL[k], y0 = (y + 1) * 16;
     for (let p = 0; p < 16; p++) { const wx = x * 16 + p, u = (wx / 16 - S.cx) / S.rx, dep = Math.round(S.d * Math.sqrt(Math.max(0.04, 1 - u * u)) * 0.72 + 7 * Math.abs(Math.sin(wx * 0.19 + k * 2)) + 6 * hash(wx >> 1, k, 7) + 4);
       for (let q = 0; q < dep; q++) { const f = q / dep, li = hash(wx >> 1, q >> 2, k + 3) > 0.7; P(cg, wx, y0 + q, q < 3 ? '#4a3f86' : f < 0.3 ? (li ? '#c2b8ee' : '#a99ddd') : f < 0.62 ? (li ? '#978bd0' : '#8275c0') : (li ? '#6d61ad' : '#5b4f9a')); } }
   }
@@ -221,6 +222,9 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 2506, MH: 112, OW: 504, OH: 5
   }
   };
   peindre(cg0, clg0, lg, 0, C.OW, 0, C.OH);
+  /* les Terres Oubliées (decor-oublies.js) : la même main que pour les îles. T : les tuiles d'une salle et d'une bande d'une case autour ; la carte est prêtée le temps de peindre, puis rendue */
+  C.peintIle = (c, x0, y0, w, h, T, b, d) => { const avant = []; for (let j = -1; j <= h; j++) for (let i = -1; i <= w; i++) { const p = I(x0 + i, y0 + j); avant.push(map[p]); map[p] = T(i, j); } IO = { bio: b, S: { cx: x0 + w / 2, rx: w * 0.62, d } };
+    try { c.save(); c.translate(-x0 * 16, -y0 * 16); peindre(c, c, c, x0, x0 + w, y0, y0 + h); c.restore(); } finally { IO = null; let q = 0; for (let j = -1; j <= h; j++) for (let i = -1; i <= w; i++) map[I(x0 + i, y0 + j)] = avant[q++]; } };
   C.zones = CZ.DEF; const ZL = new Map(); for (const z of C.zones) { const w = (z.x1 - z.x0 + 1) * 16, h = (z.y1 - z.y0 + 1) * 16, q = [mk(w, h), mk(w, h), mk(w, h)]; for (const a of q) a[1].translate(-z.x0 * 16, -z.y0 * 16); ZL.set(z, q); z.px = z.x0 * 16; z.py = z.y0 * 16; peindre(q[0][1], q[1][1], q[2][1], z.x0, z.x1 + 1, z.y0, z.y1 + 1); }
   // repeindre quelques cases d'une île après coup (le lagon vidé, la rivière comblée)
   C.repeint = (z, x0, y0, x1, y1) => { const c = z.img.getContext('2d'); c.save(); c.translate(1 - z.px, 1 - z.py); c.beginPath(); c.rect(x0 * 16, y0 * 16, (x1 - x0 + 1) * 16, (y1 - y0 + 1) * 16); c.clip(); peindre(c, c, c, x0, x1 + 1, y0, y1 + 1); c.restore(); };
@@ -627,7 +631,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 2506, MH: 112, OW: 504, OH: 5
         else if (x < 234) { if (z === 1 && h < 0.1) pose(FEU[(g * 3) | 0], x, y, false); else if (z === 1 && h > 0.975) pose(CHAMP, x, y, false); else if (h < 0.035) pose(mkGrav(z === 3 ? GRIS : MOUSSE, x + y), x, y, false); } }
     // la rivière de lave tombe de l'île
     const S = ISL[12]; for (const x of [271, 272]) { let y = 0; for (let j = 26; j < C.OH; j++) if (at(x, j) === WATER) y = j; if (y) C.falls.push({ lave: 1, x: x * 16, y: (y + 1) * 16, len: Math.round(S.d * Math.sqrt(Math.max(0.1, 1 - ((x + 0.5 - S.cx) / S.rx) ** 2)) * 0.72) + 24 }); } }
-  C.deco5 = { mkAig, GLA, OBS };
+  C.deco5 = { mkAig, GLA, OBS }; C.atelier = { K, mkBuild, win, glassDoor, woodDoor, band, peak, mixb, mkTree, mkPine, mkRoc, mkAig, mkGrav, mkFeuil, mkChamp, mkOs, mkMare, mkFountain, mkLamp, BRAISE, CENDRE, GRIS, MOUSSE, OBS, GLA };   // les outils de dessin, repris par les Terres Oubliées (dessins-oublies.js)
   // cristaux flottants au-dessus du vide
   const [cr, crx] = mk(7, 11); [1, 3, 5, 7, 7, 7, 5, 5, 3, 3, 1].forEach((w, j) => R(crx, 3 - (w >> 1), j, w, 1, j < 4 ? '#c8f6ff' : '#7fdcff')); R(crx, 2, 3, 1, 4, '#ffffff'); R(crx, 4, 5, 1, 4, '#3aa6d8');
   C.crystal = outline(cr, '#2a6aa8'); C.crystals = [[17, 24], [58, 22], [57, 39], [18, 38], [26, 12], [50, 12], [76, 20], [3, 23], [47, 47], [27, 47], [70, 42], [81, 23], [103, 35], [79, 38], [104, 26], [109, 22], [112, 51], [171, 22], [172, 44], [140, 55], [111, 40], [182, 27], [229, 30], [231, 49], [184, 12], [228, 9], [180, 52], [172, 37]].filter(([x, y]) => at(x, y) === VOID);

@@ -74,7 +74,7 @@ C.MANUEL = u => {
       ...(F.jet ? [['Le jetpack', doigt ? 'Touche le bouton Jet pour décoller.' : 'Touche ' + k('jet') + ' : décoller, et se poser.', 'Il sert à passer d\'île en île dans le Grand Ciel.']] : [])] },
     ...(ou.o ? [{ n: 'Safari et Tour', d: 'Les jeux des Terres Oubliées.', ic: 'safariball', P: [
       ['Les maisons', 'Une porte ? Entre !', '- Dedans, quelqu\'un a un cadeau.', '- L\'Hôtel soigne, à la réception.', '! L\'Usine s\'ouvre par le sud.'],
-      ['Le Safari', '- 50 Safari Balls et 15 minutes.', '- L\'APPÂT aide la prochaine Ball.', '- La BLAGUE évite la fuite.', '- La chance est écrite à l\'écran.'],
+      ['Le Safari', '- 50 Safari Balls et 5 minutes.', '- L\'APPÂT aide la prochaine Ball.', '- La BLAGUE évite la fuite.', '- La chance est écrite à l\'écran.'],
       ['Les étages', '- Il y en a cinq.', '- Les champions ouvrent les suivants.', '! Sur chacun, un ROI garde une Méga-Gemme.'],
       ['La Tour de Combat', ou.fin ? 'Elle est ouverte, à l\'est du Domaine.' : 'Elle ouvre à la toute fin de l\'histoire.', '- Cinquante étages, puis sans fin.', '- Un soin tous les 5 étages.', '- Échange tes Jetons à l\'entrée.']] }] : []),
     { n: C.seul ? 'Options, sauvegardes' : 'Les Options', d: C.seul ? 'Réglages, trois parties.' : 'Sons, texte, touches.', ic: C.seul ? 'sauve' : 'ctrl', P: [

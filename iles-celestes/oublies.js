@@ -11,6 +11,7 @@ C.OubliInit = (g, X) => {
   const K = { g, X, O, E, B, F, fini, tour, ab, pose, recule, PASS: [], mods: [], scene: v => { scene = v; } };
 
   /* ================= les passages d'un lieu à l'autre ================= */
+  O.PASS = K.PASS;
   const pass = K.pass = (cle, zone, vers, o) => K.PASS.push({ cle, zone, vers, ...o });
   const cle = (k, t) => ({ si: () => B(k), non: t });
   pass('gare', [43, 18, 43, 22], null, { fn: () => { C.sfx('vent'); warp(3, 30, 2); } });
@@ -102,7 +103,7 @@ C.OubliInit = (g, X) => {
   G('savane', 14, 12, 1, 3, 14, 'Jardinier Racine', [['La SERRE DE MENTHE. Essuie tes pieds. Non, pas sur le gazon. Il est susceptible.'], ['Elle parle aux plantes. Elles répondent. Moi, je taille les haies. Elles ne disent plus bonjour.']]);
   V('savane', 56, 30, 0, 0, 2, 'Randonneur Ampoule', 'ou_s1', [[750, 77], [523, 77], [628, 77]], 9200, ['J\'ai marché trois jours pour venir ici. Puis j\'ai vu la gare.', 'Tu vas payer pour ça !'], 'Mes pieds n\'y sont pour rien. C\'est le reste.', ['J\'ai deux ampoules. Aucune ne s\'allume.'], ['La Serre est au bout du chemin, tout à l\'ouest, puis au nord. Chut.']);
   V('savane', 45, 23, 2, 1, 11, 'Haltérophile Gonfle', 'ou_s2', [[766, 77], [626, 78]], 9300, ['Regarde ce bras ! Regarde l\'AUTRE bras ! Ils sont deux !', 'SOULÈVE-MOI CE COMBAT !'], 'Je me suis froissé la fierté.', ['Bien joué. Je retourne soulever des trucs. Ce caillou, par exemple. Il s\'appelle Denis.'], ['Je dors comme un Ronflex. Sauf que moi, je fais des pompes. En dormant.']);
-  V('savane', 38, 21, 3, 2, 6, 'Cow-boy Lasso', 'ou_s3', [[626, 77], [750, 78], [128, 78]], 9300, ['Cette savane est trop petite pour nous deux !', '... Bon, elle est immense. Mais c\'est pour la réplique.'], 'J\'ai mordu la poussière. Elle a un goût de noisette.', ['Yi-ha. (Il le dit tout bas, à cause de Ronflex.)'], ['Un Frison énorme garde un coin, à l\'est. Il a fait tomber mon chapeau. Avec son souffle.']);
+  V('savane', 40, 21, 3, 2, 6, 'Cow-boy Lasso', 'ou_s3', [[626, 77], [750, 78], [128, 78]], 9300, ['Cette savane est trop petite pour nous deux !', '... Bon, elle est immense. Mais c\'est pour la réplique.'], 'J\'ai mordu la poussière. Elle a un goût de noisette.', ['Yi-ha. (Il le dit tout bas, à cause de Ronflex.)'], ['Un Frison énorme garde un coin, à l\'est. Il a fait tomber mon chapeau. Avec son souffle.']);
   V('savane', 33, 29, 1, 0, 14, 'Chasseuse Silence', 'ou_s4', [[553, 78], [630, 78], [631, 78]], 9400, ['Je te suis depuis dix minutes. Tu chantes faux.', 'Pas de témoins.'], 'Repérée. Battue. Vexée.', ['Je te suivrai encore. Tu ne me verras pas. Enfin, là, si.'], ['Au sud, c\'est le Marais. Il faut la Fourchette. Ne me demande pas pourquoi.']);
   V('savane', 18, 37, 3, 3, 4, 'Gamin Caillou', 'ou_s5', [[526, 78], [673, 78], [765, 79]], 9500, ['C\'est MA savane ! J\'ai planté un bâton !', 'Si tu gagnes, tu pourras toucher le bâton.'], 'Touche pas au bâton. ... Bon. Un doigt.', ['Le couloir du Ronflex est juste là-haut. Quand il OUVRE L\'ŒIL, bouge PLUS.'], ['Mon bâton a pris racine. C\'est MENTHE qui l\'a regardé.']);
 
