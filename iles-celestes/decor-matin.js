@@ -63,7 +63,7 @@
     V.cv(15, 3, 16, 12, '#'); V.cv(17, 11, 17, 19, '#'); V.cv(17, 5, 18, 9, '#');
     V.cv(35, 0, 37, 43, 'w'); V.cv(34, 30, 34, 34, 'w'); V.cv(38, 26, 38, 29, 'w'); V.cv(34, 6, 34, 9, 'w');
     // les chemins
-    V.cv(22, 20, 31, 26, 'P'); V.cv(21, 18, 22, 21, 'p'); V.cv(26, 4, 27, 20, 'p'); V.cv(30, 18, 30, 20, 'p'); V.cv(7, 22, 22, 23, 'p'); V.cv(9, 11, 10, 22, 'p'); V.cv(31, 23, 46, 24, 'p'); V.cv(45, 17, 46, 24, 'p'); V.cv(32, 24, 33, 42, 'p'); V.cv(5, 24, 11, 28, 'P'); V.cv(31, 29, 32, 33, 'p');
+    V.cv(22, 20, 31, 26, 'P'); V.cv(21, 18, 21, 19, 'p'); V.cv(21, 20, 22, 21, 'p'); V.cv(24, 33, 31, 34, 'p'); V.cv(26, 4, 27, 20, 'p'); V.cv(30, 18, 30, 20, 'p'); V.cv(7, 22, 22, 23, 'p'); V.cv(9, 11, 10, 22, 'p'); V.cv(31, 23, 46, 24, 'p'); V.cv(45, 17, 46, 24, 'p'); V.cv(32, 24, 33, 42, 'p'); V.cv(5, 24, 11, 28, 'P'); V.cv(31, 29, 32, 33, 'p');
     V.cv(35, 23, 37, 24, 'k'); V.cv(32, 43, 33, 46, 'k');
     // les hautes herbes : le bois, la colline, le pré, la plage
     V.cv(4, 12, 7, 15, 'h'); V.cv(12, 12, 16, 14, 'h'); V.cv(4, 18, 7, 20, 'h'); V.cv(12, 17, 15, 20, 'h'); V.cv(40, 5, 43, 8, 'h'); V.cv(47, 4, 50, 7, 'h'); V.cv(48, 10, 51, 13, 'h'); V.cv(40, 11, 43, 13, 'h');
@@ -127,7 +127,7 @@
     /* la corde à linge : des chaussettes, un drap, et un Méga-slip */
     const linge = vie(im(52, 34, x => { for (const a of [1, 47]) { bloc(x, a, 2, 4, 32, BO); R(x, a - 1, 2, 6, 2, BO[3]); } R(x, 4, 6, 44, 1, '#ffffff'); }), (c, X, Y, T) => { const v = q => sin(T * 2 + q) * 1.5; for (const [a, w, h, q] of [[8, 11, 15, '#8cc4fa'], [21, 4, 8, '#f07488'], [26, 4, 8, '#f07488'], [32, 13, 11, '#ffffff']]) for (let z = 0; z < h; z++) R(c, X + 1 + a + v(a) * z / h, Y + 8 + z, w, 1, z === h - 1 ? '#b4bcd4' : (z & 3) === 3 && w > 5 ? mix(q, '#4c5c8c', 0.15) : q); });
     pose(linge, A_(17, 19), { w: 3 });
-    pose(mkMail(), A_(24, 18)); const lampe = p => pose(LAMP, p); for (const [i, j] of [[21, 19], [32, 19], [32, 27], [21, 27]]) lampe(A_(i, j));
+    pose(mkMail(), A_(24, 18)); const lampe = p => pose(LAMP, p); for (const [i, j] of [[20, 19], [32, 19], [32, 27], [21, 27]]) lampe(A_(i, j));
     /* les barrières du jardin */ const clot = im(16, 14, x => { for (const a of [1, 6, 11]) { R(x, a, 1, 4, 13, '#ffffff'); P(x, a, 1, '#b4bcd4'); P(x, a + 3, 1, '#b4bcd4'); R(x, a + 3, 2, 1, 12, '#b4bcd4'); } R(x, 0, 5, 16, 2, '#ffffff'); R(x, 0, 10, 16, 2, '#dce2f0'); }, 0); for (const [i, j] of [[18, 18], [19, 18], [23, 19], [24, 19], [25, 19]]) pose(clot, A_(i, j));
     /* le Nuage-Taxi */ C.taxiNuage = vie(im(56, 40, x => { for (const [dy, k, dr] of [[5, 0, 0], [2, 1, 0], [-1, 2, -1]]) for (const [a, b, r] of [[10, 26, 8], [22, 24, 11], [36, 24, 11], [46, 26, 8], [28, 18, 10]]) disc(x, a, b + dy, r + dr, ['#a4b4dc', '#dce6fa', '#ffffff'][k]); for (let q = 0; q < 34; q += 4) { R(x, 11 + q, 25, 4, 3, q & 4 ? '#27254a' : '#ffd84a'); R(x, 11 + q, 28, 4, 3, q & 4 ? '#ffd84a' : '#27254a'); } bloc(x, 20, 1, 16, 8, JA); }, '#4c5c94'), (c, X, Y, T) => { for (const a of [21, 33]) { const o = T % 3.1 > 0.12; R(c, X + a, Y + 15, 3, o ? 4 : 1, '#27254a'); if (o) P(c, X + a, Y + 15, '#ffffff'); } R(c, X + 26, Y + 20, 5, 1, '#e8584c'); if (sin(T * 4) > 0) R(c, X + 24, Y + 4, 10, 3, '#fffbe0'); for (let k = 0; k < 3; k++) { const u = (T * 0.5 + k / 3) % 1; c.globalAlpha = 1 - u; disc(c, X + 4 - u * 8, Y + 34 + sin(k * 3 + T) * 2, 2 + u * 2, '#ffffff'); } c.globalAlpha = 1; });
     pose(C.taxiNuage, A_(6, 26), { w: 3, h: 2 });
