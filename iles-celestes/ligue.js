@@ -192,6 +192,6 @@ C.LigueInit = (g, Z) => {
   const OU = C.OubliInit && C.oublies ? C.OubliInit(g, { met, soin, puis, WN, tourne, perso, MT, wi }) : null;   // le post-game : les Terres Oubliées (oublies.js)
   if (C.DomInit) C.DomInit(g);   // les Pokémon dominants, au bout des îles (dominants.js)
   syncL(); sync5();
-  npcs.filter(e => e.ty >= C.OH && LG.de(e.tx, e.ty) && solid[I(e.tx, e.ty)]).forEach(e => console.error('Ligue : quelqu\'un dans un mur', e.name, e.tx, e.ty));
+  npcs.filter(e => e.ty >= C.OH && !e.etal && LG.de(e.tx, e.ty) && solid[I(e.tx, e.ty)]).forEach(e => console.error('Ligue : quelqu\'un dans un mur', e.name, e.tx, e.ty));
   return { tick, act, porte, sortie, dessin, ko, mus, ici: lieu, film: () => !!film || !!(C.gen && C.gen.plein) || !!(MT && MT.scene()) || !!(OU && OU.scene()), test: { oub: OU && OU.test, la: LA && LA.test, an: AN && AN.test, ac8: AC8 && AC8.test, paires, CO, wi, ceremonie, photo, generique, L, film: () => film, COM, ou, syncL } };
 };

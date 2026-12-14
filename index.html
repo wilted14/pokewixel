@@ -32,7 +32,7 @@
   .bouton:hover, .bouton:focus { outline: none; background: #fff3c4; }
   .bouton:hover::before, .bouton:focus::before { content: '▶ '; color: #e8483c; }
   .bouton[disabled] { opacity: 0.45; cursor: default; }
-  .bouton small { display: block; font-size: 8px; color: #6a7396; margin-top: 6px; }
+  .bouton small { display: block; font-size: 8px; color: #6a7396; margin-top: 6px; line-height: 1.5; }
   #choix { background: rgba(10, 16, 44, 0.82); }
   #choix h2 { font-size: clamp(11px, 1.6vw, 16px); margin: 0 0 6px; text-shadow: 0 3px 0 #27356b; text-align: center; line-height: 1.6; }
   .cartes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
@@ -61,6 +61,42 @@
   .skin canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
   .skin:hover, .skin:focus { outline: none; border-color: #f2d368; filter: none; }
   .skin.on { background: linear-gradient(#fff3c4, #f2d368); border-color: #fff; box-shadow: 0 0 0 3px #27356b, 0 8px 0 rgba(0, 0, 0, .35); transform: translateY(-10px); filter: none; }
+  /* ----- les trois sauvegardes, la question avant d'effacer, les options ----- */
+  #parties, #efface, #options { background: rgba(10, 16, 44, 0.88); }
+  #parties { overflow-y: auto; justify-content: safe center; }
+  #parties h2, #efface h2, #options h2 { font-size: clamp(11px, 1.6vw, 16px); margin: 0; text-shadow: 0 3px 0 #27356b; text-align: center; line-height: 1.6; }
+  .fiches { display: flex; gap: 12px; justify-content: center; align-items: stretch; max-width: 96vw; }
+  .fiche { display: flex; flex-direction: column; gap: 6px; width: min(250px, 31vw); }
+  .partie { font: inherit; font-size: 9px; line-height: 1.7; color: #303850; background: #fdf9ee; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368; padding: 10px 8px; cursor: pointer; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center; min-height: 196px; box-sizing: border-box; }
+  .partie:hover, .partie:focus { outline: none; background: #fff3c4; transform: translateY(-3px); }
+  .partie.derniere { box-shadow: inset 0 0 0 2px #f2d368, 0 0 0 3px #f2d368; }
+  .partie b { font-weight: normal; font-size: 10px; color: #27356b; }
+  .partie .qui { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .partie .qui canvas { width: 36px; height: 52px; image-rendering: pixelated; flex: none; }
+  .partie .qui em { font-style: normal; display: block; color: #8a5a00; font-size: 10px; }
+  .partie .equipe { display: grid; grid-template-columns: repeat(3, 40px); justify-content: center; min-height: 30px; }
+  .partie .equipe img { width: 40px; height: 30px; image-rendering: pixelated; object-fit: contain; }
+  .partie .equipe img.grand { width: 48px; height: 48px; margin: -9px -4px; }   /* pas de petite icône : le portrait, réduit de moitié tout rond */
+  .partie small { font-size: 8px; color: #6a7396; display: block; }
+  .partie.vide { color: #6a7396; background: #e9ecf7; border-style: dashed; }
+  .partie.vide .plus { font-size: 22px; color: #27356b; }
+  .petit { font: inherit; font-size: 8px; color: #fdf9ee; background: #7a2630; border: 2px solid #c8525e; padding: 7px 8px; cursor: pointer; }
+  .petit:hover, .petit:focus { outline: none; border-color: #f2d368; background: #a8323e; }
+  .boite { background: #fdf9ee; color: #303850; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368, 0 6px 0 rgba(0, 0, 0, .35); padding: 18px 18px 16px; max-width: min(460px, 90vw); text-align: center; box-sizing: border-box; }
+  .boite h2 { color: #7a2630; text-shadow: none !important; }
+  .boite p { font-size: 9px; line-height: 1.9; margin: 12px 0 0; }
+  .boite .bas { margin-top: 16px; flex-wrap: wrap; }
+  .bouton.rouge { background: #7a2630; color: #fdf9ee; border-color: #3c1016; box-shadow: inset 0 0 0 2px #c8525e, 0 4px 0 rgba(16, 26, 64, 0.5); }
+  .bouton.rouge:hover, .bouton.rouge:focus { background: #a8323e; }
+  .reglages { display: flex; flex-direction: column; gap: 8px; width: min(540px, 92vw); }
+  .regle { display: flex; justify-content: space-between; align-items: center; gap: 10px; line-height: 1.5; }
+  .regle:hover::before, .regle:focus::before { content: none; }
+  .regle .v { display: flex; align-items: center; gap: 8px; color: #2c4a9a; white-space: nowrap; }
+  .regle .fl { color: #e8483c; padding: 4px 5px; }
+  .regle .nb { min-width: 4.2em; text-align: right; }
+  .jauge { width: clamp(70px, 16vw, 130px); height: 10px; background: #c9cfe6; border: 2px solid #27356b; display: block; }
+  .jauge b { display: block; height: 100%; background: #f2a51b; }
+  #options p { font-size: 8px; color: #9fb2e8; margin: 2px 0 0; text-align: center; line-height: 1.8; max-width: 92vw; }
   #jeu { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s ease; background: #000; }
   /* ----- téléphone : des boutons qu'un pouce attrape, et tout doit tenir sans défiler ----- */
   @media (max-width: 700px), (max-height: 520px) {
@@ -68,13 +104,16 @@
     .bouton { font-size: 11px; padding: 13px 14px; }
     .carte { width: 104px; font-size: 8px; padding: 6px 4px 9px; line-height: 1.3; } .carte img { width: 84px; height: 84px; margin-bottom: 4px; }
     .cartes { gap: 8px; } .region { font-size: 8px; padding: 7px 7px; }
-    #choix h2, #heros h2 { font-size: 11px; }
+    #choix h2, #heros h2, #parties h2, #efface h2, #options h2 { font-size: 11px; }
+    .partie { min-height: 0; padding: 7px 6px; gap: 3px; line-height: 1.6; } .regle { padding: 10px 10px; } .reglages { gap: 6px; }
   }
   @media (max-width: 700px) and (orientation: portrait) {   /* debout : le titre remonte, les héros sur deux rangs */
     #film { top: 0; bottom: auto; margin-top: calc(12vh + env(safe-area-inset-top)); } #bande { top: calc(12vh + env(safe-area-inset-top)); transform: translateX(-50%); }
     #titre { justify-content: flex-start; padding-top: calc(12vh + 56.25vw + 26px + env(safe-area-inset-top)); }
     .skins { flex-wrap: wrap; max-width: 320px; gap: 14px 10px; } .skin { height: min(21vh, 44vw); }
     #heros .haut { gap: 12px; padding: 0 14px; box-sizing: border-box; max-width: 100vw; } #nom { width: 9em; font-size: 16px; }
+    .fiches { flex-direction: column; gap: 8px; } .fiche { width: min(350px, 94vw); flex-direction: row; align-items: stretch; } .fiche .petit { writing-mode: vertical-rl; padding: 6px 5px; }
+    .partie .equipe { grid-template-columns: repeat(6, 40px); } .partie small + small + small { display: none; }
   }
   @media (max-height: 520px) {   /* couché : peu de hauteur, on serre et on met le menu en ligne */
     .ecran { gap: 7px; }
@@ -83,6 +122,8 @@
     #heros h2 { display: none; } #heros label { margin-bottom: 4px; } #apercu { padding: 2px 10px; } #nom { font-size: 16px; padding: 7px 10px; }
     .skin { height: min(30vh, 250px, 30vw); } .skin.on { transform: translateY(-5px); }
     #choix h2 br { display: none; } .carte img { width: 72px; height: 72px; } .bas .bouton { padding: 9px 14px; }
+    #parties h2, #options h2 { display: none; } .partie .qui canvas { width: 27px; height: 39px; } .petit { padding: 5px 8px; }
+    .regle { padding: 7px 10px; } .reglages { gap: 4px; } #options p { display: none; } .boite { padding: 12px 14px; } .boite p { margin-top: 8px; }
   }
   #note { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); font-size: 10px; background: #fdf9ee; color: #303850; border: 3px solid #27356b; padding: 10px 14px; display: none; z-index: 5; }
 </style>
@@ -95,9 +136,29 @@
 <div id="titre" class="ecran">
   <div class="menu">
     <button class="bouton" id="bContinuer">Continuer<small id="resume"></small></button>
-    <button class="bouton" id="bNouvelle">Nouvelle partie</button>
+    <button class="bouton" id="bNouvelle"><span id="nouvelleNom">Nouvelle partie</span><small id="nouvelleNote"></small></button>
+    <button class="bouton" id="bOptions">Options</button>
     <button class="bouton" id="bFilm">Revoir la bande-annonce</button>
   </div>
+</div>
+<div id="parties" class="ecran">
+  <h2>Tes sauvegardes</h2>
+  <div class="fiches" id="fiches"></div>
+  <div class="bas"><button class="bouton" id="bPartiesRetour">Retour</button></div>
+</div>
+<div id="efface" class="ecran">
+  <div class="boite">
+    <h2 id="effaceTitre">Effacer ?</h2>
+    <p id="effaceQui"></p>
+    <p>Elle sera perdue pour toujours.<br>Les autres sauvegardes ne bougent pas.</p>
+    <div class="bas"><button class="bouton" id="bEffaceNon">Non, je la garde</button><button class="bouton rouge" id="bEffaceOui">Oui, effacer</button></div>
+  </div>
+</div>
+<div id="options" class="ecran">
+  <h2>Options</h2>
+  <div class="reglages" id="reglages"></div>
+  <p>Ces réglages valent pour les trois sauvegardes.<br>Dans le jeu : Menu, puis Options (les touches du clavier s’y changent aussi).</p>
+  <div class="bas"><button class="bouton" id="bOptRetour">Retour</button></div>
 </div>
 <div id="heros" class="ecran">
   <h2>Qui es-tu ?</h2>
@@ -129,8 +190,22 @@ const TACTILE = navigator.maxTouchPoints > 0 && !!window.matchMedia && matchMedi
 if (TACTILE) $('lancer').innerHTML = '<p>Touche l’écran</p><small>pour lancer PokeWixel</small>'; else $('bande').preload = 'auto';
 
 /* ---------- la sauvegarde de PokeWixel (à part de celle de PokeWiwi) ---------- */
-const lire = () => { try { const s = JSON.parse(localStorage.getItem(SAVE) || 'null'); return s && s.team && s.team.length ? s : null; } catch (e) { return null; } };
-const ecrire = s => { try { localStorage.setItem(SAVE, JSON.stringify(s)); return true; } catch (e) { return false; } };
+// Trois sauvegardes (2026-12-14). La 1 reste sous la clé de toujours (« pokewixel-partie ») : la partie d'avant est donc la Sauvegarde 1 sans rien déplacer,
+// et une vieille page restée en mémoire continue d'écrire au bon endroit. Les 2 et 3 ont leur clé à elles. Tout ce que le jeu garde (équipe, Boîte PC, Sac, argent,
+// drapeaux, Pokédex, héros, position) tient dans ce seul objet : rien d'autre n'est à faire suivre. Les réglages (Options, touches, croix) sont à part, pour les trois.
+const CLES = [SAVE, SAVE + '-2', SAVE + '-3'], CLE_DERNIERE = 'pokewixel-emplacement', CLE_SECOURS = SAVE + '-secours';
+let emplacement = 1;   // la sauvegarde choisie (1 à 3) : le jeu n'écrit que dans celle-là
+const lire = (n = emplacement) => { try { const s = JSON.parse(localStorage.getItem(CLES[n - 1]) || 'null'); return s && s.team && s.team.length ? s : null; } catch (e) { return null; } };
+const ecrire = (s, n) => { try { localStorage.setItem(CLES[n - 1], JSON.stringify(s)); return true; } catch (e) { return false; } };
+// le premier jour de cette version : une copie de secours de la partie d'avant, faite une seule fois et plus jamais touchée (ni écrite, ni effacée)
+try { if (localStorage.getItem(CLE_DERNIERE) == null) { const v = localStorage.getItem(SAVE); if (v && lire(1) && localStorage.getItem(CLE_SECOURS) == null) localStorage.setItem(CLE_SECOURS, v); localStorage.setItem(CLE_DERNIERE, '1'); } } catch (e) { }
+// la dernière sauvegarde jouée (celle de « Continuer ») ; si elle a été effacée, la plus récente des autres
+const derniere = () => { let n = 0; try { n = +localStorage.getItem(CLE_DERNIERE) || 0; } catch (e) { } if (n >= 1 && n <= 3 && lire(n)) return n;
+  let best = 0, q = -1; for (let i = 1; i <= 3; i++) { const s = lire(i); if (s && (s.quand || 0) > q) { q = s.quand || 0; best = i; } } return best; };
+const choisis = n => { emplacement = n; try { localStorage.setItem(CLE_DERNIERE, String(n)); } catch (e) { } };
+/* ---------- les réglages : les mêmes que dans le jeu (Menu, Options), gardés à part des sauvegardes ---------- */
+const optLis = () => { let o = {}; try { o = JSON.parse(localStorage.getItem('pokewiwi-options') || '{}') || {}; } catch (e) { } return { sfx: o.sfx >= 0 && o.sfx <= 100 ? +o.sfx : 90, music: o.music >= 0 && o.music <= 100 ? +o.music : 70, text: [0.5, 1, 2.2].includes(o.text) ? o.text : 1 }; };
+const optEcris = (k, v) => { try { const o = JSON.parse(localStorage.getItem('pokewiwi-options') || '{}') || {}; o[k] = v; localStorage.setItem('pokewiwi-options', JSON.stringify(o)); } catch (e) { } };
 const note = (t, ms = 2200) => { const n = $('note'); n.textContent = t; n.style.display = 'block'; clearTimeout(note.t); note.t = setTimeout(() => { n.style.display = 'none'; }, ms); };
 
 /* ---------- les images et la musique ---------- */
@@ -138,16 +213,16 @@ const img = src => { const i = new Image(); i.src = src; return i; };
 const P = n => img('pokewixel/' + n + '.png');
 const IM = { fond: P('07-fond') };
 // « Pixel Battle » accompagne la bande-annonce puis l'écran titre, sans coupure. VOL : le volume, exprès bas (le morceau est enregistré fort)
-const VOL = 0.16, musique = new Audio('pokewixel/ouverture.mp3'); musique.loop = true; musique.volume = VOL;
+const VOL = 0.16, volTitre = () => VOL * optLis().music / 70, musique = new Audio('pokewixel/ouverture.mp3'); musique.loop = true; musique.volume = volTitre();   // le réglage « Musique » des Options (70 au départ) la monte ou la baisse
 // iPhone : le volume d'un son ne se règle pas (il reste à fond). On le fait donc passer par notre propre réglage, branché au premier geste du joueur.
 { let fixe = false; try { const a = new Audio(); a.volume = 0.5; fixe = a.volume !== 0.5; } catch (e) { }
-  if (fixe) { let v = VOL, gain = null; Object.defineProperty(musique, 'volume', { configurable: true, get: () => v, set: x => { v = x; if (gain) gain.gain.value = x; } });
+  if (fixe) { let v = volTitre(), gain = null; Object.defineProperty(musique, 'volume', { configurable: true, get: () => v, set: x => { v = x; if (gain) gain.gain.value = x; } });
     musique.branche = c => { if (gain) return; try { const s = c.createMediaElementSource(musique); gain = c.createGain(); gain.gain.value = v; s.connect(gain); gain.connect(c.destination); } catch (e) { gain = null; } }; } }
 // le « schling » : une lame qu'on tire, faite par le code (un souffle qui monte, puis le métal qui tinte)
 let ac = null;
 function schling(v = 0.36) {
   try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (musique.branche) musique.branche(ac); } catch (e) { return; }
-  const t = ac.currentTime + 0.01, out = ac.createGain(); out.gain.value = v; out.connect(ac.destination);
+  const t = ac.currentTime + 0.01, out = ac.createGain(); out.gain.value = v * optLis().sfx / 90; out.connect(ac.destination);   // suit le réglage « Sons » (90 au départ)
   const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; n.buffer = b;
   const bp = ac.createBiquadFilter(), gn = ac.createGain(); bp.type = 'bandpass'; bp.Q.value = 2.2; bp.frequency.setValueAtTime(1800, t); bp.frequency.exponentialRampToValueAtTime(9000, t + 0.17);
   gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(0.9, t + 0.13); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.36); n.connect(bp); bp.connect(gn); gn.connect(out); n.start(t);
@@ -238,18 +313,29 @@ requestAnimationFrame(boucle);
 function film() {
   mode = 'film'; parti = false; t0 = performance.now(); titreFond.b = 0; $('lancer').classList.remove('on'); $('titre').classList.remove('on'); $('passer').style.display = 'block';
   if (bande.error) return versTitre();   // la vidéo n'est pas arrivée : on va droit à l'écran titre
-  bande.currentTime = 0; musique.pause(); musique.currentTime = 0; musique.volume = VOL;
+  bande.currentTime = 0; musique.pause(); musique.currentTime = 0; musique.volume = volTitre();
   if (bande.readyState >= 3) musique.play().catch(() => { });
   else musique.play().then(() => { if (mode === 'film' && !parti) { musique.pause(); musique.currentTime = 0; } }).catch(() => { });   // la vidéo charge encore : la musique l'attend, mais on la lance une fois dans le geste du joueur (sinon l'iPhone la refuse ensuite)   // la vidéo est prête : la musique part dans le même geste ; sinon elle l'attend
   bande.play().then(() => { if (mode !== 'film') return bande.pause(); t0 = performance.now() - bande.currentTime * 1000; if (musique.paused) musique.play().catch(() => { }); parti = true; }).catch(() => { if (mode === 'film') versTitre(); });
 }
 function versTitre() {
-  if (mode === 'titre') return; mode = 'titre'; t0 = performance.now(); $('passer').style.display = 'none'; $('choix').classList.remove('on'); $('heros').classList.remove('on'); $('titre').classList.add('on');
-  bande.pause(); bande.style.display = 'none'; if (musique.paused) { musique.volume = 0; musique.play().catch(() => { }); fondu(musique, VOL, 1200); }   // la même musique continue
-  const s = lire(), b = $('bContinuer'); b.disabled = !s;
-  if (s) { const m = s.team[0], sp = species2d(m.dex), badges = ['badge', 'badge2', 'badge3', 'badge4', 'badge5', 'badge6', 'badge7', 'badge8'].filter(k => s.flags && s.flags[k]).length; $('resume').textContent = (s.hero && s.hero.name ? s.hero.name + ' · ' : '') + (m.nick || (sp ? sp.name : '?')) + ' N.' + m.lv + ' · ' + (s.money | 0) + ' ₽ · ' + badges + ' badge' + (badges > 1 ? 's' : ''); }
-  else $('resume').textContent = 'Aucune partie pour l’instant';
-  (s ? b : $('bNouvelle')).focus();
+  if (mode === 'titre') return; mode = 'titre'; t0 = performance.now(); $('passer').style.display = 'none';
+  bande.pause(); bande.style.display = 'none'; if (musique.paused) { musique.volume = 0; musique.play().catch(() => { }); fondu(musique, volTitre(), 1200); }   // la même musique continue
+  majTitre();
+}
+/* ---------- les écrans du titre : un seul à la fois ---------- */
+const ECRANS = ['titre', 'heros', 'choix', 'parties', 'efface', 'options'];
+const montre = id => { for (const e of ECRANS) $(e).classList.toggle('on', e === id); };
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const nbBadges = s => ['badge', 'badge2', 'badge3', 'badge4', 'badge5', 'badge6', 'badge7', 'badge8'].filter(k => s.flags && s.flags[k]).length, mBadges = s => { const n = nbBadges(s); return n + ' badge' + (n > 1 ? 's' : ''); };
+const nomPk = m => { const sp = species2d(m.dex); return m.nick || (sp ? sp.name : '?'); };
+const pleines = () => [1, 2, 3].filter(n => lire(n));
+// l'écran titre : « Continuer » reprend la dernière sauvegarde jouée ; le deuxième bouton mène aux trois sauvegardes (ou droit à une nouvelle partie s'il n'y en a aucune)
+function majTitre(focus) {
+  montre('titre'); const n = derniere(), s = n ? lire(n) : null, b = $('bContinuer'), nb = pleines().length; b.disabled = !s;
+  $('resume').textContent = s ? 'Sauvegarde ' + n + ' · ' + (s.hero && s.hero.name ? s.hero.name : nomPk(s.team[0]) + ' N.' + s.team[0].lv) + ' · ' + mBadges(s) : 'Aucune partie pour l’instant';
+  $('nouvelleNom').textContent = nb ? 'Sauvegardes' : 'Nouvelle partie'; $('nouvelleNote').textContent = nb ? nb + ' sur 3 · changer, créer, effacer' : '';
+  (focus && !focus.disabled ? focus : s ? b : $('bNouvelle')).focus();
 }
 
 /* ---------- lancer : la première touche (le navigateur n'autorise la musique qu'après un geste) ---------- */
@@ -289,11 +375,11 @@ setInterval(() => { if (!$('heros').classList.contains('on')) return; pasT++; co
   [...$('skins').children].forEach((b, k) => grand(k, b.firstChild, k === choixSkin && pasT % 4 < 2));
   coupe(choixSkin, [0, 2, 3, 1][(pasT >> 3) % 4], f, $('apercu')); }, 180);
 $('nom').addEventListener('input', () => { const v = $('nom').value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9 '\-]/g, ''); if (v !== $('nom').value) $('nom').value = v; });
-const montreHeros = () => { $('titre').classList.remove('on'); $('choix').classList.remove('on'); $('heros').classList.add('on'); $('nom').focus(); };
+const montreHeros = () => { montre('heros'); $('nom').focus(); };
 $('nom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('bSuivant').click(); } });
-$('bHerosRetour').onclick = () => { $('heros').classList.remove('on'); $('titre').classList.add('on'); $('bNouvelle').focus(); };
+$('bHerosRetour').onclick = () => { if (pleines().length) montreParties(emplacement); else majTitre($('bNouvelle')); };
 $('bSuivant').onclick = () => { const n = $('nom').value.trim().replace(/\s+/g, ' '); if (!n) { const i = $('nom'); i.classList.remove('vide'); void i.offsetWidth; i.classList.add('vide'); i.focus(); note('Écris d’abord ton prénom !', 2200); return; }
-  $('nom').value = n; $('heros').classList.remove('on'); $('choix').classList.add('on'); montreRegion(region); $('cartes').querySelector('button').focus(); };
+  $('nom').value = n; montre('choix'); montreRegion(region); $('cartes').querySelector('button').focus(); };
 const COUL = { Plante: '#3f9a3a', Feu: '#d8582c', Eau: '#2f78c8', 'Électrik': '#b8900c' };
 const SPR = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 let region = 0;
@@ -306,10 +392,63 @@ $('regions').innerHTML = REGIONS.map(([n, g]) => '<button class="region">' + n +
 $('regions').onclick = e => { const b = e.target.closest('.region'); if (b) montreRegion([...$('regions').children].indexOf(b), false); };
 montreRegion(0);
 $('bFilm').onclick = film;
-$('bContinuer').onclick = () => { const s = lire(); if (s) schling(); if (s) jouer('ville', s, null); };
-$('bNouvelle').onclick = () => { if (lire() && !confirm('Commencer une nouvelle partie ? L’ancienne partie de PokeWixel sera effacée.')) return; schling(); montreHeros(); };
+$('bContinuer').onclick = () => { const n = derniere(), s = n ? lire(n) : null; if (!s) return; choisis(n); schling(); jouer('ville', s, null); };
+$('bNouvelle').onclick = () => { if (pleines().length) return montreParties(); emplacement = 1; schling(); montreHeros(); };   // aucune partie : droit à la création, dans la Sauvegarde 1
+$('bOptions').onclick = () => montreOptions();
+
+/* ---------- les trois sauvegardes : une fiche chacune (qui, badges, argent, équipe, temps de jeu, date) ---------- */
+const ICONE = SPR + 'versions/generation-vii/icons/';
+const duree = t => { t = Math.floor(t / 60); return Math.floor(t / 60) + ' h ' + String(t % 60).padStart(2, '0'); };
+const leJour = q => { const d = new Date(q), z = n => String(n).padStart(2, '0'); return z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear(); };
+function montreParties(vise) {
+  const d = derniere();
+  $('fiches').innerHTML = [1, 2, 3].map(n => { const s = lire(n);
+    if (!s) return '<div class="fiche"><button class="partie vide" data-n="' + n + '"><b>Sauvegarde ' + n + '</b><span class="plus">+</span><span>Vide</span><small>Nouvelle partie ici</small></button></div>';
+    const sk = s.hero && s.hero.skin, m = s.team[0];
+    return '<div class="fiche"><button class="partie' + (n === d ? ' derniere' : '') + '" data-n="' + n + '"><b>Sauvegarde ' + n + '</b>'
+      + '<span class="qui">' + (sk && sk[0] === 4 ? '<canvas width="18" height="26" data-k="' + (sk[1] | 0) + '"></canvas>' : '') + '<span><em>' + esc(s.hero && s.hero.name || 'Sans nom') + '</em>' + mBadges(s) + '<br>' + (s.money | 0) + ' ₽</span></span>'
+      + '<span class="equipe">' + s.team.slice(0, 6).map(p => '<img alt="" data-d="' + (p.dex | 0) + '" src="' + ICONE + (p.dex | 0) + '.png">').join('') + '</span>'
+      + '<small>' + esc(nomPk(m)) + ' N.' + (m.lv | 0) + '</small>' + (s.temps >= 60 ? '<small>' + duree(s.temps) + ' de jeu</small>' : '') + (s.quand ? '<small>Jouée le ' + leJour(s.quand) + '</small>' : '')
+      + '</button><button class="petit" data-e="' + n + '" title="Effacer la Sauvegarde ' + n + '">Effacer</button></div>'; }).join('');
+  for (const i of $('fiches').querySelectorAll('img')) i.onerror = () => { if (!i.dataset.f) { i.dataset.f = 1; i.classList.add('grand'); i.src = SPR + i.dataset.d + '.png'; } else i.style.visibility = 'hidden'; };   // pas d'icône (Pokémon récents) : son portrait
+  const dessine = () => { for (const c of $('fiches').querySelectorAll('canvas')) coupe(+c.dataset.k, 0, 1, c); }; dessine(); if (!(MARCHE.complete && MARCHE.naturalWidth)) MARCHE.addEventListener('load', dessine, { once: true });
+  montre('parties'); const b = $('fiches').querySelector('.partie[data-n="' + (vise || d || 1) + '"]'); (b || $('bPartiesRetour')).focus();
+}
+$('fiches').onclick = e => {
+  const x = e.target.closest('.petit'); if (x) return demandeEffacer(+x.dataset.e);
+  const b = e.target.closest('.partie'); if (!b) return; const n = +b.dataset.n, s = lire(n);
+  if (s) { choisis(n); schling(); jouer('ville', s, null); } else { emplacement = n; schling(); montreHeros(); }   // vide : une nouvelle partie, dans cette sauvegarde-là
+};
+$('bPartiesRetour').onclick = () => majTitre($('bNouvelle'));
+// effacer : toujours une vraie question, avec le nom de la partie, et « Non » sous le doigt
+let aEffacer = 0;
+function demandeEffacer(n) { const s = lire(n); if (!s) return; aEffacer = n; $('effaceTitre').textContent = 'Effacer la Sauvegarde ' + n + ' ?';
+  $('effaceQui').textContent = (s.hero && s.hero.name ? s.hero.name + ' · ' : '') + mBadges(s) + ' · ' + (s.team.length + (s.box ? s.box.length : 0)) + ' Pokémon'; montre('efface'); $('bEffaceNon').focus(); }
+$('bEffaceNon').onclick = () => { const n = aEffacer; aEffacer = 0; montreParties(n); };
+$('bEffaceOui').onclick = () => { const n = aEffacer; aEffacer = 0; if (n >= 1 && n <= 3) { try { localStorage.removeItem(CLES[n - 1]); } catch (e) { } note('Sauvegarde ' + n + ' effacée.', 2600); } montreParties(n); };
+
+/* ---------- les options, dès l'écran titre : les mêmes réglages que dans le jeu (Menu, Options) ---------- */
+const TACT = TACTILE || /[?&]tactile\b/.test(location.search), VITESSES = [[0.5, 'Lente'], [1, 'Normale'], [2.2, 'Rapide']], TAILLES = ['Normale', 'Grande', 'Géante'];
+const lsLis = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, lsMets = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+const REGLAGES = [
+  { k: 'music', n: 'Musique', jauge: true, val: () => optLis().music, regle(d, v) { v = v == null ? optLis().music + d * 5 : v; optEcris('music', Math.max(0, Math.min(100, Math.round(v)))); musique.volume = volTitre(); } },
+  { k: 'sfx', n: 'Sons', jauge: true, val: () => optLis().sfx, regle(d, v) { v = v == null ? optLis().sfx + d * 5 : v; optEcris('sfx', Math.max(0, Math.min(100, Math.round(v)))); schling(); } },
+  { k: 'text', n: 'Vitesse du texte', txt: () => (VITESSES.find(e => e[0] === optLis().text) || VITESSES[1])[1], regle(d) { const i = Math.max(0, VITESSES.findIndex(e => e[0] === optLis().text)); optEcris('text', VITESSES[(i + d + 3) % 3][0]); } },
+  ...(TACT ? [
+    { k: 'croix', n: 'Taille de la croix', txt: () => TAILLES[+lsLis('pokewixel-croix', 0)] || TAILLES[0], regle(d) { const i = TAILLES[+lsLis('pokewixel-croix', 0)] ? +lsLis('pokewixel-croix', 0) : 0; lsMets('pokewixel-croix', (i + d + 3) % 3); } },
+    { k: 'ecran', n: 'Sens de l’écran', txt: () => lsLis('pokewixel-ecran', 'grand') === 'debout' ? 'Debout' : 'Couché, en grand', regle() { lsMets('pokewixel-ecran', lsLis('pokewixel-ecran', 'grand') === 'debout' ? 'grand' : 'debout'); } }] : []),
+];
+const ligneOpt = r => '<span>' + r.n + '</span><span class="v"><span class="fl moins">◀</span>' + (r.jauge ? '<span class="jauge"><b style="width:' + r.val() + '%"></b></span><span class="nb">' + r.val() + ' %</span>' : '<span>' + r.txt() + '</span>') + '<span class="fl">▶</span></span>';
+function montreOptions() { $('reglages').innerHTML = REGLAGES.map(r => '<button class="bouton regle" data-o="' + r.k + '">' + ligneOpt(r) + '</button>').join(''); montre('options'); $('reglages').firstChild.focus(); }
+// d : -1 ou +1 (flèches, manette, ◀ ▶) ; v : une valeur visée (un clic sur la jauge) ; tour : valider fait repartir de zéro après 100, comme dans le jeu
+const regler = (b, d, v, tour) => { const r = REGLAGES.find(r => r.k === b.dataset.o); if (!r) return; if (tour && r.jauge && r.val() >= 100) r.regle(0, 0); else r.regle(d, v); b.innerHTML = ligneOpt(r); };
+$('reglages').onclick = e => { const b = e.target.closest('.regle'); if (!b) return; const j = e.target.closest('.jauge');
+  if (j && e.detail) { const q = j.getBoundingClientRect(); regler(b, 0, Math.round((e.clientX - q.left) / q.width * 20) * 5); } else regler(b, e.target.closest('.moins') ? -1 : 1, null, !e.detail); };
+$('bOptRetour').onclick = () => majTitre($('bOptions'));
+// revenir en arrière (Échap, ou B à la manette) : le bouton Retour de l'écran ouvert
+const retour = () => { for (const [e, b] of [['efface', 'bEffaceNon'], ['options', 'bOptRetour'], ['parties', 'bPartiesRetour'], ['choix', 'bRetour'], ['heros', 'bHerosRetour']]) if ($(e).classList.contains('on')) { $(b).click(); return true; } return false; };
 $('bRetour').onclick = montreHeros;
-$('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; localStorage.removeItem(SAVE); schling(); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }, { name: $('nom').value.trim(), skin: SKINS[choixSkin] }); };
+$('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; if (lire(emplacement)) { note('Cette sauvegarde est déjà prise : choisis-en une vide.', 3200); return montreParties(); } try { localStorage.removeItem(CLES[emplacement - 1]); } catch (er) { } choisis(emplacement); schling(); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }, { name: $('nom').value.trim(), skin: SKINS[choixSkin] }); };
 for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, () => { try { if (ac && ac.state !== 'running') ac.resume(); } catch (e) { } }, { passive: true });   // le son se rendort quand on quitte la page (téléphone)
 /* ---------- la manette, hors du jeu (dans le jeu, c'est iles-celestes/manette.js) : croix = changer de bouton, A = valider, B = retour ---------- */
 const bouge = sens => { const L = [...document.querySelectorAll('.ecran.on button:not([disabled]), .ecran.on input')], i = L.indexOf(document.activeElement); if (L.length) L[(i + sens + L.length) % L.length].focus(); };
@@ -317,28 +456,32 @@ let padAvant = null;
 (function manette() { requestAnimationFrame(manette); if (mode === 'jeu') { padAvant = null; return; }
   let pads = []; try { pads = navigator.getGamepads ? navigator.getGamepads() : []; } catch (e) { } const now = {};
   for (const p of pads) { if (!p || !p.connected) continue; const b = i => !!(p.buttons[i] && p.buttons[i].pressed), x = p.axes[0] || 0, y = p.axes[1] || 0;
-    if (b(0) || b(9)) now.a = 1; if (b(1)) now.b = 1; if (b(12) || b(14) || y < -0.6 || x < -0.6) now.prec = 1; if (b(13) || b(15) || y > 0.6 || x > 0.6) now.suiv = 1; }
+    if (b(0) || b(9)) now.a = 1; if (b(1)) now.b = 1; if (b(12) || y < -0.6) now.haut = 1; if (b(13) || y > 0.6) now.bas = 1; if (b(14) || x < -0.6) now.g = 1; if (b(15) || x > 0.6) now.d = 1; }
   const neuf = k => now[k] && padAvant && !padAvant[k];
   if (neuf('a')) { if (mode === 'attente' || mode === 'film') go(); else { const e = document.activeElement; if (e === $('nom')) $('bSuivant').click(); else if (e && e.click && e.closest && e.closest('.ecran.on')) e.click(); else bouge(1); } }
-  if (neuf('b')) { if (mode === 'film') versTitre(); else if ($('heros').classList.contains('on')) $('bHerosRetour').click(); else if ($('choix').classList.contains('on')) $('bRetour').click(); }
-  if (mode === 'titre') { if (neuf('suiv')) bouge(1); if (neuf('prec')) bouge(-1); }
+  if (neuf('b')) { if (mode === 'film') versTitre(); else if (mode === 'titre') retour(); }
+  if (mode === 'titre') { const r = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('regle') ? document.activeElement : null;   // sur une option : gauche / droite la règlent
+    if (neuf('bas') || (!r && neuf('d'))) bouge(1); if (neuf('haut') || (!r && neuf('g'))) bouge(-1); if (r && neuf('d')) regler(r, 1); if (r && neuf('g')) regler(r, -1); }
   padAvant = now; })();
 addEventListener('keydown', e => {   // flèches pour passer d'un bouton à l'autre sur l'écran titre et le choix
-  if (mode !== 'titre') return; if (document.activeElement === $('nom') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const L = [...document.querySelectorAll('.ecran.on button:not([disabled]), .ecran.on input')], i = L.indexOf(document.activeElement);
+  if (mode !== 'titre') return; if (e.key === 'Escape') { if (retour()) e.preventDefault(); return; }
+  { const r = document.activeElement; if (r && r.classList && r.classList.contains('regle') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); regler(r, e.key === 'ArrowLeft' ? -1 : 1); return; } }
+  if (document.activeElement === $('nom') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const L = [...document.querySelectorAll('.ecran.on button:not([disabled]), .ecran.on input')], i = L.indexOf(document.activeElement);
   if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); L[(i + 1) % L.length].focus(); } else if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); L[(i - 1 + L.length) % L.length].focus(); }
 });
 
 /* ---------- le jeu : la page des Îles Célestes, qui croit tourner dans PokeWiwi ---------- */
 function jouer(m, state, start, heros) {
-  const HEROS = heros || (state && state.hero) || null;
-  mode = 'jeu'; $('titre').classList.remove('on'); $('choix').classList.remove('on'); $('heros').classList.remove('on'); fondu(musique, 0, 600, () => musique.pause());
+  const HEROS = heros || (state && state.hero) || null, N = emplacement;   // N : la sauvegarde de cette partie, fixée ici une fois pour toutes
+  let joue = state && state.temps || 0, averti = false; const tic = setInterval(() => { if (!document.hidden) joue++; }, 1000);   // le temps de jeu, en secondes (la page cachée ne compte pas)
+  mode = 'jeu'; montre(''); fondu(musique, 0, 600, () => musique.pause());
   const f = document.createElement('iframe'); f.id = 'jeu'; f.title = 'PokeWixel'; f.allow = 'autoplay';
-  const fermer = () => { f.style.opacity = '0'; setTimeout(() => { f.remove(); window.__celeste = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
+  const fermer = () => { clearInterval(tic); f.style.opacity = '0'; setTimeout(() => { f.remove(); window.__celeste = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
   window.__celeste = {
-    mode: m, photos: null, state, start, seul: true, hero: HEROS, species: species2d, volume: () => 1,
+    mode: m, photos: null, state, start, seul: true, hero: HEROS, species: species2d, volume: () => 1, slot: N,
     keys: { bind: BIND, set: setKey, reset: resetKeys, name: keyName },   // les mêmes touches que dans PokeWiwi (Options)
-    opt(k, v) { try { const o = JSON.parse(localStorage.getItem('pokewiwi-options') || '{}'); o[k] = v; localStorage.setItem('pokewiwi-options', JSON.stringify(o)); } catch (e) { } },
-    store(s) { ecrire(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS })); },   // chaque étape est gardée tout de suite
+    opt: optEcris,
+    store(s) { if (!ecrire(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS, temps: joue }), N) && !averti) { averti = true; note('Attention : la sauvegarde n’a pas pu s’écrire (mémoire du navigateur pleine ?)', 7000); } },   // chaque étape est gardée tout de suite, dans SA sauvegarde
     save() { /* déjà gardé par store */ },
     title() { if (confirm('Retourner à l’écran titre ? Ta partie est sauvegardée.')) fermer(); },
     ready() { f.style.opacity = '1'; try { f.focus(); f.contentWindow.focus(); } catch (e) { } },

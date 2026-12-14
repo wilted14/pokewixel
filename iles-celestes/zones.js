@@ -247,6 +247,6 @@ C.ZonesInit = g => {
   if (m2.p) m2.d = 1; if (m4.o) m4.d = 1; if (m5.o) m5.d = 1;   // les parties d'avant : ce qui ouvrait la dernière étape ouvre maintenant l'Arène
   syncPain(); sync4(); syncH(); if (m3.v) vide(); if (m4.col != null) for (const y of [RY, RY + 1]) solid[I(m4.col, y)] = 0;
   sync5();
-  npcs.filter(e => e.tx >= 360 && e.ty >= 60 && !e.im && !e.fl).forEach(e => { if (solid[I(e.tx, e.ty)]) console.error('habitant dans un mur : ' + e.name, e.tx, e.ty); });
+  npcs.filter(e => e.tx >= 360 && e.ty >= 60 && !e.im && !e.fl && !e.etal).forEach(e => { if (solid[I(e.tx, e.ty)]) console.error('habitant dans un mur : ' + e.name, e.tx, e.ty); });
   return { act, tick, dessin, porte, sortie: r => r.ligue && LG && LG.sortie ? LG.sortie(r) : null, envol, A, r9: R9, lg: LG, ko: nom => !!LG && LG.ko(nom), mus: r => LG && LG.mus(r) || R9 && R9.mus(r), couplet: () => R9.couplet(), etat: ZF, test: { dalles, DAL, BRA, MEU, coule, SOL, GEY, TRAP } };
 };

@@ -65,16 +65,22 @@ C.MANUEL = u => {
       ['Il ne monte plus ?', 'Chaque badge fait monter la limite de niveau.', 'Ta limite : niveau ' + C.capLv() + '.', ...(C.capLv() < 100 ? ['! ' + (nb < 8 ? 'Gagne le prochain badge pour aller plus haut.' : !F.ligue ? 'Bats la Ligue pour aller plus haut.' : C.capLv() < 93 ? 'Bats le prochain champion des Terres Oubliées.' : 'Va au bout des Terres Oubliées.')] : [])]] },
     { n: 'Méga-Évolution', d: 'La gemme et le bouton.', ic: 'megaball', P: [
       ['Comment faire', '- Trouve la Méga-Gemme de ton Pokémon.', '- Donne-la-lui : Équipe, sa fiche, bouton Objet.', '- En combat : Attaque, puis ce bouton.', mega],
-      ['Trouver les gemmes', 'Des personnes les donnent, un peu partout.', 'Parle à tout le monde ! Quand une gemme est donnée, on te dit souvent où chercher la suite.', '! Une seule Méga par combat.']] },
+      ['Trouver les gemmes', 'Des personnes les donnent, un peu partout.', 'Parle à tout le monde ! Quand une gemme est donnée, on te dit souvent où chercher la suite.', '! Une seule Méga par combat.'],
+      ...(ou.o ? [['Aux Terres Oubliées', '- Bats un dresseur à Méga : il donne sa gemme.', '- Un champion offre un Pokémon sur trois.', '! Déjà battu ? Retourne lui parler.']] : [])] },
     { n: 'Carte et voyage', d: 'Se repérer et voler.', ic: 'ct:Vol', P: [
       ['La carte', '- Ouvre-la avec ' + carte + '.', '- Le rond rouge, c\'est toi.', '- En blanc : les lieux déjà visités.', '! Choisis un lieu : la carte dit ce qu\'on y trouve.'],
       ...(ou.o ? [['Les Terres Oubliées', 'La carte a une DEUXIÈME page !', '- Va au bout, à GAUCHE.', '- Ou touche « < Terres Oubliées ».', '! Avec un « ? » : pas encore visité.']] : []),
       ['Voler', '- Gagne le 1er badge.', '- Parle à l\'infirmière d\'un Centre : CS Vol !', '- Sac, onglet CT : apprends-la à un Pokémon.', '- Sur la carte, choisis un lieu et valide.'],
       ...(F.jet ? [['Le jetpack', doigt ? 'Touche le bouton Jet pour décoller.' : 'Touche ' + k('jet') + ' : décoller, et se poser.', 'Il sert à passer d\'île en île dans le Grand Ciel.']] : [])] },
     ...(ou.o ? [{ n: 'Safari et Tour', d: 'Les jeux des Terres Oubliées.', ic: 'safariball', P: [
+      ['Les maisons', 'Une porte ? Entre !', '- Dedans, quelqu\'un a un cadeau.', '- L\'Hôtel soigne, à la réception.', '! L\'Usine s\'ouvre par le sud.'],
       ['Le Safari', '- 50 Safari Balls et 15 minutes.', '- L\'APPÂT aide la prochaine Ball.', '- La BLAGUE évite la fuite.', '- La chance est écrite à l\'écran.'],
       ['Les étages', '- Il y en a cinq.', '- Les champions ouvrent les suivants.', '! Sur chacun, un ROI garde une Méga-Gemme.'],
       ['La Tour de Combat', ou.fin ? 'Elle est ouverte, à l\'est du Domaine.' : 'Elle ouvre à la toute fin de l\'histoire.', '- Cinquante étages, puis sans fin.', '- Un soin tous les 5 étages.', '- Échange tes Jetons à l\'entrée.']] }] : []),
+    { n: C.seul ? 'Options, sauvegardes' : 'Les Options', d: C.seul ? 'Réglages, trois parties.' : 'Sons, texte, touches.', ic: C.seul ? 'sauve' : 'ctrl', P: [
+      ['Les Options', '- Ouvre le Menu, puis Options.', '- Sons et Musique : le volume.', '- Vitesse du texte.', doigt ? '- Taille de la croix.' : '- Les touches du clavier.', '! ' + (C.seul ? 'Elles sont aussi sur l\'écran titre.' : 'Les réglages restent, même si tu quittes.')],
+      ...(C.seul ? [['Ta partie', 'Le jeu garde ta partie tout seul, à chaque étape.', '- Menu, Sauver : au cas où.', '- Menu, Titre : pour sortir.'],
+        ['Trois sauvegardes', 'Écran titre, bouton Sauvegardes : il y a trois places.', '- Case vide : nouvelle partie.', '- Case pleine : continuer.', '! Chacun la sienne : rien ne se mélange.']] : [])] },
     { n: 'Où aller ?', d: 'Ta prochaine étape.', ic: 'carte', P: [
       [F.ligue ? 'Bravo !' : 'Ta prochaine étape', ...(nb < 8 ? ['Badges : ' + nb + ' sur 8'] : []), '! ' + but[0], but[1]],
       ['Pour t\'amuser', '- Les Pokémon dominants : une aura les entoure.', '- Les grottes des légendaires.', '- Les énigmes des îles.', '! Perdu ? Lis les panneaux et parle aux gens.']] },

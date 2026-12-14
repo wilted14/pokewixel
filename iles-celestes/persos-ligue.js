@@ -45,5 +45,5 @@ window.CZ_PERSOS = ({ mk }) => {
   };
   // vues : 0 face, 1 gauche, 2 droite, 3 dos (comme les directions du jeu)
   const R = {}; for (const k in D) { const p = D[k], v = [p.face, p.gauche, p.droite, p.dos].map(im); R[k] = { petit: v[0], vues: v, grand: carre(im(p.grand)), hd: { im: hd, r: p.hd } }; }
-  if (PX) { for (const k in R) if (PX.hd[k]) R[k].hd = PX.hd[k]; R.wiwi = PX.maitre; } return R;
+  if (PX) { for (const k in R) if (PX.hd[k]) R[k].hd = PX.hd[k]; R.or = R.wiwi; R.or.hd = PX.hd.or; R.wiwi = PX.maitre; }   /* le chevalier d'or, premier Maître de la planche : c'est Brook, le champion du Marais */ return R;
 };

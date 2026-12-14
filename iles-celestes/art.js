@@ -182,6 +182,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 2506, MH: 112, OW: 504, OH: 5
   for (const h of CZ.HERB) HERBES.push(mkTall(...h));
   // deux variantes (l'une est le miroir de l'autre), tirées au sort case par case pour casser la répétition
   const talls = HERBES.flatMap(([t]) => [t, flip(t)]); C.tallFront = HERBES.flatMap(([, t]) => [t, flip(t)]); C.tallVar = (x, y) => (hash(x, y, 77) < 0.5 ? 0 : 1) + 2 * bio(x, y);
+  C.tallBack = talls; C.tallSol = k => (SOL[k] || {}).t || '#36a472';   // les Terres Oubliées reprennent ces herbes-là (decor-oublies.js)
   C.tallTile = talls[0];
 
   /* ===================== calques du monde ===================== */
@@ -579,7 +580,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 2506, MH: 112, OW: 504, OH: 5
     R(a, 1, 37, 52, 13, '#3a2416'); R(a, 2, 38, 50, 3, '#e0b070'); R(a, 2, 38, 50, 1, '#f8dca8'); R(a, 2, 41, 50, 8, '#a8703c'); for (let i = 2; i < 52; i += 10) R(a, i, 41, 1, 8, '#80502a'); R(a, 2, 48, 50, 1, '#80502a');
     { const X = 27, Y = 44; disc(a, X, Y, 4, '#27254a'); disc(a, X, Y, 3, '#ffffff'); R(a, X - 2, Y - 3, 5, 3, '#e8443c'); R(a, X - 3, Y - 1, 7, 1, '#e8443c'); R(a, X - 3, Y, 7, 1, '#27254a'); P(a, X, Y, '#ffffff'); }
     for (const [i, c1, c2] of [[6, '#8a5cf0', '#d8c4ff'], [11, '#3cb0e8', '#c8f0ff'], [41, '#f08c3c', '#ffe0b8']]) { R(a, i, 33, 4, 6, '#27254a'); R(a, i + 1, 34, 2, 4, c1); R(a, i + 1, 34, 1, 2, c2); R(a, i + 1, 31, 2, 2, '#e8ecf4'); } R(a, 45, 35, 5, 4, '#27254a'); R(a, 46, 36, 3, 1, '#e8443c'); R(a, 46, 37, 3, 1, '#ffffff');
-    C.etals = [[83, 14], [203, 32], [200, 15], [356, 45], [433, 38]];   /* toujours sur le côté : jamais devant un temple, une Arène ou un Centre */ for (const [x, y] of C.etals) { objs.push({ img: fond, x: x * 16, y: (y + 1) * 16 - 46, by: y * 16 + 4 }, { img: av, x: x * 16 - 3, y: (y + 1) * 16 - 49, by: (y + 1) * 16 + 1 }); block(x, y - 1, 3, 2); shadow(x * 16 + 24, (y + 1) * 16, 26, 3); } }
+    C.etalImg = [fond, av]; C.batiBase = { centre: mkCenter, boutique: mkMart };   /* repris par les Terres Oubliées */ C.etals = [[83, 14], [203, 32], [200, 15], [356, 45], [433, 38]];   /* toujours sur le côté : jamais devant un temple, une Arène ou un Centre */ for (const [x, y] of C.etals) { objs.push({ img: fond, x: x * 16, y: (y + 1) * 16 - 46, by: y * 16 + 4 }, { img: av, x: x * 16 - 3, y: (y + 1) * 16 - 49, by: (y + 1) * 16 + 1 }); block(x, y - 1, 3, 2); shadow(x * 16 + 24, (y + 1) * 16, 26, 3); } }
   C.refait = (x, y) => { const z = CZ.at(x, y); if (z) { const q = ZL.get(z); for (const a of q) a[1].save(); for (const a of q) { a[1].beginPath(); a[1].rect(x * 16, y * 16, 16, 16); a[1].clip(); } peindre(q[0][1], q[1][1], q[2][1], x, x + 1, y, y + 1); for (const a of q) a[1].restore(); } };
   C.deco5 = { ROC: CZ.roc(mk, outline, ell, P, hash) };
   CZ.objets({ mk, R, P, ell, disc, hash, outline, objs, block, shadow, set, at, T: { VOID, GRASS, PATH, PLAZA, TALL, WATER, ICE, FLOWER, CLOUD, BRIDGE }, SIGN, LAMP, C, refait: C.refait });
@@ -634,7 +635,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 2506, MH: 112, OW: 504, OH: 5
   for (let i = 0; i < map.length; i++) if (map[i] === VOID || map[i] === WATER) solid[i] = 1;
   C.cliffL = outline(cliff, '#2c2460');
   for (const z of C.zones) { const q = ZL.get(z), [o, x] = mk(q[0][0].width + 2, q[0][0].height + 2); x.drawImage(outline(q[0][0], '#2c2460'), 0, 0); x.drawImage(outline(q[1][0], '#86b6e4'), 0, 0); x.drawImage(outline(q[2][0], z.trait), 0, 0); z.img = o; z.px--; z.py--; ZL.delete(z); } C.cloudL = outline(cloud, '#86b6e4'); C.landL = outline(landC, '#1f6b58');
-  { const x0 = 178 * 16, Lg = (319 - 178) * 16, [cut, cx2] = mk(Lg, C.OH * 16); cx2.drawImage(landC, -x0, 0); const o = outline(cut, '#5a4450'), l2 = C.landL.getContext('2d'); l2.clearRect(x0, 0, Lg + 2, C.OH * 16 + 2); l2.drawImage(o, x0, 0); }
+  { const x0 = 178 * 16, Lg = (319 - 178) * 16, [cut, cx2] = mk(Lg + 2, C.OH * 16); cx2.drawImage(landC, 1 - x0, 0); const o = outline(cut, '#5a4450'), l2 = C.landL.getContext('2d'); l2.clearRect(x0, 0, Lg + 2, C.OH * 16 + 2); l2.drawImage(o, 1, 0, Lg + 2, C.OH * 16 + 2, x0, 0, Lg + 2, C.OH * 16 + 2); }   /* découpé un pixel plus large de chaque côté : sinon le bord de la découpe devenait un trait sombre en travers de l'île (au début du bois d'automne) */
   { const x0 = 320 * 16, Lg = 130 * 16, [cut, cx2] = mk(Lg, C.OH * 16); cx2.drawImage(landC, -x0, 0); const o = outline(cut, '#3c4488'), l2 = C.landL.getContext('2d'); l2.clearRect(x0, 0, Lg + 2, C.OH * 16 + 2); l2.drawImage(o, x0, 0); }   // le contour du bois et du mont n'est pas vert
   C.doors = HOUSES.filter(h => !h.gym && !h.shop).map(h => ({ x: h.x + 2, y: h.y })).concat([{ x: 37, y: 12, temple: true }]);
 
