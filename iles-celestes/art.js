@@ -3,7 +3,7 @@
 'use strict';
 const C = window.C = { W: 320, H: 180, TS: 16, MW: 3152, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
   /* la force des couleurs (combat.js, calc) : super chromatique et Statator, puis chromatique simple. Changer les chiffres ici suffit : les textes suivent */
-  C.SUPER_X = 1; C.SHINY_X = 0.5; C.statX = 'x' + String(C.SUPER_X).replace('.', ','); C.shinyX = 'x' + String(C.SHINY_X).replace('.', ',');
+  C.SUPER_X = 1.5; C.SHINY_X = 0.5; C.statX = 'x' + String(C.SUPER_X).replace('.', ','); C.shinyX = 'x' + String(C.SHINY_X).replace('.', ',');
 //   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
   const { MW, MH } = C, CZ = window.CZ;
