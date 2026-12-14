@@ -74,7 +74,7 @@ C.MANUEL = u => {
     { n: 'Méga-Évolution', d: 'La gemme et le bouton.', ic: 'megaball', P: [
       ['Comment faire', '- Trouve la Méga-Gemme de ton Pokémon.', '- Donne-la-lui : Équipe, sa fiche, bouton Objet.', '- En combat : Attaque, puis ce bouton.', mega],
       ['Trouver les gemmes', 'Des personnes les donnent, un peu partout.', 'Parle à tout le monde ! Quand une gemme est donnée, on te dit souvent où chercher la suite.', '! Une seule Méga par combat.'],
-      ['Les revoir en grand', '- Menu, puis Pokédex.', '- Première ligne : Méga-Évolutions.', 'Image, types, forces et talent de chaque Méga.', '! Trouve sa gemme, ou croise-la en combat.'],
+      ['Les revoir en grand', '- Menu, puis Pokédex.', '- Première ligne : Méga-Évolutions.', '- Valide une Méga : elle prend tout l\'écran.', '! En gris : Pokémon pas encore capturé.'],
       ...(ou.o ? [['Aux Terres Oubliées', '- Bats un dresseur à Méga : il donne sa gemme.', '- Un champion offre un Pokémon sur trois.', '! Déjà battu ? Retourne lui parler.']] : [])] },
     { n: 'Carte et voyage', d: 'Se repérer et voler.', ic: 'ct:Vol', P: [
       ['La carte', '- Ouvre-la avec ' + carte + '.', '- Le rond rouge, c\'est toi.', '- En blanc : les lieux déjà visités.', '! Choisis un lieu : la carte dit ce qu\'on y trouve.'],
