@@ -62,7 +62,7 @@ C.MANUEL = u => {
     { n: 'Réapprendre', d: 'Retrouver une attaque oubliée.', ic: 'elixir', P: [
       ['Voir Mémoria', pnj('Mémoria', 'Centre, à droite'), 'Elle est dans tous les Centres Pokémon, et c\'est gratuit !', 'Elle rend les attaques oubliées.'],
       ['Toutes les attaques', 'Un Pokémon peut retrouver toutes celles de son espèce.', '- Même sa signature.', '- Sa fiche, page Attaques : bouton Changer.', '! Il faut le bon niveau.'],
-      ['Les étoiles', 'Dans la liste de Mémoria, une étoile montre une attaque signature.', 'C\'est une attaque qu\'un seul Pokémon peut avoir.', '! Pour une CT, pas besoin d\'elle : ouvre ton Sac.']] },
+      ['Les étoiles', 'Dans la liste de Mémoria, une étoile montre une attaque signature.', 'Une petite gemme : le type de sa Méga.', '! Pour une CT, pas besoin d\'elle : ouvre ton Sac.']] },
     { n: 'Vendre des Pokémon', d: 'Gagner de l\'argent.', ic: 'masterball', P: [
       ['Le revendeur', pnj('Revendeur Gédéon', 'Boutique, à droite'), 'Il achète les Pokémon de ta Boîte PC, jamais ceux de ton équipe.', '- Coche, puis « Vendre la sélection », deux fois.'],
       ['Et en acheter ?', 'Personne ne vend de Pokémon ici.', 'Il faut les attraper : marche dans les hautes herbes.', '! Rares et chromatiques : ils se vendent très cher. Réfléchis bien !']] },
@@ -80,6 +80,7 @@ C.MANUEL = u => {
     { n: 'Méga-Évolution', d: 'La gemme et le bouton.', ic: 'megaball', P: [
       ['Comment faire', '- Trouve la Méga-Gemme de ton Pokémon.', '- Donne-la-lui : Équipe, sa fiche, bouton Objet.', '- En combat : Attaque, puis ce bouton.', mega],
       ['Trouver les gemmes', 'Des personnes les donnent, un peu partout.', 'Parle à tout le monde ! Quand une gemme est donnée, on te dit souvent où chercher la suite.', '! Une seule Méga par combat.'],
+      ['Un nouveau type', 'Iguolta est Électrik. Sa Méga devient aussi Feu !', '- Avec la gemme, il apprend des attaques Feu.', '- Par CT, ou chez Mémoria.', '! Pareil pour toutes les Méga qui gagnent un type.'],
       ['Les revoir en grand', '- Menu, puis Pokédex.', '- Première ligne : Méga-Évolutions.', '- Valide une Méga : elle prend tout l\'écran.', '! En gris : pas capturée. Une ombre : jamais croisée.'],
       ...(ou.o ? [['Aux Terres Oubliées', '- Bats un dresseur à Méga : il donne sa gemme.', '- Un champion offre un Pokémon sur trois.', '! Déjà battu ? Retourne lui parler.']] : [])] },
     { n: 'Carte et voyage', d: 'Se repérer et voler.', ic: 'ct:Vol', P: [
