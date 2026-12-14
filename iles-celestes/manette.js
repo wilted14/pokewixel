@@ -3,7 +3,7 @@
      croix / stick gauche : marcher, choisir          A : valider, parler
      B : retour dans un menu ou un combat ; tenu dans le monde : courir
      X : jetpack (dans le monde), relancer la rencontre (en combat, comme la touche R)
-     Y : le Sac        L : l'Équipe        R : courir        Start : le Menu        Select : la carte
+     Y : le Sac (devant un légendaire : montrer ou cacher le compteur de rencontres)        L : l'Équipe        R : courir        Start : le Menu        Select : la carte
    Téléphone : le jeu se joue COUCHÉ, l'image prend tout l'écran et les boutons flottent dans les marges. Si le téléphone est tenu debout (ou si sa rotation est
    bloquée), on tourne nous-mêmes le cadre du jeu d'un quart de tour : il suffit de tourner le téléphone. Le bouton « Debout » rend la disposition verticale
    (l'image en haut, les boutons dessous), plus petite : debout, l'image ne peut pas être plus large que le téléphone. */
@@ -76,7 +76,9 @@
     body.croix1:not(.portrait):not(.aumenu) #tac, body.croix1.auxopt:not(.portrait) #tac, body.croix1.encombat:not(.portrait) #tac { --c: min(52vh, 240px); } body.croix2:not(.portrait):not(.aumenu) #tac, body.croix2.auxopt:not(.portrait) #tac, body.croix2.encombat:not(.portrait) #tac { --c: min(71vh, 340px); }
     body.croix1.lit:not(.portrait) #tac-croix, body.croix2.lit:not(.portrait) #tac-croix { opacity: .2; } body.croix1.auxopt:not(.portrait) #tac-croix, body.croix2.auxopt:not(.portrait) #tac-croix, body.croix1.encombat:not(.portrait) #tac-croix, body.croix2.encombat:not(.portrait) #tac-croix { opacity: .45; }
     body.tactile.croix1:not(.aumenu) #equipe, body.tactile.croix2:not(.aumenu) #equipe { --eqw: min(140px, 29vh); }
+    body.tactile.aumenu:not(.portrait) #equipe { visibility: hidden; }   /* le Menu est ouvert : la barre ne mord plus sur son bord */
     body.tactile.croix2:not(.aumenu):not(.portrait) #equipe:not(.cache) { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: calc(var(--eqw) * .3); pointer-events: none; }   /* debout, l'image est trop petite pour la porter : l'équipe reste dans le Menu */
+    body.aunom:not(.portrait) #tac-croix, body.aunom:not(.portrait) #tac-ab, body.aunom:not(.portrait) #tac-m { display: none; }   /* le surnom : on touche les lettres, la croix et les boutons en cacheraient cinq */
     #tac .pilule { display: none; font-size: 11px; padding: 7px 10px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .55); background: rgba(39, 53, 107, .72); white-space: nowrap; touch-action: none; pointer-events: auto; }
     body.tourne #tac .p-debout, body.pleinok:not(.plein):not(.portrait) #tac .p-plein { display: block; }
     /* debout : l'image en haut, les boutons sur un tableau de bord dessous */
@@ -121,7 +123,7 @@
   for (const z of [croix, ab, pil]) { z.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); z.addEventListener('contextmenu', e => e.preventDefault()); }   // ni loupe, ni menu « copier », ni zoom au double appui
   addEventListener('gesturestart', e => e.preventDefault());   // iPhone : pas de zoom à deux doigts sur le jeu
   // le petit bouton rond : « Jet » une fois le jetpack reçu, « R » pendant un combat (relancer une rencontre de légendaire)
-  let ctxAvant = ''; const contexte = () => { if (!actif) return; const m = M(), t = enCombat() ? 'R' : enMenu() ? '' : m && m.flags && m.flags.jet ? 'Jet' : ''; document.body.classList.toggle('lit', !!(m && m.dlg)); { const e = enMenu(), s = e && m.combat && m.combat.state && m.combat.state.screen; document.body.classList.toggle('aumenu', e); document.body.classList.toggle('auxopt', !!(s && s.kind === 'opts')); document.body.classList.toggle('encombat', enCombat()); } if (t === ctxAvant) return; ctxAvant = t; X.textContent = t; X.classList.toggle('vu', !!t); };
+  let ctxAvant = ''; const contexte = () => { if (!actif) return; const m = M(), t = enCombat() ? 'R' : enMenu() ? '' : m && m.flags && m.flags.jet ? 'Jet' : ''; document.body.classList.toggle('lit', !!(m && m.dlg)); { const e = enMenu(), s = e && m.combat && m.combat.state && m.combat.state.screen; document.body.classList.toggle('aumenu', e); document.body.classList.toggle('auxopt', !!(s && s.kind === 'opts')); document.body.classList.toggle('aunom', !!(s && s.kind === 'nom')); document.body.classList.toggle('encombat', enCombat()); } if (t === ctxAvant) return; ctxAvant = t; X.textContent = t; X.classList.toggle('vu', !!t); };
 
   /* ---------- la place à l'écran : couché en grand, ou debout ---------- */
   const cadre = (() => { try { return window.frameElement || null; } catch (e) { return null; } })(), hote = cadre ? parent : window;   // le jeu tourne dans un cadre de la page d'accueil : c'est lui qu'on tourne

@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 2628, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 3014, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
 //   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
 (() => {
   const { MW, MH } = C, CZ = window.CZ;

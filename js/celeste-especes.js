@@ -1,11 +1,12 @@
 /* Les espèces et leurs attaques du jeu 3D, traduites pour le monde en pixels (Îles Célestes).
    Utilisé par le jeu 3D (celeste.js) et par la page qui lance directement le jeu en pixels (pixel.html). */
-import { DEX, MOVES } from './data/pokedex.js';
-import { ZA } from './data/ajouts-za.js';   // les espèces des Méga de Légendes Z-A, seulement ici
-import { OUB } from './data/ajouts-oublies.js';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
-import { SIG, SIG_MOVES } from './data/signatures.js';   // les attaques signature, seulement ici
-import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
-import './data/ajouts.js';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
+import { DEX, MOVES } from './data/pokedex.js?v=c46deeeb74';
+import { ZA } from './data/ajouts-za.js?v=c46deeeb74';   // les espèces des Méga de Légendes Z-A, seulement ici
+import { OUB } from './data/ajouts-oublies.js?v=c46deeeb74';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
+import { SIG, SIG_MOVES } from './data/signatures.js?v=c46deeeb74';   // les attaques signature, seulement ici
+import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=c46deeeb74';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
+import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=c46deeeb74';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
+import './data/ajouts.js?v=c46deeeb74';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
 /* ---------- les espèces et leurs attaques, traduites pour le moteur de combat 2D ---------- */
 const STAT_DROP = { growl: 'atk', charm: 'atk', 'baby-doll-eyes': 'atk', 'play-nice': 'atk', 'feather-dance': 'atk', 'tail-whip': 'def', leer: 'def', screech: 'def' };
@@ -35,7 +36,7 @@ const FIXED = { 'natures-madness': 'half', 'sonic-boom': 20, 'dragon-rage': 40 }
 const SKIP_STA = new Set(['stockpile', 'aromatic-mist', 'stuff-cheeks', 'magnetic-flux', 'memento', 'flatter', 'swagger', 'toxic-thread', 'rototiller', 'flower-shield', 'strength-sap', 'captivate', 'venom-drench', 'defog', 'sweet-scent', 'swallow', 'heal-pulse']);
 const special = (id, m, o) => { if (id === 'thunder' || id === 'hurricane') o.wa = 'rain'; if (id === 'blizzard') o.wa = 'snow';   /* wa : ne rate jamais sous cette météo */ if (m.pow > 0) { if (m.hits) { o.hits = m.hits; if (id === 'triple-kick' || id === 'triple-axel') o.inc = 1; } if (m.crit) o.crit = m.crit; if (m.fixed || FIXED[id]) o.fx = m.fixed || FIXED[id]; if (RECHARGE.has(id)) o.rech = 1; if (RAMPAGE.has(id)) o.ramp = 1; if (CHARGE2[id]) o.chg = CHARGE2[id]; if (TRAPPING.has(id)) o.trap = 1; if (PIVOT.has(id)) o.pv = 1; if (CRASH.has(id)) o.crash = 1; if (id === 'false-swipe' || id === 'hold-back') o.fs = 1; if (VAR_POW[id]) o.vp = VAR_POW[id]; if (RECOIL[id] && !o.dr) o.dr = RECOIL[id]; if (id === 'tri-attack') o.tri = 20; if (id === 'future-sight' || id === 'doom-desire') o.fut = 1; if (SELF_DROP.has(id) && o.sx) o.sf = 1; }
   if (FORCE_OUT.has(id)) o.sw = 1; if (POWDER.has(id)) o.pw = 1; return o; };   // les stats que le combat en pixels sait monter et baisser (pas la Précision)
-function move2d(id) {
+export function move2d(id) {
   const m = MOVES[id]; if (!m || SKIP.has(id)) return null;
   if (m.pow > 0) return { n: m.name, type: m.type, cat: m.cat === 'phy' ? 'P' : 'S', pow: m.pow, acc: m.acc || 0, pp: m.pp || 10, ex: extra(id, m) };
   if (m.cat === 'sta' && AILS.has(m.ail) && !NO_AIL.has(id)) return { n: m.name, type: m.type, cat: 'E', pow: 0, acc: m.acc || 0, pp: m.pp || 20, ex: extra(id, m) };
@@ -54,10 +55,15 @@ function move2d(id) {
   if (id === 'rain-dance') return E({ wth: 'rain' }); if (id === 'sunny-day') return E({ wth: 'sun' }); if (id === 'sandstorm') return E({ wth: 'sand' }); if (id === 'hail' || id === 'snowscape') return E({ wth: 'snow' });
   return null;
 }
+const droit = s => s.replace(/’/g, "'"), TOUTES = IDS.map(id => AT_MOVES[id] || SIG_MOVES2[id] || SIG_MOVES[id] || move2d(id)), b36 = (s, k) => parseInt(s.substr(k, 2), 36);
 export function species2d(dex) {
   const s = DEX[dex] || ZA[dex] || OUB[dex]; if (!s) return null;
   const learn = []; for (const [l, id] of s.learn || []) { const v = move2d(id); if (v) learn.push([l, v]); }
   const sig = (SIG[dex] || []).concat(SIG2[dex] || []).map(([l, id]) => [l, SIG_MOVES2[id] || SIG_MOVES[id] || move2d(id)]).filter(e => e[1]);   // ses attaques signature : Mémoria les apprend dès ce niveau
+  // app : tout ce qu'il peut apprendre en plus (niveau, nom) ; mont : ce qu'il apprend en montant de niveau et que le jeu ne savait pas jouer avant
+  const A = APP[dex] || ['', '', ''], app = [], mont = [], met = (L, i, l) => { const v = TOUTES[i]; if (v) L.push([l, droit(v.n)]); };
+  for (let k = 0; k < A[0].length; k += 2) { const i = b36(A[0], k); met(app, i, SEUIL[i]); } for (let k = 0; k < A[1].length; k += 4) met(app, b36(A[1], k), b36(A[1], k + 2)); for (let k = 0; k < A[2].length; k += 4) met(mont, b36(A[2], k), b36(A[2], k + 2));
   if (+dex === 718) sig.push([999, SIG_MOVES['nihil-light']]);   // Lux Nihilum : seulement quand il méga-évolue
-  return { sig, neuf: !DEX[dex] && !ZA[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to]).map(e => ({ ...e })) };
+  return { sig, app, mont, neuf: !DEX[dex] && !ZA[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to]).map(e => ({ ...e })) };
 }
+species2d.toutes = TOUTES.filter(Boolean);   // combat.js les range une fois pour toutes au démarrage

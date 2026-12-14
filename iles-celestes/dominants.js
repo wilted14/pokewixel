@@ -51,7 +51,7 @@
     { dex: 758, p: OB.volcan.abs(14, 38), lv: 82, aura: 'spores', col: ['#3c1440', '#e04ca0', '#ffd8f0'], types: null, plus: [0, 0, 20, 40, 15, 25], ab: 'corrosion' },
     { dex: 880, p: OB.volcan.abs(54, 19), lv: 83, aura: 'foudre', col: ['#1c4c44', '#ffd83c', '#ff5c4c'], types: null, plus: [0, 40, 15, 20, 10, 15], ab: 'volt-absorb' },
     { dex: 937, p: OB.volcan.abs(7, 10), lv: 84, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
-  /* les mêmes auras, mais sans case : les as de Menthe (189) et de Brook (730), les Méga des gros dresseurs et des cadeaux des champions (oublies-champions.js), celle de WiWi (1007), les deux autres légendaires des sanctuaires (894, 792 : oublies-antres.js), et les cinq Rois du Safari (oublies-safari.js) */
+  /* les mêmes auras, mais sans case : les as de Menthe (189) et de Brook (730), les Méga des gros dresseurs et des cadeaux des champions (oublies-champions.js), celle de WiWi (1007), les deux autres légendaires des sanctuaires (894, 792 : oublies-antres.js), ceux du ciel et des deux tanières (151, 642, 1005, 895, 853 : oublies-ciel.js), et les cinq Rois du Safari (oublies-safari.js) */
   const X = [
     { dex: 189, aura: 'feuilles', col: ['#3c6c2c', '#b0f070', '#ffffff'], types: null, plus: [0, 0, 30, 45, 15, 10], ab: 'chlorophyll' },
     { dex: 730, aura: 'feuilles', col: ['#1c3c6c', '#70c8e8', '#ffd0d8'], types: null, plus: [0, 0, 20, 44, 20, 16], ab: 'liquid-voice' },
@@ -64,12 +64,19 @@
     { dex: 1007, aura: 'rage', col: ['#5c0c14', '#f03c34', '#ffffff'], types: null, plus: [0, 35, 15, 25, 15, 10], ab: 'orichalcum-pulse' },
     { dex: 894, aura: 'foudre', col: ['#1c2c6c', '#ffe04c', '#fffbd8'], types: null, plus: [0, 15, 10, 35, 10, 30], ab: 'transistor' },
     { dex: 792, aura: 'spores', col: ['#24145c', '#b48cf0', '#ffe9a0'], types: null, plus: [0, 5, 25, 35, 25, 10], ab: 'shadow-shield' },
+    { dex: 151, aura: 'spores', col: ['#c060a8', '#ffa8dc', '#ffffff'], types: ['Psy', 'Fée'], plus: [0, 10, 20, 35, 20, 15], ab: 'magic-bounce' },
+    { dex: 642, aura: 'foudre', col: ['#2c3c8c', '#ffd83c', '#fffbd8'], types: null, plus: [0, 15, 20, 40, 15, 10], ab: 'transistor' },
+    // Méga-Ho-Oh, tout en haut de la Tour du Soleil (oublies-tour-soleil.js)
+    { dex: 250, aura: 'rage', col: ['#a82c10', '#ffb43c', '#fffbd8'], types: null, plus: [0, 25, 20, 30, 15, 10], ab: 'drought', gem: 'Ho-Ohïte' },
+    { dex: 1005, aura: 'rage', col: ['#6c0c24', '#f02c50', '#8cf0ff'], types: null, plus: [0, 40, 20, 10, 10, 20], ab: 'tough-claws' },
+    { dex: 895, aura: 'rage', col: ['#143034', '#f0386c', '#8cf4ff'], types: null, plus: [0, 25, 25, 35, 15, 0], ab: 'dragons-maw' },
+    { dex: 853, aura: 'lames', col: ['#1c1c5c', '#3c7cf0', '#ffd040'], types: ['Combat', 'Eau'], plus: [0, 45, 30, 0, 20, 5], ab: 'technician' },
     { dex: 553, aura: 'roche', col: ['#4c1c14', '#f0644c', '#ffe0b0'], types: null, plus: [0, 45, 25, 0, 15, 15], ab: 'intimidate' },
     { dex: 861, aura: 'lames', col: ['#2c1c4c', '#b070f0', '#e8ffd8'], types: null, plus: [0, 45, 30, 0, 25, 0], ab: 'prankster' },
     { dex: 844, aura: 'roche', col: ['#5c4c14', '#d8c04c', '#fff8c8'], types: ['Sol', 'Dragon'], plus: [0, 40, 45, 0, 15, 0], ab: 'sand-stream' },
     { dex: 975, aura: 'roche', col: ['#2c4c7c', '#b8e4ff', '#ffffff'], types: null, plus: [0, 45, 35, 0, 20, 0], ab: 'thick-fat' },
     { dex: 635, aura: 'rage', col: ['#141c3c', '#e03ca0', '#8cf0ff'], types: null, plus: [0, 10, 20, 45, 15, 10], ab: 'levitate' }];
-  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 169, 184, 189, 217, 235, 275, 286, 289, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 693, 695, 730, 758, 784, 792, 880, 887, 894, 937, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 151, 169, 184, 189, 217, 235, 250, 275, 286, 289, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 477, 534, 547, 571, 579, 642, 693, 695, 730, 758, 784, 792, 853, 880, 887, 894, 895, 937, 1005, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q;
 

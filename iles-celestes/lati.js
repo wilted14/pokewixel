@@ -52,7 +52,7 @@ C.LatiInit = (g, X) => {
   const mus = r => r === saphir ? 'grotte-saphir' : 'grotte-rubis';
 
   /* ---------- le dessin de ce qui bouge ---------- */
-  const compteur = (c, devant, t, a, b) => devant(() => { const w = t.length * 8 + 12, x = (320 - w) >> 1; R(c, x, 160, w, 15, a); R(c, x + 1, 161, w - 2, 13, '#fffaf4'); text(c, t, x + 6, 164, b); });
+  const compteur = (c, devant, t, a, b) => devant(() => { const w = t.length * 8 + 12, x = (320 - w) >> 1; R(c, x, 160, w, 15, a); R(c, x + 1, 161, w - 2, 13, '#fffaf4'); text(c, t, x + 6, 162, b); });
   function dessin(c, cx, cy, rm, list, { sol, devant, lum }) { const t = T(), W = 320, H = 180, mod = (v, m) => ((v % m) + m) % m;
     if (rm === saphir) { for (const p of saphir.cases('w')) sol(p, (X, Y) => { const k = hash(p[0], p[1], 901), s = Math.sin(t * (1.2 + k) + k * 30); if (s > 0.3) { c.globalAlpha = s; etoile4(c, X + 3 + k * 10, Y + 4 + hash(p[0], p[1], 902) * 8, 1, '#ffffff'); c.globalAlpha = 1; } }, -900);
       // les miroirs : un pied, un cadre doré, une lame de verre penchée

@@ -9,7 +9,7 @@ C.OubliAntres = K => {
   const finiF = () => nG() === NG || !!Z[894], finiL = () => a().l >= NL || !!Z[792], finiS = () => !!a().s || !!Z[1007];
   const sync = () => { lune.pont.forEach(p => { solid[I(...p)] = finiL() ? 0 : 1; }); soleil.porte.forEach(p => { solid[I(...p)] = finiS() ? 0 : 1; }); }; sync();
   let scene = false, trajet = null, arme = true, pontK = finiL() ? 1 : 0, porteK = finiS() ? 1 : 0, flashG = [-9, -9, -9, -9], tL = -9, tR = -9;
-  const compteur = (c, devant, t, p, q) => devant(() => { const w = t.length * 8 + 12, x = (320 - w) >> 1; R(c, x, 160, w, 15, p); R(c, x + 1, 161, w - 2, 13, '#fffaf4'); text(c, t, x + 6, 164, q); });
+  const compteur = (c, devant, t, p, q) => devant(() => { const w = t.length * 8 + 12, x = (320 - w) >> 1; R(c, x, 160, w, 15, p); R(c, x + 1, 161, w - 2, 13, '#fffaf4'); text(c, t, x + 6, 162, q); });
 
   /* ================= les entrées, les soigneurs, les objets cachés ================= */
   for (const r of [foudre, lune, soleil]) { const [l, i, j] = r.entree; pass(l, [i, j, i, j], [r.cle, 18, 47, 3]); pass(r.cle, r.seuil, [l, i, j + 1, 0]); }

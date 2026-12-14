@@ -62,7 +62,7 @@ C.AntresInit = (g, X) => {
   const mus = r => 'antre-' + r.antre;
 
   /* ---------- le dessin de ce qui bouge ---------- */
-  const compteur = (c, devant, t, a, b) => devant(() => { const w = t.length * 8 + 12, x = (320 - w) >> 1; R(c, x, 160, w, 15, a); R(c, x + 1, 161, w - 2, 13, '#fffaf4'); text(c, t, x + 6, 164, b); });
+  const compteur = (c, devant, t, a, b) => devant(() => { const w = t.length * 8 + 12, x = (320 - w) >> 1; R(c, x, 160, w, 15, a); R(c, x + 1, 161, w - 2, 13, '#fffaf4'); text(c, t, x + 6, 162, b); });
   const mod = (v, m) => ((v % m) + m) % m, CU = ['#3c1c10', '#7c4020', '#b8682c', '#e8a050', '#ffd89c'];
   const B2 = C.Antres2Init && C.antres.forge ? C.Antres2Init(g, X, { bits, compteur, mod }) : null;   // Heatran, Zygarde et Zeraora (antres2.js)
   const B3 = C.Antres3Init && C.antres.atelier ? C.Antres3Init(g, X, { bits, compteur, mod }) : null, B = r => B3 && B3.salles.includes(r) ? B3 : B2;   // Magearna et Darkrai (antres3.js)

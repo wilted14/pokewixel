@@ -28,6 +28,9 @@ export const SIG_MOVES2 = {
   'horn-leech': A('Encornebois', 'Plante', 'P', 75, 100, 10, { dr: 50 }),
   'kowtow-cleave': A('Génusection', 'Ténèbres', 'P', 85, 0, 10),
   'electro-shot': A('Fulgurayon', 'Électrik', 'S', 130, 100, 10, { chg: ["accumule de l'électricité !", 0, 'spa'] }),
+  'dragon-energy': A('Draco-Énergie', 'Dragon', 'S', 150, 100, 5, { vp: 'full' }),
+  'octolock': A('Octoprise', 'Combat', 'E', 0, 100, 15, { stat: 'def', dn: [['def', -1], ['spd', -1]], trap: 1 }),
+  'wildbolt-storm': A('Typhon Fulgurant', 'Électrik', 'S', 100, 80, 10, { ail: 'PAR', p: 20 }),
 };
 // espèce : [[niveau, attaque], …] (les autres attaques, comme Poing Dard, sont dans signatures.js)
 export const SIG2 = {
@@ -51,6 +54,7 @@ export const SIG2 = {
   770: [[42, 'shore-up']],
   776: [[40, 'shell-trap']],
   784: [[40, 'clangorous-soul'], [45, 'clanging-scales']],
+  785: [[40, 'natures-madness']],
   833: [[20, 'jaw-lock']],
   834: [[32, 'jaw-lock']],
   839: [[34, 'tar-shot']],
@@ -58,7 +62,10 @@ export const SIG2 = {
   851: [[32, 'fire-lash']],
   860: [[32, 'false-surrender']],
   861: [[42, 'spirit-break'], [45, 'false-surrender']],
+  642: [[60, 'wildbolt-storm']],
+  853: [[35, 'octolock']],
   880: [[40, 'bolt-beak']],
+  895: [[60, 'dragon-energy']],
   936: [[40, 'armor-cannon']],
   937: [[40, 'bitter-blade']],
   956: [[35, 'lumina-crash']],
