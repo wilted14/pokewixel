@@ -1397,6 +1397,7 @@ C.Combat = ui => {
     for (const d of L) { spec(d); sprite(d, false, false); sprite(MEGA[d].spr, false, false); } s.roll();
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0 || i >= L.length) continue; if (s.ok !== i) { s.ok = i; cry(L[i]); continue; } break; }
     const d = L[s.sel], m = mkMon(d, lv || 15, s.sh[s.sel]); shMark(d, m.shiny === 2 ? 2 : m.shiny ? 1 : 0); m.item = 'mega:' + d; ab(m); dexMark(d, 2); pc.push(m); sfx('heal'); B.screen = null; return { m }; }   /* le cadeau va toujours dans la Boîte PC : l'équipe ne bouge pas (demande du 2026-12-14) */
+  C.donneMon = (d, lv, sh) => { spec(d); const m = mkMon(d, lv, sh); shMark(d, m.shiny === 2 ? 2 : m.shiny ? 1 : 0); ab(m); dexMark(d, 2); pc.push(m); return m; };   // un Pokémon offert par un PNJ, sans écran de choix : droit dans la Boîte PC
   function* faint(S) { yield* wait(0.25); cry(S.mon.dex, true); S.clip = true; yield* wait(0.3); sfx('faint'); yield* tween(0.45, k => { S.dy = k * k * 90 * S.pos.s; }); S.k = 0; S.ko = true; yield* say(who(S) + ' est K.O. !'); if (S.mine) yield* tween(0.15, k => { S.boxK = 1 - k; }); }
 
   function* inflict(S, k, loud, tox) { const m = S.mon;
