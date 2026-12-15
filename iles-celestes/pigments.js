@@ -72,7 +72,9 @@
   /* l'Éclat et l'Ombre sont vivants : la nacre glisse, la nébuleuse bouge. On peint NF images, une à une, au fur et à mesure ; les petites images restent fixes. */
   const NF = 20, DER = {};
   C.teindre = (src, ref, n, key, alt) => { if (n < 11 || !/^[fb]/.test(key)) return teint(src, ref, n, key, alt, 0); const k = n + ':' + key, c = teint(src, ref, n, key, alt, (performance.now() / 110 | 0) % NF); if (c.complete) return DER[k] = c; return DER[k] || c; };
-  const teint = (src, ref, n, key, alt, im_) => { const k = n + ':' + key + (im_ ? '/' + im_ : ''); if (CACHE[k]) return CACHE[k]; const ph = im_ / NF, c = CACHE[k] = document.createElement('canvas'); c.width = c.height = 0; let att = 0;
+  // l'Éclat et l'Ombre ont plusieurs styles. 0 : nacre rose, nébuleuse de braise. C.RARE_STYLE : pour en essayer un sur tout le monde (bancs d'essai)
+  C.styleRare = (key, n) => C.RARE_STYLE != null ? C.RARE_STYLE : 0;
+  const teint = (src, ref, n, key, alt, im_) => { const sty = n > 10 ? C.styleRare(key, n) : 0, k = n + ':' + key + (im_ ? '/' + im_ : '') + (C.RARE_STYLE != null ? 's' + sty : ''); if (CACHE[k]) return CACHE[k]; const ph = im_ / NF, c = CACHE[k] = document.createElement('canvas'); c.width = c.height = 0; let att = 0;
     const peint = im => { try { const R = role(ref && (ref.naturalWidth || ref.width) ? ref : im), [d, w, h] = donnees(im), p = d.data, N = w * h, W = new Float32Array(N * 3), L = new Float32Array(N), q = [[], [], []]; let x0 = w, x1 = 0, y0 = h, y1 = 0;
         for (let i = 0; i < N; i++) { if (!p[i * 4 + 3]) continue; const [hh, s, l, ch] = hsl(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]), x = i % w, y = i / w | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; L[i] = l;
           const gr = 1 - lisse(0.1, 0.26, Math.min(s, ch * 2.2)); let dh = Math.abs(hh - R.h); if (dh > 0.5) dh = 1 - dh; const au = lisse(0.075, 0.125, dh), A = R.gris ? 2 : 0, B = R.gris ? 0 : 2;   // quand le gris domine, c'est lui qui prend la couleur principale
@@ -92,10 +94,10 @@
               else o = matiere(mel(Q.cl[0], Q.cl[1], lisse(0.1, 0.8, po)), mel(Q.om, Q.corps[0], 0.55), [255, 255, 255], te);
               r += o[0] * wz; g += o[1] * wz; b += o[2] * wz; sw += wz; continue; }
             o = ton(P[z], t + RL[i] * fr * 0.55);
-            if (ecl && z !== 1) o = nacre(x, y, t, z, ph); else if (omb) o = nebuleuse(x * w / 96, y * h / 96, cl((z === 2 ? 0.6 : 0.46) + (l - M[z][0]) * M[z][1] * 1.1 + RL[i] * (petit ? 0.14 : 0.3)), z, ph, gr_, i, x, y);
+            if (sty) o = styleR(n, sty, z, cl((z === 2 ? 0.6 : 0.48) + (l - M[z][0]) * M[z][1] * 1.05 + RL[i] * (petit ? 0.14 : 0.28)), x, y, ph, i, petit); else if (ecl && z !== 1) o = nacre(x, y, t, z, ph); else if (omb) o = nebuleuse(x * w / 96, y * h / 96, cl((z === 2 ? 0.6 : 0.46) + (l - M[z][0]) * M[z][1] * 1.1 + RL[i] * (petit ? 0.14 : 0.3)), z, ph, gr_, i, x, y);
             r += o[0] * wz; g += o[1] * wz; b += o[2] * wz; sw += wz; }
-          if (!sw) continue; r /= sw; g /= sw; b /= sw; const e = P[0][0];
-          if (omb || ecl) { const bor = BD[i], lis = RL[i] < -0.06 && bor > 0.9 ? cl((-RL[i] - 0.06) * 2.4) * cl(1.3 - bor / (petit ? 2.4 : 4)) * (omb ? 0.95 : 0.5) * Math.min(1, (y1 - y0) / 80) : 0, K = omb ? [255, 74, 44] : [255, 190, 236]; r += (K[0] - r) * lis; g += (K[1] - g) * lis; b += (K[2] - b) * lis; if (omb && RL[i] > 0.3 && bor > 0.9 && bor < 3 && !petit) { const v = (RL[i] - 0.3) * 0.8; r += (170 - r) * v; g += (200 - g) * v; b += (255 - b) * v; } }   /* l'Ombre : un liseré de braise du côté sombre, une lueur froide du côté de la lumière */
+          if (!sw) continue; r /= sw; g /= sw; b /= sw; const e = sty ? omb ? [6, 6, 12] : [72, 62, 132] : P[0][0];
+          if (omb || ecl) { const bor = BD[i], lis = RL[i] < -0.06 && bor > 0.9 ? cl((-RL[i] - 0.06) * 2.4) * cl(1.3 - bor / (petit ? 2.4 : 4)) * (omb ? 0.95 : 0.5) * Math.min(1, (y1 - y0) / 80) : 0, K = sty ? omb ? [150, 156, 196] : sty === 1 ? [255, 176, 232] : [150, 236, 255] : omb ? [255, 74, 44] : [255, 190, 236]; r += (K[0] - r) * lis; g += (K[1] - g) * lis; b += (K[2] - b) * lis; if (omb && RL[i] > 0.3 && bor > 0.9 && bor < 3 && !petit) { const v = (RL[i] - 0.3) * 0.8; r += (170 - r) * v; g += (200 - g) * v; b += (255 - b) * v; } }   /* l'Ombre : un liseré de braise du côté sombre, une lueur froide du côté de la lumière */
           if (Q) { const bor = BD[i], lis = RL[i] < -0.12 && bor > 0.9 ? cl((-RL[i] - 0.12) * 1.9) * cl(1.25 - bor / (petit ? 3 : 5)) * 0.62 : 0; if (lis > 0) { r += (Q.li[0] - r) * lis; g += (Q.li[1] - g) * lis; b += (Q.li[2] - b) * lis; }   /* le reflet de couleur, du côté de l'ombre */
             if (Q.ciel && !petit && l < M[0][0] + 0.12 && W[i * 3] > 0.6 && bor > 3) { const v = Math.imul(i * 7 + 13, 2654435761) >>> 0; if (v % 61 === 0) { r = 255; g = 246; b = 200; } else if (v % 47 === 0) { r = r * 0.5 + 90; g = g * 0.5 + 110; b = b * 0.5 + 128; } }
             if (bord > 0.9 && bor > 1.5) p[a + 3] = Math.round(p[a + 3] * (1 - Q.tr * (0.5 + 0.9 * cl(y)))); }   /* le corps laisse un peu passer la lumière, surtout vers le bas */   // les contours restent sombres, à peine teintés
@@ -118,6 +120,18 @@
   // la nacre de l'Éclat : rose, lilas, ciel, menthe, pêche, en bandes douces qui traversent le corps
   const NAC = ['#ffa4d4', '#d0a8ff', '#9cc8ff', '#98f4e4', '#fff0a8', '#ffc4b0', '#ffa4d4'].map(hx);
   function nacre(x, y, t, z, ph) { let u = (x * 0.75 + y * 0.95 + t * 0.35 + (ph || 0) + 2) % 1; const i = u * 6 | 0, f = u * 6 - i, a = NAC[i], b = NAC[Math.min(6, i + 1)], o = [0, 1, 2].map(k => a[k] + (b[k] - a[k]) * f), cl_ = cl(t), bl = z === 2 ? 0.55 + cl_ * 0.4 : cl((cl_ - 0.42) * 1.5), s = cl_ < 0.42 ? (0.42 - cl_) * 1.1 : 0; return [o[0] + (255 - o[0]) * bl - s * 130, o[1] + (255 - o[1]) * bl - s * 170, o[2] + (255 - o[2]) * bl - s * 70]; }
+
+  /* les autres styles. Ombre 1 : corps noir, accents d'argent ; Ombre 2 : corps blanc, accents noirs. Éclat 1 : lavande et glacier, accents de perle rose ; Éclat 2 : opale blanche, accents holographiques */
+  const GS = { 121: [['#040407', '#131319', '#2b2b35', '#5c5c6c', '#c4c4d8'], ['#3c3c4c', '#8c8ca0', '#c8c8d8', '#f4f4fc', '#ffffff'], ['#54546a', '#a0a0b4', '#dcdce8', '#ffffff', '#ffffff']], 122: [['#4c4c60', '#9c9cb0', '#dcdce6', '#fafaff', '#ffffff'], ['#040407', '#101016', '#24242e', '#54546a', '#b8b8cc'], ['#18181f', '#3c3c48', '#70707f', '#a8a8b8', '#f0f0f8']] };
+  for (const k in GS) GS[k] = GS[k].map(L => L.map(hx));
+  const HOL = [['#b48cff', '#88a8ff', '#7cdcff', '#a8f4f0', '#c8b4ff', '#e4a0ff', '#b48cff'], ['#ff9cd8', '#ffc4ec', '#e4b0ff', '#ffb4c8', '#ffd8c0', '#ffa8e0', '#ff9cd8'], ['#ff5cb8', '#a45cff', '#3c8cff', '#1cd8e0', '#5cf0a0', '#ffd84a', '#ff5cb8']].map(L => L.map(hx));
+  const bande = (L, u) => { u = ((u % 1) + 1) % 1 * 6; const i = Math.min(5, u | 0); return mel(L[i], L[i + 1], u - i); };
+  function styleR(n, s, z, t, x, y, ph, i, petit) { const u = x * 0.8 + y * 0.9 + ph, clair = cl((t - 0.5) * 1.7), nuit = cl((0.42 - t) * 2);
+    if (n === 12) { let o = ton(GS[120 + s][z], t); const bl = (s === 1 ? z > 0 : z === 0); if (bl) o = mel(o, bande(NAC, u), 0.13 + 0.12 * (1 - Math.abs(t - 0.6) * 2)); else { const gl = Math.pow(Math.max(0, Math.sin((x * 0.9 - y * 0.6 + ph) * 6.2832)), 8) * cl(t * 1.5); o = mel(o, [176, 186, 226], gl * 0.4); }   /* un reflet d'argent qui glisse sur le noir */
+      if (!petit && !bl) { const v = Math.imul(i * 7 + 13, 2654435761) >>> 0; if (v % 97 === 0 && t > 0.2 && t < 0.75) o = mel(o, [255, 255, 255], 0.3 + 0.7 * Math.max(0, Math.sin(ph * 6.2832 + (v >>> 8 & 63) / 10))); } return o; }
+    if (s === 1) { const c = z === 2 ? mel(bande(HOL[0], u), [255, 255, 255], 0.72) : bande(HOL[z], u); return mel(mel(c, [255, 255, 255], clair * 0.85), [62, 44, 136], nuit * 0.8); }
+    if (z === 1) { const c = bande(HOL[2], u * 1.4 + t * 0.3); return mel(mel(c, [255, 255, 255], clair * 0.75), [40, 22, 104], nuit * 0.8); }
+    const c = bande(HOL[0], u * 1.3 + t * 0.5); return z === 2 ? mel(mel([232, 220, 255], [255, 255, 255], cl(t * 1.3)), [120, 110, 180], nuit * 0.7) : mel(mel(c, [255, 255, 255], 0.5 + cl((t - 0.25) * 1.5) * 0.5), [112, 100, 176], nuit * 0.85); }
 
   /* ---------- dessins ---------- */
   const SIL = new WeakMap(); C.silhouette = (im, col) => { let e = SIL.get(im); if (!e) { e = {}; SIL.set(im, e); } if (e[col]) return e[col]; const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, w, h); c.naturalWidth = w; c.naturalHeight = h; c.complete = true; return e[col] = c; };

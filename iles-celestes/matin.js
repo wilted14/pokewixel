@@ -43,24 +43,24 @@ C.MatinInit = (g, X) => {
   }
 
   /* ---------- les Pokémon sauvages : aucun ne vit dans les Îles ---------- */
-  const ESP = new Set();
+  const ESP = new Set(), ANC = new Set([3, 154, 254, 389, 497, 652, 724, 6, 157, 257, 392, 500, 655, 9, 160, 260, 395, 503, 658]);   // ANC : les starters d'avant (2026-12-15, ils ne vivent plus qu'au Safari) ; ceux déjà attrapés comptent toujours dans le Carnet
   const zone = (z, ok, lv, com, rar) => {
     ZT[z] = val.cases('h').filter(([x, y]) => ok(x - val.x0, y - val.y0)); C.ZLV[z] = lv; if (!ZT[z].length) console.error('Val-Matin : zone vide', z);
     const bon = d => { const o = C.spec(d); if (!o) console.error('Val-Matin : espèce absente', d); return o; }, a = com.filter(bon), b = rar.filter(bon);
     ZONE_T[z] = [...a.map(d => [d, 10]), ...b.map(d => [d, 3])]; a.concat(b).forEach(d => ESP.add(d));
     a.concat(b.slice(0, 1)).slice(0, 5).forEach((dex, i) => wilds.push(ent(0, 0, { dex, name: C.DEX[dex][0], wild: true, wait: 0.5 + i * 0.3, gone: 0, zone: z, life: 0, out: 0, pop: 0, shiny: false })));
   };
-  zone('va', (i, j) => i < 20 && j < 24, [70, 73], [12, 15, 168, 47, 49, 455], [3, 154, 254, 389, 497, 652, 724]);            // le Bois des Câlins
-  zone('vb', (i, j) => i > 36 && j > 16 && j < 34, [71, 74], [31, 34, 508, 663, 916, 930], [6, 157, 257, 392, 500, 655]);     // le Pré des Bâillements
+  zone('va', (i, j) => i < 20 && j < 24, [70, 73], [12, 15, 168, 47, 49, 455], [670, 465, 545, 398, 678, 352, 331]);            // le Bois des Câlins
+  zone('vb', (i, j) => i > 36 && j > 16 && j < 34, [71, 74], [31, 34, 508, 663, 916, 930], [68, 560, 431, 783, 970, 952]);     // le Pré des Bâillements
   zone('vc', (i, j) => i > 36 && j < 16, [73, 76], [28, 51, 464, 232, 450], [248, 612, 980]);                                // la Colline qui Gratte
-  zone('vd', (i, j) => j > 34, [72, 75], [91, 87, 224, 222, 319, 211], [9, 160, 260, 395, 503, 658]);                        // la plage
+  zone('vd', (i, j) => j > 34, [72, 75], [91, 87, 224, 222, 319, 211], [119, 171, 230, 689, 748, 768]);                        // la plage
   for (const [i, j, id, q] of [[4, 22, 'superbonbon', 1], [51, 32, 'rappel_max', 1], [49, 3, 'superbonbon', 2], [33, 46, 'hyperball', 10], [18, 40, 'guerison', 2], [13, 4, 'masterball', 1], [33, 6, 'potionmax', 3]]) {
     const p = v(i, j); if (solid[I(...p)] || !'cskPmp'.includes(val.g(i, j))) console.error('objet caché mal placé', i, j, val.g(i, j)); else g.HID.push([...p, id, q]); }
 
   /* ---------- le Carnet du Matin ---------- */
   const RO = 'Professeure Rosée', BUT = 8, PAL = [[4, 'superbonbon', 3, '3 Super Bonbons'], [16, 'rappel_max', 5, '5 Rappels Max'], [24, 'masterball', 1, 'une Master Ball']];
   let cle = '', compte = 0;
-  const combien = () => { const k = CB.team.map(m => m.dex).join() + '|' + C.pc.length; if (k !== cle) { cle = k; compte = new Set(CB.team.concat(C.pc).map(m => m.dex).filter(d => ESP.has(d))).size; } return compte; };
+  const combien = () => { const k = CB.team.map(m => m.dex).join() + '|' + C.pc.length; if (k !== cle) { cle = k; compte = new Set(CB.team.concat(C.pc).map(m => m.dex).filter(d => ESP.has(d) || ANC.has(d))).size; } return compte; };
   const ronces = () => val.ronces.forEach(p => { solid[I(...p)] = K().r ? 0 : 1; }); ronces();
   function carnet(n) {
     if (!F.mai) F.mai = { p: 0, d: 1 }; const c = combien(), M = F.mai;
@@ -70,7 +70,7 @@ C.MatinInit = (g, X) => {
     if (c >= BUT && !M.r) return scn([[RO, 'Huit espèces ! HUIT ! Regarde ! Le carnet BRILLE ! Il n\'est pas censé briller, il est en papier !', 'C\'est la légende du village. Quand Lugia ferme les yeux, la nuit tombe. Et pour que le matin revienne...', '... il faut que quelqu\'un d\'autre ouvre ses ailes.'], [null, '(Au loin, au nord du Bois, les ronces s\'écartent dans un grand « SCRITCH ».)'], [RO, 'La Clairière de l\'Aube est ouverte ! Prends le chemin du Bois, à l\'ouest, puis tout droit au NORD !', 'Va voir ! Moi, je reste ici. Il y a des hautes herbes.']], () => { M.r = 1; ronces(); sync5(); C.sfx('bravo'); g.quake(0.8); g.flash(0.4); persist(); });
     say(c < BUT ? ['Espèces dans le Carnet du Matin : ' + c + ' sur ' + BUT + '.', tour(n, ['Le Bois est à l\'ouest, le Pré et la Colline à l\'est, la plage au sud. Les hautes herbes sont partout. Hélas.', 'Les Pokémon rares sortent moins souvent. Change d\'herbes, reviens, attends. Moi, j\'attends depuis vingt ans.'])]
       : !M.ho ? ['Espèces dans le Carnet du Matin : ' + c + '.', 'La Clairière de l\'Aube est ouverte : le Bois à l\'ouest, puis tout droit au nord. Quelqu\'un t\'y attend. Il brille.']
-        : ['Espèces dans le Carnet du Matin : ' + c + ' sur ' + ESP.size + '.', 'Ho-Oh te suit ! C\'est dans mon carnet ! Page une ! J\'ai déplacé ma liste de courses !'], n.name);
+        : ['Espèces dans le Carnet du Matin : ' + Math.min(c, ESP.size) + ' sur ' + ESP.size + '.', 'Ho-Oh te suit ! C\'est dans mon carnet ! Page une ! J\'ai déplacé ma liste de courses !'], n.name);
   }
   met(v(29, 23), { sh: 0, ch: 1, tint: 'rosee', name: RO, dir: 0, act: carnet });
   montre(pk(...val.clairiere, 250, 'Ho-Oh', () => scn([[null, '(Il est posé au centre du soleil de pierre. Ses plumes ont toutes les couleurs du matin.)', '(Lugia avait endormi les souvenirs. Lui, il les réveille. Ce matin, c\'était toi.)', '(HO-OH déploie ses ailes. Il veut voir si tu as vraiment les yeux ouverts !)']], () => wildX(250, { lv: 80, music: 'legendaire', reset: 1 }, res => {

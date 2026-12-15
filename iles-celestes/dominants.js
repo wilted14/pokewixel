@@ -82,8 +82,16 @@
     { dex: 861, aura: 'lames', col: ['#2c1c4c', '#b070f0', '#e8ffd8'], types: null, plus: [0, 45, 30, 0, 25, 0], ab: 'prankster' },
     { dex: 844, aura: 'roche', col: ['#5c4c14', '#d8c04c', '#fff8c8'], types: ['Sol', 'Dragon'], plus: [0, 40, 45, 0, 15, 0], ab: 'sand-stream' },
     { dex: 975, aura: 'roche', col: ['#2c4c7c', '#b8e4ff', '#ffffff'], types: null, plus: [0, 45, 35, 0, 20, 0], ab: 'thick-fat' },
-    { dex: 635, aura: 'rage', col: ['#141c3c', '#e03ca0', '#8cf0ff'], types: null, plus: [0, 10, 20, 45, 15, 10], ab: 'levitate' }];
-  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 534, 547, 571, 579, 642, 693, 695, 730, 758, 778, 784, 792, 823, 853, 880, 887, 894, 895, 937, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+    { dex: 635, aura: 'rage', col: ['#141c3c', '#e03ca0', '#8cf0ff'], types: null, plus: [0, 10, 20, 45, 15, 10], ab: 'levitate' },
+    // les sept starters du Safari (2026-12-15, images de la personne) : leurs gemmes sont chez les sept PNJ cachés des étages 4 et 5 (oublies-safari.js). Méganium et Aligatueur gardent leurs chiffres de combat.js
+    { dex: 154, aura: 'feuilles', col: ['#c8385c', '#ff9cb0', '#fff0a0'], types: ['Plante', 'Fée'], plus: [0, 10, 15, 60, 15, 0], ab: 'mega-sol' },
+    { dex: 160, aura: 'lames', col: ['#1c4c8c', '#6cc0f0', '#ffffff'], types: ['Eau', 'Dragon'], plus: [0, 55, 25, 10, 10, 0], ab: 'dragonize' },
+    { dex: 392, aura: 'rage', col: ['#c83c10', '#ffb030', '#fff4b8'], types: null, plus: [0, 35, 10, 20, 10, 25], ab: 'iron-fist' },
+    { dex: 497, aura: 'feuilles', col: ['#1c6c50', '#58e8a0', '#e0fff0'], types: ['Plante', 'Dragon'], plus: [0, 0, 20, 45, 20, 15], ab: 'contrary' },
+    { dex: 727, aura: 'rage', col: ['#5c2c9c', '#f0404c', '#ffb070'], types: null, plus: [0, 40, 20, 10, 20, 10], ab: 'tough-claws' },
+    { dex: 812, aura: 'roche', col: ['#5c3c24', '#8c6440', '#8cf088'], types: ['Plante', 'Sol'], plus: [0, 45, 25, 0, 25, 5], ab: 'sheer-force' },
+    { dex: 911, aura: 'rage', col: ['#5c4cd0', '#58dcec', '#f0ffff'], types: null, plus: [0, 0, 30, 45, 20, 5], ab: 'berserk' }];
+  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 571, 579, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 853, 880, 887, 894, 895, 911, 937, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 
