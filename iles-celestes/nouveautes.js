@@ -4,16 +4,18 @@
 'use strict';
 (() => {
   const C = window.C || (window.C = {});
-  /* les retours limités : Mewtwo revient au Temple du Grand W, un de plus par partie (F.ou.mw.r garde l'id du dernier retour capturé). Pour en refaire un : nouvel id, nouvelle fin. */
+  /* les retours limités : Mewtwo au Temple du Grand W et Lugia au Temple Céleste, un de plus de chaque par partie (F.ou.mw.r et F.lugr gardent l'id du dernier retour capturé). Pour en refaire un : nouvel id, nouvelle fin. */
   C.RETOUR = { id: 'noel-2026', fin: new Date(2027, 0, 1).getTime(), mot: '31 décembre' };
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
-  C.MAJ = { id: '2026-12-15', date: '15 décembre',
+  C.MAJ = { id: '2026-12-15b', date: '15 décembre',
     // en bref, dans le message du début : trois lignes au plus
-    bref: F => [...(C.retourOuvert() ? ['MEWTWO est de retour, jusqu\'au ' + C.RETOUR.mot + ' !', 'Et les PIGMENTS changent de règle.'] : ['Les PIGMENTS changent de règle.'])],
+    bref: F => [...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !', 'Et les PIGMENTS changent de règle.'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, ou = F.ou || {}, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, ...(retour ? ['- MEWTWO est de retour !'] : []), '- Pigments : nouvelle règle.', ...(ou.o ? ['- Safari : du nouveau.'] : []), '- Et ce récapitulatif !', '! Tourne la page pour tout savoir.'],
+      ['Mise à jour du ' + C.MAJ.date, ...(retour ? ['- MEWTWO est de retour !', '- LUGIA aussi !'] : []), '- Pigments : nouvelle règle.', ...(ou.o ? ['- Safari : du nouveau.'] : []), '- Et ce récapitulatif !', '! Tourne la page !'],
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
-        : ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ', un de plus à capturer !', '- Il porte sa Méga-Gemme.', '- Il faut d\'abord finir la Ligue.', '! Ensuite, lis le mot de Max, devant son Arène.']] : []),
+        : ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ', un de plus à capturer !', '- Il porte sa Méga-Gemme.', '- Il faut d\'abord finir la Ligue.', '! Ensuite, lis le mot de Max, devant son Arène.'],
+        F.lug ? ['Lugia est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple Céleste.', '- Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
+          : ['Lugia est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ', un de plus à capturer !', '- Il porte sa Méga-Gemme.', '- Le premier t\'attend déjà, dans l\'histoire.', '! Capture-le, et un autre viendra.']] : []),
       ['Les Pigments', 'Ils ne marchent plus que sur un chromatique.', '- Chromatique simple : oui.', '- Super chroma : oui.', '- Pokémon normal : non.', '! Déjà peint ? Il garde ses couleurs.'],
       ...(ou.o ? [['Au Safari, étage 5', 'L\'escalier doré a disparu.', '- À sa place : une arche en fleurs. Elle mène à un jardin.', '- HO-OH : passe par la colonne dorée du Ciel Perdu.']] : [])]; } };
   // l'icône : une petite feuille de journal, avec un point d'exclamation
