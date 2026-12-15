@@ -105,6 +105,7 @@ C.MANUEL = u => {
       ['Le Safari', '- 50 Safari Balls et 10 minutes.', '- APPÂT : la prochaine Ball compte double.', '- BLAGUE : +25 %, trois fois au plus. Et il ne s\'enfuit pas.'],
       ['Les étages du Safari', 'Plus tu montes :', '- plus il y a de STARTERS. Ils ne vivent QU\'ICI !', '- plus il y a de chromatiques, à partir de l\'étage 3.', '! Le meilleur est à l\'étage 5.'],
       ['Les étages', '- Il y en a cinq.', '- Les champions ouvrent les suivants.', '! Sur chacun, un ROI garde une Méga-Gemme.'],
+      ['Les Rois', 'Ils se BATTENT et méga-évoluent.', '- Le chrono tourne toujours.', '- R relance. Chromatique : 100 % !', '! Sa Méga-Gemme est à toi.'],
       ['Les introuvables', 'Une ÉTOILE D\'OR brille au-dessus de l\'herbe ?', '- Un starter, par exemple.', '- Plus tu montes, plus c\'est rare.', '! Les plus rares : étage 5.'],
       ['Trois légendaires', 'Ils ont chacun leur Méga-Gemme.', '- REGIELEKI : ouest de la Gare.', '- LUNALA : nord du Marais.', '- KORAIDON : milieu du Désert.', '! Une énigme, puis le combat.'],
       ...(ou.fin ? [['Le grand absent', 'ZYGARDE a déménagé.', '- Sa grotte n\'est plus au Grand Ciel.', '- Il est très bien caché.', '! Lis le panneau, devant son ancienne grotte.']] : []),

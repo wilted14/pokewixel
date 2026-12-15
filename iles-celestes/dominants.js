@@ -91,7 +91,7 @@
     { dex: 727, aura: 'rage', col: ['#5c2c9c', '#f0404c', '#ffb070'], types: null, plus: [0, 40, 20, 10, 20, 10], ab: 'tough-claws' },
     { dex: 812, aura: 'roche', col: ['#5c3c24', '#8c6440', '#8cf088'], types: ['Plante', 'Sol'], plus: [0, 45, 25, 0, 25, 5], ab: 'sheer-force' },
     { dex: 911, aura: 'rage', col: ['#5c4cd0', '#58dcec', '#f0ffff'], types: null, plus: [0, 0, 30, 45, 20, 5], ab: 'berserk' }];
-  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 571, 579, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 853, 880, 887, 894, 895, 911, 937, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 937, 975, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 
