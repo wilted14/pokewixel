@@ -62,9 +62,9 @@
   .skin:hover, .skin:focus { outline: none; border-color: #f2d368; filter: none; }
   .skin.on { background: linear-gradient(#fff3c4, #f2d368); border-color: #fff; box-shadow: 0 0 0 3px #27356b, 0 8px 0 rgba(0, 0, 0, .35); transform: translateY(-10px); filter: none; }
   /* ----- les trois sauvegardes, la question avant d'effacer, les options ----- */
-  #parties, #efface, #options { background: rgba(10, 16, 44, 0.88); }
+  #parties, #efface, #remplace, #rappel, #options { background: rgba(10, 16, 44, 0.88); }
   #parties { overflow-y: auto; justify-content: safe center; }
-  #parties h2, #efface h2, #options h2 { font-size: clamp(11px, 1.6vw, 16px); margin: 0; text-shadow: 0 3px 0 #27356b; text-align: center; line-height: 1.6; }
+  #parties h2, #efface h2, #remplace h2, #rappel h2, #options h2 { font-size: clamp(11px, 1.6vw, 16px); margin: 0; text-shadow: 0 3px 0 #27356b; text-align: center; line-height: 1.6; }
   .fiches { display: flex; gap: 12px; justify-content: center; align-items: stretch; max-width: 96vw; }
   .fiche { display: flex; flex-direction: column; gap: 6px; width: min(250px, 31vw); }
   .partie { font: inherit; font-size: 9px; line-height: 1.7; color: #303850; background: #fdf9ee; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368; padding: 10px 8px; cursor: pointer; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center; min-height: 196px; box-sizing: border-box; }
@@ -82,6 +82,12 @@
   .partie.vide .plus { font-size: 22px; color: #27356b; }
   .petit { font: inherit; font-size: 8px; color: #fdf9ee; background: #7a2630; border: 2px solid #c8525e; padding: 7px 8px; cursor: pointer; }
   .petit:hover, .petit:focus { outline: none; border-color: #f2d368; background: #a8323e; }
+  /* sous chaque sauvegarde : Télécharger (une copie dans un fichier), Charger (remettre un fichier), Effacer */
+  .outils { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .outils .seul { grid-column: 1 / -1; }
+  .petit.vert { background: #1f6a44; border-color: #3fae72; } .petit.vert:hover, .petit.vert:focus { background: #2a8a58; border-color: #f2d368; }
+  .petit.bleu { background: #27356b; border-color: #4a6cc8; } .petit.bleu:hover, .petit.bleu:focus { background: #34468c; border-color: #f2d368; }
+  #rappel .boite h2 { color: #1f6a44; } #remplace .boite p b { font-weight: normal; color: #8a5a00; }
+  .bouton.vert { background: #1f6a44; color: #fdf9ee; border-color: #0e3a24; box-shadow: inset 0 0 0 2px #3fae72, 0 4px 0 rgba(16, 26, 64, 0.5); } .bouton.vert:hover, .bouton.vert:focus { background: #2a8a58; }
   .boite { background: #fdf9ee; color: #303850; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368, 0 6px 0 rgba(0, 0, 0, .35); padding: 18px 18px 16px; max-width: min(460px, 90vw); text-align: center; box-sizing: border-box; }
   .boite h2 { color: #7a2630; text-shadow: none !important; }
   .boite p { font-size: 9px; line-height: 1.9; margin: 12px 0 0; }
@@ -104,7 +110,7 @@
     .bouton { font-size: 11px; padding: 13px 14px; }
     .carte { width: 104px; font-size: 8px; padding: 6px 4px 9px; line-height: 1.3; } .carte img { width: 84px; height: 84px; margin-bottom: 4px; }
     .cartes { gap: 8px; } .region { font-size: 8px; padding: 7px 7px; }
-    #choix h2, #heros h2, #parties h2, #efface h2, #options h2 { font-size: 11px; }
+    #choix h2, #heros h2, #parties h2, #efface h2, #remplace h2, #rappel h2, #options h2 { font-size: 11px; }
     .partie { min-height: 0; padding: 7px 6px; gap: 3px; line-height: 1.6; } .regle { padding: 10px 10px; } .reglages { gap: 6px; }
   }
   @media (max-width: 700px) and (orientation: portrait) {   /* debout : le titre remonte, les héros sur deux rangs */
@@ -112,7 +118,7 @@
     #titre { justify-content: flex-start; padding-top: calc(12vh + 56.25vw + 26px + env(safe-area-inset-top)); }
     .skins { flex-wrap: wrap; max-width: 320px; gap: 14px 10px; } .skin { height: min(21vh, 44vw); }
     #heros .haut { gap: 12px; padding: 0 14px; box-sizing: border-box; max-width: 100vw; } #nom { width: 9em; font-size: 16px; }
-    .fiches { flex-direction: column; gap: 8px; } .fiche { width: min(350px, 94vw); flex-direction: row; align-items: stretch; } .fiche .petit { writing-mode: vertical-rl; padding: 6px 5px; }
+    .fiches { flex-direction: column; gap: 8px; } .fiche { width: min(350px, 94vw); flex-direction: row; align-items: stretch; } .fiche .outils { display: flex; gap: 4px; } .fiche .petit { writing-mode: vertical-rl; padding: 6px 4px; font-size: 7px; }
     .partie .equipe { grid-template-columns: repeat(6, 40px); } .partie small + small + small { display: none; }
   }
   @media (max-height: 520px) {   /* couché : peu de hauteur, on serre et on met le menu en ligne */
@@ -125,7 +131,7 @@
     #parties h2, #options h2 { display: none; } .partie .qui canvas { width: 27px; height: 39px; } .petit { padding: 5px 8px; }
     .regle { padding: 7px 10px; } .reglages { gap: 4px; } #options p { display: none; } .boite { padding: 12px 14px; } .boite p { margin-top: 8px; }
   }
-  #note { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); font-size: 10px; background: #fdf9ee; color: #303850; border: 3px solid #27356b; padding: 10px 14px; display: none; z-index: 5; }
+  #note { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); font-size: 10px; line-height: 1.8; text-align: center; max-width: 86vw; box-sizing: border-box; background: #fdf9ee; color: #303850; border: 3px solid #27356b; padding: 10px 14px; display: none; z-index: 5; }
 </style>
 </head>
 <body>
@@ -152,6 +158,23 @@
     <p id="effaceQui"></p>
     <p>Elle sera perdue pour toujours.<br>Les autres sauvegardes ne bougent pas.</p>
     <div class="bas"><button class="bouton" id="bEffaceNon">Non, je la garde</button><button class="bouton rouge" id="bEffaceOui">Oui, effacer</button></div>
+  </div>
+</div>
+<div id="remplace" class="ecran">
+  <div class="boite">
+    <h2 id="remplaceTitre">Remplacer ?</h2>
+    <p id="remplaceAvant"></p>
+    <p id="remplaceApres"></p>
+    <div class="bas"><button class="bouton" id="bRemplaceNon">Non, je la garde</button><button class="bouton rouge" id="bRemplaceOui">Oui, remplacer</button></div>
+  </div>
+</div>
+<div id="rappel" class="ecran">
+  <div class="boite">
+    <h2>Pense à ta sauvegarde !</h2>
+    <p>Ta partie est gardée seulement dans ce navigateur.<br>Si l’historique est effacé, elle disparaît.</p>
+    <p id="rappelQui"></p>
+    <p>Télécharge-la. Avec « Charger », tu pourras toujours la remettre.</p>
+    <div class="bas"><button class="bouton" id="bRappelNon">Plus tard</button><button class="bouton vert" id="bRappelOui">Télécharger</button></div>
   </div>
 </div>
 <div id="options" class="ecran">
@@ -324,7 +347,7 @@ function versTitre() {
   majTitre();
 }
 /* ---------- les écrans du titre : un seul à la fois ---------- */
-const ECRANS = ['titre', 'heros', 'choix', 'parties', 'efface', 'options'];
+const ECRANS = ['titre', 'heros', 'choix', 'parties', 'efface', 'remplace', 'rappel', 'options'];
 const montre = id => { for (const e of ECRANS) $(e).classList.toggle('on', e === id); };
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const nbBadges = s => ['badge', 'badge2', 'badge3', 'badge4', 'badge5', 'badge6', 'badge7', 'badge8'].filter(k => s.flags && s.flags[k]).length, mBadges = s => { const n = nbBadges(s); return n + ' badge' + (n > 1 ? 's' : ''); };
@@ -392,7 +415,7 @@ $('regions').innerHTML = REGIONS.map(([n, g]) => '<button class="region">' + n +
 $('regions').onclick = e => { const b = e.target.closest('.region'); if (b) montreRegion([...$('regions').children].indexOf(b), false); };
 montreRegion(0);
 $('bFilm').onclick = film;
-$('bContinuer').onclick = () => { const n = derniere(), s = n ? lire(n) : null; if (!s) return; choisis(n); schling(); jouer('ville', s, null); };
+$('bContinuer').onclick = () => { const n = derniere(), s = n ? lire(n) : null; if (!s) return; lance(n, s); };
 $('bNouvelle').onclick = () => { if (pleines().length) return montreParties(); emplacement = 1; schling(); montreHeros(); };   // aucune partie : droit à la création, dans la Sauvegarde 1
 $('bOptions').onclick = () => montreOptions();
 
@@ -403,29 +426,68 @@ const leJour = q => { const d = new Date(q), z = n => String(n).padStart(2, '0')
 function montreParties(vise) {
   const d = derniere();
   $('fiches').innerHTML = [1, 2, 3].map(n => { const s = lire(n);
-    if (!s) return '<div class="fiche"><button class="partie vide" data-n="' + n + '"><b>Sauvegarde ' + n + '</b><span class="plus">+</span><span>Vide</span><small>Nouvelle partie ici</small></button></div>';
+    if (!s) return '<div class="fiche"><button class="partie vide" data-n="' + n + '"><b>Sauvegarde ' + n + '</b><span class="plus">+</span><span>Vide</span><small>Nouvelle partie ici</small></button><div class="outils"><button class="petit bleu seul" data-c="' + n + '" title="Remettre une sauvegarde téléchargée">Charger</button></div></div>';
     const sk = s.hero && s.hero.skin, m = s.team[0];
     return '<div class="fiche"><button class="partie' + (n === d ? ' derniere' : '') + '" data-n="' + n + '"><b>Sauvegarde ' + n + '</b>'
       + '<span class="qui">' + (sk && sk[0] === 4 ? '<canvas width="18" height="26" data-k="' + (sk[1] | 0) + '"></canvas>' : '') + '<span><em>' + esc(s.hero && s.hero.name || 'Sans nom') + '</em>' + mBadges(s) + '<br>' + (s.money | 0) + ' ₽</span></span>'
       + '<span class="equipe">' + s.team.slice(0, 6).map(p => '<img alt="" data-d="' + (p.dex | 0) + '" src="' + ICONE + (p.dex | 0) + '.png">').join('') + '</span>'
       + '<small>' + esc(nomPk(m)) + ' N.' + (m.lv | 0) + '</small>' + (s.temps >= 60 ? '<small>' + duree(s.temps) + ' de jeu</small>' : '') + (s.quand ? '<small>Jouée le ' + leJour(s.quand) + '</small>' : '')
-      + '</button><button class="petit" data-e="' + n + '" title="Effacer la Sauvegarde ' + n + '">Effacer</button></div>'; }).join('');
+      + '</button><div class="outils"><button class="petit vert seul" data-t="' + n + '" title="Garder une copie dans un fichier">Télécharger</button><button class="petit bleu" data-c="' + n + '" title="Remettre une sauvegarde téléchargée">Charger</button><button class="petit" data-e="' + n + '" title="Effacer la Sauvegarde ' + n + '">Effacer</button></div></div>'; }).join('');
   for (const i of $('fiches').querySelectorAll('img')) i.onerror = () => { if (!i.dataset.f) { i.dataset.f = 1; i.classList.add('grand'); i.src = SPR + i.dataset.d + '.png'; } else i.style.visibility = 'hidden'; };   // pas d'icône (Pokémon récents) : son portrait
   const dessine = () => { for (const c of $('fiches').querySelectorAll('canvas')) coupe(+c.dataset.k, 0, 1, c); }; dessine(); if (!(MARCHE.complete && MARCHE.naturalWidth)) MARCHE.addEventListener('load', dessine, { once: true });
   montre('parties'); const b = $('fiches').querySelector('.partie[data-n="' + (vise || d || 1) + '"]'); (b || $('bPartiesRetour')).focus();
 }
 $('fiches').onclick = e => {
-  const x = e.target.closest('.petit'); if (x) return demandeEffacer(+x.dataset.e);
+  const x = e.target.closest('.petit'); if (x) return x.dataset.t ? telecharge(+x.dataset.t) : x.dataset.c ? demandeFichier(+x.dataset.c) : demandeEffacer(+x.dataset.e);
   const b = e.target.closest('.partie'); if (!b) return; const n = +b.dataset.n, s = lire(n);
-  if (s) { choisis(n); schling(); jouer('ville', s, null); } else { emplacement = n; schling(); montreHeros(); }   // vide : une nouvelle partie, dans cette sauvegarde-là
+  if (s) lance(n, s); else { emplacement = n; schling(); montreHeros(); }   // vide : une nouvelle partie, dans cette sauvegarde-là
 };
 $('bPartiesRetour').onclick = () => majTitre($('bNouvelle'));
 // effacer : toujours une vraie question, avec le nom de la partie, et « Non » sous le doigt
 let aEffacer = 0;
-function demandeEffacer(n) { const s = lire(n); if (!s) return; aEffacer = n; $('effaceTitre').textContent = 'Effacer la Sauvegarde ' + n + ' ?';
+function demandeEffacer(n) { const s = lire(n); if (!s) return; aEffacer = n; $('effaceTitre').textContent = 'Effacer la Sauvegarde ' + n + '\u00a0?';
   $('effaceQui').textContent = (s.hero && s.hero.name ? s.hero.name + ' · ' : '') + mBadges(s) + ' · ' + (s.team.length + (s.box ? s.box.length : 0)) + ' Pokémon'; montre('efface'); $('bEffaceNon').focus(); }
 $('bEffaceNon').onclick = () => { const n = aEffacer; aEffacer = 0; montreParties(n); };
 $('bEffaceOui').onclick = () => { const n = aEffacer; aEffacer = 0; if (n >= 1 && n <= 3) { try { localStorage.removeItem(CLES[n - 1]); } catch (e) { } note('Sauvegarde ' + n + ' effacée.', 2600); } montreParties(n); };
+
+/* ---------- télécharger et charger une sauvegarde (demande du 2026-12-15 : l'historique effacé, et la partie est perdue) ----------
+   Le fichier : { jeu: 'PokeWixel', format: 1, sauvegarde, date, partie } ; « partie » est l'objet gardé tel quel dans le navigateur (tout y est).
+   Un rappel avant de jouer, une fois par semaine au plus, tant que la sauvegarde n'a pas été téléchargée depuis 7 jours. */
+const CLE_COPIES = 'pokewixel-copies', CLE_RAPPELS = 'pokewixel-rappels', CLE_REMPLACEE = SAVE + '-remplacee', SEMAINE = 7 * 864e5;
+const lisObj = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }, metsObj = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { } };
+const marque = (k, n) => { const o = lisObj(k); o[n] = Date.now(); metsObj(k, o); };
+const resumeDe = s => [...(s.hero && s.hero.name ? [s.hero.name] : []), mBadges(s), (s.team.length + (s.box ? s.box.length : 0)) + ' Pokémon', ...(s.temps >= 60 ? [duree(s.temps)] : [])].map(t => String(t).replace(/ /g, '\u00a0')).join(' · ');   // chaque morceau d'un seul tenant : jamais « 0 h » d'un côté et « 05 » de l'autre
+function telecharge(n) { const s = lire(n); if (!s) return false;
+  const nom = 'PokeWixel - Sauvegarde ' + n + (s.hero && s.hero.name ? ' - ' + String(s.hero.name).replace(/[\\/:*?"<>|]/g, '').slice(0, 20) : '') + ' - ' + leJour(Date.now()).replace(/\//g, '-') + '.json';
+  try { const url = URL.createObjectURL(new Blob([JSON.stringify({ jeu: 'PokeWixel', format: 1, sauvegarde: n, date: Date.now(), partie: s })], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { note('Le téléchargement n’a pas marché sur ce navigateur.', 4200); return false; }
+  marque(CLE_COPIES, n); note('Sauvegarde ' + n + ' téléchargée ! Garde bien le fichier.', 4200); return true; }
+// charger : on choisit un fichier, on vérifie que c'est bien une partie de PokeWixel, et on demande avant d'écraser une partie
+const fichierIn = document.createElement('input'); fichierIn.type = 'file'; fichierIn.style.display = 'none'; document.body.appendChild(fichierIn);
+let aCharger = 0, enAttente = null;
+function demandeFichier(n) { aCharger = n; fichierIn.value = ''; fichierIn.click(); }
+const partieDe = o => { const s = o && o.jeu === 'PokeWixel' && (o.format | 0) <= 1 ? o.partie : null; return s && typeof s === 'object' && Array.isArray(s.team) && s.team.length && s.team.every(p => p && p.dex > 0 && p.lv > 0) ? s : null; };
+fichierIn.onchange = () => { const f = fichierIn.files && fichierIn.files[0], n = aCharger; if (!f || !(n >= 1 && n <= 3)) return;
+  if (f.size > 8e6) return note('Ce fichier n’est pas une sauvegarde de PokeWixel.', 4200);
+  const rd = new FileReader(); rd.onerror = () => note('Impossible de lire ce fichier.', 4200);
+  rd.onload = () => { let o = null; try { o = JSON.parse(rd.result); } catch (e) { } const s = partieDe(o); if (!s) return note('Ce fichier n’est pas une sauvegarde de PokeWixel.', 4200);
+    enAttente = s; const vieux = lire(n); if (!vieux) return installe(n);
+    $('remplaceTitre').textContent = 'Remplacer la Sauvegarde ' + n + '\u00a0?'; $('remplaceAvant').innerHTML = 'Maintenant&nbsp;:<br><b>' + esc(resumeDe(vieux)) + '</b>'; $('remplaceApres').innerHTML = 'Le fichier&nbsp;:<br><b>' + esc(resumeDe(s)) + '</b>';
+    montre('remplace'); $('bRemplaceNon').focus(); };
+  rd.readAsText(f); };
+function installe(n) { const s = enAttente; enAttente = null; if (!s) return; const vieux = (() => { try { return localStorage.getItem(CLES[n - 1]); } catch (e) { return null; } })();
+  if (vieux) try { localStorage.setItem(CLE_REMPLACEE, vieux); } catch (e) { }   // la partie écrasée : gardée une fois, au cas où
+  if (!ecrire(s, n)) { note('Pas de place dans le navigateur : la sauvegarde n’a pas pu être chargée.', 5200); return montreParties(n); }
+  marque(CLE_COPIES, n); schling(); note('Sauvegarde ' + n + ' chargée !', 3200); montreParties(n); }
+$('bRemplaceNon').onclick = () => { enAttente = null; montreParties(aCharger); };
+$('bRemplaceOui').onclick = () => installe(aCharger);
+// jouer une partie : avant, le rappel (une fois par semaine au plus, après 10 minutes de jeu)
+let aJouer = 0;
+const rappelDu = (n, s) => { if ((s.temps | 0) < 600) return false; const t = Math.max(lisObj(CLE_COPIES)[n] || 0, lisObj(CLE_RAPPELS)[n] || 0); return Date.now() - t > SEMAINE; };
+function lance(n, s) { choisis(n); schling(); if (!rappelDu(n, s)) return jouer('ville', s, null);
+  aJouer = n; marque(CLE_RAPPELS, n); const c = lisObj(CLE_COPIES)[n]; $('rappelQui').textContent = 'Sauvegarde ' + n + ' : ' + (c ? 'dernière copie le ' + leJour(c) + '.' : 'jamais téléchargée.'); montre('rappel'); $('bRappelOui').focus(); }
+$('bRappelNon').onclick = () => { const n = aJouer, s = lire(n); aJouer = 0; if (s) jouer('ville', s, null); else montreParties(n); };
+$('bRappelOui').onclick = () => { const n = aJouer, s = lire(n); aJouer = 0; if (!s) return montreParties(n); telecharge(n); setTimeout(() => jouer('ville', s, null), 900); };
 
 /* ---------- les options, dès l'écran titre : les mêmes réglages que dans le jeu (Menu, Options) ---------- */
 const TACT = TACTILE || /[?&]tactile\b/.test(location.search), VITESSES = [[0.5, 'Lente'], [1, 'Normale'], [2.2, 'Rapide']], TAILLES = ['Normale', 'Grande', 'Géante'];
@@ -446,7 +508,7 @@ $('reglages').onclick = e => { const b = e.target.closest('.regle'); if (!b) ret
   if (j && e.detail) { const q = j.getBoundingClientRect(); regler(b, 0, Math.round((e.clientX - q.left) / q.width * 20) * 5); } else regler(b, e.target.closest('.moins') ? -1 : 1, null, !e.detail); };
 $('bOptRetour').onclick = () => majTitre($('bOptions'));
 // revenir en arrière (Échap, ou B à la manette) : le bouton Retour de l'écran ouvert
-const retour = () => { for (const [e, b] of [['efface', 'bEffaceNon'], ['options', 'bOptRetour'], ['parties', 'bPartiesRetour'], ['choix', 'bRetour'], ['heros', 'bHerosRetour']]) if ($(e).classList.contains('on')) { $(b).click(); return true; } return false; };
+const retour = () => { for (const [e, b] of [['efface', 'bEffaceNon'], ['remplace', 'bRemplaceNon'], ['rappel', 'bRappelNon'], ['options', 'bOptRetour'], ['parties', 'bPartiesRetour'], ['choix', 'bRetour'], ['heros', 'bHerosRetour']]) if ($(e).classList.contains('on')) { $(b).click(); return true; } return false; };
 $('bRetour').onclick = montreHeros;
 $('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; if (lire(emplacement)) { note('Cette sauvegarde est déjà prise : choisis-en une vide.', 3200); return montreParties(); } try { localStorage.removeItem(CLES[emplacement - 1]); } catch (er) { } choisis(emplacement); schling(); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }, { name: $('nom').value.trim(), skin: SKINS[choixSkin] }); };
 for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, () => { try { if (ac && ac.state !== 'running') ac.resume(); } catch (e) { } }, { passive: true });   // le son se rendort quand on quitte la page (téléphone)

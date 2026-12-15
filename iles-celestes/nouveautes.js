@@ -9,11 +9,12 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-15g', date: '15 décembre',
+  C.MAJ = { id: '2026-12-15h', date: '15 décembre',
     // en bref, dans le message du début : trois lignes au plus
-    bref: F => [...(C.corvaux(F) ? ['CADEAU : un KRAKNOIX chromatique t\'attend !'] : []), 'Les chromatiques ne sont plus affaiblis !', ...(C.corvaux(F) ? [] : [F.ou && F.ou.o ? 'Les ROIS du Safari méga-évoluent !' : 'Les Pokémon ont un SEXE et une NATURE !']), ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
+    bref: F => [...(C.seul ? ['TÉLÉCHARGE ta sauvegarde : écran titre !'] : []), C.corvaux(F) ? 'CADEAU : un KRAKNOIX chromatique t\'attend !' : 'Les chromatiques ne sont plus affaiblis !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, ou = F.ou || {}, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, ...(C.corvaux(F) ? ['- CADEAU : un Kraknoix !'] : []), '- Chromatiques : x1.', '- Sexe et natures !', ...(retour ? ['- MEWTWO et LUGIA !'] : []), ...(ou.o ? ['- Les Rois du Safari : Méga !'] : []), '- La Boîte PC ne soigne plus.', '! Tourne la page !'],
+      ['Mise à jour du ' + C.MAJ.date, ...(C.corvaux(F) ? ['- CADEAU : un Kraknoix !'] : []), '- Chromatiques : x1.', '- Sexe et natures !', ...(retour ? ['- MEWTWO et LUGIA !'] : []), ...(ou.o ? ['- Les Rois du Safari : Méga !'] : []), ...(C.seul ? ['- Télécharge ta sauvegarde !'] : ['- La Boîte PC ne soigne plus.']), '! Tourne la page !'],
+      ...(C.seul ? [['Ta sauvegarde', 'Elle vit dans le navigateur. Historique effacé : elle est perdue !', '- Écran titre, Sauvegardes : Télécharger.', '- Pour la remettre : Charger.', '! Fais-le souvent.']] : []),
       ...(C.corvaux(F) ? [['Un cadeau rare !', 'Corvaux, fan de K6, tout en violet, donne un KRAKNOIX chromatique !', '- À Aubenuée, à côté de l\'Arène de Max.', '! Vite : pas pour toujours !']] : []),
       ...(ou.o ? [['Les Rois du Safari', 'Ils se BATTENT et méga-évoluent !', '- Le chrono tourne toujours.', '- Chromatique : 100 % de capture !', '! Capture finie à zéro : elle compte.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
