@@ -7,16 +7,17 @@
   /* les retours limités : Mewtwo au Temple du Grand W et Lugia au Temple Céleste, un de plus de chaque par partie (F.ou.mw.r et F.lugr gardent l'id du dernier retour capturé). Pour en refaire un : nouvel id, nouvelle fin. */
   C.RETOUR = { id: 'noel-2026', fin: new Date(2027, 0, 1).getTime(), mot: '31 décembre' };
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
-  C.MAJ = { id: '2026-12-15e', date: '15 décembre',
+  C.MAJ = { id: '2026-12-15f', date: '15 décembre',
     // en bref, dans le message du début : trois lignes au plus
-    bref: F => [...(F.ou && F.ou.o ? ['Les ROIS du Safari méga-évoluent !'] : []), 'Les Pokémon ont un SEXE et une NATURE !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
+    bref: F => ['Les chromatiques ne sont plus affaiblis !', F.ou && F.ou.o ? 'Les ROIS du Safari méga-évoluent !' : 'Les Pokémon ont un SEXE et une NATURE !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, ou = F.ou || {}, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, '- Sexe et natures !', ...(retour ? ['- MEWTWO et LUGIA !'] : []), '- Pigments : nouvelle règle.', ...(ou.o ? ['- Les Rois du Safari : Méga !'] : []), '- La Boîte PC ne soigne plus.', '! Tourne la page !'],
+      ['Mise à jour du ' + C.MAJ.date, '- Chromatiques : x1.', '- Sexe et natures !', ...(retour ? ['- MEWTWO et LUGIA !'] : []), '- Pigments : nouvelle règle.', ...(ou.o ? ['- Les Rois du Safari : Méga !'] : []), '- La Boîte PC ne soigne plus.', '! Tourne la page !'],
       ...(ou.o ? [['Les Rois du Safari', 'Ils se BATTENT et méga-évoluent !', '- Le chrono tourne toujours.', '- Chromatique : 100 % de capture !', '! Capture finie à zéro : elle compte.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
         : ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ', un de plus à capturer !', '- Il porte sa Méga-Gemme.', '- Il faut d\'abord finir la Ligue.', '! Ensuite, lis le mot de Max, devant son Arène.'],
         F.lug ? ['Lugia est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple Céleste.', '- Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
           : ['Lugia est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ', un de plus à capturer !', '- Il porte sa Méga-Gemme.', '- Le premier t\'attend déjà, dans l\'histoire.', '! Capture-le, et un autre viendra.']] : []),
+      ['Les chromatiques', 'Un chromatique simple a les stats d\'un normal (x1).', '- En face : plus de K.O. d\'un coup.', '! Super chroma : toujours x1,5.'],
       ['Les Pigments', 'Ils ne marchent plus que sur un chromatique.', '- Chromatique simple : oui.', '- Super chroma : oui.', '- Pokémon normal : non.', '! Déjà peint ? Il garde ses couleurs.'],
       ['Sexe et natures', 'Chaque Pokémon a un sexe et une nature.', '- +10 % sur une stat, -10 % sur une autre.', '- Tes anciens : nature neutre.', '! Change-la : fiche, page Statistiques.'],
       ['La Boîte PC', 'Ranger un Pokémon ne lui rend plus sa vie.', '- Il ressort comme il est entré.', '- Au Centre Pokémon, l\'infirmière soigne l\'équipe ET la Boîte.'],

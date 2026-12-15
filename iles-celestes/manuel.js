@@ -57,7 +57,7 @@ C.MANUEL = u => {
       ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
     { n: 'Le Statator', d: 'Stats ' + window.C.statX + '. 10 achats maximum !', ic: 'statator', P: [
       ['À quoi ça sert ?', 'Toutes les stats d\'un Pokémon font ' + window.C.statX + '. Pour toujours !', 'Aussi fort qu\'un super chroma.', '- Il garde son objet tenu.', '! Un seul par Pokémon.'],
-      ['La force des couleurs', '- Super chroma : stats ' + window.C.statX + '.', '- Chromatique : stats ' + window.C.shinyX + '.', 'Un chromatique simple est donc plus rare, mais plus faible !'],
+      ['La force des couleurs', '- Super chroma : stats ' + window.C.statX + '.', '- Chromatique : stats ' + window.C.shinyX + ', comme un Pokémon normal.', '! Le super chroma est le plus fort.'],
       ['Pour quels Pokémon ?', '- Oui : les normaux.', '- Oui : les légendaires.', '- Oui : les fabuleux.', '- Non : les chromatiques.', '- Non : les super chroma.'],
       ['En acheter un', pnj('Docteur Biscoteau', 'Boutique, stand doré'), '- 130 000 ₽ pièce.', '- 10 achats maximum dans toute la partie !', '! Les petits étals en vendent.'],
       ['Le donner', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Statator, puis le Pokémon.', 'Une flèche verte le montre.', '! C\'est définitif. Choisis bien !']] },
