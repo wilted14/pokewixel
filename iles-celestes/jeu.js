@@ -17,10 +17,16 @@
   const PH = BR && BR.photos ? BR.photos : { a: img('bourg-a.jpg'), b: img('bourg-b.jpg'), hx: 480, hy: 520 }, photoA = PH.a, photoB = PH.b;
   const SPR = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-vii/icons/', icons = {};
   const ico = dex => icons[dex] || (icons[dex] = img(SPR + dex + '.png'));
+  /* après le n° 809, pas de petite image dans le même dossier (demande du 2026-12-16 : les starters récents étaient brouillons dans l'herbe) :
+     8e génération : les vraies petites images pixel de Épée et Bouclier, gardées telles quelles ; 9e : leur icône réduite pixel par pixel, 24 pixels au plus.
+     Rangées dans une case de 40 sur 30, pieds en bas, comme les autres. Tant qu'elle n'est pas prête, on garde l'ancienne image réduite. */
+  const NEUF = {}, icoNeuf = dex => { if (NEUF[dex]) return NEUF[dex]; const r = NEUF[dex] = new Image(), src = img('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/' + (dex <= 898 ? 'generation-viii/sword-shield/icons/' : 'generation-ix/scarlet-violet/icons/') + dex + '.png');
+    const go = () => { if (!src.naturalWidth || r.src) return; const t = reduit(src, 'neuf' + dex, dex <= 898 ? 29 : 24); if (!t) return; const [c, x] = mk(40, 30); x.drawImage(t, 20 - (t.width >> 1), 29 - t.height); r.src = c.toDataURL(); };
+    if (src.complete) go(); src.addEventListener('load', go); return r; };
   // la petite image d'un chromatique : il n'en existe pas de toute faite, alors on repeint la petite image normale
   // avec les couleurs de sa grande image chromatique (chaque couleur normale → sa couleur chromatique)
   const shinies = {}, shinyIco = dex => { if (shinies[dex]) return shinies[dex]; const c = shinies[dex] = document.createElement('canvas'); c.width = c.height = 0;
-    const a = ico(dex), n = CB.sprite(dex, false, false), s = CB.sprite(dex, false, true); let left = 3;
+    const a = dex > 809 ? icoNeuf(dex) : ico(dex), n = CB.sprite(dex, false, false), s = CB.sprite(dex, false, true); let left = 3;
     const go = () => { if (--left || !a.naturalWidth || !n.naturalWidth || n.naturalWidth !== s.naturalWidth || n.naturalHeight !== s.naturalHeight) return;
       try { const px = im => { const [o, x] = mk(im.naturalWidth, im.naturalHeight); x.drawImage(im, 0, 0); return x.getImageData(0, 0, o.width, o.height); }, N = px(n).data, S = px(s).data, votes = {};
         for (let i = 0; i < N.length; i += 4) { if (N[i + 3] < 200 || S[i + 3] < 200) continue; const k = N[i] << 16 | N[i + 1] << 8 | N[i + 2], v = votes[k] || (votes[k] = {}), q = S[i] << 16 | S[i + 1] << 8 | S[i + 2]; v[q] = (v[q] || 0) + 1; }
@@ -42,7 +48,7 @@
      Les petites images toutes faites s'arrêtent au n° 809 : pour les suivants (Malvalame, Koraidon…), ou si l'image n'arrive pas, on réduit la grande image,
      pixel par pixel, dans une case de 40 sur 30, les pieds en bas, comme les autres. Avant, les super chromatiques récents restaient invisibles. */
   const MINI = {}, mini = (dex, sh) => { const cle = dex + (sh > 20 ? 't' + sh : sh === 2 ? 'ss' : sh ? 's' : ''); if (MINI[cle]) return MINI[cle]; const im = CB.sprite(dex, false, sh > 1 ? sh : !!sh); if (!ok(im)) return im; const r = reduit(im, 'mini' + cle, 24); if (!r) return im; const [c, x] = mk(40, 30); x.drawImage(r, 20 - (r.width >> 1), 29 - r.height); return MINI[cle] = c; };
-  const petite = C.petite = (dex, sh) => { const a = dex > 809 ? null : ico(dex); if (!a || (a.complete && !a.naturalWidth)) { const m = mini(dex, sh); return m.width === 40 ? m : null; } if (!sh) return a; const b = sh > 20 ? C.teindre(a, CB.sprite(dex, false, false), sh - 20, 'i' + dex) : sh === 2 ? C.supIm(a, 'i' + dex) : shinyIco(dex); return ok(b) ? b : a; };
+  const petite = C.petite = (dex, sh) => { const a = dex > 809 ? (dex <= 1025 && ok(icoNeuf(dex)) ? icoNeuf(dex) : null) : ico(dex); if (!a || (a.complete && !a.naturalWidth)) { const m = mini(dex, sh); return m.width === 40 ? m : null; } if (!sh) return a; const b = sh > 20 ? C.teindre(a, CB.sprite(dex, false, false), sh - 20, 'i' + dex) : sh === 2 ? C.supIm(a, 'i' + dex) : shinyIco(dex); return ok(b) ? b : a; };
   const whiteOf = c => { const [o, x] = mk(c.width, c.height); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); return o; };
   const heroW = C.heroF.map(d => d.map(whiteOf));
 

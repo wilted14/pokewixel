@@ -9,12 +9,14 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-15i', date: '15 décembre',
+  C.MAJ = { id: '2026-12-16a', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
-    bref: F => [...(C.seul ? ['TÉLÉCHARGE ta sauvegarde : écran titre !'] : []), C.corvaux(F) ? 'CADEAU : un KRAKNOIX chromatique t\'attend !' : 'Les chromatiques ne sont plus affaiblis !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
+    bref: F => [...(C.seul ? ['TÉLÉCHARGE ta sauvegarde : écran titre !'] : []), (F.ou || {}).o ? 'SAFARI : 9 nouveaux cachés, 9 Méga !' : C.corvaux(F) ? 'CADEAU : un KRAKNOIX chromatique t\'attend !' : 'Petites images plus nettes !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, ou = F.ou || {}, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, ...(C.corvaux(F) ? ['- CADEAU : un Kraknoix !'] : []), '- Chromatiques : x1.', '- Sexe et natures !', ...(retour ? ['- MEWTWO et LUGIA !'] : []), ...(ou.o ? ['- Les Rois du Safari : Méga !'] : []), ...(C.seul ? ['- Télécharge ta sauvegarde !'] : ['- La Boîte PC ne soigne plus.']), '! Tourne la page !'],
-      ...(C.seul ? [['Ta sauvegarde', 'Elle vit dans le navigateur. Historique effacé : elle est perdue !', '- Écran titre, Sauvegardes : Télécharger.', '- Pour la remettre : Charger.', '- Jeu PC (zip) : un dossier.']] : []),
+      ['Mise à jour du ' + C.MAJ.date, ...(ou.o ? ['- Safari : 9 cachés de plus !', '- 9 nouvelles Méga !', '- Safari : 2 000 ₽ l\'entrée.'] : []), '- Petites images plus nettes.', ...(C.corvaux(F) ? ['- CADEAU : un Kraknoix !'] : []), ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
+      ...(ou.o ? [['Le Safari', 'Neuf nouveaux cachés, sur les étages 1, 2 et 3.', '- Un détail les trahit.', '- Chacun donne une Méga-Gemme.', '- Entrée : 2 000 ₽ seulement.', '! Herbes : starters en 1re forme.']] : []),
+      ['Petites images', 'Les Pokémon récents sont plus nets.', '- Dans l\'herbe et derrière toi.', '- Dans l\'équipe et la Boîte.'],
+      ...(C.seul ? [['Ta sauvegarde', 'Elle vit dans le navigateur. Historique effacé : elle est perdue !', '- Écran titre, Sauvegardes : Télécharger.', '- Pour la remettre : Charger.', '! Une copie : pas de perte.']] : []),
       ...(C.corvaux(F) ? [['Un cadeau rare !', 'Corvaux, fan de K6, tout en violet, donne un KRAKNOIX chromatique !', '- À Aubenuée, à côté de l\'Arène de Max.', '! Vite : pas pour toujours !']] : []),
       ...(ou.o ? [['Les Rois du Safari', 'Ils se BATTENT et méga-évoluent !', '- Le chrono tourne toujours.', '- Chromatique : 100 % de capture !', '! Capture finie à zéro : elle compte.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
