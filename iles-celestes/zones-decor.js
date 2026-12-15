@@ -3,7 +3,7 @@
 // Chaque zone est un morceau de monde extérieur rangé loin en bas à droite de la carte (x >= 360, y >= 60), avec son propre ciel.
 'use strict';
 window.CZ = (() => {
-  const Y0 = 62, LZ = 52, DEF = [];
+  const Y0 = 62, LZ = 54 /* assez large pour que chaque île tienne ENTIÈRE dedans : à 52, la Baignoire et le Garde-Manger dépassaient d'une case (2026-12-15) */, DEF = [];
   const zone = (id, nom, o) => { const x0 = 362 + DEF.length * 55; DEF.push(Object.assign({ id, n: DEF.length + 1, nom, zone: true, x0, y0: 60, x1: x0 + LZ - 1, y1: 111, ox: x0, oy: Y0, door: [-9, -9], mat: [-9, -9], abs: (i, j) => [x0 + i, Y0 + j] }, o)); };
   /* isl : [x, y, demi-largeur, demi-hauteur, épaisseur de roche] en cases de la zone ; bio(i, j) : quel sol ; arrivee : où l'on se pose */
   zone('z1', "L'Île des Trucs Perdus", { isl: [[26, 35.5, 14, 5.5, 34], [26, 20.5, 13, 9.5, 56], [9, 21, 8.5, 9, 44], [43, 20, 8.5, 10.5, 46], [26, 5.4, 9.5, 4.6, 30]], bio: (i, j) => j >= 29 && i > 12 && i < 40 ? 6 : j <= 10 && i > 14 && i < 38 ? 13 : 5, trait: '#8c3a6c' });
