@@ -27,6 +27,7 @@ C.MANUEL = u => {
 
   const M4 = ['up', 'left', 'down', 'right'].map(k), marche = M4.join(M4.every(t => t.length === 1) ? '' : ' ');
   return [
+    { n: 'Dernière mise à jour', d: 'Ce qui a changé le ' + C.MAJ.date + '.', ic: 'maj', maj: 1, P: C.MAJ.pages(F) },
     { n: 'Les touches', d: 'Marcher, parler, ouvrir le menu.', ic: 'ctrl', P: [
       ...(doigt ? [['La croix', 'Tu la veux plus grande ?', '- Va dans Menu, puis Options.', '- Touche « Taille de la croix ».', '! Normale, Grande ou Géante.'], ['Avec les doigts', '- Croix : marcher.', '- A : parler et valider.', '- B : revenir en arrière.', '- B gardé enfoncé : courir.', '- Petits boutons : Menu, Carte', '! Dans les listes, touche la ligne voulue.']]
         : [['Au clavier', '- Marcher : flèches ou ' + marche, '- Parler, valider : ' + k('act') + ' ou Entrée', '- Courir : garde ' + k('run') + ' enfoncé', '- Menu et retour : Échap'],
@@ -61,7 +62,7 @@ C.MANUEL = u => {
       ['En acheter un', pnj('Docteur Biscoteau', 'Boutique, stand doré'), '- 130 000 ₽ pièce.', '- 10 achats maximum dans toute la partie !', '! Les petits étals en vendent.'],
       ['Le donner', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Statator, puis le Pokémon.', 'Une flèche verte le montre.', '! C\'est définitif. Choisis bien !']] },
     { n: 'Les Pigments', d: 'Choisis la couleur de tes Pokémon.', ic: 'pigment', P: [
-      ['À quoi ça sert ?', 'Un Pigment étincelant rend un Pokémon super chroma.', '- Sa couleur est tirée au hasard, parmi 12.', '- Ses stats font ' + window.C.statX + '.', '! Les doublons sont rares.'],
+      ['À quoi ça sert ?', 'Il rend un chromatique super chroma.', '- Pokémon normal : non !', '- Sa couleur est tirée au hasard, parmi 12.', '- Ses stats font ' + window.C.statX + '.', '! Les doublons sont rares.'],
       ['Les 12 couleurs', '- Dix Types, de I à X.', '- L\'Éclat et l\'Ombre : 3 % chacune.', 'Les super chroma sauvages ont les mêmes couleurs.', '! Éclat et Ombre, dans la nature : 2 % chacune.'],
       ['L\'Éclat et l\'Ombre', 'Leur style change selon le Pokémon.', '- Éclat : nacre, glacier ou opale.', '- Ombre : braise ou noir et blanc.', '! Une famille, un seul style.'],
       ['Les reconnaître', 'Un signe suit le nom du Pokémon.', '- Étoile rouge : super chroma.', '- Losange nacré, bleu et rose : Éclat.', '- Lune sombre et braise : Ombre.'],

@@ -30,6 +30,7 @@
   C.aTeinte = (m, n) => !!(bits(m) & (1 << n));
   C.estSup = s => s === 2 || s > 20;
   C.natif = m => m.pig ? m.pig - 1 : m.shiny === 2 ? 2 : m.shiny ? 1 : 0;   // ce qu'il était sans pigment (prix de revente, Pokédex)
+  C.peutPig = m => C.natif(m) > 0;   // un pigment ne se donne qu'à un Pokémon né chromatique ou super chromatique (demande du 2026-12-15) ; un normal déjà peint garde ses couleurs, sans nouveau tirage
   /* le tirage pour le Pokémon m : 3 % pour l'Éclat, 3 % pour l'Ombre, et le reste entre les dix Types. Peu de doublons (demande du 2026-12-15) : tant qu'il reste un Type à débloquer, 1 tirage sur 20 seulement retombe sur un Type déjà là ;
      une rare déjà débloquée laisse sa place à un Type. L'Éclat et l'Ombre restent à 3 % chacune, TOUJOURS (sa demande). */
   C.tireTeinte = (m, a = Math.random(), b = Math.random(), c = Math.random()) => { const a_ = n => !!m && C.aTeinte(m, n), dix = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], neufs = dix.filter(n => !a_(n)), vus = dix.filter(a_), k = 0.03;
