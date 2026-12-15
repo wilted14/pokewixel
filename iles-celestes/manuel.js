@@ -85,6 +85,7 @@ C.MANUEL = u => {
     { n: 'Équipe et Boîte PC', d: 'Ranger, échanger, équiper.', ic: 'pc_portable', P: [
       ['Ton équipe', '- 6 Pokémon au maximum.', '- Glisse une ligne pour changer l\'ordre.', '- Valide un Pokémon pour voir sa fiche.', '- Bouton Suivre : il marche derrière toi.'],
       ['La Boîte PC', 'Les Pokémon en trop vont dans la Boîte.', 'Elle s\'ouvre partout : Menu, puis Boîte PC.', '- Elle ne soigne pas.', '! Le Pokémon offert par un champion t\'y attend.'],
+      ['Sexe et nature', 'Mâle, femelle, ou sans sexe.', '- Nature : +10 % sur une stat, -10 % sur une autre.', '- Fiche, Statistiques, bouton Nature.', '! Change-la quand tu veux.'],
       ['Donner un surnom', '- Menu, puis Équipe.', '- Choisis un Pokémon.', '- Bouton Surnom, en bas.', '! Nom vide : il reprend son vrai nom.'],
       ['Donner un objet', '- Menu, puis Équipe.', '- Choisis un Pokémon.', '- Bouton Objet, en bas.', '! Un objet revient toujours après le combat.'],
       ['Il ne monte plus ?', 'Chaque Arène gagnée fait monter la limite de niveau.', 'Ta limite : niveau ' + C.capLv() + '.', ...(C.capLv() < 100 ? ['! ' + (nb < 8 ? 'Gagne le prochain badge pour aller plus haut.' : !F.ligue ? 'Bats la Ligue pour aller plus haut.' : !ou.o || C.capLv() < 90 ? 'Bats le prochain champion des Terres Oubliées.' : 'Finis l\'histoire des Terres Oubliées.')] : [])]] },
