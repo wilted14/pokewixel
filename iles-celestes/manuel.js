@@ -99,7 +99,8 @@ C.MANUEL = u => {
       ...(F.jet ? [['Le jetpack', doigt ? 'Touche le bouton Jet pour décoller.' : 'Touche ' + k('jet') + ' : décoller, et se poser.', 'Il sert à passer d\'île en île dans le Grand Ciel.']] : [])] },
     ...(ou.o ? [{ n: 'Safari et légendes', d: 'À faire aux Terres Oubliées.', ic: 'safariball', P: [
       ['Les maisons', 'Une porte ? Entre !', '- Dedans, quelqu\'un a un cadeau.', '- L\'Hôtel soigne, à la réception.', '! L\'Usine s\'ouvre par le sud.'],
-      ['Le Safari', '- 50 Safari Balls et 5 minutes.', '- L\'APPÂT aide la prochaine Ball.', '- La BLAGUE évite la fuite.', '- La chance est écrite à l\'écran.'],
+      ['Le Safari', '- 50 Safari Balls et 10 minutes.', '- APPÂT : la prochaine Ball compte double.', '- BLAGUE : +25 %, trois fois au plus. Et il ne s\'enfuit pas.'],
+      ['Les étages du Safari', 'Plus tu montes :', '- plus il y a de starters.', '- plus il y a de chromatiques, à partir de l\'étage 3.', '! Le meilleur est à l\'étage 5.'],
       ['Les étages', '- Il y en a cinq.', '- Les champions ouvrent les suivants.', '! Sur chacun, un ROI garde une Méga-Gemme.'],
       ['Les introuvables', 'Une ÉTOILE D\'OR brille au-dessus de l\'herbe ?', '- Un starter, par exemple.', '- Plus tu montes, plus c\'est rare.', '! Les plus rares : étage 5.'],
       ['Trois légendaires', 'Ils ont chacun leur Méga-Gemme.', '- REGIELEKI : ouest de la Gare.', '- LUNALA : nord du Marais.', '- KORAIDON : milieu du Désert.', '! Une énigme, puis le combat.'],

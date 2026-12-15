@@ -36,7 +36,7 @@
     if (a < k && !a_(11)) return 11; if (a >= k && a < 2 * k && !a_(12)) return 12;
     const L = !neufs.length || vus.length && c < 0.05 ? vus : neufs; return L[Math.min(L.length - 1, (b * L.length) | 0)]; };
   C.toutesTeintes = m => { for (let n = 1; n < 13; n++) if (!C.aTeinte(m, n)) return false; return true; };
-  C.teinteSauvage = (a = Math.random(), b = Math.random()) => a < 0.02 ? 11 : a < 0.04 ? 12 : 1 + Math.min(9, (b * 10) | 0);   // dans la nature : 2 % pour chacune des deux rares
+  C.teinteSauvage = (a = Math.random(), b = Math.random(), r = 0.02) => a < r ? 11 : a < 2 * r ? 12 : 1 + Math.min(9, (b * 10) | 0);   // dans la nature : 2 % pour chacune des deux rares (r : 4 % au dernier étage du Safari)
   C.prixPigment = () => C.flags && C.flags.ligue ? 80000 : 50000;
 
   /* ---------- repeindre une image ---------- */

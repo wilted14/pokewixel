@@ -25,7 +25,7 @@
     bati(r, 'souvenirs', 48, 43, { w: 9, h: 2 }); bati(r, 'hotel', 11, 45, { w: 12, h: 4, libre: [[5, 0], [6, 0]] });
     pose(r, 'fontaine', 37, 32, { w: 3, h: 2, vie: 'fontaine' }); for (const [i, j] of [[31, 27], [45, 27], [31, 38], [45, 38]]) pose(r, 'lampion', i, j, { w: 1 }); pose(r, 'table', 26, 44, { w: 2 }); bati(r, 'dirigeable', 64, 35, { w: 4, mou: true });
     signe(r, 40, 25, ['DOMAINE DES OUBLIÉS. NORD : le Manoir. OUEST : la Savane et le Safari. EST : la Gare et la Tour.', 'SUD : le Désert. Au fond à droite, aussi : les toilettes. Elles n\'ont jamais été dessinées.']);
-    signe(r, 12, 24, ['SAFARI DES MONDES PERDUS. 50 Balls. 5 minutes. Cinq étages. Zéro remboursement.']); signe(r, 59, 24, ['TOUR DE COMBAT. 50 étages. Pas d\'ascenseur. Les genoux sont prévenus.']); signe(r, 34, 20, ['MANOIR DE L\'HÔTE. La grille a quatre serrures. Elles ont la forme d\'une fourchette, d\'un couteau, d\'une cuillère... et d\'un tire-bouchon.']); signe(r, 4, 30, ['OUEST : la Savane des Ronflements. Chut.']);
+    signe(r, 12, 24, ['SAFARI DES MONDES PERDUS. 50 Balls. 10 minutes. Cinq étages. Zéro remboursement.']); signe(r, 59, 24, ['TOUR DE COMBAT. 50 étages. Pas d\'ascenseur. Les genoux sont prévenus.']); signe(r, 34, 20, ['MANOIR DE L\'HÔTE. La grille a quatre serrures. Elles ont la forme d\'une fourchette, d\'un couteau, d\'une cuillère... et d\'un tire-bouchon.']); signe(r, 4, 30, ['OUEST : la Savane des Ronflements. Chut.']);
     bois(r, ['arbre', 'gros', 'arbre2', 'rose', 'arbre'], ['baies', 'souche', 'rochers', 'baies'], 0.5, 3102); }
 
   /* ================= la Savane des Ronflements (Menthe) ================= */
