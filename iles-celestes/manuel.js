@@ -107,7 +107,7 @@ C.MANUEL = u => {
       ['Trois légendaires', 'Ils ont chacun leur Méga-Gemme.', '- REGIELEKI : ouest de la Gare.', '- LUNALA : nord du Marais.', '- KORAIDON : milieu du Désert.', '! Une énigme, puis le combat.'],
       ...(ou.fin ? [['Le grand absent', 'ZYGARDE a déménagé.', '- Sa grotte n\'est plus au Grand Ciel.', '- Il est très bien caché.', '! Lis le panneau, devant son ancienne grotte.']] : []),
       ['Le Ciel Perdu', 'Il faut le jetpack !', '- Domaine, au sud-ouest : la PISTE D\'ENVOL.', '- Au nord : MEW.', '- À l\'ouest : RUGIT-LUNE.', '- À l\'est : FULGURIS.'],
-      ['La Tour du Soleil', 'Tout en haut habite HO-OH.', '- Vole dans la colonne dorée, au milieu du Ciel Perdu.', '- Ou prends l\'escalier doré, au dernier étage du Safari.', '! Reste dans le rond de soleil.'],
+      ['La Tour du Soleil', 'Tout en haut habite HO-OH.', '- Vole dans la colonne dorée, au milieu du Ciel Perdu.', '- Il faut le jetpack.', '! Reste dans le rond de soleil.'],
       ['Sur la terre aussi', '- REGIDRAGO : Crypte du Dragon, au Mont Boum.', '- KRAKOS : Dojo du Poulpe, dans la Savane.', '! Chacun a sa Méga-Gemme.'],
       ['La Tour de Combat', ou.fin ? 'Elle est ouverte, à l\'est du Domaine.' : 'Elle ouvre à la toute fin de l\'histoire.', '- Cinquante étages, puis sans fin.', '- Un soin tous les 5 étages.', '- Échange tes Jetons à l\'entrée.']] }] : []),
     ...(F.ligue && F.mai && F.mai.d ? [{ n: 'Le mot de Max', d: 'Un temple, un grand W.', ic: 'masterball', P: [

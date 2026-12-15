@@ -100,6 +100,13 @@ Object.assign(C.songsLigue, {
           a5 - d6 f#6 a6 - f#6 - | a6 - g#6 - c#6 - - . | b5 - d6 - g6 - f#6 d6 | e6 - - - c#6 - a5 . |
           f#6 - - d6 b5 - d6 - | g6 - f#6 e6 d6 - - . | a6 - f#6 - d6 - f#6 - | e6 - c#6 - a5 - - . |
           b5 - d6 - g6 - b6 - | c#7 - b6 - a6 - e6 . | d7 - - a6 f#6 - a6 - | d6 - - - . . . .` },
+  // le Jardin Qui Attend : des pétales, de l'eau, et quelqu'un qui n'est pas encore arrivé
+  'oublies:jardin': { bpm: 84, lead: 'p25', fat: true, bass: 'half', comp: 'arp16', drums: 'k.......h.....h.', echo: 0.6, leadVol: 0.8,
+    chords: 'F C Dm Bb F Am Bb C  Dm Am Bb F Gm C F F',
+    mel: `c6 - - a5 g5 - f5 - | g5 - c6 - e6 - - . | f6 - - d6 a5 - d6 - | c6 - bb5 - f5 - - . |
+          a5 - c6 - f6 - a6 - | g6 - e6 - c6 - - . | d6 - - f6 bb6 - a6 - | g6 - - - e6 - c6 . |
+          a6 - - f6 d6 - f6 - | e6 - c6 - a5 - - . | bb5 - d6 - f6 - d6 - | c6 - - a5 f5 - - . |
+          g5 - bb5 - d6 - g6 - | f6 - e6 - g5 - - . | f5 - a5 - c6 - f6 - | f5 - - - . . . .` },
   // le duel de Ho-Oh : deux ailes, sept couleurs, et le soleil qui monte avec chaque mesure
   'legendaire:hooh': { bpm: 170, lead: 'p25', fat: true, bass: 'gallop', comp: 'arp16', drums: 'k.hks.hkk.hks.ss', echo: 0.26, leadVol: 0.95,
     intro: { chords: 'Bm G A F#', drums: 'k...k...s.s.ssss', mel: 'b4 - f#5 - b5 - c#6 d6 | g5 - d6 - g6 - f#6 e6 | a5 - e6 - a6 - c#7 - | f#6 - a#6 - c#7 - - .' },

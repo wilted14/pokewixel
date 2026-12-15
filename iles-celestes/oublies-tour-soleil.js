@@ -1,5 +1,5 @@
 // La Tour du Soleil : une île dans le ciel du matin, et Ho-Oh tout en haut (Méga-Ho-Oh). Décor : decor-tour-soleil.js.
-// On y va par la colonne de lumière du Ciel Perdu (en jetpack), ou par l'escalier doré du dernier étage du Safari. L'énigme, une seule règle : marcher DANS le rond de soleil, qui va de vitrail en vitrail. Si on sort, il attend.
+// On y va par la colonne de lumière du Ciel Perdu (en jetpack). L'énigme, une seule règle : marcher DANS le rond de soleil, qui va de vitrail en vitrail. Si on sort, il attend.
 // Acquis : F.ou.so { n : vitraux réveillés (0 à 8) · a : déjà arrivé sur l'île · w : Ho-Oh s'est déjà posé · v : défi déjà proposé · g : la gemme donnée à qui a déjà un Ho-Oh } ; capturé : F.zal[250]. (Celui de Val-Matin est un autre Ho-Oh : F.mai.ho.)
 'use strict';
 C.OubliTour = K => {
@@ -37,11 +37,11 @@ C.OubliTour = K => {
   // les passages qu'on prend en marchant dessus
   function pas(r) { const [x, y] = [hero.tx, hero.ty];
     if (r === ciel) { const [u, v] = ciel.rayon; if (hypot(hero.x / 16 - u, hero.y / 16 - v) > 1.3) return false; monteIle(); return true; }
-    const ou = r === O.saf5 ? abs(x - r.escal[0]) <= 1 && y === r.escal[1] : r === ile ? est(ile.piste, x, y) : r === cime ? est(cime.lift, x, y) : r === hall && fini() && colK >= 1 ? abs(x - hall.centre[0]) <= 1 && abs(y - hall.centre[1]) <= 1 : false; if (!ou) { arme = true; return false; } if (!arme || hero.mv > 0 || hero.vol) return false; arme = false; held.length = 0;
+    const ou = r === ile ? est(ile.piste, x, y) : r === cime ? est(cime.lift, x, y) : r === hall && fini() && colK >= 1 ? abs(x - hall.centre[0]) <= 1 && abs(y - hall.centre[1]) <= 1 : false; if (!ou) { arme = true; return false; } if (!arme || hero.mv > 0 || hero.vol) return false; arme = false; held.length = 0;
     if (r === hall) { monteCime(); return true; }
     if (r === cime) { ask(['(Le rond de lumière ronronne. En bas, les vitraux t\'attendent.)', 'Redescendre dans la tour ?'], null, ['Oui', 'Rester ici'], s => { if (s) return; C.sfx('vent'); g.flash(0.4); g.warp(hall.centre[0], hall.centre[1] + 3, 0); arme = false; }); return true; }
     if (r === ile) { ask(['(Un grand rond d\'or. Deux flèches : une pour les nuages, une pour la terre. Et un dessin de sandwich. Mystère.)', 'Où veux-tu aller ?'], null, F.jet ? ['Au Ciel Perdu', 'Au Domaine', 'Rester ici'] : ['Au Domaine', 'Rester ici'], s => { if (!F.jet) s++; if (s > 1) return; C.sfx('vent'); g.flash(0.6); g.warp(...(s ? O.domaine.envol : ciel.piste), 0); arme = false; }); return true; }
-    ask(['(Un escalier de lumière. Il monte, il monte, et il traverse le plafond. Ça sent le pain chaud et le matin.)', 'En haut : la TOUR DU SOLEIL. Si tu montes, ta visite du SAFARI est finie. Monter ?'], null, ['Monter !', 'Pas encore'], s => { if (s) return; C.sfx('vent'); C.sfx('bravo'); g.flash(0.8); arme = false; K.X.finSafari(); g.warp(...ile.quai, 3); persist(); }); return true; }
+    return false; }
 
   /* ================= l'énigme : marcher dans la lumière ================= */
   const RAY = 2.3, VIT = 2.7, DEP = [18, 31], but = n => { const [i, j] = VIc(ORD[n]); return [i, j + 1.6]; }, VIc = k => [hall.vit[k][0] - hall.x0, hall.vit[k][1] - hall.y0];

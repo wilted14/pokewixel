@@ -1,5 +1,5 @@
 // La Tour du Soleil (Méga-Ho-Oh) : une île dans le ciel du matin, une tour géante de marbre et d'or, une grande salle de vitraux, et un sommet ouvert sur le soleil.
-// On y monte par la colonne de lumière du Ciel Perdu, ou par l'escalier doré du dernier étage du Safari. Dessins en code, avec les outils de decor-sanctuaires.js (O.kitS).
+// On y monte par la colonne de lumière du Ciel Perdu. (L'escalier doré du Safari a été retiré le 2026-12-15 : à sa place, une arche mène au Jardin Qui Attend, decor-jardin.js.) Dessins en code, avec les outils de decor-sanctuaires.js (O.kitS).
 // Chargé après decor-ciel-oublie.js et AVANT art.js. Énigme, films et rencontre : oublies-tour-soleil.js.
 'use strict';
 (() => {
@@ -117,10 +117,8 @@
     for (const [i, j] of [[10, 12], [26, 12], [7, 17], [29, 17], [9, 23], [27, 23], [13, 26], [23, 26]]) if (cime.g(i, j) === 'c') pose(colon, cime.abs(i, j));
     const nidO = im(86, 30, x => { for (let q = 0; q < 70; q++) { const u = hash(q, 1, 2943) * PI * 2, a = 43 + cos(u) * 36, b = 16 + sin(u) * 9, l = 8 + hash(q, 2, 2943) * 12, an = u + PI / 2 + (hash(q, 3, 2943) - 0.5); for (let t = -l / 2; t < l / 2; t++) R(x, a + cos(an) * t, b + sin(an) * t * 0.45, 2, 2, OR[1 + (q + (t > 0 ? 1 : 0)) % 3]); } for (let q = 0; q < 5; q++) plume(x, 14 + q * 14, 24, -PI / 2 + (q - 2) * 0.42, 15, 2.4, ['#e8542c', '#ffb040', '#fff0b4', '#4cb868']); }, 0); objs.push({ img: nidO, x: cime.nid[0] * 16 + 8 - 43, y: cime.nid[1] * 16 - 8, by: -700 });
 
-    /* ================= les deux chemins : la lumière du Ciel Perdu, l'escalier doré du Safari ================= */
+    /* ================= le chemin : la lumière du Ciel Perdu ================= */
     const ciel = O.ciels.ciel; ciel.rayon = ciel.abs(32, 31);
-    { const r = O.saf5, [X, Y] = r.abs(35, 2); r.escal = r.abs(35, 3); const marches = vie(im(60, 84, x => { for (let q = 0; q < 12; q++) { const w = 48 - q * 2.4, y = 78 - q * 6.4; x.globalAlpha = 1 - q * 0.055; R(x, 30 - w / 2, y - 2, w, 3, '#fffbd8'); R(x, 30 - w / 2, y + 1, w, 4, q & 1 ? '#ffd860' : '#ffcc48'); R(x, 30 - w / 2, y + 4, w, 1, '#c88c24'); } x.globalAlpha = 1; }, 0), (c, X0, Y1, T) => { halo(c, X0 + 30, Y1 + 40, 30, '#ffe08c', 0.12 + 0.04 * sin(T * 2)); for (let q = 0; q < 12; q++) { const w = 48 - q * 2.4; if (mod(T * 5 - q, 12) < 1.4) R(c, X0 + 30 - w / 2, Y1 + 76 - q * 6.4, w, 2, '#ffffff'); } for (let q = 0; q < 8; q++) { const u = mod(T * 0.3 + q / 8, 1); c.globalAlpha = sin(u * PI); R(c, X0 + 8 + hash(q, 1, 2951) * 44, Y1 + 80 - u * 84, 2, 2, q & 1 ? '#ffffff' : '#ffe07c'); } c.globalAlpha = 1; });
-      objs.push({ img: marches, x: X * 16 + 8 - 30, y: Y * 16 + 16 - 78, by: Y * 16 + 10 }); for (let a = -1; a <= 1; a++) { solid[I(X + a, Y)] = 1; } for (const [i, j] of [[33, 4], [37, 4], [33, 5], [37, 5]]) if (r.g(i, j) !== '#' && !solid[I(...r.abs(i, j))] && !r.signeT) { r.signeT = 1; signe(r, i, j, ['ESCALIER DORÉ. Il monte jusqu\'à la TOUR DU SOLEIL, sur une île dans les airs. HO-OH habite tout en haut.', 'Attention : si tu montes, ta visite du Safari est finie. Tu gardes tes Pokémon, promis.']); } }
 
     O.tourSol = { ile, hall: hallT, cime, ARC, AILE, plume, arcSky, vitre, OR, MA };
     const dans = (r, x, y) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1, avant = LG.vide, vol = C.volDedans; LG.vide = (x, y) => avant(x, y) || dans(ile, x, y) && !(abs(x - ile.x0 - TX) < 8 && y - ile.y0 < 23) || dans(cime, x, y); C.volDedans = r => vol(r) || r === ile || r === cime;
