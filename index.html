@@ -579,7 +579,8 @@ function jouer(m, state, start, heros) {
   const f = document.createElement('iframe'); f.id = 'jeu'; f.title = 'PokeWixel'; f.allow = 'autoplay';
   const fermer = () => { clearInterval(tic); f.style.opacity = '0'; setTimeout(() => { f.remove(); window.__celeste = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
   window.__celeste = {
-    mode: m, photos: null, state, start, seul: true, hero: HEROS, species: species2d, volume: () => 1, slot: N,
+    mode: m, photos: null, state, start, seul: true, hero: HEROS, species: species2d, volume: () => 1, slot: N, temps: () => joue,   // le temps de jeu de cette sauvegarde, en secondes : affiché dans le Menu et sur la Carte de dresseur
+   
     keys: { bind: BIND, set: setKey, reset: resetKeys, name: keyName },   // les mêmes touches que dans PokeWiwi (Options)
     opt: optEcris,
     store(s) { if (!ecrire(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS, temps: joue }), N) && !averti) { averti = true; note('Attention : la sauvegarde n’a pas pu s’écrire (mémoire du navigateur pleine ?)', 7000); } },   // chaque étape est gardée tout de suite, dans SA sauvegarde

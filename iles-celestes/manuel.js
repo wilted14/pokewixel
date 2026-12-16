@@ -60,7 +60,8 @@ C.MANUEL = u => {
       ['La force des couleurs', '- Super chroma : stats ' + window.C.statX + '.', '- Chromatique : stats ' + window.C.shinyX + ', comme un Pokémon normal.', '! Le super chroma est le plus fort.'],
       ['Pour quels Pokémon ?', '- Oui : les normaux.', '- Oui : les légendaires.', '- Oui : les fabuleux.', '- Non : les chromatiques.', '- Non : les super chroma.'],
       ['En acheter un', pnj('Docteur Biscoteau', 'Boutique, stand doré'), '- 130 000 ₽ pièce.', '- 10 achats maximum dans toute la partie !', '! Les petits étals en vendent.'],
-      ['Le donner', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Statator, puis le Pokémon.', 'Une flèche verte le montre.', '! C\'est définitif. Choisis bien !']] },
+      ['Le donner', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet Objets.', '- Choisis le Statator, puis le Pokémon.', 'Une flèche verte le montre.', '! C\'est définitif. Choisis bien !'],
+      ['En face aussi !', 'Ton Pokémon a des stats ' + window.C.statX + ' ?', '- De grands dresseurs sortent un Statator, en plein combat.', '! Une flèche verte le montre.']] },
     { n: 'Les Pigments', d: 'Choisis la couleur de tes Pokémon.', ic: 'pigment', P: [
       ['À quoi ça sert ?', 'Il rend un chromatique super chroma.', '- Pokémon normal : non !', '- Sa couleur est tirée au hasard, parmi 12.', '- Ses stats font ' + window.C.statX + '.', '! Les doublons sont rares.'],
       ['Les 12 couleurs', '- Dix Types, de I à X.', '- L\'Éclat et l\'Ombre : 3 % chacune.', 'Les super chroma sauvages ont les mêmes couleurs.', '! Éclat et Ombre, dans la nature : 2 % chacune.'],
@@ -92,6 +93,7 @@ C.MANUEL = u => {
       ['Sexe et nature', 'Mâle, femelle, ou sans sexe.', '- Nature : +10 % sur une stat, -10 % sur une autre.', '- Fiche, Statistiques, bouton Nature.', '! Change-la quand tu veux.'],
       ['Donner un surnom', '- Menu, puis Équipe.', '- Choisis un Pokémon.', '- Bouton Surnom, en bas.', '! Nom vide : il reprend son vrai nom.'],
       ['Donner un objet', '- Menu, puis Équipe.', '- Choisis un Pokémon.', '- Bouton Objet, en bas.', '! Un objet revient toujours après le combat.'],
+      ['Les objets adverses', 'Certains dresseurs en donnent aussi !', '- Ceinture Force : survit à un gros coup. Touche-le d\'abord un peu.', '- Restes, baies : il se soigne.'],
       ['Il ne monte plus ?', 'Chaque Arène gagnée fait monter la limite de niveau.', 'Ta limite : niveau ' + C.capLv() + '.', ...(C.capLv() < 100 ? ['! ' + (nb < 8 ? 'Gagne le prochain badge pour aller plus haut.' : !F.ligue ? 'Bats la Ligue pour aller plus haut.' : !ou.o || C.capLv() < 90 ? 'Bats le prochain champion des Terres Oubliées.' : 'Finis l\'histoire des Terres Oubliées.')] : [])]] },
     { n: 'Méga-Évolution', d: 'La gemme et le bouton.', ic: 'megaball', P: [
       ['Comment faire', '- Trouve la Méga-Gemme de ton Pokémon.', '- Donne-la-lui : Équipe, sa fiche, bouton Objet.', '- En combat : Attaque, puis ce bouton.', mega],
@@ -118,6 +120,10 @@ C.MANUEL = u => {
       ['La Tour du Soleil', 'Tout en haut habite HO-OH.', '- Vole dans la colonne dorée, au milieu du Ciel Perdu.', '- Il faut le jetpack.', '! Reste dans le rond de soleil.'],
       ['Sur la terre aussi', '- REGIDRAGO : Crypte du Dragon, au Mont Boum.', '- KRAKOS : Dojo du Poulpe, dans la Savane.', '! Chacun a sa Méga-Gemme.'],
       ['La Tour de Combat', ou.fin ? 'Elle est ouverte, à l\'est du Domaine.' : 'Elle ouvre à la toute fin de l\'histoire.', '- Cinquante étages, puis sans fin.', '- Un soin tous les 5 étages.', '- Échange tes Jetons à l\'entrée.']] }] : []),
+    ...(F.ligue && F.mai ? [{ n: 'La deuxième Ligue', d: 'Le Conseil veut sa revanche.', ic: 'masterball', P: [
+      ['La lettre', 'Le Conseil t\'a écrit !', '- Va au Palais, dans le hall.', '- Parle à Firmin, le majordome.', '! Soigne-toi et fais tes achats avant.'],
+      ['Les règles', '- Cinq maîtres, dans l\'ordre.', '- La porte s\'ouvre quand tu gagnes.', '- Pas de retour en arrière.', '- Une défaite : on recommence.', '! Elle ne se gagne qu\'UNE fois.'],
+      ['Pour y arriver', 'Plus forts, plus malins.', '- Trois super chromatiques chacun.', '- Donne un objet à tous les tiens.', '! Emporte Guérisons et Rappels.']] }] : []),
     ...(F.ligue && F.mai && F.mai.d ? [{ n: 'Le mot de Max', d: 'Un temple, un grand W.', ic: 'masterball', P: [
       ['Le mot de Max', 'Un mot est posé devant son Arène, à Aubenuée.', '- Lis-le.', '- Puis va tout en bas d\'Aubenuée : un portail violet.', '! Il tourne. Saute dedans.'],
       ['Les 8 adeptes', 'Ils sont bien cachés. Enfin, ils croient.', '- 3 dans les Jardins.', '- 4 dans la Nef.', '- Le dernier devant l\'autel.', '! Les Pokémon rares aiment les herbes violettes.'],
