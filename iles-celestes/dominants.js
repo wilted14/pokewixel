@@ -43,7 +43,7 @@
   const OB = window.C.oublies; if (OB && OB.savane) L.push(
     { dex: 24, p: OB.savane.abs(60, 36), lv: 73, aura: 'spores', col: ['#3c1c5c', '#a070e0', '#ffc850'], types: ['Poison', 'Ténèbres'], plus: [0, 40, 20, 0, 20, 20], ab: 'intimidate' },
     { dex: 235, p: OB.savane.abs(37, 29), lv: 74, aura: 'lames', col: ['#5c4c34', '#f0d8a8', '#ff5c5c'], types: ['Normal', 'Fée'], plus: [0, 50, 45, 60, 45, 50], ab: 'protean' },
-    { dex: 289, p: OB.savane.abs(8, 37), lv: 74, aura: 'roche', col: ['#4c3020', '#c89868', '#ffffff'], types: null, plus: [0, 0, 20, 0, 20, 0], ab: 'vital-spirit', gem: 'Monaflèmite' },
+    { dex: 289, p: OB.savane.abs(12, 38), lv: 74, aura: 'roche', col: ['#4c3020', '#c89868', '#ffffff'], types: null, plus: [0, 0, 20, 0, 20, 0], ab: 'vital-spirit', gem: 'Monaflèmite' },
     { dex: 336, p: OB.marais.abs(9, 13), lv: 77, aura: 'spores', col: ['#1c1c2c', '#c03c4c', '#ffe04c'], types: ['Poison', 'Ténèbres'], plus: [0, 35, 15, 25, 15, 10], ab: 'shed-skin' },
     { dex: 367, p: OB.marais.abs(38, 8), lv: 78, aura: 'lames', col: ['#1c4c5c', '#48b8c8', '#ffb040'], types: ['Eau', 'Ténèbres'], plus: [0, 36, 10, 20, 10, 24], ab: 'strong-jaw' },
     { dex: 579, p: OB.marais.abs(59, 38), lv: 78, aura: 'spores', col: ['#1c4c2c', '#70d890', '#e8ffd8'], types: null, plus: [0, 0, 25, 35, 25, 15], ab: 'regenerator' },
@@ -114,9 +114,10 @@
     { dex: 700, aura: 'spores', col: ['#c04c78', '#8cc8f0', '#ffffff'], types: ['Fée', 'Vol'], plus: [0, 0, 30, 40, 20, 10], ab: 'pixilate' },
     { dex: 1026, aura: 'spores', col: ['#3c8c84', '#f08c54', '#ffffff'], types: ['Dragon', 'Vol'], plus: [0, 0, 25, 45, 15, 15], ab: 'dragons-maw' },
     { dex: 1027, aura: 'foudre', col: ['#4c5468', '#4cc4ff', '#ffffff'], types: ['Acier', 'Électrik'], plus: [0, 0, 30, 45, 25, 0], ab: 'transistor' }];
-  const IMAGES = [251, 157, 389, 395, 503, 724, 815, 818, 908, 914, 24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 936, 937, 975, 1005, 1006, 1007, 134, 136, 196, 197, 470, 471, 700, 1026, 1027];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [251, 157, 389, 395, 503, 724, 815, 818, 908, 914, 24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 936, 937, 975, 1005, 1006, 1007, 134, 136, 196, 197, 470, 471, 700, 1026, 1027, 49301, 49302, 49303];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
-  const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
+  const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   D.de['493x'] = { aura: 'foudre', col: ['#1c5cb4', '#6ce4ff', '#ffffff'] }; D.de['493y'] = { aura: 'lames', col: ['#b0761c', '#ffe07c', '#ffffff'] }; D.de['493z'] = { aura: 'spores', col: ['#c04c88', '#ffb4d4', '#fff0c0'] };   // les trois Méga-Arceus
+  // Méga-Mewtwo W : rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 
   /* ---------- l'aura : des éclats propres à chacun ; devant = false : derrière le Pokémon. Pas de silhouette colorée autour : la personne n'en veut pas (2026-12-14) ---------- */
   D.aura = (g, dex, im, [x, y, w, h], cx, pied, haut, devant) => { const q = D.de[dex]; if (!q) return; const t = performance.now() / 1000, [a, b, c] = q.col, R = (X, Y, W, H, f) => { g.fillStyle = f; g.fillRect(round(X), round(Y), W, H); }, larg = 40, H = pied - haut; g.save();

@@ -97,7 +97,7 @@
     for (const [a, b, p, q] of r.ombres) { x.globalAlpha = 0.24; ell(x, a, b, p, q, '#101828'); x.globalAlpha = 1; }
     if (r.deco) r.deco(x, r); return cv; }
 
-  CZ.salle13 = ({ E }) => { const { mk, R, hash, objs, I, map, solid, T, SIGN, C } = E, O = C.oublies = { im, TH, salles: {}, liste: [] };
+  CZ.salle13 = ({ E }) => { const { mk, R, hash, objs, I, map, solid, T, SIGN, C } = E, O = C.oublies = { im, TH, ile, herbeDe, salles: {}, liste: [] };
     const grille = (w, h) => { const G = Array.from({ length: h }, () => Array(w).fill('#'));
       G.cv = (a, b, c, d, ch, sur) => { for (let j = max(0, b); j <= min(h - 1, d); j++) for (let i = max(0, a); i <= min(w - 1, c); i++) if (!sur || sur.includes(G[j][i])) G[j][i] = ch; return G; };
       // un ovale un peu bosselé ; sur : seulement par-dessus ces lettres
