@@ -9,7 +9,7 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-16w', date: '16 décembre',
+  C.MAJ = { id: '2026-12-16x', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
     bref: F => [F.lg && F.lg.d && F.lg.d.fini ? 'ARCEUS t\'attend, TOUT EN HAUT du ciel !' : F.ligue ? 'Gagne la 2e LIGUE : un SECRET t\'attend...' : 'Évoli a DEUX NOUVELLES évolutions !', F.lg && F.lg.d && F.lg.d.fini ? 'La TOUR CÉLESTE, et trois mondes !' : C.seul ? 'ÉCHANGE tes Pokémon avec un ami !' : 'Les dresseurs ont des OBJETS !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, l3 = F.lg && F.lg.d && F.lg.d.fini, ou = F.ou || {}, retour = C.retourOuvert(); return [
@@ -17,7 +17,7 @@
       ...(l3 ? [['La Tour Céleste', '- Savane, à gauche : le GRAND ESCALATOR.', '- Quatre étages, quatre énigmes.', '- Des Pokémon jamais vus.', '! Plus FLUIDE, et ARCEUS a de plus belles couleurs.'],
         (ou.arc || {}).cap ? ['Arceus', 'Il te devait quelque chose : sa MÉGA-GEMME !', '- Elle est dans ton Sac.', '- Fais-la tenir à ARCEUS.', '! Puis MÉGA-ÉVOLUE, en combat.'] : ['Arceus', 'Il a TROIS visages !', '- Trois royaumes : X, Y et Z.', '- Choisis-en UN, pour toujours.', '- Il tient sa MÉGA-GEMME.', '! R relance la rencontre.']] : []),
       ...(ou.o && !l3 ? [['Le Grand Escalator', 'Tout à gauche de la SAVANE, dans les fleurs.', '- Il monte au PORTAIL DU CIEL.', '- La corde tombe après la 2e LIGUE.', '! Retiens bien l\'endroit.']] : []),
-      ['Les attaques', 'Deux attaques uniques, en MÉGA seulement !', '- METALI : Électrocanon.', '- RYULI : Vent Draconique.', '! Corrigé : ESCARMOUCHE ne marche qu\'une fois, en arrivant.'],
+      ['En combat', '- RAPPEL et RAPPEL MAX : plus de brûlure, de poison, ni d\'autre statut !', '- ESCARMOUCHE : une seule fois, en arrivant.', '- Méga-METALI : Électrocanon.', '- Méga-RYULI : Vent Draconique.'],
       ...(l3 ? [['Évolia', 'La région des ÉVOLIS existe ! Et elle a besoin de toi.', '- Marche dehors : une stagiaire arrive en courant.', '- Cinq mondes jamais vus.', '! Il faut le jetpack.'],
         ['La troisième Ligue', 'Exceptionnelle, et terrible.', '- Le Maître : presque tout en Méga.', '- Un deuxième pigment au choix.', '- Une seule victoire possible.', '! Va voir Firmin, au Palais.']] : []),
       ['Deux nouveaux Évolis', 'Évoli évolue encore autrement !', '- Pierre Dragon : RYULI.', '- Pierre Métal : METALI.', '! En boutique, filtre « Pierres ».'],
