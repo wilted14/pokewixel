@@ -148,7 +148,12 @@ C.MANUEL = u => {
       ['Les cinq énigmes', 'Chaque monde a la sienne.', '- Elle ouvre le nord du monde.', '- Un compteur, en bas, te guide.', '! Lis le panneau de l\'arche.'],
       ['Jamais les mains vides', 'Chaque Méga battue t\'offre :', '- un Évoli déjà évolué (Boîte PC),', '- deux Super Bonbons,', '- et souvent une pierre.', '! Parfois, il est chromatique !'],
       ['Une seule Méga', 'Neuf lanternes allumées ?', '- UNE Méga part avec toi.', '- Les autres rentrent.', '- R relance la rencontre.', '! C\'est définitif. Choisis bien !'],
-      ['Et après ?', '- Les autres t\'accordent UNE revanche, chez elles.', '- Battue, elle part pour toujours.', '! La carte a une page ÉVOLIA : vole où tu veux.']] }] : []),
+      ['Et après ?', '- Les autres t\'accordent UNE revanche, chez elles.', '- Battue, elle part pour toujours.', '! La carte a une page ÉVOLIA : vole où tu veux.']] },
+    { n: 'La Tour Céleste', d: 'Tout en haut du ciel.', ic: 'masterball', P: [
+      ['Y aller', (ou.arc || {}).a ? 'Tes ailes connaissent le chemin !' : 'Le PORTAIL DU CIEL est ouvert !', '- Au Domaine, tout à gauche.', '- Parle à ANGÈLE, la gardienne.', '! Puis passe le portail.'],
+      ['Les quatre étages', '- 1 : le rayon, au CRISTAL.', '- 2 : chaque étoile, UNE fois.', '- 3 : le pont va briller.', '- 4 : pousse les deux astres.', '! Lis les panneaux.'],
+      ...((ou.arc || {}).v ? [['Les trois mondes', 'Parle à ARCEUS, au Sommet : il t\'emmène.', '- X, le feu. Y, le jardin. Z, le noir.', '- Trois VEILLEURS, trois sceaux.', '- Puis le trône, au nord.'],
+      ['Un seul Arceus', 'Le monde où tu le captures le marque : X, Y ou Z.', '- C\'est pour toujours.', '- R relance la rencontre.', '- Sa force dort encore...', '! Visite les trois, avant.']] : [])] }] : []),
     ...(F.ligue && F.mai && F.mai.d ? [{ n: 'Le mot de Max', d: 'Un temple, un grand W.', ic: 'masterball', P: [
       ['Le mot de Max', 'Un mot est posé devant son Arène, à Aubenuée.', '- Lis-le.', '- Puis va tout en bas d\'Aubenuée : un portail violet.', '! Il tourne. Saute dedans.'],
       ['Les 8 adeptes', 'Ils sont bien cachés. Enfin, ils croient.', '- 3 dans les Jardins.', '- 4 dans la Nef.', '- Le dernier devant l\'autel.', '! Les Pokémon rares aiment les herbes violettes.'],

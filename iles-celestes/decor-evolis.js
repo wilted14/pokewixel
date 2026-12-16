@@ -21,7 +21,7 @@
 
     /* ================= de quoi bâtir une île ================= */
     // o.iles : [centre x, centre y, rayons, sol, profondeur, 1 = coins carrés] ; o.trace(S, route, eau) : chemins et passages ; o.herbes : [centre, rayons] ; o.loin : les cases à laisser libres (gens, gardiens, énigmes)
-    const lieu = (cle, nom, x0, o) => { const S = grille(W, H); S.cv(1, 1, W - 2, H - 2, 'v');
+    const lieu = EV.lieu = (cle, nom, x0, o) => { const W = o.W || 56, H = o.H || 52, S = grille(W, H); S.cv(1, 1, W - 2, H - 2, 'v');
       const dans = (q, i, j) => q[6] ? max(abs(i - q[0]) / q[2], abs(j - q[1]) / q[3]) <= 1 && abs(i - q[0]) / q[2] + abs(j - q[1]) / q[3] < 1.86 : ((i - q[0]) / q[2]) ** 2 + ((j - q[1]) / q[3]) ** 2 + (hash(i >> 1, j >> 1, x0) - 0.5) * 0.1 < 1;
       for (const q of o.iles) for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) if (dans(q, i, j)) S[j][i] = 'c';
       // une route : du chemin sur l'herbe, un pont sur le vide ou l'eau
@@ -29,7 +29,7 @@
       const eau = (a, b, p, q) => { for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) if (S[j][i] === 'c' && ((i - a) / p) ** 2 + ((j - b) / q) ** 2 < 1) S[j][i] = 'w'; };
       o.trace(S, route, eau); const LOIN = o.loin || [];
       for (const [a, b, p, q] of o.herbes) for (let j = floor(b - q); j <= b + q; j++) for (let i = floor(a - p); i <= a + p; i++) { if (j < 2 || i < 2 || j > H - 3 || i > W - 3 || S[j][i] !== 'c' || ((i - a) / p) ** 2 + ((j - b) / q) ** 2 > 1) continue; let ok = true; for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) if ('pbxwv'.includes(S[j + y][i + x])) ok = false; if (ok && !LOIN.some(([x, y]) => abs(x - i) <= 1 && abs(y - j) <= 1)) S[j][i] = 'h'; }
-      const solDe = (i, j) => { let m = o.iles[0], md = 1e9; for (const q of o.iles) { const d = hypot((i - q[0]) / q[2], (j - q[1]) / q[3]); if (d < md) { md = d; m = q; } } return m[4]; };
+      const solDe = o.solDe || ((i, j) => { let m = o.iles[0], md = 1e9; for (const q of o.iles) { const d = hypot((i - q[0]) / q[2], (j - q[1]) / q[3]); if (d < md) { md = d; m = q; } } return m[4]; });
       const peint = r => { const g = r.g, [cv, x] = mk(W * 16, H * 16), T = (i, j) => { const ch = g(i, j); return ch === 'p' ? C.PATH : ch === 'w' || ch === 'b' && (g(i - 1, j) === 'w' || g(i + 1, j) === 'w' || g(i, j - 1) === 'w' || g(i, j + 1) === 'w') ? C.WATER : ch === 'c' || ch === 'h' ? C.GRASS : C.VOID; };
         for (const [a, b, p, q, n, d] of [...o.iles].sort((u, v) => u[1] - v[1])) { const x1 = max(1, floor(a - p - 2)), y1 = max(1, floor(b - q - 2)), w = min(W - 2, Math.ceil(a + p + 2)) - x1 + 1, h = min(H - 2, Math.ceil(b + q + 2)) - y1 + 1; x.save(); x.translate(x1 * 16, y1 * 16); C.peintIle(x, r.x0 + x1, r.y0 + y1, w, h, (i, j) => solDe(x1 + i, y1 + j) === n ? T(x1 + i, y1 + j) : C.VOID, n, d); x.restore(); }
         if (o.dessous) o.dessous(x, r);
@@ -48,7 +48,7 @@
     // poser un décor : case en bas au milieu, largeur en cases (impaire), ombre
     const met = (r, img, i, j, w = 1, o = {}) => { const p = r.abs(i, j); pose(img, p); const a0 = -((w - 1) >> 1); for (let b = 0; b < (o.h || 1); b++) for (let a = a0; a < a0 + w; a++) { const q = I(p[0] + a, p[1] - b); solid[q] = 1; if (map[q] === E.T.TALL) map[q] = C.INDOOR; } r.ombres.push([i * 16 + 8, j * 16 + 14, o.rx || w * 8 + 3, o.ry || 4]); };
     // semer des arbres là où il y a la place : jamais devant quelqu'un, jamais collés à un chemin
-    const seme = (r, IMGS, k, sd, f = () => true) => { const pris = r.pris || (r.pris = []); for (let j = 4; j < H - 2; j++) for (let i = 2; i < W - 2; i++) { if (hash(i, j, sd) > k || !f(i, j)) continue; let ok = true; for (let b = -1; b <= 1 && ok; b++) for (let a = -1; a <= 1; a++) if (r.g(i + a, j + b) !== 'c' || solid[I(r.x0 + i + a, r.y0 + j + b)]) { ok = false; break; } for (let b = -4; b < -1 && ok; b++) if ('pbx'.includes(r.g(i, j + b)) || r.g(i, j + b) === 'h' && hash(i, j, sd + 1) > 0.3) ok = false;
+    const seme = (r, IMGS, k, sd, f = () => true) => { const pris = r.pris || (r.pris = []), W = r.G[0].length, H = r.G.length; for (let j = 4; j < H - 2; j++) for (let i = 2; i < W - 2; i++) { if (hash(i, j, sd) > k || !f(i, j)) continue; let ok = true; for (let b = -1; b <= 1 && ok; b++) for (let a = -1; a <= 1; a++) if (r.g(i + a, j + b) !== 'c' || solid[I(r.x0 + i + a, r.y0 + j + b)]) { ok = false; break; } for (let b = -4; b < -1 && ok; b++) if ('pbx'.includes(r.g(i, j + b)) || r.g(i, j + b) === 'h' && hash(i, j, sd + 1) > 0.3) ok = false;
       if (!ok || r.loin.some(([a, b]) => abs(a - i) < 3 && b - j > -6 && b - j < 3) || pris.some(([a, b]) => abs(a - i) < 3 && abs(b - j) < 3)) continue; pris.push([i, j]); met(r, IMGS[floor(hash(i, j, sd + 2) * IMGS.length)], i, j, 1, { rx: 13 }); } };
     // la neige au pied d'un arbre, les éclats qui passent, les cristaux à facettes
     const neige = (x, cx, y, l, h, sd) => { for (let i = -l; i <= l; i++) { const u = sqrt(1 - (i / (l + 1)) ** 2), q = h * u + (hash(i >> 1, sd, 5) - 0.5) * 1.1, b = round(2.4 * (1 - u)); for (let j = b; j < q + 1; j++) P(x, cx + i, y - j, j > q - 1.4 ? '#ffffff' : i > l * 0.3 + j ? (j < b + 2 ? '#8cb4e4' : '#bcd8f6') : j < b + 1.5 ? '#b4d2f2' : '#eaf6ff'); } };
@@ -59,6 +59,8 @@
     const arche = (P_, L, orne) => vie(im(72, 78, x => { for (const s of [0, 1]) { const X = s ? 55 : 5; for (let j = 0; j < 48; j += 8) { bloc(x, X, 28 + j, 12, 8, P_); R(x, X, 35 + j, 12, 1, P_[0]); } bloc(x, X - 2, 71, 16, 7, P_); bloc(x, X - 2, 24, 16, 6, P_); }
       for (let a = 0; a <= 120; a++) { const u = PI + a / 120 * PI; for (let q = 0; q < 9; q++) P(x, 36 + cos(u) * (30 - q), 27 + sin(u) * (25 - q), P_[q < 1 ? 4 : q < 3 ? 3 : q < 6 ? 2 : q < 8 ? 1 : 0]); } orne(x); }), (c, X, Y, T) => { c.save(); c.beginPath(); c.ellipse(X + 36, Y + 28, 21, 17, 0, PI, 2 * PI); c.rect(X + 17, Y + 28, 38, 49); c.clip(); for (let q = 0; q < 10; q++) { c.globalAlpha = 0.16; ell(c, X + 36, Y + 46, 21 - q * 1.6, 32 - q * 3, L[q % L.length]); } for (let q = 0; q < 16; q++) { const u = mod(T * 0.25 + q / 16, 1), w = q * 2.4 + T * 1.6, r = (1 - u) * 22; c.globalAlpha = u; R(c, X + 36 + cos(w) * r, Y + 46 + sin(w) * r * 1.3, 2, 2, q & 1 ? '#ffffff' : L[0]); } c.restore(); c.globalAlpha = 1; });
     const porte = (r, img, i, j) => { const [X, Y] = r.abs(i, j); objs.push({ img, x: X * 16 + 16 - 37, y: (Y + 1) * 16 - 79, by: (Y + 1) * 16 + 6 }); for (const a of [-1, 2]) solid[I(X + a, Y)] = 1; r.ombres.push([(i - 0.5) * 16, j * 16 + 15, 9, 3], [(i + 2.5) * 16, j * 16 + 15, 9, 3]); };
+
+    EV.outils = { met, seme, arche, porte, prisme, brille, bandes, fond };   // pour le monde d'Arceus (decor-arceus.js)
 
     /* ================= 0. le Val : un pré au crépuscule, cinq arches, neuf lanternes autour d'une statue ================= */
     const PORTES = [[8, 18], [17, 12], [27, 9], [38, 12], [47, 18]], CX = 28, CY = 25, LANT = Array.from({ length: 9 }, (_, q) => { const u = (q + 0.5) / 9 * 2 * PI + PI / 2; return [round(CX - 0.5 + cos(u) * 8.3), round(CY + sin(u) * 5.4)]; });

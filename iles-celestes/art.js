@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 3720, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 4320, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
   /* la force des couleurs (combat.js, calc) : super chromatique et Statator, puis chromatique simple. Changer les chiffres ici suffit : les textes suivent */
   C.SUPER_X = 1.5; C.SHINY_X = 1;   /* chromatique simple : x1, comme un Pokémon normal, en face comme chez toi (demande du 2026-12-15) */ C.statX = 'x' + String(C.SUPER_X).replace('.', ','); C.shinyX = 'x' + String(C.SHINY_X).replace('.', ',');
 //   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
@@ -159,7 +159,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 3720, MH: 112, OW: 504, OH: 5
   const tPlaza = (c, x, y) => { const X = x * 16, Y = y * 16, Q = SOL[bio(x, y)]; if (Q) { const [a, d, l, m] = Q.p; R(c, X, Y, 16, 16, l); R(c, X, Y, 16, 1, d); R(c, X, Y, 1, 16, d); R(c, X + 1, Y + 1, 15, 1, '#fffdf4'); if ((x + y) & 1) { R(c, X + 4, Y + 4, 9, 9, a); R(c, X + 4, Y + 4, 9, 1, m); R(c, X + 4, Y + 4, 1, 9, m); } else if (Q.or) { R(c, X + 8, Y + 4, 1, 9, Q.or[0]); R(c, X + 4, Y + 8, 9, 1, Q.or[0]); R(c, X + 7, Y + 7, 3, 3, Q.or[0]); R(c, X + 6, Y + 8, 5, 1, Q.or[1]); R(c, X + 8, Y + 6, 1, 5, Q.or[1]); P(c, X + 8, Y + 8, '#ffffff'); } else { disc(c, X + 8, Y + 8, 3, '#c8483c'); disc(c, X + 8, Y + 8, 1, l); } return; } R(c, X, Y, 16, 16, '#f6f1e6'); R(c, X, Y, 16, 1, '#dbd1bd'); R(c, X, Y, 1, 16, '#dbd1bd'); R(c, X + 1, Y + 1, 15, 1, '#fffdf7');
     if ((x + y) & 1) { for (let j = -3; j <= 3; j++) R(c, X + 8 - (3 - Math.abs(j)), Y + 8 + j, (3 - Math.abs(j)) * 2 + 1, 1, '#a9d8f6'); R(c, X + 7, Y + 6, 2, 2, '#e9f7ff'); } else { R(c, X + 7, Y + 7, 3, 3, '#edc14e'); P(c, X + 7, Y + 7, '#fff0b0'); } };
   const ROCK = ['#5e4028', '#b88858', '#e4bc84', '#8a6238'];
-  const tWater = (c, x, y) => { const X = x * 16, Y = y * 16, lave = bio(x, y) === 4, E9 = CZ.EAU[bio(x, y)]; window.BEAU.eau(c, x, y, bio(x, y), at); const w = t => t === WATER || t === BRIDGE;
+  const ROCHE0 = ROCK; const tWater = (c, x, y) => { const ROCK = CZ.RIVE && CZ.RIVE[bio(x, y)] || ROCHE0, X = x * 16, Y = y * 16, lave = bio(x, y) === 4, E9 = CZ.EAU[bio(x, y)]; window.BEAU.eau(c, x, y, bio(x, y), at); const w = t => t === WATER || t === BRIDGE;
     for (let i = 0; i < 2; i++) { const px = X + 3 + ((hash(x, y, 70 + i) * 7) | 0), py = Y + 5 + i * 6; R(c, px, py, 4, 1, E9 ? E9[1] : lave ? '#ffd84a' : '#8cc8ff'); R(c, px + 4, py + 1, 2, 1, E9 ? E9[1] : lave ? '#ffb040' : '#8cc8ff'); }
     const N = !w(at(x, y - 1)), S_ = !w(at(x, y + 1)) && land(at(x, y + 1)), Wt = !w(at(x - 1, y)), E = !w(at(x + 1, y)), gap = (p, s) => hash(p, s, 81) > 0.74;
     if (N) R(c, X, Y + 5, 16, 2, E9 ? E9[2] : lave ? '#b83a10' : '#3a7cd0'); if (Wt) R(c, X + 4, Y, 1, 16, E9 ? E9[2] : lave ? '#b83a10' : '#3a7cd0');
@@ -193,10 +193,11 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 3720, MH: 112, OW: 504, OH: 5
   const [cliff, cg0] = mk(PW, PH), [cloud, clg0] = mk(PW, PH), [landC, lg] = mk(PW, PH);
   const peindre = (cg, clg, lg, X0, X1, Y0, Y1) => {
   // dessous rocheux des îles : plus profond au milieu, déchiqueté
+  const FAL0 = ['#4a3f86', '#c2b8ee', '#a99ddd', '#978bd0', '#8275c0', '#6d61ad', '#5b4f9a'];
   for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) {
-    if (!land(at(x, y)) || land(at(x, y + 1))) continue; const k = Math.max(0, isl[I(x, y)]), S = IO ? IO.S : ISL[k], y0 = (y + 1) * 16;
+    if (!land(at(x, y)) || land(at(x, y + 1))) continue; const k = Math.max(0, isl[I(x, y)]), S = IO ? IO.S : ISL[k], y0 = (y + 1) * 16, FA = IO && CZ.FAL && CZ.FAL[IO.bio] || FAL0;   // FA : la roche des îles du monde d'Arceus a sa propre couleur
     for (let p = 0; p < 16; p++) { const wx = x * 16 + p, u = (wx / 16 - S.cx) / S.rx, dep = Math.round(S.d * Math.sqrt(Math.max(0.04, 1 - u * u)) * 0.72 + 7 * Math.abs(Math.sin(wx * 0.19 + k * 2)) + 6 * hash(wx >> 1, k, 7) + 4);
-      for (let q = 0; q < dep; q++) { const f = q / dep, li = hash(wx >> 1, q >> 2, k + 3) > 0.7; P(cg, wx, y0 + q, q < 3 ? '#4a3f86' : f < 0.3 ? (li ? '#c2b8ee' : '#a99ddd') : f < 0.62 ? (li ? '#978bd0' : '#8275c0') : (li ? '#6d61ad' : '#5b4f9a')); } }
+      for (let q = 0; q < dep; q++) { const f = q / dep, li = hash(wx >> 1, q >> 2, k + 3) > 0.7; P(cg, wx, y0 + q, q < 3 ? FA[0] : f < 0.3 ? (li ? FA[1] : FA[2]) : f < 0.62 ? (li ? FA[3] : FA[4]) : (li ? FA[5] : FA[6])); } }
   }
   // ponts de nuages
   for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) if (at(x, y) === CLOUD) {
