@@ -9,7 +9,7 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-16e', date: '16 décembre',
+  C.MAJ = { id: '2026-12-16f', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
     bref: F => [...(C.seul ? ['TÉLÉCHARGE ta sauvegarde : écran titre !'] : []), (F.ou || {}).o ? 'CELEBI : une histoire au Jardin Qui Attend !' : C.corvaux(F) ? 'CADEAU : un KRAKNOIX chromatique t\'attend !' : 'Après la Ligue : une histoire de plus !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, ou = F.ou || {}, retour = C.retourOuvert(); return [
