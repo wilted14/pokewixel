@@ -9,7 +9,7 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-16c', date: '16 décembre',
+  C.MAJ = { id: '2026-12-16d', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
     bref: F => [...(C.seul ? ['TÉLÉCHARGE ta sauvegarde : écran titre !'] : []), (F.ou || {}).o ? 'CELEBI : une histoire au Jardin Qui Attend !' : C.corvaux(F) ? 'CADEAU : un KRAKNOIX chromatique t\'attend !' : 'Après la Ligue : une histoire de plus !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, ou = F.ou || {}, retour = C.retourOuvert(); return [
@@ -17,7 +17,7 @@
       ...(ou.o ? [['L\'histoire de Celebi', 'Au Jardin Qui Attend, une dame attend.', '- Trois énigmes, un grand sablier.', '! Pas de chrono : prends ton temps.'],
         ['Méga-Celebi', 'Tu la verras méga-évoluer !', '- Capture-la : elle te suit en Méga.', '- Ou normale : tu choisis.', '! R relance la rencontre.'],
         ['Pokémon nouveaux', '21 espèces jamais vues à l\'état sauvage !', '- Dans les herbes de la nouvelle histoire.', '! Le Pokédex les attend.']] : []),
-      ...(ou.o ? [['Le Safari', 'Capture : chance DOUBLÉE !', '- Plus de Pokémon par étage.', '- Neuf nouveaux cachés.', '- Chacun donne une Méga-Gemme.', '- Entrée : 2 000 ₽ seulement.', '! Herbes : starters en 1re forme.']] : []),
+      ...(ou.o ? [['Le Safari', 'Capture : chance DOUBLÉE !', '- Bien plus de Pokémon.', '- Neuf nouveaux cachés.', '- Chacun donne une Méga-Gemme.', '- Entrée : 2 000 ₽ seulement.', '! Herbes : starters en 1re forme.']] : []),
       ...(C.seul ? [['Ta sauvegarde', 'Elle vit dans le navigateur. Historique effacé : elle est perdue !', '- Écran titre, Sauvegardes : Télécharger.', '- Pour la remettre : Charger.', '! Une copie : pas de perte.']] : []),
       ...(C.corvaux(F) ? [['Un cadeau rare !', 'Corvaux, fan de K6, tout en violet, donne un KRAKNOIX chromatique !', '- À Aubenuée, à côté de l\'Arène de Max.', '! Vite : pas pour toujours !']] : []),
       ...(ou.o ? [['Les Rois du Safari', 'Ils se BATTENT et méga-évoluent !', '- Le chrono tourne toujours.', '- Chromatique : 100 % de capture !', '! Capture finie à zéro : elle compte.']] : []),
