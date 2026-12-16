@@ -57,9 +57,11 @@ C.MANUEL = u => {
       ['Qui peut l\'apprendre ?', 'Dans le Sac, onglet CT, ton équipe est sous la liste.', '- Oui : il peut l\'apprendre.', '- Déjà : il la connaît.', '- Non : il ne peut pas.', '! Coche verte : utile à ton équipe.'],
       ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],
       ['Les neuf Évolis', 'Évoli a deux NOUVELLES évolutions !', '- Pierre Dragon : RYULI.', '- Pierre Métal : METALI.', '! Ses pierres sont en boutique, filtre « Pierres ».'],
+      ['Leurs attaques uniques', 'Seulement en MÉGA. Elles prennent la place d\'une attaque.', '- METALI : Électrocanon.', 'Il peut paralyser.', '- RYULI : Vent Draconique.', 'La Vitesse d\'en face baisse.'],
       ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
     { n: 'Le Statator', d: 'Stats ' + window.C.statX + '. 10 achats maximum !', ic: 'statator', P: [
       ['À quoi ça sert ?', 'Toutes les stats d\'un Pokémon font ' + window.C.statX + '. Pour toujours !', 'Aussi fort qu\'un super chroma.', '- Il garde son objet tenu.', '! Un seul par Pokémon.'],
+      ['Super, dans l\'herbe', 'Un super chroma sauvage t\'attend.', '- Tu le vois ? Il reste.', '- Tu t\'éloignes ? Il attend 10 minutes.', '! Après, il s\'en va.'],
       ['La force des couleurs', '- Super chroma : stats ' + window.C.statX + '.', '- Chromatique : stats ' + window.C.shinyX + ', comme un Pokémon normal.', '! Le super chroma est le plus fort.'],
       ['Pour quels Pokémon ?', '- Oui : les normaux.', '- Oui : les légendaires.', '- Oui : les fabuleux.', '- Non : les chromatiques.', '- Non : les super chroma.'],
       ['En acheter un', pnj('Docteur Biscoteau', 'Boutique, stand doré'), '- 130 000 ₽ pièce.', '- 10 achats maximum dans toute la partie !', '! Les petits étals en vendent.'],
@@ -146,7 +148,7 @@ C.MANUEL = u => {
       ['Les cinq énigmes', 'Chaque monde a la sienne.', '- Elle ouvre le nord du monde.', '- Un compteur, en bas, te guide.', '! Lis le panneau de l\'arche.'],
       ['Jamais les mains vides', 'Chaque Méga battue t\'offre :', '- un Évoli déjà évolué (Boîte PC),', '- deux Super Bonbons,', '- et souvent une pierre.', '! Parfois, il est chromatique !'],
       ['Une seule Méga', 'Neuf lanternes allumées ?', '- UNE Méga part avec toi.', '- Les autres rentrent.', '- R relance la rencontre.', '! C\'est définitif. Choisis bien !'],
-      ['Et après ?', '- Les autres Méga se battent encore, chez elles.', '! La carte a une page ÉVOLIA : vole où tu veux.']] }] : []),
+      ['Et après ?', '- Les autres t\'accordent UNE revanche, chez elles.', '- Battue, elle part pour toujours.', '! La carte a une page ÉVOLIA : vole où tu veux.']] }] : []),
     ...(F.ligue && F.mai && F.mai.d ? [{ n: 'Le mot de Max', d: 'Un temple, un grand W.', ic: 'masterball', P: [
       ['Le mot de Max', 'Un mot est posé devant son Arène, à Aubenuée.', '- Lis-le.', '- Puis va tout en bas d\'Aubenuée : un portail violet.', '! Il tourne. Saute dedans.'],
       ['Les 8 adeptes', 'Ils sont bien cachés. Enfin, ils croient.', '- 3 dans les Jardins.', '- 4 dans la Nef.', '- Le dernier devant l\'autel.', '! Les Pokémon rares aiment les herbes violettes.'],

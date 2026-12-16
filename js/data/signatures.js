@@ -49,6 +49,8 @@ export const SIG_MOVES = {
   'mortal-spin': {"n":"Toupie Éclat","type":"Poison","cat":"P","pow":30,"acc":100,"pp":15,"ex":{"ail":"PSN","p":100}},
   'needle-arm': {"n":"Poing Dard","type":"Plante","cat":"P","pow":60,"acc":100,"pp":15,"ex":{"fl":30}},
   'time-rift': {"n":"Faille du Temps","type":"Psy","cat":"S","pow":150,"acc":100,"pp":5,"ex":{"efface":1}},   /* Méga-Celebi seulement (2026-12-16) : inventée pour son histoire */
+  'draconic-wind': {"n":"Vent Draconique","type":"Dragon","cat":"S","pow":90,"acc":100,"pp":10,"ex":{"sx":[["spe",-1]],"sp":100}},   /* Méga-Ryuli seulement (2026-12-16) : des dégâts, et la Vitesse d'en face baisse */
+  'electro-cannon': {"n":"Électrocanon","type":"Électrik","cat":"S","pow":90,"acc":100,"pp":10,"ex":{"ail":"PAR","p":30}},   /* Méga-Metali seulement (2026-12-16) : peut paralyser */
   'nihil-light': {"n":"Lux Nihilum","type":"Dragon","cat":"S","pow":200,"acc":100,"pp":10,"ex":{"nf":1}},
   'no-retreat': {"n":"Ultime Bastion","type":"Combat","cat":"E","pow":0,"acc":0,"pp":5,"ex":{"up":[["atk",1],["def",1],["spa",1],["spd",1],["spe",1]]}},
   'obstruct': {"n":"Blocage","type":"Ténèbres","cat":"E","pow":0,"acc":0,"pp":10,"ex":{"prot":1,"prio":4,"pk":{"sx":["def",-2]}}},

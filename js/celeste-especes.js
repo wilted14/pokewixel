@@ -1,13 +1,13 @@
 /* Les espèces et leurs attaques du jeu 3D, traduites pour le monde en pixels (Îles Célestes).
    Utilisé par le jeu 3D (celeste.js) et par la page qui lance directement le jeu en pixels (pixel.html). */
-import { DEX, MOVES } from './data/pokedex.js?v=c5614303f5';
-import { ZA } from './data/ajouts-za.js?v=c5614303f5';   // les espèces des Méga de Légendes Z-A, seulement ici
-import { OUB } from './data/ajouts-oublies.js?v=c5614303f5';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
-import { SIG, SIG_MOVES } from './data/signatures.js?v=c5614303f5';   // les attaques signature, seulement ici
-import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=c5614303f5';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
-import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=c5614303f5';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
-import { EVL, EVL_APP } from './data/ajouts-evolis.js?v=c5614303f5';   // Ryuli et Metali, les deux évolutions d'Évoli de la Vallée aux Neuf Lanternes, seulement ici
-import './data/ajouts.js?v=c5614303f5';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
+import { DEX, MOVES } from './data/pokedex.js?v=ace2739b4a';
+import { ZA } from './data/ajouts-za.js?v=ace2739b4a';   // les espèces des Méga de Légendes Z-A, seulement ici
+import { OUB } from './data/ajouts-oublies.js?v=ace2739b4a';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
+import { SIG, SIG_MOVES } from './data/signatures.js?v=ace2739b4a';   // les attaques signature, seulement ici
+import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=ace2739b4a';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
+import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=ace2739b4a';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
+import { EVL, EVL_APP } from './data/ajouts-evolis.js?v=ace2739b4a';   // Ryuli et Metali, les deux évolutions d'Évoli de la Vallée aux Neuf Lanternes, seulement ici
+import './data/ajouts.js?v=ace2739b4a';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
 /* ---------- les espèces et leurs attaques, traduites pour le moteur de combat 2D ---------- */
 const STAT_DROP = { growl: 'atk', charm: 'atk', 'baby-doll-eyes': 'atk', 'play-nice': 'atk', 'feather-dance': 'atk', 'tail-whip': 'def', leer: 'def', screech: 'def' };
@@ -67,6 +67,7 @@ export function species2d(dex) {
   for (let k = 0; k < A[0].length; k += 2) { const i = b36(A[0], k); met(app, i, SEUIL[i]); } for (let k = 0; k < A[1].length; k += 4) met(app, b36(A[1], k), b36(A[1], k + 2)); for (let k = 0; k < A[2].length; k += 4) met(mont, b36(A[2], k), b36(A[2], k + 2));
   if (+dex === 718) sig.push([999, SIG_MOVES['nihil-light']]);   // Lux Nihilum : seulement quand il méga-évolue
   if (+dex === 251) sig.push([999, SIG_MOVES['time-rift']]);   // Faille du Temps : seulement quand Celebi méga-évolue
+  if (+dex === 1026) sig.push([999, SIG_MOVES['draconic-wind']]); if (+dex === 1027) sig.push([999, SIG_MOVES['electro-cannon']]);   // Vent Draconique et Électrocanon : seulement en Méga-Ryuli et en Méga-Metali
   return { gender: s.gender != null ? s.gender : GENRE[dex] != null ? GENRE[dex] : 4, sig, app, mont, neuf: !DEX[dex] && !ZA[dex] && !EVL[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to] || EVL[e.to]).map(e => ({ ...e })) };
 }
 species2d.toutes = TOUTES.filter(Boolean);   // combat.js les range une fois pour toutes au démarrage
