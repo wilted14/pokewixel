@@ -65,7 +65,7 @@
   const text = (c, s, x, y, col = '#303850', sh = null) => { for (let i = 0; i < s.length; i++) { if (s[i] === ' ') continue; if (sh) c.drawImage(glyph(s[i], sh), x + i * 8 + 1, y + 1); c.drawImage(glyph(s[i], col), x + i * 8, y); } };
   const wrap = (s, n) => { const out = [], ws = []; let l = ''; for (const w of s.split(' ')) { if (ws.length && /^[!?:;»]+$/.test(w)) ws[ws.length - 1] += ' ' + w; else ws.push(w); }   /* un « ! » ne part jamais seul à la ligne : il emmène son mot */ for (const w of ws) { if ((l + ' ' + w).trim().length > n) { out.push(l); l = w; } else l = (l + ' ' + w).trim(); } if (l) out.push(l); return out; };
   const box = (c, x, y, w, h) => { R(c, x + 1, y, w - 2, h, '#2c4a9a'); R(c, x, y + 1, w, h - 2, '#2c4a9a'); R(c, x + 1, y + 1, w - 2, h - 2, '#8fc8ff'); R(c, x + 2, y + 2, w - 4, h - 4, '#f8fbff'); R(c, x + 2, y + h - 4, w - 4, 2, '#dfeafa'); };
-  const CB = C.Combat({ g, text, box, wrap, ico, img, ok });   // les combats (combat.js)
+  const CB = C.Combat({ g, text, box, wrap, ico, img, ok }); if (C.EchangeInit) C.EchangeInit();   // les combats (combat.js)
   Object.keys(C.DEX).forEach(d => +d > 809 ? CB.sprite(+d, false, false) : ico(+d));   // icônes chargées d'avance, pour qu'elles n'apparaissent pas en retard
 
   /* ---------- commandes ---------- */
@@ -116,7 +116,7 @@
   const ent = (tx, ty, o) => Object.assign({ tx, ty, x: tx * 16, y: ty * 16, dir: 0, mv: 0, sp: 1, step: 0, turn: 0, cont: 0 }, o);
   const hero = ent(8, 30), shOf = C.vue, followers = C.follow ? [ent(7, 30, { dex: C.follow.dex, shiny: shOf(C.follow), on: false, pop: 0, dir: 2 })] : [];   // le Pokémon sorti de sa Ball suit le héros (on le choisit dans le menu Équipe)
   const syncFollowers = () => { const m = C.team.includes(C.follow) ? C.follow : null, f = followers[0]; if (!m) { followers.length = 0; return; } if (f) { if (f.dex !== m.dex) f.pop = 0.4; if (f.shiny !== shOf(m)) f.pop = 0.4; f.dex = m.dex; f.shiny = shOf(m); } else followers.push(ent(hero.tx, hero.ty, { dex: m.dex, shiny: shOf(m), on: !hero.vol, pop: 0.4, dir: hero.dir })); };
-  const persist = () => { if (BR) BR.store(Object.assign(C.snapshot(), { pos: [hero.tx, hero.ty] })); }; C.persist = persist;
+  const persist = () => !BR || BR.store(Object.assign(C.snapshot(), { pos: [hero.tx, hero.ty] })) !== false;   /* faux : rien n'a pu s'écrire (les échanges attendent alors) */ C.persist = persist;
   const parts = [];
   // les habitants : planches de personnages fournies par le créateur du jeu (pnj/foret.png et pnj/eau.png : 16 personnages par planche, 3 images × 4 directions de 18 × 26)
   const SH = [img('pnj/foret.png'), img('pnj/eau.png'), img('pnj/ville.png'), img('pnj/ville2.png'), img('pnj/heros.png')], BS = [img('pnj/foret-combat.png'), img('pnj/eau-combat.png'), img('pnj/ville-combat.png'), img('pnj/ville2-combat.png')];   // 2 et 3 : les gens des villes ; 4 : les six héros au choix (pas de pose de face en combat)
@@ -1419,6 +1419,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     else if (seq) upSeq();
     else if (!enc && !menu && rentrent(dt)) { }
     else if (majTick(dt)) { }
+    else if (C.echange && !menu && C.echange.fond()) { }   // un échange coupé qui vient de se finir tout seul (echange.js)
     else if (capTick(dt)) { }
     else if (statTick(dt)) { }
     else if (intro === 2 && !menu && !(hero.mv === 0 && seen())) { const e = act && !dlg && !CB.active; heroInput(); if (e && (dlg || CB.active)) C.sfx('sel'); }   // parler, lire un panneau : le bruit de validation
@@ -1461,6 +1462,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   function upSpot(dt) { const n = spot.n; spot.t += dt; if (spot.t < 0.7 || n.mv > 0) return; const nx = n.tx + DIRS[n.dir][0], ny = n.ty + DIRS[n.dir][1];
     if ((nx === hero.tx && ny === hero.ty) || occupied(nx, ny, n)) { spot = null; /* arrivé devant le héros, ou arrêté par un obstacle : le combat commence */ hero.dir = [3, 2, 1, 0][n.dir]; say(n.tr.before, n.name, () => fight(n)); } else startTo(n, nx, ny, 1); }
   // le plafond de niveau : annoncé après chaque badge, une fois la scène du champion finie (F.cap : le dernier annoncé)
+  C.libreJeu = () => scene === 'ville' && intro === 2 && !dlg && !enc && !healFx && !spot && !seq && !cine && !menu && !CB.active && !hero.vol; C.ditJeu = (...a) => say(...a);
   let capT = 0;
   function capTick(dt) { const c = C.capLv(); if (F.cap === c) return false; if (F.cap == null && !F.badge) { F.cap = c; return false; } if (intro !== 2 || menu || regard || hero.vol || hero.mv > 0) { capT = 0; return false; } if ((capT += dt) < 0.8) return false;
     capT = 0; const neuf = F.cap == null, retour = F.cap === 100 && c < 100, haut = !!F.ligue, baisse = F.cap > c; F.cap = c; persist(); C.sfx('levelup'); held.length = 0;

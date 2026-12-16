@@ -1,7 +1,7 @@
 // Les Îles Célestes — décors, héros et Centre Pokémon dessinés en pixels par ce code ; les habitants viennent des planches pnj/foret.png et pnj/eau.png
 // (fournies par le créateur du jeu). Résolution intérieure 320×180, cases de 16 pixels, comme sur une console d'autrefois.
 'use strict';
-const C = window.C = { W: 320, H: 180, TS: 16, MW: 3320, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
+const C = window.C = { W: 320, H: 180, TS: 16, MW: 3350, MH: 112, OW: 504, OH: 58 };   // OW : largeur du monde extérieur ; au-delà et plus bas, les îles à énigmes (zones-decor.js)
   /* la force des couleurs (combat.js, calc) : super chromatique et Statator, puis chromatique simple. Changer les chiffres ici suffit : les textes suivent */
   C.SUPER_X = 1.5; C.SHINY_X = 1;   /* chromatique simple : x1, comme un Pokémon normal, en face comme chez toi (demande du 2026-12-15) */ C.statX = 'x' + String(C.SUPER_X).replace('.', ','); C.shinyX = 'x' + String(C.SHINY_X).replace('.', ',');
 //   // OH : hauteur du monde extérieur ; en dessous, loin, la salle du Centre Pokémon
@@ -664,11 +664,12 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 3320, MH: 112, OW: 504, OH: 5
     R(x, 86, 31, 8, 3, '#58d878'); R(x, 96, 31, 6, 3, '#f8d038'); R(x, 105, 15, 3, 3, '#e8443c'); R(x, 86, 36, 16, 1, '#b4bcd4'); R(x, 84, 10, 2, 30, '#ffffff');
     // l'écran au mur, à droite de la machine
     R(x, 132, 7, 36, 19, K); R(x, 133, 8, 34, 17, '#9aa4bc'); R(x, 135, 10, 30, 13, '#2a3a5c'); R(x, 135, 10, 30, 4, '#3e5684'); R(x, 138, 12, 8, 1, '#8fc8ff'); R(x, 138, 16, 14, 1, '#58d878'); R(x, 138, 19, 10, 1, '#58d878'); R(x, 147, 26, 6, 2, K);
-    // l'étagère à classeurs (à gauche) et sa plante
-    R(x, 17, 9, 46, 36, K); R(x, 18, 10, 44, 34, '#f4f0e4'); R(x, 18, 10, 44, 2, '#ffffff'); R(x, 59, 12, 3, 32, '#d8d0bc');
-    for (const sy of [24, 38]) { R(x, 18, sy, 41, 2, '#c8bc9c'); R(x, 18, sy + 2, 41, 1, '#e8e0cc'); }
-    const BIND = ['#e8443c', '#3f8fe8', '#58b868', '#f8c038', '#b070e8', '#f08a3c', '#58c8f0'];
-    for (let r = 0; r < 2; r++) for (let k = 0; k < 9; k++) { const bx = 20 + k * 4 + (k > 4 ? 2 : 0), top = 13 + r * 14 + ((k * 3 + r) % 3); R(x, bx, top, 3, 24 + r * 14 - top, BIND[(k * 2 + r * 3) % BIND.length]); P(x, bx, top, '#ffffff'); R(x, bx, top + 5, 3, 1, 'rgba(255,255,255,.5)'); }
+    // l'escalier qui monte à l'étage des échanges (decor-etage.js), à la place du grand classeur, et ce qu'il reste du classeur
+    R(x, 15, 2, 34, 44, K); R(x, 16, 3, 32, 42, '#2c2440');
+    for (let k = 0; k < 8; k++) { const y = 40 - k * 5, q = k / 8, c = ['#f4e4c0', '#ecd8b0', '#dcc49c', '#c8ac88', '#ac9078', '#8c7468', '#6c5a5c', '#4c4250'][k]; R(x, 19, y, 26, 5, c); R(x, 19, y, 26, 1, k < 5 ? '#fffdf0' : '#8c8088'); R(x, 19, y + 4, 26, 1, k < 5 ? '#a8805c' : '#342c40'); R(x, 27, y, 10, 4, k < 4 ? '#e8803c' : k < 6 ? '#a8583c' : '#5c3840'); }
+    for (const a of [16, 45]) { R(x, a, 3, 3, 42, '#a85a30'); R(x, a, 3, 1, 42, '#f6bc84'); R(x, a + 2, 3, 1, 42, '#7c3c20'); disc(x, a + 1, 42, 2, '#f8d038'); P(x, a, 41, '#fff6c8'); }
+    R(x, 50, 9, 13, 36, K); R(x, 51, 10, 11, 34, '#f4f0e4'); R(x, 51, 10, 11, 2, '#ffffff'); for (const sy of [24, 38]) { R(x, 51, sy, 11, 2, '#c8bc9c'); R(x, 51, sy + 2, 11, 1, '#e8e0cc'); }
+    { const BIND = ['#e8443c', '#3f8fe8', '#f8c038', '#58b868', '#b070e8', '#58c8f0']; for (let r = 0; r < 2; r++) for (let k = 0; k < 3; k++) { const bx = 52 + k * 3, top = 13 + r * 14 + ((k * 2 + r) % 3); R(x, bx, top, 2, 24 + r * 14 - top, BIND[k + r * 3]); P(x, bx, top, '#ffffff'); } }
     plant(x, 0, 46);
     // le téléphone sur sa petite console, puis le grand PC du Centre
     R(x, 177, 26, 14, 18, K); R(x, 178, 27, 12, 16, '#f4f0e4'); R(x, 178, 27, 12, 2, '#ffffff'); R(x, 178, 34, 12, 1, '#c8bc9c'); R(x, 179, 19, 10, 8, K); R(x, 180, 20, 8, 6, '#e8443c'); R(x, 180, 20, 8, 2, '#ff8a78'); R(x, 181, 23, 6, 2, '#ffffff');
@@ -694,7 +695,7 @@ const C = window.C = { W: 320, H: 180, TS: 16, MW: 3320, MH: 112, OW: 504, OH: 5
   C.room = { img: mkRoom(), px: RX * 16 - 1, py: RY * 16 - 1, mat: [RX + 7, RY + 8], spot: [RX + 7, RY + 4], nurse: [RX + 7, RY + 2], slot: k => [RX * 16 + 89 + (k % 3) * 5, RY * 16 + 19 + ((k / 3) | 0) * 6], counter: (x, y) => y === RY + 3 && x >= RX + 4 && x <= RX + 10 };
   { const PCT = () => ['Tu allumes le PC du Centre. ' + (C.pc.length ? C.pc.length + ' Pokémon dans la Boîte.' : 'La Boîte est vide.')], STOOL = ['Un tabouret moelleux. Tes jambes disent oui, l\'aventure dit non.'], TABLE = ['Une table en verre. On voit ses pieds à travers. Et les tiens.'];
     C.signs.push({ x: RX + 12, y: RY + 2, pc: true, txt: PCT }, { x: RX + 13, y: RY + 2, pc: true, txt: PCT }, { x: RX + 11, y: RY + 2, txt: ['Un téléphone. Il ne sonne jamais : personne n\'a le numéro des nuages.'] },
-      { x: RX + 4, y: RY + 2, txt: ['Une grosse Poké Ball posée sur le comptoir. Vide. Enfin, on espère.'] }, { x: RX + 1, y: RY + 2, txt: ['Une étagère pleine de classeurs bien rangés. Trop bien rangés. Suspect.'] }, { x: RX + 2, y: RY + 2, txt: ['Une étagère pleine de classeurs bien rangés. Trop bien rangés. Suspect.'] }, { x: RX + 3, y: RY + 2, txt: ['Une étagère pleine de classeurs bien rangés. Trop bien rangés. Suspect.'] },
+      { x: RX + 4, y: RY + 2, txt: ['Une grosse Poké Ball posée sur le comptoir. Vide. Enfin, on espère.'] }, { x: RX + 1, y: RY + 2, txt: ['L\'ÉTAGE DES ÉCHANGES. Monte les marches : ça marche tout seul. Enfin, avec tes pieds.'] }, { x: RX + 2, y: RY + 2, txt: ['L\'ÉTAGE DES ÉCHANGES. Monte les marches : ça marche tout seul. Enfin, avec tes pieds.'] }, { x: RX + 3, y: RY + 2, txt: ['Une étagère pleine de classeurs bien rangés. Trop bien rangés. Suspect.'] },
       { x: RX + 0, y: RY + 5, txt: STOOL }, { x: RX + 1, y: RY + 5, txt: STOOL }, { x: RX + 11, y: RY + 6, txt: STOOL }, { x: RX + 11, y: RY + 7, txt: STOOL }, { x: RX + 12, y: RY + 8, txt: STOOL }, { x: RX + 13, y: RY + 8, txt: STOOL },
       { x: RX + 12, y: RY + 6, txt: TABLE }, { x: RX + 13, y: RY + 6, txt: TABLE }, { x: RX + 12, y: RY + 7, txt: TABLE }, { x: RX + 13, y: RY + 7, txt: TABLE },
       { x: RX + 0, y: RY + 2, txt: ['Une plante verte. Elle a l\'air d\'en savoir long.'] }, { x: RX + 14, y: RY + 2, txt: ['Une plante verte. Elle pousse vers l\'écran. Elle aussi veut voir.'] }, { x: RX + 0, y: RY + 8, txt: ['Une plante verte. Elle a l\'air d\'en savoir long.'] }, { x: RX + 14, y: RY + 8, txt: ['Une plante verte. Elle fait semblant de ne pas t\'écouter.'] }); }

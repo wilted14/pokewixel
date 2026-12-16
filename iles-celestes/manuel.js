@@ -87,6 +87,12 @@ C.MANUEL = u => {
       ['L\'horloge', 'Elle est sous les boutons Menu et Carte.', '- Une journée : 12 minutes.', '- Soleil : le jour.', '- Soleil orange : le soir.', '- Lune : la nuit.'],
       ['Qui sort, et quand ?', 'Dans les hautes herbes :', '- Le jour : les oiseaux, les papillons, les fleurs.', '- La nuit : les hiboux, les chats, les fantômes.', '! Les niveaux ne changent pas.'],
       ['Ceux qui s\'en moquent', 'Pas d\'horaires pour eux :', '- dans les grottes,', '- au Safari,', '- les légendaires.', '! Certains Pokémon évoluent le jour, ou la nuit.']] },
+    ...(window.C.seul ? [{ n: 'Échanger avec un ami', d: 'Avec un code, par Internet.', ic: 'pc_portable', P: [
+      ['Où aller ?', pnj('Gédéon Groisdanslefrigo', 'Centre, à l\'étage'), '- L\'escalier est à gauche.', '- Ton ami y va aussi, dans son jeu.'],
+      ['Se retrouver', '- L\'un : Créer un code.', '- Il envoie les six signes.', '- L\'autre : J\'ai un code.', '! Gardez le jeu ouvert tous les deux.'],
+      ['Échanger', '- Choisir : celui que tu donnes.', '- Voir : celui de ton ami.', '- Échanger : il faut deux oui.', '! Tu changes d\'avis ? Annule.'],
+      ['Les règles', '- Pas plus fort que tes badges.', '- Garde un Pokémon en forme avec toi.', '- L\'objet tenu revient dans ton Sac.'],
+      ['Et si ça coupe ?', 'Rien ne se perd !', '- L\'échange se finit tout seul quand vous rejouez.', '- Ou va voir Gédéon.', '! Ne recharge pas une vieille copie.']] }] : []),
     { n: 'Équipe et Boîte PC', d: 'Ranger, échanger, équiper.', ic: 'pc_portable', P: [
       ['Ton équipe', '- 6 Pokémon au maximum.', '- Glisse une ligne pour changer l\'ordre.', '- Valide un Pokémon pour voir sa fiche.', '- Bouton Suivre : il marche derrière toi.'],
       ['La Boîte PC', 'Les Pokémon en trop vont dans la Boîte.', 'Elle s\'ouvre partout : Menu, puis Boîte PC.', '- Elle ne soigne pas.', '! Le Pokémon offert par un champion t\'y attend.'],
@@ -123,7 +129,8 @@ C.MANUEL = u => {
     ...(F.ligue && F.mai ? [{ n: 'La deuxième Ligue', d: 'Le Conseil veut sa revanche.', ic: 'masterball', P: [
       ['La lettre', 'Le Conseil t\'a écrit !', '- Va au Palais, dans le hall.', '- Parle à Firmin, le majordome.', '! Soigne-toi et fais tes achats avant.'],
       ['Les règles', '- Cinq maîtres, dans l\'ordre.', '- La porte s\'ouvre quand tu gagnes.', '- Pas de retour en arrière.', '- Une défaite : on recommence.', '! Elle ne se gagne qu\'UNE fois.'],
-      ['Pour y arriver', 'Plus forts, plus malins.', '- Trois super chromatiques chacun.', '- Donne un objet à tous les tiens.', '! Emporte Guérisons et Rappels.']] }] : []),
+      ['Pour y arriver', 'Plus forts, plus malins.', '- Trois super chromatiques chacun.', '- Donne un objet à tous les tiens.', '! Emporte Guérisons et Rappels.'],
+      ['Le cadeau', 'Un pigment unique, au choix :', '- l\'Éclat, ou l\'Ombre.', '- Pour un chromatique.', '- Firmin le garde, au besoin.', '! Un seul dans tout le jeu.']] }] : []),
     ...(F.ligue && F.mai && F.mai.d ? [{ n: 'Le mot de Max', d: 'Un temple, un grand W.', ic: 'masterball', P: [
       ['Le mot de Max', 'Un mot est posé devant son Arène, à Aubenuée.', '- Lis-le.', '- Puis va tout en bas d\'Aubenuée : un portail violet.', '! Il tourne. Saute dedans.'],
       ['Les 8 adeptes', 'Ils sont bien cachés. Enfin, ils croient.', '- 3 dans les Jardins.', '- 4 dans la Nef.', '- Le dernier devant l\'autel.', '! Les Pokémon rares aiment les herbes violettes.'],

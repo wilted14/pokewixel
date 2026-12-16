@@ -1,12 +1,12 @@
 /* Les espèces et leurs attaques du jeu 3D, traduites pour le monde en pixels (Îles Célestes).
    Utilisé par le jeu 3D (celeste.js) et par la page qui lance directement le jeu en pixels (pixel.html). */
-import { DEX, MOVES } from './data/pokedex.js?v=6d4fb1ee4b';
-import { ZA } from './data/ajouts-za.js?v=6d4fb1ee4b';   // les espèces des Méga de Légendes Z-A, seulement ici
-import { OUB } from './data/ajouts-oublies.js?v=6d4fb1ee4b';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
-import { SIG, SIG_MOVES } from './data/signatures.js?v=6d4fb1ee4b';   // les attaques signature, seulement ici
-import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=6d4fb1ee4b';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
-import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=6d4fb1ee4b';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
-import './data/ajouts.js?v=6d4fb1ee4b';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
+import { DEX, MOVES } from './data/pokedex.js?v=14f758406c';
+import { ZA } from './data/ajouts-za.js?v=14f758406c';   // les espèces des Méga de Légendes Z-A, seulement ici
+import { OUB } from './data/ajouts-oublies.js?v=14f758406c';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
+import { SIG, SIG_MOVES } from './data/signatures.js?v=14f758406c';   // les attaques signature, seulement ici
+import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=14f758406c';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
+import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=14f758406c';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
+import './data/ajouts.js?v=14f758406c';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
 /* ---------- les espèces et leurs attaques, traduites pour le moteur de combat 2D ---------- */
 const STAT_DROP = { growl: 'atk', charm: 'atk', 'baby-doll-eyes': 'atk', 'play-nice': 'atk', 'feather-dance': 'atk', 'tail-whip': 'def', leer: 'def', screech: 'def' };

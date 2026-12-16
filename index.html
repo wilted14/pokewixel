@@ -201,9 +201,9 @@
 </div>
 <div id="note"></div>
 <script type="module">
-import { species2d } from './js/celeste-especes.js?v=6d4fb1ee4b';
-import { BIND, setKey, resetKeys, keyName } from './js/touches.js?v=6d4fb1ee4b';
-import { ferme, ouvre } from './js/coffre.js?v=6d4fb1ee4b';
+import { species2d } from './js/celeste-especes.js?v=14f758406c';
+import { BIND, setKey, resetKeys, keyName } from './js/touches.js?v=14f758406c';
+import { ferme, ouvre } from './js/coffre.js?v=14f758406c';
 
 const SAVE = 'pokewixel-partie';
 const $ = id => document.getElementById(id);
@@ -611,7 +611,7 @@ function jouer(m, state, start, heros) {
    
     keys: { bind: BIND, set: setKey, reset: resetKeys, name: keyName },   // les mêmes touches que dans PokeWiwi (Options)
     opt: optEcris,
-    store(s) { if (!ecrire(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS, temps: joue }), N) && !averti) { averti = true; note('Attention : la sauvegarde n’a pas pu s’écrire (mémoire du navigateur pleine ?)', 7000); } },   // chaque étape est gardée tout de suite, dans SA sauvegarde
+    store(s) { const bien = ecrire(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS, temps: joue }), N); if (!bien && !averti) { averti = true; note('Attention : la sauvegarde n’a pas pu s’écrire (mémoire du navigateur pleine ?)', 7000); } return !!bien; },   // chaque étape est gardée tout de suite, dans SA sauvegarde
     save() { /* déjà gardé par store */ },
     title() { if (confirm('Retourner à l’écran titre ? Ta partie est sauvegardée.')) fermer(); },
     ready() { f.style.opacity = '1'; try { f.focus(); f.contentWindow.focus(); } catch (e) { } },
