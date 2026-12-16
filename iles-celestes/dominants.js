@@ -52,7 +52,9 @@
     { dex: 411, p: OB.desert.abs(43, 32), lv: 83, aura: 'roche', col: ['#2c2c34', '#8c8c98', '#ffa030'], types: null, plus: [0, 30, 32, 0, 32, 6], ab: 'solid-rock' },
     { dex: 758, p: OB.volcan.abs(14, 38), lv: 82, aura: 'spores', col: ['#3c1440', '#e04ca0', '#ffd8f0'], types: null, plus: [0, 0, 20, 40, 15, 25], ab: 'corrosion' },
     { dex: 880, p: OB.volcan.abs(54, 19), lv: 83, aura: 'foudre', col: ['#1c4c44', '#ffd83c', '#ff5c4c'], types: null, plus: [0, 40, 15, 20, 10, 15], ab: 'volt-absorb' },
-    { dex: 937, p: OB.volcan.abs(7, 10), lv: 84, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' });
+    { dex: 937, p: OB.volcan.abs(7, 10), lv: 84, aura: 'rage', col: ['#1c1c5c', '#6c5cff', '#d8e0ff'], types: null, plus: [0, 50, 15, 10, 15, 10], ab: 'flash-fire' },
+    // Carmadura, l'autre évolution de Charbambin (2026-12-16, image de la personne) : la clairière du sud-est, sous l'Avant-poste, sur le sol gris (dans les herbes rouges, on ne le voyait pas). Ses canons lancent les « sphères » et les « vibrations » plus fort
+    { dex: 936, p: OB.volcan.abs(57, 43), lv: 84, aura: 'rage', col: ['#8c1c14', '#ff8c2c', '#ffe870'], types: null, plus: [0, 0, 30, 45, 15, 10], ab: 'mega-launcher' });
   // Les Jardins de la Nuit, devant le Temple du Grand W : Mimiqui, sur l'îlot de l'ouest (sa Méga, son talent et sa gemme sont dans combat.js, ceux de Toji)
   if (OB && OB.mewtwo) L.push({ dex: 778, p: OB.mewtwo.jardin.abs(5, 22), lv: 84, aura: 'spores', col: ['#3c2c6c', '#a078e8', '#8cf4f0'], types: ['Spectre', 'Fée'], plus: [0, 40, 20, 0, 20, 20], ab: 'disguise' },
     // Porygon-Z sur l'îlot du sud-ouest, Garde-de-Fer sur celui du sud-est
@@ -102,7 +104,7 @@
     { dex: 818, aura: 'foudre', col: ['#1c5c8c', '#8ce0ff', '#ffffff'], types: ['Eau', 'Vol'], plus: [0, 0, 15, 45, 20, 20], ab: 'drizzle' },
     { dex: 908, aura: 'feuilles', col: ['#1c4c2c', '#f05c9c', '#ffe0f0'], types: null, plus: [0, 35, 10, 10, 15, 30], ab: 'technician' },
     { dex: 914, aura: 'lames', col: ['#1c2c8c', '#6cd0f0', '#ffe070'], types: null, plus: [0, 30, 15, 10, 15, 30], ab: 'dancer' }];
-  const IMAGES = [251, 157, 389, 395, 503, 724, 815, 818, 908, 914, 24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 937, 975, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [251, 157, 389, 395, 503, 724, 815, 818, 908, 914, 24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 936, 937, 975, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 

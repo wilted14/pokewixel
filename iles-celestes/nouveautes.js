@@ -9,12 +9,13 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-16i', date: '16 décembre',
+  C.MAJ = { id: '2026-12-16j', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
     bref: F => [F.ligue ? 'Une DEUXIÈME LIGUE t\'attend !' : 'Les dresseurs ont des OBJETS !', 'Tout est plus BEAU, avec le JOUR et la NUIT !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, ou = F.ou || {}, retour = C.retourOuvert(); return [
       ['Mise à jour du ' + C.MAJ.date, ...(l2 ? ['- Une DEUXIÈME LIGUE !'] : []), '- Dresseurs : des OBJETS !', '- Ton TEMPS DE JEU.', '- Le JOUR et la NUIT.', ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
       ...(l2 ? [['La deuxième Ligue', 'Le Conseil veut sa revanche !', '- Nouveaux Pokémon, super chromatiques.', '- Beaucoup plus dure.', '- Une seule victoire possible.', '! Va voir Firmin, au Palais.']] : []),
+      ...(ou.o ? [['Un nouveau dominant', 'CARMADURA garde un coin des Terres Oubliées !', '- Il méga-évolue en plein combat.', '- Capturé, il donne sa Méga-Gemme.', '! R relance la rencontre.']] : []),
       ['Dresseurs équipés', 'Leurs Pokémon tiennent des objets !', '- Ceinture Force, Restes, baies...', '- Les champions, la Ligue, et d\'autres.', '! À toi d\'en donner aussi.'],
       ['Le Statator d\'en face', 'Tu joues un super chromatique ?', '- En face : STATATOR !', '- Leur Pokémon passe à ' + C.statX + '.', '! Seulement de grands dresseurs.'],
       ...(C.tempsJeu && C.tempsJeu() ? [['Ton temps de jeu', 'Il s\'affiche en haut du Menu.', '- Et sur ta Carte de dresseur.', '! Chaque sauvegarde a le sien.']] : []),
