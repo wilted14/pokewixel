@@ -30,7 +30,9 @@ C.OubliSafari = K => {
   // le coup de pouce des chromatiques (demande du 2026-12-15) : x1,5, x2 et x3 aux étages 3, 4 et 5, pour ceux qui sortent à l'étage où l'on est, pendant une visite. Tout en haut, Éclat et Ombre : 4 % chacune (2 % ailleurs)
   const CHR = [1, 1, 1.5, 2, 3], etage = () => SA.findIndex(r => hero.tx >= r.x0 && hero.tx <= r.x1 && hero.ty >= r.y0 && hero.ty <= r.y1);
   C.safChroma = z => { const k = S && /^sf\d/.test(z || '') ? +z[2] - 1 : -1; return k >= 0 && k === etage() ? [CHR[k], k === 4 ? 0.04 : 0.02] : []; };
-  C.safariX = w => { if (!S || !w.zone || !/^sf\d/.test(w.zone)) return null; const k = +w.zone[2] - 1, q = ET[k].T.find(q => q[0] === w.dex) || [0, 0, 5]; S.d0 = CB.temps; return X0(k, q[2], { rare: RARE.has(w.dex) }); };
+  // capture DOUBLÉE pour tous les Pokémon des herbes (son choix du 2026-12-16) : les pourcentages écrits dans ET et RARES sont ceux d'avant. Starters : 13 % à l'étage 1, 5,2 % à l'étage 5 ; x3,5 au mieux avec un appât et trois blagues. Les Rois n'en dépendent pas.
+  const CAPTURE = 2;
+  C.safariX = w => { if (!S || !w.zone || !/^sf\d/.test(w.zone)) return null; const k = +w.zone[2] - 1, q = ET[k].T.find(q => q[0] === w.dex) || [0, 0, 5]; S.d0 = CB.temps; return X0(k, q[2] * CAPTURE, { rare: RARE.has(w.dex) }); };
   // la boîte compte les prises de la visite
   let nb0 = 0; const total = () => CB.team.length + C.pc.length;
 
