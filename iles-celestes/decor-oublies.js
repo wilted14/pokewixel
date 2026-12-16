@@ -144,5 +144,5 @@
     const meuble = (r, nom, i, j, o = {}) => { const img = (C.meubles || {})[nom]; if (!img) { console.error('meuble absent', nom); return; } const w = o.w || max(1, round(img.width / 16)), h = o.h || 1, [X, Y] = r.abs(i, j); objs.push({ img, x: X * 16 + round((w * 16 - img.width) / 2) + (o.dx || 0), y: Y * 16 + 16 - img.height + (o.dy || 0), by: Y * 16 + 15 }); if (!o.mou) for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) solid[I(X + a, Y - b)] = 1; };
     Object.assign(O, { grille, salle, pose, bati, bois, signe, dit, bloque, occupe, base, etal, meuble });
     for (const f of CZ.oublies || []) f(O, E);
-    if (!O.liste.length) return; const tv = C.tallVar; C.tallVar = (x, y) => { if (y < C.OH || x < O.liste[0].x0) return tv(x, y); const r = O.liste.find(q => x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1); return r ? 2 * herbeDe(r.th) + (hash(x - r.x0, y - r.y0, 77) < 0.5 ? 0 : 1) : 0; }; };
+    if (!O.liste.length) return; const tv = C.tallVar; C.tallVar = (x, y) => { if (y < C.OH || x < O.liste[0].x0) return tv(x, y); const r = O.liste.find(q => x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1); return r ? 2 * (r.herbeN ? r.herbeN(x - r.x0, y - r.y0) : herbeDe(r.th)) + (hash(x - r.x0, y - r.y0, 77) < 0.5 ? 0 : 1) : 0; }; };
 })();

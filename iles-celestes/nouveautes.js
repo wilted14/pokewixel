@@ -9,22 +9,21 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-16l', date: '16 décembre',
+  C.MAJ = { id: '2026-12-16m', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
-    bref: F => [...(C.seul ? ['ÉCHANGE tes Pokémon avec un ami !'] : ['Tout est plus BEAU, avec le JOUR et la NUIT !']), F.ligue ? 'Un PIGMENT UNIQUE après la 2e Ligue !' : 'Les dresseurs ont des OBJETS !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
-    pages: F => { const temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, ou = F.ou || {}, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, ...(C.seul ? ['- ÉCHANGE avec un ami !'] : []), ...(l2 ? ['- Un PIGMENT UNIQUE.', '- Une DEUXIÈME LIGUE !'] : ['- Dresseurs : des OBJETS !', '- Ton TEMPS DE JEU.']), '- Le JOUR et la NUIT.', ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
-      ...(C.seul ? [['Échanger avec un ami', 'Chacun chez soi, par Internet !', '- Monte à l\'étage du Centre Pokémon.', '- Parle à Gédéon Groisdanslefrigo.', '! Un code, et c\'est parti.'],
-        ['Rien ne se perd', 'Internet coupe ?', '- L\'échange se finira tout seul.', '- Ou chacun reprend le sien.', '! Tes objets tenus restent chez toi.']] : []),
-      ...(l2 ? [['Le pigment unique', 'La deuxième Ligue offre un cadeau : l\'ÉCLAT ou l\'OMBRE !', '- Un seul, et une seule fois.', '- Pour un chromatique.', '! Déjà gagnée ? Va voir Firmin.'],
-        ['La deuxième Ligue', 'Le Conseil veut sa revanche !', '- Nouveaux Pokémon, super chromatiques.', '- Beaucoup plus dure.', '- Une seule victoire possible.', '! Va voir Firmin, au Palais.']] : []),
+    bref: F => [F.lg && F.lg.d && F.lg.d.fini ? 'ÉVOLIA, la région des ÉVOLIS ! Marche dehors...' : F.ligue ? 'Gagne la 2e LIGUE : un SECRET t\'attend...' : 'Évoli a DEUX NOUVELLES évolutions !', F.lg && F.lg.d && F.lg.d.fini ? 'Une TROISIÈME LIGUE, encore plus dure !' : C.seul ? 'ÉCHANGE tes Pokémon avec un ami !' : 'Les dresseurs ont des OBJETS !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
+    pages: F => { const temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, l3 = F.lg && F.lg.d && F.lg.d.fini, ou = F.ou || {}, retour = C.retourOuvert(); return [
+      ['Mise à jour du ' + C.MAJ.date, ...(l3 ? ['- ÉVOLIA, une région cachée !', '- Une TROISIÈME LIGUE !'] : l2 ? ['- Un secret après la 2e LIGUE...', '- Maître WiWi est plus FORT.'] : ['- ÉCHANGE avec un ami !']), '- Deux NOUVEAUX Évolis.', ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
+      ...(l3 ? [['Évolia', 'La région des ÉVOLIS existe ! Et elle a besoin de toi.', '- Marche dehors : une stagiaire arrive en courant.', '- Cinq mondes jamais vus.', '! Il faut le jetpack.'],
+        ['Les neuf lanternes', 'Une Méga derrière chacune !', '- Toujours un cadeau à la clé.', '- À la fin, UNE Méga part avec toi.', '! Évolia a sa page sur la carte.'],
+        ['La troisième Ligue', 'Exceptionnelle, et terrible.', '- Le Maître : presque tout en Méga.', '- Un deuxième pigment au choix.', '- Une seule victoire possible.', '! Va voir Firmin, au Palais.']] : []),
+      ['Deux nouveaux Évolis', 'Évoli évolue encore autrement !', '- Pierre Dragon : DRACALI.', '- Pierre Métal : FERRALI.', '! En boutique, filtre « Pierres ».'],
+      ...(F.ligue ? [['Au Palais', 'Chez le Maître, un rond de lumière te ramène dehors.', ...(l2 ? ['- La 2e Ligue : le Maître y est BEAUCOUP plus fort.'] : []), ...(F.arceus ? [] : ['- ARCEUS a quitté le Panthéon. Il reviendra, ailleurs.'])]] : []),
+      ...(ou.o ? [['Zygarde est au complet', 'Toutes ses cellules réunies : le voilà en FORME PARFAITE !', '- Plus grand, plus solide.', '! Le tien aussi, si tu l\'as déjà.']] : []),
+      ...(C.seul ? [['Échanger avec un ami', 'Chacun chez soi, par Internet !', '- Monte à l\'étage du Centre Pokémon.', '- Parle à Gédéon Groisdanslefrigo.', '! Un code, et c\'est parti.']] : []),
+      ...(l2 && !l3 ? [['La deuxième Ligue', 'Le Conseil veut sa revanche !', '- Nouveaux Pokémon, super chromatiques.', '- Beaucoup plus dure.', '- Au bout : un pigment unique.', '! Va voir Firmin, au Palais.']] : []),
       ...(C.seul ? [['Sauvegarde protégée', 'Rien n\'est perdu ! Mais refais ta copie : Télécharger, à l\'écran titre.', '- Les vieux fichiers : jusqu\'au 31 janvier.', '! Modifié = refusé.']] : []),
-      ...(ou.o ? [['Un nouveau dominant', 'CARMADURA garde un coin des Terres Oubliées !', '- Il méga-évolue en plein combat.', '- Capturé, il donne sa Méga-Gemme.', '! R relance la rencontre.']] : []),
-      ['Dresseurs équipés', 'Leurs Pokémon tiennent des objets !', '- Ceinture Force, Restes, baies...', '- Les champions, la Ligue, et d\'autres.', '! À toi d\'en donner aussi.'],
-      ['Le Statator d\'en face', 'Tu joues un super chromatique ?', '- En face : STATATOR !', '- Leur Pokémon passe à ' + C.statX + '.', '! Seulement de grands dresseurs.'],
-      ['Un jeu plus beau', 'Tout a été redessiné :', '- l\'herbe, les chemins, l\'eau,', '- les arbres, les ombres,', '- et tous les personnages !'],
       ['Le jour et la nuit', 'L\'horloge est sous Menu et Carte.', '- Une journée : 12 minutes.', '- La nuit, les fenêtres s\'allument.', '! L\'heure est gardée dans ta partie.'],
-      ...(ou.o ? [['L\'histoire de Celebi', 'Au Jardin Qui Attend, une dame attend.', '- Trois énigmes, un grand sablier.', '! Pas de chrono : prends ton temps.']] : []),
       ...(C.corvaux(F) ? [['Un cadeau rare !', 'Corvaux, fan de K6, tout en violet, donne un KRAKNOIX chromatique !', '- À Aubenuée, à côté de l\'Arène de Max.', '! Vite : pas pour toujours !']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
         : ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ', un de plus à capturer !', '- Il porte sa Méga-Gemme.', '- Il faut d\'abord finir la Ligue.', '! Ensuite, lis le mot de Max, devant son Arène.'],

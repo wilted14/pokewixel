@@ -54,6 +54,7 @@ C.MANUEL = u => {
       ['Acheter une CT', pnj('Vendeur Marius', 'Boutique, à droite'), 'Une CT apprend une attaque. Elle sert autant de fois que tu veux !', '! Filtre « Équipe » : les CT utiles à ton équipe.'],
       ['Qui peut l\'apprendre ?', 'Dans le Sac, onglet CT, ton équipe est sous la liste.', '- Oui : il peut l\'apprendre.', '- Déjà : il la connaît.', '- Non : il ne peut pas.', '! Coche verte : utile à ton équipe.'],
       ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],
+      ['Les neuf Évolis', 'Évoli a deux NOUVELLES évolutions !', '- Pierre Dragon : DRACALI.', '- Pierre Métal : FERRALI.', '! Ses pierres sont en boutique, filtre « Pierres ».'],
       ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
     { n: 'Le Statator', d: 'Stats ' + window.C.statX + '. 10 achats maximum !', ic: 'statator', P: [
       ['À quoi ça sert ?', 'Toutes les stats d\'un Pokémon font ' + window.C.statX + '. Pour toujours !', 'Aussi fort qu\'un super chroma.', '- Il garde son objet tenu.', '! Un seul par Pokémon.'],
@@ -130,7 +131,19 @@ C.MANUEL = u => {
       ['La lettre', 'Le Conseil t\'a écrit !', '- Va au Palais, dans le hall.', '- Parle à Firmin, le majordome.', '! Soigne-toi et fais tes achats avant.'],
       ['Les règles', '- Cinq maîtres, dans l\'ordre.', '- La porte s\'ouvre quand tu gagnes.', '- Pas de retour en arrière.', '- Une défaite : on recommence.', '! Elle ne se gagne qu\'UNE fois.'],
       ['Pour y arriver', 'Plus forts, plus malins.', '- Trois super chromatiques chacun.', '- Donne un objet à tous les tiens.', '! Emporte Guérisons et Rappels.'],
-      ['Le cadeau', 'Un pigment unique, au choix :', '- l\'Éclat, ou l\'Ombre.', '- Pour un chromatique.', '- Firmin le garde, au besoin.', '! Un seul dans tout le jeu.']] }] : []),
+      ['Le cadeau', 'Un pigment unique, au choix :', '- l\'Éclat, ou l\'Ombre.', '- Pour un chromatique.', '- Firmin le garde, au besoin.', '! Un seul dans tout le jeu.'],
+      ['Sortir du Palais', 'Chez le Maître et au Panthéon :', '- un rond de lumière, au sol.', '- Marche dessus : te voilà dehors.', '! Éteint pendant une Ligue.']] }] : []),
+    ...(F.lg && F.lg.d && F.lg.d.fini ? [{ n: 'La troisième Ligue', d: 'La dernière, la plus dure.', ic: 'masterball', P: [
+      ['Encore une !', 'Firmin ouvre les portes une dernière fois.', '- Plus dure que la deuxième.', '- Une seule victoire possible.', '! Va le voir, dans le hall.'],
+      ['Ce qui change', '- Le Maître joue presque tout en MÉGA.', '- Leurs équipes sont au complet.', '- Une défaite : on recommence.', '! Prépare six Pokémon solides.'],
+      ['Les cadeaux', '- Un pigment : l\'Éclat, ou l\'Ombre.', '- Des Super Bonbons.', '- 150 000 ₽.', '! Une troisième photo, aussi.']] },
+    { n: 'Évolia', d: 'La région des Évolis.', ic: 'masterball', P: [
+      ['Y aller', (ou.ev || {}).a ? 'Tu connais le chemin !' : 'Marche dehors : une stagiaire te cherche partout !', '- Domaine, au sud-ouest : la PISTE D\'ENVOL.', '- Choisis ÉVOLIA.', '! Il faut le jetpack.'],
+      ['Les neuf lanternes', 'Elles sont éteintes. Une lanterne, une MÉGA à battre.', '- Cinq mondes, autour du Val.', '- Les arches y mènent.', '! Dans l\'ordre que tu veux.'],
+      ['Les cinq énigmes', 'Chaque monde a la sienne.', '- Elle ouvre le nord du monde.', '- Un compteur, en bas, te guide.', '! Lis le panneau de l\'arche.'],
+      ['Jamais les mains vides', 'Chaque Méga battue t\'offre :', '- un Évoli déjà évolué (Boîte PC),', '- deux Super Bonbons,', '- et souvent une pierre.', '! Parfois, il est chromatique !'],
+      ['Une seule Méga', 'Neuf lanternes allumées ?', '- UNE Méga part avec toi.', '- Les autres rentrent.', '- R relance la rencontre.', '! C\'est définitif. Choisis bien !'],
+      ['Et après ?', '- Les autres Méga se battent encore, chez elles.', '! La carte a une page ÉVOLIA : vole où tu veux.']] }] : []),
     ...(F.ligue && F.mai && F.mai.d ? [{ n: 'Le mot de Max', d: 'Un temple, un grand W.', ic: 'masterball', P: [
       ['Le mot de Max', 'Un mot est posé devant son Arène, à Aubenuée.', '- Lis-le.', '- Puis va tout en bas d\'Aubenuée : un portail violet.', '! Il tourne. Saute dedans.'],
       ['Les 8 adeptes', 'Ils sont bien cachés. Enfin, ils croient.', '- 3 dans les Jardins.', '- 4 dans la Nef.', '- Le dernier devant l\'autel.', '! Les Pokémon rares aiment les herbes violettes.'],

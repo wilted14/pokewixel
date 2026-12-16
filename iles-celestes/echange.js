@@ -13,7 +13,7 @@ C.EchangeInit = () => {
   const ent = (v, a, b, d) => Number.isFinite(+v) ? max(a, min(b, Math.trunc(+v))) : d;
   function verifie(s) {
     try {
-      if (!s || typeof s !== 'object') return null; const dex = ent(s.dex, 0, 1025, 0), lv = ent(s.lv, 1, 100, 0); if (!dex || !lv || dex !== s.dex || !C.BR || !C.BR.species(dex)) return null; K.spec(dex);
+      if (!s || typeof s !== 'object') return null; const dex = ent(s.dex, 0, 1027, 0), lv = ent(s.lv, 1, 100, 0); if (!dex || !lv || dex !== s.dex || !C.BR || !C.BR.species(dex)) return null; K.spec(dex);
       const sh = s.shiny === 2 ? 2 : !!s.shiny, mv = [], vu = new Set();
       for (const q of Array.isArray(s.moves) ? s.moves.slice(0, 4) : []) { const n = String(q && q[0]), M = MOVES[n]; if (M && !vu.has(n)) { vu.add(n); mv.push([n, ent(q[1], 0, M[4], M[4])]); } }
       if (!mv.length) return null;

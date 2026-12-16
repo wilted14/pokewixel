@@ -103,8 +103,18 @@
     { dex: 815, aura: 'rage', col: ['#8c1c0c', '#ff8c2c', '#fff0b0'], types: ['Feu', 'Combat'], plus: [0, 35, 15, 10, 10, 30], ab: 'protean' },
     { dex: 818, aura: 'foudre', col: ['#1c5c8c', '#8ce0ff', '#ffffff'], types: ['Eau', 'Vol'], plus: [0, 0, 15, 45, 20, 20], ab: 'drizzle' },
     { dex: 908, aura: 'feuilles', col: ['#1c4c2c', '#f05c9c', '#ffe0f0'], types: null, plus: [0, 35, 10, 10, 15, 30], ab: 'technician' },
-    { dex: 914, aura: 'lames', col: ['#1c2c8c', '#6cd0f0', '#ffe070'], types: null, plus: [0, 30, 15, 10, 15, 30], ab: 'dancer' }];
-  const IMAGES = [251, 157, 389, 395, 503, 724, 815, 818, 908, 914, 24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 936, 937, 975, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+    { dex: 914, aura: 'lames', col: ['#1c2c8c', '#6cd0f0', '#ffe070'], types: null, plus: [0, 30, 15, 10, 15, 30], ab: 'dancer' },
+    // les Méga de la famille d'Évoli (2026-12-16, images de la personne) : leurs gemmes sont dans la Vallée aux Neuf Lanternes (oublies-evolis.js). Voltali a déjà la sienne, plus haut. 1026 et 1027 : Dracali et Ferrali, deux évolutions à elle
+    { dex: 134, aura: 'spores', col: ['#1c4c7c', '#58b8d8', '#e8fcff'], types: null, plus: [0, 10, 35, 35, 20, 0], ab: 'drizzle' },
+    { dex: 136, aura: 'rage', col: ['#a82c10', '#ff7a2c', '#ffe08c'], types: null, plus: [0, 45, 20, 10, 15, 10], ab: 'drought' },
+    { dex: 196, aura: 'spores', col: ['#8c5cb0', '#f0a0c8', '#fff8e8'], types: ['Psy', 'Fée'], plus: [0, 0, 25, 35, 20, 20], ab: 'magic-bounce' },
+    { dex: 197, aura: 'spores', col: ['#1c1c3c', '#ffc848', '#fff4c8'], types: ['Ténèbres', 'Spectre'], plus: [0, 35, 20, 20, 25, 0], ab: 'shadow-shield' },
+    { dex: 470, aura: 'feuilles', col: ['#2c5c34', '#8cd068', '#fff0c0'], types: null, plus: [0, 45, 20, 0, 15, 20], ab: 'sharpness' },
+    { dex: 471, aura: 'lames', col: ['#2c6c9c', '#8cdcf8', '#ffffff'], types: null, plus: [0, 0, 25, 35, 15, 25], ab: 'snow-warning' },
+    { dex: 700, aura: 'spores', col: ['#c04c78', '#8cc8f0', '#ffffff'], types: ['Fée', 'Vol'], plus: [0, 0, 30, 40, 20, 10], ab: 'pixilate' },
+    { dex: 1026, aura: 'spores', col: ['#3c8c84', '#f08c54', '#ffffff'], types: ['Dragon', 'Vol'], plus: [0, 0, 25, 45, 15, 15], ab: 'dragons-maw' },
+    { dex: 1027, aura: 'foudre', col: ['#4c5468', '#4cc4ff', '#ffffff'], types: ['Acier', 'Électrik'], plus: [0, 0, 30, 45, 25, 0], ab: 'transistor' }];
+  const IMAGES = [251, 157, 389, 395, 503, 724, 815, 818, 908, 914, 24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 936, 937, 975, 1005, 1006, 1007, 134, 136, 196, 197, 470, 471, 700, 1026, 1027];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 
