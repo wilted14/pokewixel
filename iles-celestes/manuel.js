@@ -150,7 +150,7 @@ C.MANUEL = u => {
       ['Une seule Méga', 'Neuf lanternes allumées ?', '- UNE Méga part avec toi.', '- Les autres rentrent.', '- R relance la rencontre.', '! C\'est définitif. Choisis bien !'],
       ['Et après ?', '- Les autres t\'accordent UNE revanche, chez elles.', '- Battue, elle part pour toujours.', '! La carte a une page ÉVOLIA : vole où tu veux.']] },
     { n: 'La Tour Céleste', d: 'Tout en haut du ciel.', ic: 'masterball', P: [
-      ['Y aller', (ou.arc || {}).a ? 'Tes ailes connaissent le chemin !' : 'Le PORTAIL DU CIEL est ouvert !', '- Au Domaine, tout à gauche.', '- Parle à ANGÈLE, la gardienne.', '! Puis passe le portail.'],
+      ['Y aller', (ou.arc || {}).a ? 'Tes ailes connaissent le chemin !' : 'Le PORTAIL DU CIEL est ouvert !', '- Tout à gauche de la SAVANE.', '- Parle à ANGÈLE, la gardienne.', '! Puis passe le portail.'],
       ['Les quatre étages', '- 1 : le rayon, au CRISTAL.', '- 2 : chaque étoile, UNE fois.', '- 3 : le pont va briller.', '- 4 : pousse les deux astres.', '! Lis les panneaux.'],
       ...((ou.arc || {}).v ? [['Les trois mondes', 'Parle à ARCEUS, au Sommet : il t\'emmène.', '- X, le feu. Y, le jardin. Z, le noir.', '- Trois VEILLEURS, trois sceaux.', '- Puis le trône, au nord.'],
       ['Un seul Arceus', 'Le monde où tu le captures le marque : X, Y ou Z.', '- C\'est pour toujours.', '- R relance la rencontre.', '- Sa force dort encore...', '! Visite les trois, avant.']] : [])] }] : []),
