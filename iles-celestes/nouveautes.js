@@ -9,12 +9,12 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-16u', date: '16 décembre',
+  C.MAJ = { id: '2026-12-16v', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
     bref: F => [F.lg && F.lg.d && F.lg.d.fini ? 'ARCEUS t\'attend, TOUT EN HAUT du ciel !' : F.ligue ? 'Gagne la 2e LIGUE : un SECRET t\'attend...' : 'Évoli a DEUX NOUVELLES évolutions !', F.lg && F.lg.d && F.lg.d.fini ? 'La TOUR CÉLESTE, et trois mondes !' : C.seul ? 'ÉCHANGE tes Pokémon avec un ami !' : 'Les dresseurs ont des OBJETS !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, l3 = F.lg && F.lg.d && F.lg.d.fini, ou = F.ou || {}, retour = C.retourOuvert(); return [
       ['Mise à jour du ' + C.MAJ.date, ...(l3 ? ['- La TOUR CÉLESTE !', '- ARCEUS, et trois mondes.'] : l2 ? ['- Un secret après la 2e LIGUE...', '- Maître WiWi est plus FORT.'] : ['- ÉCHANGE avec un ami !']), '- Deux NOUVEAUX Évolis.', ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
-      ...(l3 ? [['La Tour Céleste', '- Savane, à gauche : le GRAND ESCALATOR.', '- Quatre étages, quatre énigmes.', '- Des Pokémon jamais vus.', '! Ça ramait en haut ? C\'est réparé.'],
+      ...(l3 ? [['La Tour Céleste', '- Savane, à gauche : le GRAND ESCALATOR.', '- Quatre étages, quatre énigmes.', '- Des Pokémon jamais vus.', '! Plus FLUIDE, et ARCEUS a de plus belles couleurs.'],
         (ou.arc || {}).cap ? ['Arceus', 'Il te devait quelque chose : sa MÉGA-GEMME !', '- Elle est dans ton Sac.', '- Fais-la tenir à ARCEUS.', '! Puis MÉGA-ÉVOLUE, en combat.'] : ['Arceus', 'Il a TROIS visages !', '- Trois royaumes : X, Y et Z.', '- Choisis-en UN, pour toujours.', '- Il tient sa MÉGA-GEMME.', '! R relance la rencontre.']] : []),
       ...(ou.o && !l3 ? [['Le Grand Escalator', 'Tout à gauche de la SAVANE, dans les fleurs.', '- Il monte au PORTAIL DU CIEL.', '- La corde tombe après la 2e LIGUE.', '! Retiens bien l\'endroit.']] : []),
       ['Deux attaques uniques', 'Seulement en MÉGA, et avec leur propre animation !', '- METALI : Électrocanon.', 'Il peut paralyser.', '- RYULI : Vent Draconique.', 'La Vitesse d\'en face baisse.'],
