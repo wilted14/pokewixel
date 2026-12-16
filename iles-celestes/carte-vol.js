@@ -51,7 +51,7 @@ C.CarteVol = g => {
   const image = k => { const q = k * C.scale(); return iles()[q > 0.3 ? 0 : q > 0.16 ? 1 : 2]; };
 
   /* ---------- ouvrir, choisir, valider ---------- */
-  let M = null; const [OV, o] = C.mk(W, H), touche = () => document.body.classList.contains('tactile') ? 'A' : C.nomTouche('act');
+  let M = null; const [OV, o] = C.mk(W, H), touche = () => document.body.classList.contains('tactile') || C.entree === 'pad' ? 'A' : C.nomTouche('act');
   const ouvre = () => { const q = ici(), z = zk(pays(q)), L2 = L.filter(p => zn(p) === z && (vu(p) || z)); let s = L2[0]; for (const p of L2) if (loin(p, q) < loin(s, q)) s = p; M = { carte: true, t: 0, sel: s.i, ox: null, non: 0 }; C.sfx('menu'); held.length = 0; return M; };
   // la flèche va vers le lieu le plus proche de ce côté-là ; au bout de la carte, on repart de l'autre bout
   function move(d) { const a = L[M.sel], D = [[0, 1], [-1, 0], [1, 0], [0, -1]][d], L2 = memes(a).filter(p => vu(p) && p !== a), px2 = p => p.o ? { x: cx2(p)[0], y: cx2(p)[1] } : p; let m = null, best = 1e9; for (const p of L2) { const u = px2(p), w = px2(a), al = (u.x - w.x) * D[0] + (u.y - w.y) * D[1], ac = Math.abs((u.x - w.x) * D[1]) + Math.abs((u.y - w.y) * D[0]); if (al <= 0 || (d === 0 || d === 3) && ac > 34) continue; const c = d === 0 || d === 3 ? al + ac * 1.6 : al + ac * 0.15; if (c < best) { best = c; m = p; } }
@@ -90,7 +90,7 @@ C.CarteVol = g => {
     o.clearRect(0, 0, W, H); const B = (x, y, w, h, col) => { R(o, x + 1, y, w - 2, 1, col); R(o, x + 1, y + h - 1, w - 2, 1, col); R(o, x, y + 1, 1, h - 2, col); R(o, x + w - 1, y + 1, 1, h - 2, col); };
     if (!Z) { B(PX - 3, PY - 3, PW + 6, PH + 6, '#bfe0ff'); B(PX - 3, BY - 2, PW + 6, 35, '#8fb8ec'); }
     // le haut : où l'on est
-    { let s = L[0]; for (const q of L) if (q && loin(q, here) < loin(s, here)) s = q; const lieu = pays(here) ? PAYS[pays(here)] : g.roomOf() && g.roomOf().matin ? 'Val-Matin' : loin(s, here) < 12 ? s.n : 'en route', t = (lieu.length > 16 ? '' : 'Ici : ') + lieu, w = t.length * 8 + 12; rbox(o, PX - 3, 3, w, 14, '#27356b'); rbox(o, PX - 2, 4, w - 2, 12, '#fdfaf0'); text(o, t, PX + 3, 6, '#c0392c'); const f = 'Tab : fermer', u = f.length * 8 + 10; rbox(o, PX + PW + 3 - u, 3, u, 14, '#27356b'); text(o, f, PX + PW + 8 - u, 6, '#dcecff'); }
+    { let s = L[0]; for (const q of L) if (q && loin(q, here) < loin(s, here)) s = q; const lieu = pays(here) ? PAYS[pays(here)] : g.roomOf() && g.roomOf().matin ? 'Val-Matin' : loin(s, here) < 12 ? s.n : 'en route', t = (lieu.length > 16 ? '' : 'Ici : ') + lieu, w = t.length * 8 + 12; rbox(o, PX - 3, 3, w, 14, '#27356b'); rbox(o, PX - 2, 4, w - 2, 12, '#fdfaf0'); text(o, t, PX + 3, 6, '#c0392c'); const f = C.entree === 'pad' ? 'B : fermer' : 'Tab : fermer', u = f.length * 8 + 10; rbox(o, PX + PW + 3 - u, 3, u, 14, '#27356b'); text(o, f, PX + PW + 8 - u, 6, '#dcecff'); }
     // les lieux : or = on peut y aller, gris = pas encore visité
     const pt = (q, v, on, r) => { disc(o, q[0], q[1], r + 1, '#1c2450'); disc(o, q[0], q[1], r, v ? on ? '#ffd83c' : '#ffffff' : '#7c88a8'); if (r > 1 && v) P(o, q[0] - 1, q[1] - 1, on ? '#ffffff' : '#bfe0ff'); };
     if (Z) pageO(k, T, p, here, HI, B, pt); else for (const q of L) { if (!q || q.o) continue; const s = sur(q); if (s[0] > PX + 3 && s[0] < PX + PW - 3) pt(s, vu(q), q === p, vu(q) ? 3 : 2); const b = bas(q); R(o, b[0] - 1, b[1] - 1, 3, 3, '#1c2450'); P(o, b[0], b[1], vu(q) ? q === p ? '#ffd83c' : '#ffffff' : '#7c88a8'); }

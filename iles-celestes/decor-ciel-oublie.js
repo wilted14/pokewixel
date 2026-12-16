@@ -13,7 +13,7 @@
 
   (CZ.oublies = CZ.oublies || []).push((O, E) => {
     const { C, solid, I, objs } = E, { mk, R, P, ell, disc, hash } = C, LG = C.ligue, { im, vie, cyl, bloc, boule } = LG.outils, { mix, halo, etoile4 } = LG, pose = C.zpose, { mod, aig, gueule, eclair } = CZ.kitAntres, { grille, salle, signe, dit, occupe } = O, { peintre, porte, AR, SO, NU, CU } = O.kitS;
-    const { sin, cos, PI, floor, round, abs, max, min, sqrt, hypot } = Math, Y0 = 58, touche = () => C.keyName(C.jetKey());
+    const { sin, cos, PI, floor, round, abs, max, min, sqrt, hypot } = Math, Y0 = 58, touche = () => C.nomJet();
     const RO = ['#5c1c50', '#a84490', '#e47cc0', '#ffb4e0', '#ffecf8'], VI = ['#2c1850', '#543090', '#8858c8', '#bc94f0', '#eee0ff'], OR = ['#6c4414', '#b07c24', '#e4b440', '#ffe07c', '#fffbd8'], SA = ['#2c0818', '#74102c', '#c02c3c', '#f46c5c', '#ffc8a8'], NO = ['#0c0818', '#241c3c', '#403460', '#6c5c94', '#a898cc'], BO = ['#3c2010', '#74441c', '#a86c34', '#d49c58', '#f4cc90'], TQ = ['#0c3c5c', '#1c709c', '#3cacd4', '#84e0f4', '#e4ffff'], VD = ['#143c28', '#24643c', '#409450', '#74c468', '#c0f090'];
     const el = (cx, cy, rx, ry, i, j) => ((i - cx) / rx) ** 2 + ((j - cy) / ry) ** 2 <= 1, rond = (G, cx, cy, rx, ry, ch, sur) => { for (let j = 0; j < G.length; j++) for (let i = 0; i < G[0].length; i++) if (el(cx, cy, rx, ry, i, j) && (!sur || sur.includes(G[j][i]))) G[j][i] = ch; };
     const faire = (cle, nom, x0, G, th, o) => salle(cle, nom, x0, Y0, G, 'tour', Object.assign({ peint: peintre(th), seuil: o.seuil }, o));

@@ -1,13 +1,13 @@
 /* Les espèces et leurs attaques du jeu 3D, traduites pour le monde en pixels (Îles Célestes).
    Utilisé par le jeu 3D (celeste.js) et par la page qui lance directement le jeu en pixels (pixel.html). */
-import { DEX, MOVES } from './data/pokedex.js?v=fbb48cb157';
-import { ZA } from './data/ajouts-za.js?v=fbb48cb157';   // les espèces des Méga de Légendes Z-A, seulement ici
-import { OUB } from './data/ajouts-oublies.js?v=fbb48cb157';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
-import { SIG, SIG_MOVES } from './data/signatures.js?v=fbb48cb157';   // les attaques signature, seulement ici
-import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=fbb48cb157';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
-import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=fbb48cb157';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
-import { EVL, EVL_APP } from './data/ajouts-evolis.js?v=fbb48cb157';   // Dracali et Ferrali, les deux évolutions d'Évoli de la Vallée aux Neuf Lanternes, seulement ici
-import './data/ajouts.js?v=fbb48cb157';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
+import { DEX, MOVES } from './data/pokedex.js?v=c5614303f5';
+import { ZA } from './data/ajouts-za.js?v=c5614303f5';   // les espèces des Méga de Légendes Z-A, seulement ici
+import { OUB } from './data/ajouts-oublies.js?v=c5614303f5';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
+import { SIG, SIG_MOVES } from './data/signatures.js?v=c5614303f5';   // les attaques signature, seulement ici
+import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=c5614303f5';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
+import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=c5614303f5';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
+import { EVL, EVL_APP } from './data/ajouts-evolis.js?v=c5614303f5';   // Ryuli et Metali, les deux évolutions d'Évoli de la Vallée aux Neuf Lanternes, seulement ici
+import './data/ajouts.js?v=c5614303f5';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
 /* ---------- les espèces et leurs attaques, traduites pour le moteur de combat 2D ---------- */
 const STAT_DROP = { growl: 'atk', charm: 'atk', 'baby-doll-eyes': 'atk', 'play-nice': 'atk', 'feather-dance': 'atk', 'tail-whip': 'def', leer: 'def', screech: 'def' };

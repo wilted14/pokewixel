@@ -29,10 +29,12 @@ C.MANUEL = u => {
   return [
     { n: 'Dernière mise à jour', d: 'Ce qui a changé le ' + C.MAJ.date + '.', ic: 'maj', maj: 1, P: C.MAJ.pages(F) },
     { n: 'Les touches', d: 'Marcher, parler, ouvrir le menu.', ic: 'ctrl', P: [
-      ...(doigt ? [['La croix', 'Tu la veux plus grande ?', '- Va dans Menu, puis Options.', '- Touche « Taille de la croix ».', '! Normale, Grande ou Géante.'], ['Avec les doigts', '- Croix : marcher.', '- A : parler et valider.', '- B : revenir en arrière.', '- B gardé enfoncé : courir.', '- Petits boutons : Menu, Carte', '! Dans les listes, touche la ligne voulue.']]
+      ...(doigt ? [['La croix', 'Tu la veux plus grande ?', '- Va dans Menu, puis Options.', '- Touche « Taille de la croix ».', '! Normale, Grande ou Géante.'], ['Avec les doigts', '- Croix : marcher.', '- A : parler et valider.', '- B : revenir en arrière.', '- B gardé enfoncé : courir.', '- Petits boutons : Menu, Carte', '! Dans les listes, touche la ligne voulue.'], ['Ranger son équipe', '- Glisse un Pokémon à sa place.', '- Ou touche « Ranger », puis sa nouvelle place.', '- Marche aussi dans la Boîte PC.', '! « Infos » : lire une attaque.']]
         : [['Au clavier', '- Marcher : flèches ou ' + marche, '- Parler, valider : ' + k('act') + ' ou Entrée', '- Courir : garde ' + k('run') + ' enfoncé', '- Menu et retour : Échap'],
           ['Raccourcis', '- Sac : ' + k('bag'), '- Équipe : ' + k('team'), '- Carte : Tab', '- Les changer : Options', '! À la souris, tout se clique : lignes, onglets, flèches.']]),
-      ['Avec une manette', '- A : parler et valider', '- B : retour, ou courir', '- Y : Sac', '- L : Équipe', '- Start : Menu', '- Select : Carte']] },
+      ['Avec une manette', '- A : parler et valider', '- B : retour, ou courir', '- Y : Sac', '- L : Équipe', '- Start : Menu', '- Select : Carte'],
+      ['Manette : l\'équipe', '- Y : prendre un Pokémon. Haut, bas, puis A.', '- A : sa fiche. Droite : la page Talent, puis A.', '- Pareil dans la Boîte PC.', '! L et R tournent les pages.'],
+      ['Manette : en combat', '- Y sur une attaque : ce qu\'elle fait.', '- Y au menu : types et talents.', '- X face à un légendaire : recommencer la rencontre.']] },
     { n: 'Soigner ses Pokémon', d: 'C\'est gratuit, au Centre Pokémon.', ic: 'potion', P: [
       ['Au Centre', pnj('Infirmière Iluna', 'Centre, au comptoir'), 'Le Centre a un toit rouge. Parle à l\'infirmière : elle soigne tout, gratuitement.', '! Tous K.O. ? Tu reviens au Centre, déjà soigné.'],
       ['Où sont les Centres', '- Aubenuée', '- Halte des Alizés', '- Refuge du Bois', '- Île-Marmite', '- Cimes de Givre', '- Relais Céleste'],
@@ -54,7 +56,7 @@ C.MANUEL = u => {
       ['Acheter une CT', pnj('Vendeur Marius', 'Boutique, à droite'), 'Une CT apprend une attaque. Elle sert autant de fois que tu veux !', '! Filtre « Équipe » : les CT utiles à ton équipe.'],
       ['Qui peut l\'apprendre ?', 'Dans le Sac, onglet CT, ton équipe est sous la liste.', '- Oui : il peut l\'apprendre.', '- Déjà : il la connaît.', '- Non : il ne peut pas.', '! Coche verte : utile à ton équipe.'],
       ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],
-      ['Les neuf Évolis', 'Évoli a deux NOUVELLES évolutions !', '- Pierre Dragon : DRACALI.', '- Pierre Métal : FERRALI.', '! Ses pierres sont en boutique, filtre « Pierres ».'],
+      ['Les neuf Évolis', 'Évoli a deux NOUVELLES évolutions !', '- Pierre Dragon : RYULI.', '- Pierre Métal : METALI.', '! Ses pierres sont en boutique, filtre « Pierres ».'],
       ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
     { n: 'Le Statator', d: 'Stats ' + window.C.statX + '. 10 achats maximum !', ic: 'statator', P: [
       ['À quoi ça sert ?', 'Toutes les stats d\'un Pokémon font ' + window.C.statX + '. Pour toujours !', 'Aussi fort qu\'un super chroma.', '- Il garde son objet tenu.', '! Un seul par Pokémon.'],
@@ -77,6 +79,7 @@ C.MANUEL = u => {
       ['Les étoiles', 'Dans la liste de Mémoria, une étoile montre une attaque signature.', 'Une petite gemme : un cadeau de sa Méga.', '! Pour une CT, pas besoin d\'elle : ouvre ton Sac.']] },
     { n: 'Vendre des Pokémon', d: 'Gagner de l\'argent.', ic: 'masterball', P: [
       ['Le revendeur', pnj('Revendeur Gédéon', 'Boutique, à droite'), 'Il achète les Pokémon de ta Boîte PC, jamais ceux de ton équipe.', '- Coche, puis « Vendre la sélection », deux fois.'],
+      ['Ce qui vaut cher', '- Un Pokémon évolué, et de haut niveau.', '- Un rare, ou un légendaire.', '- Un chromatique, surtout super.', '! Éclat et Ombre : une fortune.'],
       ['Les plus chers', 'L\'Éclat et l\'Ombre valent une fortune ! En plus du prix :', '- Attrapé ainsi : 800 000 ₽.', '- Par un pigment : 400 000 ₽.', '! Une vente ne s\'annule pas.'],
       ['Et en acheter ?', 'Personne ne vend de Pokémon ici.', 'Il faut les attraper : marche dans les hautes herbes.', '! Rares et chromatiques : ils se vendent très cher. Réfléchis bien !']] },
     { n: 'Attraper', d: 'Les bons gestes.', ic: 'superball', P: [

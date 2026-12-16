@@ -104,7 +104,7 @@
     { dex: 818, aura: 'foudre', col: ['#1c5c8c', '#8ce0ff', '#ffffff'], types: ['Eau', 'Vol'], plus: [0, 0, 15, 45, 20, 20], ab: 'drizzle' },
     { dex: 908, aura: 'feuilles', col: ['#1c4c2c', '#f05c9c', '#ffe0f0'], types: null, plus: [0, 35, 10, 10, 15, 30], ab: 'technician' },
     { dex: 914, aura: 'lames', col: ['#1c2c8c', '#6cd0f0', '#ffe070'], types: null, plus: [0, 30, 15, 10, 15, 30], ab: 'dancer' },
-    // les Méga de la famille d'Évoli (2026-12-16, images de la personne) : leurs gemmes sont dans la Vallée aux Neuf Lanternes (oublies-evolis.js). Voltali a déjà la sienne, plus haut. 1026 et 1027 : Dracali et Ferrali, deux évolutions à elle
+    // les Méga de la famille d'Évoli (2026-12-16, images de la personne) : leurs gemmes sont dans la Vallée aux Neuf Lanternes (oublies-evolis.js). Voltali a déjà la sienne, plus haut. 1026 et 1027 : Ryuli et Metali, deux évolutions à elle
     { dex: 134, aura: 'spores', col: ['#1c4c7c', '#58b8d8', '#e8fcff'], types: null, plus: [0, 10, 35, 35, 20, 0], ab: 'drizzle' },
     { dex: 136, aura: 'rage', col: ['#a82c10', '#ff7a2c', '#ffe08c'], types: null, plus: [0, 45, 20, 10, 15, 10], ab: 'drought' },
     { dex: 196, aura: 'spores', col: ['#8c5cb0', '#f0a0c8', '#fff8e8'], types: ['Psy', 'Fée'], plus: [0, 0, 25, 35, 20, 20], ab: 'magic-bounce' },

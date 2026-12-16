@@ -78,7 +78,8 @@
   let act = false, run = false, CV = null;   // CV : la mini-carte transparente (carte-vol.js)
   function carteKey() { if (menu && menu.carte) { menu = null; C.hi.length = 0; CV.oublie(); C.sfx('menuClose'); return; } if (!CV || scene !== 'ville' || intro !== 2 || dlg || enc || healFx || spot || menu || seq || cine || regard || CB.active) return; menu = CV.ouvre(); }
   const kd = e => { const { a, d, yes } = keyOf(e); if (CB.capturing) { e.preventDefault(); if (!e.repeat) CB.key(e.code); return; } if (d != null || yes || e.code === 'Tab') e.preventDefault(); if (e.repeat) return;
-    if (CB.active) { if (d != null) { CB.dir(d); rep = { d, t: 0.38 }; } else if ((e.code === 'KeyE' || e.code === 'PadBag') && CB.compte()) { /* le compteur de rencontres, montré ou caché */ } else if (yes) act = true; else if (e.code === 'KeyR') CB.redo(); else if (e.code === 'Escape' || e.code === 'Backspace' || (!a && e.code === 'KeyX')) CB.back(); return; }
+    if (CB.active) { if (d != null) { CB.dir(d); rep = { d, t: 0.38 }; } else if ((e.code === 'KeyE' || e.code === 'PadBag') && CB.compte()) { /* le compteur de rencontres, montré ou caché */ } else if (yes) act = true; else if (e.code === 'PadTeam' || e.code === 'PadRun') { if (CB.state.screen) CB.dir(e.code === 'PadRun' ? 2 : 1); /* L et R tournent les pages, les poches du Sac, les onglets */ } else if (e.code === 'KeyR' || e.code === 'PadX' || e.code === 'PadBag') { if (!CB.outil(e.code) && e.code !== 'PadBag') CB.redo(); } else if (e.code === 'Escape' || e.code === 'Backspace' || (!a && e.code === 'KeyX')) CB.back(); return; }
+    if (menu && menu.carte && (e.code === 'PadTeam' || e.code === 'PadRun')) return CV.tourne(e.code === 'PadRun');
     if (e.code === 'Tab' || (!a && e.code === 'KeyC') || (menu && menu.carte && (e.code === 'Escape' || e.code === 'Backspace'))) return carteKey();
     if (d != null) { if (!held.includes(d)) held.push(d); if (scene === 'bourg' && bd.mode === 'ask') bd.sel = d === 1 || d === 3 ? 0 : 1; if (scene === 'ville' && dlg && dlg.ch) { const n = dlg.ch.opts.length; dlg.ch.sel = (dlg.ch.sel + (d === 3 || d === 1 ? n - 1 : 1)) % n; C.sfx('cran'); } if (scene === 'ville' && menu) { if (menu.carte) CV.move(d); else menuMove(d); } } else if (yes) act = true; else if (a === 'run') run = true; else if (e.code === 'Escape' || (!a && (e.key === 'm' || e.key === 'M'))) toggleMenu(); else if (a === 'bag' || a === 'team') quick(a); else if (a === 'jet') jetKey(); else if (!BR && !a && e.code === 'KeyR') restart(); else if (!BR && !a && e.code === 'KeyV') land(); };
   addEventListener('keydown', kd);
@@ -1091,7 +1092,7 @@
   const mur = (x, y) => { const v = ORAGE[I(x, y)]; return v && (v === 5 || !(F.org & (1 << v))) ? v : 0; };
   const ciel = (x, y) => inb(x, y) && at(x, y) === C.VOID && (y >= 2 && y < 56 ? !mur(x, y) : !!C.ligue && C.ligue.vide(x, y));   // une case de ciel où l'on peut voler
   const nuee = (x, y) => { for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; parts.push({ x: x + 8, y: y + 10, vx: Math.cos(a) * 26, vy: Math.sin(a) * 12 - 6, s: 2 + (i & 1), col: i % 3 ? '#ffffff' : '#dcecff', life: 0.35 + Math.random() * 0.25, world: true }); } };
-  const jetNom = () => C.keyName(C.jetKey());
+  const jetNom = () => C.nomJet();
 
   // --- voler : allumer, se poser, la petite cabriole ---
   function decoller() { const nx = hero.tx + DIRS[hero.dir][0], ny = hero.ty + DIRS[hero.dir][1]; if (npcs.some(n => n.tx === nx && n.ty === ny)) return; const w = wilds.find(w => w.gone <= 0 && w.tx === nx && w.ty === ny); if (w) { enc = { w, t: 0 }; return; }

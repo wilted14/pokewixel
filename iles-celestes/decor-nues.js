@@ -43,7 +43,7 @@
     Object.assign(nues, { mat: nues.abs(17, 30), door: seuil.abs(22, 7), out: seuil.abs(22, 8), acier: 1, cache: [[6, 10, 'vi'], [29, 10, 'me']] });
     const lanterne = vie(im(14, 34, x => { cyl(x, 6, 10, 2, 22, MA); bloc(x, 3, 30, 8, 4, OR); ell(x, 7, 7, 5, 6, '#e8a0c8'); ell(x, 7, 7, 4, 5, '#ffe9c0'); R(x, 4, 0, 6, 2, OR[3]); }), (c, X, Y, T, o) => halo(c, X + 8, Y + 8, 12, '#ffd8a0', 0.18 + 0.05 * sin(T * 2 + o.x)));
     for (const [i, j] of [[13, 24], [22, 24], [4, 12], [9, 12], [26, 12], [31, 12], [16, 15], [19, 15]]) pose(lanterne, nues.abs(i, j));
-    signe(nues, 20, 26, () => ['LES NUAGES DU HUITIÈME CIEL. Deux grottes dorment ici. À l\'OUEST, la Grotte de la Victoire. À l\'EST, la Grotte des Mélodies.', 'Les nuages les cachent. Envole-toi et approche : ils s\'écartent. Ils sont timides, pas méchants.', 'Pour voler : regarde le vide et appuie sur ' + C.keyName(C.jetKey()) + '.']);
+    signe(nues, 20, 26, () => ['LES NUAGES DU HUITIÈME CIEL. Deux grottes dorment ici. À l\'OUEST, la Grotte de la Victoire. À l\'EST, la Grotte des Mélodies.', 'Les nuages les cachent. Envole-toi et approche : ils s\'écartent. Ils sont timides, pas méchants.', 'Pour voler : regarde le vide et appuie sur ' + C.nomJet() + '.']);
 
     /* ================= 2. la Grotte de la Victoire : de l'ambre, de l'or qui coule, des chevrons qui montrent le chemin ================= */
     const A = grille(29, 36); A.cv(4, 22, 24, 34, 'm'); A.cv(2, 24, 26, 31, 'm'); A[35][14] = 'M'; A.cv(14, 20, 14, 21, 'g'); A.cv(3, 11, 25, 19, 'm'); A.cv(3, 11, 4, 18, 'l'); A.cv(24, 11, 25, 18, 'l'); A.cv(14, 9, 14, 10, 'g'); A.cv(7, 4, 21, 8, 'm'); A.cv(7, 4, 8, 7, 'l'); A.cv(20, 4, 21, 7, 'l'); for (const [i, j] of [[4, 34], [24, 34], [4, 22], [24, 22]]) A[j][i] = '#';

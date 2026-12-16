@@ -2,8 +2,9 @@
    Les deux passent par C.touche (jeu.js) : ils « appuient » sur les mêmes touches que le clavier, donc tout le jeu les comprend sans rien changer d'autre.
      croix / stick gauche : marcher, choisir          A : valider, parler
      B : retour dans un menu ou un combat ; tenu dans le monde : courir
-     X : jetpack (dans le monde), relancer la rencontre (en combat, comme la touche R)
-     Y : le Sac (devant un légendaire : montrer ou cacher le compteur de rencontres)        L : l'Équipe        R : courir        Start : le Menu        Select : la carte
+     X : jetpack (dans le monde) ; en combat : relancer la rencontre (comme la touche R), sinon lire les infos
+     Y : le Sac (devant un légendaire : montrer ou cacher le compteur de rencontres) ; dans l'Équipe et la Boîte : prendre un Pokémon pour le changer de place ; sur les attaques : les lire (CB.outil, combat.js)
+     L : l'Équipe        R : courir        L et R dans un menu : la page d'avant, d'après        Start : le Menu        Select : la carte
    Téléphone : le jeu se joue COUCHÉ, l'image prend tout l'écran et les boutons flottent dans les marges. Si le téléphone est tenu debout (ou si sa rotation est
    bloquée), on tourne nous-mêmes le cadre du jeu d'un quart de tour : il suffit de tourner le téléphone. Le bouton « Debout » rend la disposition verticale
    (l'image en haut, les boutons dessous), plus petite : debout, l'image ne peut pas être plus large que le téléphone. */
@@ -19,7 +20,9 @@
   const coup = code => { C.touche(code, true); C.touche(code, false); };
   // B : « retour » dans un menu ou un combat, « courir » tant qu'on le tient dans le monde
   const bB = { on: 0, court: false, bas() { if (this.on++) return; if (enMenu()) coup('Escape'); else { this.court = true; bas('PadRun'); } }, haut() { if (!this.on || --this.on) return; if (this.court) { this.court = false; haut('PadRun'); } } };
-  const bX = () => { if (enCombat()) coup('KeyR'); else if (!enMenu()) coup('PadJet'); };
+  const bX = () => coup(enMenu() ? 'PadX' : 'PadJet');
+  // ce qu'on a dans les mains : 'pad', 'doigt' ou 'clavier' (souris comprise). Les petites aides des écrans nomment les bons boutons.
+  C.entree = 'clavier'; addEventListener('keydown', () => { C.entree = 'clavier'; }, true); addEventListener('pointerdown', e => { C.entree = e.pointerType === 'touch' || document.body.classList.contains('tactile') ? 'doigt' : 'clavier'; }, true);
   // dans les menus, une direction tenue se répète toute seule (le clavier ne le fait pas : une liste de 40 objets au pouce, ce serait long)
   const DIRS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']; let rep = null;
   const repete = now => { const d = DIRS.filter(k => tenu[k]); if (d.length !== 1 || !enMenu()) { rep = null; return; } if (!rep || rep.k !== d[0]) { rep = { k: d[0], t: now + 380 }; return; } if (now >= rep.t) { rep.t = now + 110; C.touche(rep.k, false); C.touche(rep.k, true); } };
@@ -34,7 +37,7 @@
       p.buttons.forEach((b, i) => { if (BTN[i] && (b.pressed || b.value > 0.5)) now[BTN[i]] = 1; });
       let x = p.axes[0] || 0, y = p.axes[1] || 0; if (p.mapping !== 'standard' && p.axes.length >= 8) { if (Math.abs(p.axes[6]) > 0.5) x = p.axes[6]; if (Math.abs(p.axes[7]) > 0.5) y = p.axes[7]; }   // les manettes « pas standard » rangent souvent la croix dans les axes 6 et 7
       if (Math.hypot(x, y) > 0.5) now[Math.abs(x) > Math.abs(y) ? (x < 0 ? 'ArrowLeft' : 'ArrowRight') : (y < 0 ? 'ArrowUp' : 'ArrowDown')] = 1; }
-    if (avant) { let neuf = false; for (const k in now) if (!avant[k] && FAIT[k]) { neuf = true; FAIT[k][0](); }
+    if (avant) { let neuf = false; for (const k in now) if (!avant[k] && FAIT[k]) { neuf = true; C.entree = 'pad'; FAIT[k][0](); }
       for (const k in avant) if (!now[k] && FAIT[k] && FAIT[k][1]) FAIT[k][1]();
       if (neuf) dispatchEvent(new Event('manette')); }   // musique.js s'en sert pour lancer le son (un bouton de manette vaut un geste du joueur)
     avant = now; };
@@ -65,6 +68,8 @@
     #tac-a { right: 0; top: 0; background: rgba(232, 72, 60, .55); } #tac-b { left: 0; bottom: 0; background: rgba(74, 155, 237, .55); }
     #tac #tac-x { left: calc(var(--b) * -.5); top: calc(var(--b) * .2); width: calc(var(--b) * .62); height: calc(var(--b) * .62); font-size: calc(var(--b) * .2); background: rgba(16, 26, 64, .5); display: none; }
     #tac #tac-x.vu { display: flex; }
+    /* « Ranger », « Poser », « Infos » : un bouton allongé au-dessus de A, pour ne rien cacher des listes */
+    #tac #tac-x.long { left: auto; right: 0; top: calc(var(--b) * -.66); width: calc(var(--b) * 1.06); height: calc(var(--b) * .52); border-radius: 999px; background: rgba(39, 53, 107, .85); } body.portrait #tac #tac-x.long { width: calc(var(--b) * 1.06); height: calc(var(--b) * .52); left: 0; right: auto; }
     #tac .rond.on, #tac .pilule.on { background: #f2d368; color: #27356b; text-shadow: none; }
     #tac-m { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; right: calc(6px + var(--sr)); bottom: calc(6px + var(--sb)); }
     body.lit:not(.portrait) #tac-croix { opacity: .3; }   /* un texte à lire : la croix s'efface, elle est posée sur le coin de la boîte */
@@ -123,7 +128,7 @@
   for (const z of [croix, ab, pil]) { z.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); z.addEventListener('contextmenu', e => e.preventDefault()); }   // ni loupe, ni menu « copier », ni zoom au double appui
   addEventListener('gesturestart', e => e.preventDefault());   // iPhone : pas de zoom à deux doigts sur le jeu
   // le petit bouton rond : « Jet » une fois le jetpack reçu, « R » pendant un combat (relancer une rencontre de légendaire)
-  let ctxAvant = ''; const contexte = () => { if (!actif) return; const m = M(), t = enCombat() ? 'R' : enMenu() ? '' : m && m.flags && m.flags.jet ? 'Jet' : ''; document.body.classList.toggle('lit', !!(m && m.dlg)); { const e = enMenu(), s = e && m.combat && m.combat.state && m.combat.state.screen; document.body.classList.toggle('aumenu', e); document.body.classList.toggle('auxopt', !!(s && s.kind === 'opts')); document.body.classList.toggle('aunom', !!(s && s.kind === 'nom')); document.body.classList.toggle('encombat', enCombat()); } if (t === ctxAvant) return; ctxAvant = t; X.textContent = t; X.classList.toggle('vu', !!t); };
+  let ctxAvant = ''; const contexte = () => { if (!actif) return; const m = M(), t = m && m.combat && m.combat.active ? m.combat.outilNom() : enMenu() ? '' : m && m.flags && m.flags.jet ? 'Jet' : ''; document.body.classList.toggle('lit', !!(m && m.dlg)); { const e = enMenu(), s = e && m.combat && m.combat.state && m.combat.state.screen; document.body.classList.toggle('aumenu', e); document.body.classList.toggle('auxopt', !!(s && s.kind === 'opts')); document.body.classList.toggle('aunom', !!(s && s.kind === 'nom')); document.body.classList.toggle('encombat', enCombat()); } if (t === ctxAvant) return; ctxAvant = t; X.textContent = t; X.classList.toggle('vu', !!t); X.classList.toggle('long', t.length > 3); };
 
   /* ---------- la place à l'écran : couché en grand, ou debout ---------- */
   const cadre = (() => { try { return window.frameElement || null; } catch (e) { return null; } })(), hote = cadre ? parent : window;   // le jeu tourne dans un cadre de la page d'accueil : c'est lui qu'on tourne
@@ -141,7 +146,7 @@
     marges(tourne); if (C.resize) C.resize(); return tourne; };
   const choisis = g => { grand = g; try { localStorage.setItem(CLE, g ? 'grand' : 'debout'); } catch (e) { } if (g) plein(); else if (enPlein()) try { hote.document.exitFullscreen(); } catch (e) { } if (pose()) dire('Tourne ton téléphone ⟳ : le jeu est couché, en grand', 5000); };
   bouton(bGrand, null, ok => ok && choisis(true)); bouton(bDebout, null, ok => ok && choisis(false)); bouton(bPlein, null, ok => ok && plein());   // au doigt qui se lève : le plein écran n'est permis que là
-  const active = on => { if (on === actif) return; actif = on; document.body.classList.toggle('tactile', on); const t = pose(); if (on) dire((t ? 'Tourne ton téléphone ⟳ · ' : '') + 'Croix : marcher · A : valider · B : retour, ou courir en le tenant', 7000); };
+  const active = on => { if (on === actif) return; actif = on; if (on) C.entree = 'doigt'; document.body.classList.toggle('tactile', on); const t = pose(); if (on) dire((t ? 'Tourne ton téléphone ⟳ · ' : '') + 'Croix : marcher · A : valider · B : retour, ou courir en le tenant', 7000); };
   C.tactile = active;
   for (const w of new Set([window, hote])) try { w.addEventListener('resize', pose); w.addEventListener('orientationchange', () => { setTimeout(pose, 60); setTimeout(pose, 400); }); } catch (e) { }   // l'iPhone donne sa nouvelle taille en retard
   try { hote.document.addEventListener('fullscreenchange', pose); } catch (e) { }
