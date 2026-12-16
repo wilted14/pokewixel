@@ -1726,7 +1726,7 @@ C.Combat = ui => {
 
   /* ---------- l'évolution : à la fin d'un combat, un Pokémon qui a pris un niveau évolue (Échap l'en empêche, comme dans les vrais jeux) ---------- */
   // par niveau ici ; les pierres passent par stoneEvo (objet du Sac) ; « jour » : de 6 h à 19 h à l'horloge de l'ordinateur
-  const evoOf = m => { spec(m.dex); const h = new Date().getHours(), day = h >= 6 && h < 19;
+  const evoOf = m => { spec(m.dex); const h = window.BEAU.H == null ? new Date().getHours() : window.BEAU.H, day = h >= 6 && h < 19;
     for (const e of EVO[m.dex] || []) { if (!e.level || e.item || (e.gender && e.gender !== m.g) || m.lv < e.level) continue; if ((e.cond === 'jour' && !day) || (e.cond === 'nuit' && day)) continue; if (spec(e.to)) return e.to; } return 0; };
   C.evoOf = evoOf;
   // l'évolution par une pierre : l'espèce que ce Pokémon devient avec cette pierre (0 = aucun effet)
@@ -2436,7 +2436,7 @@ C.Combat = ui => {
     if (m && !(B.menu && B.menu.kind === 'moves')) { let left = Math.floor(m.n); m.lines.forEach((l, i) => { if (left <= 0) return; text(g, l.slice(0, left), 12, 141 + i * 14, '#303850', '#c8d4e8'); left -= l.length; }); if (m.arrow && Math.sin(time * 8) > 0) for (let j = 0; j < 4; j++) R(g, 298 + j, 166 + j, 7 - j * 2, 1, '#e8483c'); } }
   function draw() { hits = []; HI.length = 0; if (!B) return; if (B.solo) { if (B.screen) drawScreen(B.screen); if (B.msg && (!B.screen || B.screen.kind === 'evo')) drawMsg(); return; }   /* hors combat, un bonbon peut faire monter de niveau et évoluer : il faut la boîte de texte */
     const sx = B.shake > 0 ? Math.round(Math.sin(time * 70) * 2) : 0; g.save(); g.translate(sx, 0);
-    { const fd = bgNow(); g.drawImage(fd, 0, 0); if (fd.vie) fd.vie(g, time); solNeuf(); } const fx_ = Math.round(lerp(-90, FOE.cx, B.slide)), mx = Math.round(lerp(420, ME.cx, B.slide));
+    { const fd = bgNow(); g.drawImage(fd, 0, 0); if (fd.vie) fd.vie(g, time); solNeuf(); if (window.BEAU.fond) window.BEAU.fond(g); } const fx_ = Math.round(lerp(-90, FOE.cx, B.slide)), mx = Math.round(lerp(420, ME.cx, B.slide));
     if (B.duo) scene2(); else { const bas = socle(); plat(fx_, FOE.foot - 6 + bas, 56, 11); g.save(); g.translate(fx_ - FOE.cx, 0); drawSpr(B.foe); g.restore(); platF(fx_, FOE.foot - 6 + bas, 56, 11);
     { const sp = B.T && B.T.spr; if (B.tr && B.tr.on && sp && !persoHD(sp, fx_ + B.tr.x, FOE.foot + 6) && ok(sp.im)) g.drawImage(sp.im, sp.sx, sp.sy, 64, 64, Math.round(fx_ - 32 + B.tr.x), FOE.foot - 58, 64, 64); }   // le dresseur adverse, de face
     plat(mx, 127, 62, 12); if (B.heroShow) { const hf = heroFrames(); if (hf) g.drawImage(hf[B.heroF || (hf.length > 4 && Math.sin(time * 3.2) > 0 ? 1 : 0)], Math.round(mx - 35 + B.heroX), 139 - hf[0].height); } if (B.me.mon) drawSpr(B.me); platF(mx, 127, 62, 12); }

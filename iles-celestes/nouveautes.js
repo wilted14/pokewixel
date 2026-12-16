@@ -9,11 +9,14 @@
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-16g', date: '16 décembre',
+  C.MAJ = { id: '2026-12-16h', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
-    bref: F => [...(C.seul ? ['TÉLÉCHARGE ta sauvegarde : écran titre !'] : []), (F.ou || {}).o ? 'CELEBI : une histoire au Jardin Qui Attend !' : C.corvaux(F) ? 'CADEAU : un KRAKNOIX chromatique t\'attend !' : 'Après la Ligue : une histoire de plus !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
+    bref: F => ['Tout le jeu est plus BEAU !', 'Le JOUR, le SOIR et la NUIT arrivent !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, ou = F.ou || {}, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, ...(ou.o ? ['- L\'histoire de CELEBI !', '- Méga-Celebi te suit !', '- 21 Pokémon jamais vus !'] : ['- Une histoire de plus, après la Ligue.']), ...(C.corvaux(F) ? ['- CADEAU : un Kraknoix !'] : []), ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
+      ['Mise à jour du ' + C.MAJ.date, '- Tout est plus BEAU !', '- Le JOUR et la NUIT !', '- Des Pokémon selon l\'heure.', ...(C.corvaux(F) ? ['- CADEAU : un Kraknoix !'] : []), ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
+      ['Un jeu plus beau', 'Tout a été redessiné :', '- l\'herbe, les chemins, l\'eau,', '- les arbres, les ombres,', '- et tous les personnages !'],
+      ['Le jour et la nuit', 'L\'horloge est sous Menu et Carte.', '- Une journée : 12 minutes.', '- La nuit, les fenêtres s\'allument.', '! L\'heure est gardée dans ta partie.'],
+      ['Qui sort la nuit ?', '- Le jour : oiseaux, papillons.', '- La nuit : hiboux, fantômes.', '- Safari et grottes : rien ne change.', '! Même chance de chromatique.'],
       ...(ou.o ? [['L\'histoire de Celebi', 'Au Jardin Qui Attend, une dame attend.', '- Trois énigmes, un grand sablier.', '! Pas de chrono : prends ton temps.'],
         ['Méga-Celebi', 'Tu la verras méga-évoluer !', '- Capture-la : elle te suit en Méga.', '- Ou normale : tu choisis.', '! R relance la rencontre.'],
         ['Pokémon nouveaux', '21 espèces jamais vues à l\'état sauvage !', '- Dans les herbes de la nouvelle histoire.', '! Le Pokédex les attend.']] : []),

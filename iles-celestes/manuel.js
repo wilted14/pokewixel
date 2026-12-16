@@ -82,6 +82,10 @@ C.MANUEL = u => {
       ['La CT Faux-Chage', 'Elle laisse toujours 1 PV. Parfait pour attraper !', '- Boutique, comptoir des CT.', '- 1 500 ₽, pour toujours.', '! Ceux des dresseurs ne s\'attrapent pas.'],
       ['Le bouton Reset', 'Contre un légendaire, le bouton Reset recommence la rencontre.', 'Utile si tu l\'as mis K.O. trop vite, ou pour chercher un chromatique.'],
       ['Compter les rencontres', '- R : recommencer la rencontre.', '- E : voir ou cacher le numéro.', 'Il est en haut, à gauche.', '! Après ta première attaque, E sert à valider.']] },
+    { n: 'Le jour et la nuit', d: 'L\'heure change les Pokémon.', ic: 'maj', P: [
+      ['L\'horloge', 'Elle est sous les boutons Menu et Carte.', '- Une journée : 12 minutes.', '- Soleil : le jour.', '- Soleil orange : le soir.', '- Lune : la nuit.'],
+      ['Qui sort, et quand ?', 'Dans les hautes herbes :', '- Le jour : les oiseaux, les papillons, les fleurs.', '- La nuit : les hiboux, les chats, les fantômes.', '! Les niveaux ne changent pas.'],
+      ['Ceux qui s\'en moquent', 'Pas d\'horaires pour eux :', '- dans les grottes,', '- au Safari,', '- les légendaires.', '! Certains Pokémon évoluent le jour, ou la nuit.']] },
     { n: 'Équipe et Boîte PC', d: 'Ranger, échanger, équiper.', ic: 'pc_portable', P: [
       ['Ton équipe', '- 6 Pokémon au maximum.', '- Glisse une ligne pour changer l\'ordre.', '- Valide un Pokémon pour voir sa fiche.', '- Bouton Suivre : il marche derrière toi.'],
       ['La Boîte PC', 'Les Pokémon en trop vont dans la Boîte.', 'Elle s\'ouvre partout : Menu, puis Boîte PC.', '- Elle ne soigne pas.', '! Le Pokémon offert par un champion t\'y attend.'],
