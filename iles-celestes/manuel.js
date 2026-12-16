@@ -140,7 +140,7 @@ C.MANUEL = u => {
       ['Les Options', '- Ouvre le Menu, puis Options.', '- Sons et Musique : le volume.', '- Vitesse du texte.', doigt ? '- Taille de la croix.' : '- Les touches du clavier.', '! ' + (C.seul ? 'Elles sont aussi sur l\'écran titre.' : 'Les réglages restent, même si tu quittes.')],
       ...(C.seul ? [['Ta partie', 'Le jeu garde ta partie tout seul, à chaque étape.', '- Menu, Sauver : au cas où.', '- Menu, Titre : pour sortir.'],
         ['Trois sauvegardes', 'Écran titre, bouton Sauvegardes : il y a trois places.', '- Case vide : nouvelle partie.', '- Case pleine : continuer.', '! Chacun la sienne : rien ne se mélange.'],
-        ['Garder sa partie', 'Historique effacé : la partie est perdue !', '- Télécharger : une copie.', '- Charger : elle revient.', '! Aussi pour changer d\'appareil.']] : [])] },
+        ['Garder sa partie', 'Historique effacé : la partie est perdue !', '- Télécharger : une copie.', '- Charger : elle revient.', '! Un fichier modifié est refusé.']] : [])] },
     { n: 'Où aller ?', d: 'Ta prochaine étape.', ic: 'carte', P: [
       [F.ligue ? 'Bravo !' : 'Ta prochaine étape', ...(nb < 8 ? ['Badges : ' + nb + ' sur 8'] : []), '! ' + but[0], but[1]],
       ['Pour t\'amuser', '- Les Pokémon dominants : une aura les entoure.', '- Les grottes des légendaires.', '- Les énigmes des îles.', '! Perdu ? Lis les panneaux et parle aux gens.']] },

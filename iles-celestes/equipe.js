@@ -87,7 +87,7 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
   }
   addEventListener('pointermove', e => {
     const d = drag; if (!d) return;
-    if (!d.on) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6 || team.length < 2) return; d.on = true; d.slots = [...box.children]; d.rects = d.slots.map(s => s.getBoundingClientRect()); d.step = d.rects.length > 1 ? d.rects[1].top - d.rects[0].top : d.rects[0].height; d.w.classList.add('eq-drag'); document.body.classList.add('eq-sorting'); C.sfx && C.sfx('sel'); }
+    if (!d.on) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6 || team.length < 2) return; d.on = true; d.slots = [...box.children]; d.rects = d.slots.map(s => s.getBoundingClientRect()); d.step = d.rects.length > 1 ? d.rects[1].top - d.rects[0].top : d.rects[0].height; d.w.classList.add('eq-drag'); document.body.classList.add('eq-sorting'); C.sfx && C.sfx('cran'); }
     e.preventDefault();
     const dy = e.clientY - d.y0, r = d.rects[d.i], cy = r.top + r.height / 2 + dy; let to = 0;
     d.rects.forEach((q, k) => { if (k !== d.i && q.top + q.height / 2 < cy) to++; });

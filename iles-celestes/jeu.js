@@ -80,7 +80,7 @@
   const kd = e => { const { a, d, yes } = keyOf(e); if (CB.capturing) { e.preventDefault(); if (!e.repeat) CB.key(e.code); return; } if (d != null || yes || e.code === 'Tab') e.preventDefault(); if (e.repeat) return;
     if (CB.active) { if (d != null) { CB.dir(d); rep = { d, t: 0.38 }; } else if ((e.code === 'KeyE' || e.code === 'PadBag') && CB.compte()) { /* le compteur de rencontres, montré ou caché */ } else if (yes) act = true; else if (e.code === 'KeyR') CB.redo(); else if (e.code === 'Escape' || e.code === 'Backspace' || (!a && e.code === 'KeyX')) CB.back(); return; }
     if (e.code === 'Tab' || (!a && e.code === 'KeyC') || (menu && menu.carte && (e.code === 'Escape' || e.code === 'Backspace'))) return carteKey();
-    if (d != null) { if (!held.includes(d)) held.push(d); if (scene === 'bourg' && bd.mode === 'ask') bd.sel = d === 1 || d === 3 ? 0 : 1; if (scene === 'ville' && dlg && dlg.ch) { const n = dlg.ch.opts.length; dlg.ch.sel = (dlg.ch.sel + (d === 3 || d === 1 ? n - 1 : 1)) % n; C.sfx('sel'); } if (scene === 'ville' && menu) { if (menu.carte) CV.move(d); else menuMove(d); } } else if (yes) act = true; else if (a === 'run') run = true; else if (e.code === 'Escape' || (!a && (e.key === 'm' || e.key === 'M'))) toggleMenu(); else if (a === 'bag' || a === 'team') quick(a); else if (a === 'jet') jetKey(); else if (!BR && !a && e.code === 'KeyR') restart(); else if (!BR && !a && e.code === 'KeyV') land(); };
+    if (d != null) { if (!held.includes(d)) held.push(d); if (scene === 'bourg' && bd.mode === 'ask') bd.sel = d === 1 || d === 3 ? 0 : 1; if (scene === 'ville' && dlg && dlg.ch) { const n = dlg.ch.opts.length; dlg.ch.sel = (dlg.ch.sel + (d === 3 || d === 1 ? n - 1 : 1)) % n; C.sfx('cran'); } if (scene === 'ville' && menu) { if (menu.carte) CV.move(d); else menuMove(d); } } else if (yes) act = true; else if (a === 'run') run = true; else if (e.code === 'Escape' || (!a && (e.key === 'm' || e.key === 'M'))) toggleMenu(); else if (a === 'bag' || a === 'team') quick(a); else if (a === 'jet') jetKey(); else if (!BR && !a && e.code === 'KeyR') restart(); else if (!BR && !a && e.code === 'KeyV') land(); };
   addEventListener('keydown', kd);
   const ku = e => { const { a, d } = keyOf(e); if (d != null) { if (rep && rep.d === d) rep = null; const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); } if (a === 'run') run = false; };
   addEventListener('keyup', ku);
@@ -1421,7 +1421,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     else if (majTick(dt)) { }
     else if (capTick(dt)) { }
     else if (statTick(dt)) { }
-    else if (intro === 2 && !menu && !(hero.mv === 0 && seen())) heroInput();
+    else if (intro === 2 && !menu && !(hero.mv === 0 && seen())) { const e = act && !dlg && !CB.active; heroInput(); if (e && (dlg || CB.active)) C.sfx('sel'); }   // parler, lire un panneau : le bruit de validation
     for (const e of [hero, ...followers, ...npcs, ...wilds]) stepEnt(e);
     for (const w of wilds) { if (w.pop > 0) w.pop -= dt; if (w.out > 0) w.out -= dt; if (w.gone > 0) { if ((w.gone -= dt) <= 0) place(w); continue; } if (w.mv > 0 || enc || dlg || menu) continue;
       if ((w.life -= dt * (w.salle && !w.shiny && loinSaf(w) ? 5 : 1)) <= 0 && Math.abs(w.tx - hero.tx) + Math.abs(w.ty - hero.ty) > 1) { w.out = 0.35; w.gone = 1 + Math.random() * 2.5; (w.zone === 'ci' ? nuee : leaves)(w.x, w.y); continue; }   // il repart dans les herbes ; un autre sortira ailleurs

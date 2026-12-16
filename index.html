@@ -201,8 +201,9 @@
 </div>
 <div id="note"></div>
 <script type="module">
-import { species2d } from './js/celeste-especes.js?v=2b6bafdacb';
-import { BIND, setKey, resetKeys, keyName } from './js/touches.js?v=2b6bafdacb';
+import { species2d } from './js/celeste-especes.js?v=6d4fb1ee4b';
+import { BIND, setKey, resetKeys, keyName } from './js/touches.js?v=6d4fb1ee4b';
+import { ferme, ouvre } from './js/coffre.js?v=6d4fb1ee4b';
 
 const SAVE = 'pokewixel-partie';
 const $ = id => document.getElementById(id);
@@ -218,12 +219,30 @@ if (TACTILE) $('lancer').innerHTML = '<p>Touche l’écran</p><small>pour lancer
 // Trois sauvegardes (2026-12-14). La 1 reste sous la clé de toujours (« pokewixel-partie ») : la partie d'avant est donc la Sauvegarde 1 sans rien déplacer,
 // et une vieille page restée en mémoire continue d'écrire au bon endroit. Les 2 et 3 ont leur clé à elles. Tout ce que le jeu garde (équipe, Boîte PC, Sac, argent,
 // drapeaux, Pokédex, héros, position) tient dans ce seul objet : rien d'autre n'est à faire suivre. Les réglages (Options, touches, croix) sont à part, pour les trois.
-const CLES = [SAVE, SAVE + '-2', SAVE + '-3'], CLE_DERNIERE = 'pokewixel-emplacement', CLE_SECOURS = SAVE + '-secours';
+// Depuis le 2026-12-16, les parties sont gardées protégées, sous de nouvelles clés. Les anciennes clés ne servent plus qu'une fois, à la conversion :
+// leur contenu reste là en secours jusqu'à FIN_ANCIENS, et une page de l'ancienne version restée ouverte continue d'y écrire (convertis la reprend alors).
+const VIEILLES = [SAVE, SAVE + '-2', SAVE + '-3'], CLES = VIEILLES.map(k => k + '-p2'), CLE_PROT = 'pokewixel-protegees', FIN_ANCIENS = new Date(2027, 1, 1).getTime(), MOT_FIN = '31 janvier';
+const CLE_DERNIERE = 'pokewixel-emplacement', CLE_SECOURS = SAVE + '-secours';
 let emplacement = 1;   // la sauvegarde choisie (1 à 3) : le jeu n'écrit que dans celle-là
-const lire = (n = emplacement) => { try { const s = JSON.parse(localStorage.getItem(CLES[n - 1]) || 'null'); return s && s.team && s.team.length ? s : null; } catch (e) { return null; } };
-const ecrire = (s, n) => { try { localStorage.setItem(CLES[n - 1], JSON.stringify(s)); auDossier(n); return true; } catch (e) { return false; } };   // auDossier : la version zip la recopie dans le dossier « Sauvegardes »
+const lsTexte = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, enTemps = () => Date.now() < FIN_ANCIENS;
+const protegees = () => { try { return JSON.parse(localStorage.getItem(CLE_PROT) || '{}') || {}; } catch (e) { return {}; } }, protege = (n, q) => { try { const o = protegees(); o[n] = Math.max(Date.now(), q || 0); localStorage.setItem(CLE_PROT, JSON.stringify(o)); } catch (e) { } };
+const partie = t => { try { const s = JSON.parse(t || 'null'); return s && s.team && s.team.length ? s : null; } catch (e) { return null; } };
+const lus = {};   // le dernier texte lu de chaque sauvegarde : l'écran titre les relit souvent
+const texteDe = n => { const b = lsTexte(CLES[n - 1]); if (b == null) return protegees()[n] ? null : lsTexte(VIEILLES[n - 1]);   /* pas encore convertie (navigateur plein) : l'ancienne sert toujours */ if (!lus[n] || lus[n].b !== b) lus[n] = { b, t: ouvre(b) }; return lus[n].t; };
+const lire = (n = emplacement) => partie(texteDe(n));
+const abimee = n => lsTexte(CLES[n - 1]) != null && !lire(n);   // il y a une sauvegarde, mais elle ne s'ouvre pas : surtout ne pas la montrer « vide »
+const vide = n => { for (const k of [CLES[n - 1], VIEILLES[n - 1]]) try { localStorage.removeItem(k); } catch (e) { } protege(n); for (const k of [CLE_COPIES, CLE_RAPPELS]) { const o = lisObj(k); delete o[n]; metsObj(k, o); } };
+const ecrire = (s, n) => { try { const b = ferme(JSON.stringify(s)), k = CLES[n - 1]; try { localStorage.setItem(k, b); } catch (e) { const v = lsTexte(VIEILLES[n - 1]); if (v == null) return false; localStorage.removeItem(VIEILLES[n - 1]); try { localStorage.setItem(k, b); } catch (e2) { localStorage.setItem(VIEILLES[n - 1], v); return false; } }   /* navigateur plein : la vieille copie de secours laisse la place */
+  if (!protegees()[n]) protege(n, s.quand); auDossier(n); return true; } catch (e) { return false; } };   // auDossier : la version zip la recopie dans le dossier « Sauvegardes »
 // le premier jour de cette version : une copie de secours de la partie d'avant, faite une seule fois et plus jamais touchée (ni écrite, ni effacée)
-try { if (localStorage.getItem(CLE_DERNIERE) == null) { const v = localStorage.getItem(SAVE); if (v && lire(1) && localStorage.getItem(CLE_SECOURS) == null) localStorage.setItem(CLE_SECOURS, v); localStorage.setItem(CLE_DERNIERE, '1'); } } catch (e) { }
+try { if (localStorage.getItem(CLE_DERNIERE) == null) { const v = localStorage.getItem(SAVE); if (v && partie(v) && localStorage.getItem(CLE_SECOURS) == null) localStorage.setItem(CLE_SECOURS, v); localStorage.setItem(CLE_DERNIERE, '1'); } } catch (e) { }
+// une ancienne partie devient protégée : au premier lancement, ou si une vieille page y a joué depuis. On relit ce qu'on vient d'écrire avant d'y croire.
+function convertis(n) { try { const v = lsTexte(VIEILLES[n - 1]), b = lsTexte(CLES[n - 1]), fait = protegees()[n]; if (!v) return; const c = b == null ? null : lire(n);
+  if (c && !enTemps()) return localStorage.removeItem(VIEILLES[n - 1]);
+  const s = partie(v), q = s && s.quand || 0; if (!s || (fait ? !enTemps() || q <= fait || (c ? q <= (c.quand || 0) : b != null) : b != null)) return;
+  if (c) localStorage.setItem(SAVE + '-remplacee', b); try { localStorage.setItem(CLES[n - 1], ferme(v)); } catch (e) { if (b == null) localStorage.removeItem(CLES[n - 1]); return; }
+  if (ouvre(lsTexte(CLES[n - 1])) === v) protege(n, q); else if (b == null) localStorage.removeItem(CLES[n - 1]); else localStorage.setItem(CLES[n - 1], b); } catch (e) { } }
+for (const n of [1, 2, 3]) convertis(n);
 // la dernière sauvegarde jouée (celle de « Continuer ») ; si elle a été effacée, la plus récente des autres
 const derniere = () => { let n = 0; try { n = +localStorage.getItem(CLE_DERNIERE) || 0; } catch (e) { } if (n >= 1 && n <= 3 && lire(n)) return n;
   let best = 0, q = -1; for (let i = 1; i <= 3; i++) { const s = lire(i); if (s && (s.quand || 0) > q) { q = s.quand || 0; best = i; } } return best; };
@@ -354,7 +373,7 @@ const montre = id => { for (const e of ECRANS) $(e).classList.toggle('on', e ===
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const nbBadges = s => ['badge', 'badge2', 'badge3', 'badge4', 'badge5', 'badge6', 'badge7', 'badge8'].filter(k => s.flags && s.flags[k]).length, mBadges = s => { const n = nbBadges(s); return n + ' badge' + (n > 1 ? 's' : ''); };
 const nomPk = m => { const sp = species2d(m.dex); return m.nick || (sp ? sp.name : '?'); };
-const pleines = () => [1, 2, 3].filter(n => lire(n));
+const pleines = () => [1, 2, 3].filter(n => lire(n) || abimee(n));
 // l'écran titre : « Continuer » reprend la dernière sauvegarde jouée ; le deuxième bouton mène aux trois sauvegardes (ou droit à une nouvelle partie s'il n'y en a aucune)
 function majTitre(focus) {
   montre('titre'); const n = derniere(), s = n ? lire(n) : null, b = $('bContinuer'), nb = pleines().length; b.disabled = !s;
@@ -428,6 +447,7 @@ const leJour = q => { const d = new Date(q), z = n => String(n).padStart(2, '0')
 function montreParties(vise) {
   const d = derniere();
   $('fiches').innerHTML = [1, 2, 3].map(n => { const s = lire(n);
+    if (!s && abimee(n)) return '<div class="fiche"><button class="partie vide" data-n="' + n + '"><b>Sauvegarde ' + n + '</b><span class="plus">!</span><span>Illisible</span><small>Abîmée ou modifiée</small></button><div class="outils"><button class="petit bleu" data-c="' + n + '" title="Remettre une sauvegarde téléchargée">Charger</button><button class="petit" data-e="' + n + '" title="Effacer la Sauvegarde ' + n + '">Effacer</button></div></div>';
     if (!s) return '<div class="fiche"><button class="partie vide" data-n="' + n + '"><b>Sauvegarde ' + n + '</b><span class="plus">+</span><span>Vide</span><small>Nouvelle partie ici</small></button><div class="outils"><button class="petit bleu seul" data-c="' + n + '" title="Remettre une sauvegarde téléchargée">Charger</button></div></div>';
     const sk = s.hero && s.hero.skin, m = s.team[0];
     return '<div class="fiche"><button class="partie' + (n === d ? ' derniere' : '') + '" data-n="' + n + '"><b>Sauvegarde ' + n + '</b>'
@@ -442,52 +462,60 @@ function montreParties(vise) {
 $('fiches').onclick = e => {
   const x = e.target.closest('.petit'); if (x) return x.dataset.t ? telecharge(+x.dataset.t) : x.dataset.c ? demandeFichier(+x.dataset.c) : demandeEffacer(+x.dataset.e);
   const b = e.target.closest('.partie'); if (!b) return; const n = +b.dataset.n, s = lire(n);
-  if (s) lance(n, s); else { emplacement = n; schling(); montreHeros(); }   // vide : une nouvelle partie, dans cette sauvegarde-là
+  if (s) lance(n, s); else if (abimee(n)) note('Cette sauvegarde a été abîmée ou modifiée. Remets une copie avec « Charger ».', 5200); else { emplacement = n; schling(); montreHeros(); }   // vide : une nouvelle partie, dans cette sauvegarde-là
 };
 $('bPartiesRetour').onclick = () => majTitre($('bNouvelle'));
 // effacer : toujours une vraie question, avec le nom de la partie, et « Non » sous le doigt
 let aEffacer = 0;
-function demandeEffacer(n) { const s = lire(n); if (!s) return; aEffacer = n; $('effaceTitre').textContent = 'Effacer la Sauvegarde ' + n + '\u00a0?';
-  $('effaceQui').textContent = (s.hero && s.hero.name ? s.hero.name + ' · ' : '') + mBadges(s) + ' · ' + (s.team.length + (s.box ? s.box.length : 0)) + ' Pokémon'; montre('efface'); $('bEffaceNon').focus(); }
+function demandeEffacer(n) { const s = lire(n); if (!s && !abimee(n)) return; aEffacer = n; $('effaceTitre').textContent = 'Effacer la Sauvegarde ' + n + '\u00a0?';
+  $('effaceQui').textContent = !s ? 'Elle est illisible : abîmée ou modifiée.' : (s.hero && s.hero.name ? s.hero.name + ' · ' : '') + mBadges(s) + ' · ' + (s.team.length + (s.box ? s.box.length : 0)) + ' Pokémon'; montre('efface'); $('bEffaceNon').focus(); }
 $('bEffaceNon').onclick = () => { const n = aEffacer; aEffacer = 0; montreParties(n); };
-$('bEffaceOui').onclick = () => { const n = aEffacer; aEffacer = 0; if (n >= 1 && n <= 3) { try { localStorage.removeItem(CLES[n - 1]); } catch (e) { } horsDossier(n); note('Sauvegarde ' + n + ' effacée.', 2600); } montreParties(n); };
+$('bEffaceOui').onclick = () => { const n = aEffacer; aEffacer = 0; if (n >= 1 && n <= 3) { vide(n); horsDossier(n); note('Sauvegarde ' + n + ' effacée.', 2600); } montreParties(n); };
 
 /* ---------- télécharger et charger une sauvegarde (demande du 2026-12-15 : l'historique effacé, et la partie est perdue) ----------
-   Le fichier : { jeu: 'PokeWixel', format: 1, sauvegarde, date, partie } ; « partie » est l'objet gardé tel quel dans le navigateur (tout y est).
+   Le fichier est protégé depuis le 2026-12-16 (format 2) : illisible, et refusé s'il est modifié. Les anciens (format 1, « partie » en clair) se chargent jusqu'à FIN_ANCIENS.
    Un rappel avant de jouer, une fois par semaine au plus, tant que la sauvegarde n'a pas été téléchargée depuis 7 jours. */
 const CLE_COPIES = 'pokewixel-copies', CLE_RAPPELS = 'pokewixel-rappels', CLE_REMPLACEE = SAVE + '-remplacee', SEMAINE = 7 * 864e5;
 const lisObj = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }, metsObj = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { } };
 const marque = (k, n) => { const o = lisObj(k); o[n] = Date.now(); metsObj(k, o); };
 const resumeDe = s => [...(s.hero && s.hero.name ? [s.hero.name] : []), mBadges(s), (s.team.length + (s.box ? s.box.length : 0)) + ' Pokémon', ...(s.temps >= 60 ? [duree(s.temps)] : [])].map(t => String(t).replace(/ /g, '\u00a0')).join(' · ');   // chaque morceau d'un seul tenant : jamais « 0 h » d'un côté et « 05 » de l'autre
+const fichierDe = (n, s, date = Date.now()) => JSON.stringify({ jeu: 'PokeWixel', format: 2, info: 'Sauvegarde protégée : un fichier modifié ne marche plus.', sauvegarde: n, date, coffre: ferme(JSON.stringify({ sauvegarde: n, date, partie: s })) });
+const REFUS = { pas: 'Ce fichier n’est pas une sauvegarde de PokeWixel.', modifie: 'Ce fichier a été modifié ou abîmé : PokeWixel ne peut pas le charger.', neuf: 'Ce fichier vient d’une version plus récente : recharge la page, puis réessaie.', vieux: 'Ce fichier est trop ancien : les fichiers d’avant la protection ne marchent plus.' };
+// lit un fichier : { o, s, vieux } si tout va bien, { non: la raison } sinon
+function lisFichier(texte) { const t = String(texte).replace(/^\ufeff/, ''); let o = null; try { o = JSON.parse(t); } catch (e) { return { non: /"jeu":\s*"PokeWixel"/.test(t) ? 'modifie' : 'pas' }; }
+  if (!o || typeof o !== 'object' || o.jeu !== 'PokeWixel' && !('coffre' in o)) return { non: 'pas' }; if ((o.format | 0) > 2) return { non: 'neuf' };
+  if (!('coffre' in o) && (o.format | 0) < 2) { const s = partieDe(o); return !s ? { non: 'pas' } : enTemps() ? { o, s, vieux: true } : { non: 'vieux' }; }
+  let q = null; try { q = JSON.parse(ouvre(o.coffre)); } catch (e) { } const s = q && q.sauvegarde === o.sauvegarde && q.date === o.date ? partieDe({ jeu: 'PokeWixel', partie: q.partie }) : null; return s ? { o, s } : { non: 'modifie' }; }
 function telecharge(n) { const s = lire(n); if (!s) return false;
   const nom = 'PokeWixel - Sauvegarde ' + n + (s.hero && s.hero.name ? ' - ' + String(s.hero.name).replace(/[\\/:*?"<>|]/g, '').slice(0, 20) : '') + ' - ' + leJour(Date.now()).replace(/\//g, '-') + '.json';
-  try { const url = URL.createObjectURL(new Blob([JSON.stringify({ jeu: 'PokeWixel', format: 1, sauvegarde: n, date: Date.now(), partie: s })], { type: 'application/json' })), a = document.createElement('a');
+  try { const url = URL.createObjectURL(new Blob([fichierDe(n, s)], { type: 'application/json' })), a = document.createElement('a');
     a.href = url; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { note('Le téléchargement n’a pas marché sur ce navigateur.', 4200); return false; }
   marque(CLE_COPIES, n); note('Sauvegarde ' + n + ' téléchargée ! Garde bien le fichier.', 4200); return true; }
 // charger : on choisit un fichier, on vérifie que c'est bien une partie de PokeWixel, et on demande avant d'écraser une partie
 const fichierIn = document.createElement('input'); fichierIn.type = 'file'; fichierIn.style.display = 'none'; document.body.appendChild(fichierIn);
-let aCharger = 0, enAttente = null;
+let aCharger = 0, enAttente = null, vieuxFichier = false;
 function demandeFichier(n) { aCharger = n; fichierIn.value = ''; fichierIn.click(); }
 const partieDe = o => { const s = o && o.jeu === 'PokeWixel' && (o.format | 0) <= 1 ? o.partie : null; return s && typeof s === 'object' && Array.isArray(s.team) && s.team.length && s.team.every(p => p && p.dex > 0 && p.lv > 0) ? s : null; };
 fichierIn.onchange = () => { const f = fichierIn.files && fichierIn.files[0], n = aCharger; if (!f || !(n >= 1 && n <= 3)) return;
   if (f.size > 8e6) return note('Ce fichier n’est pas une sauvegarde de PokeWixel.', 4200);
   const rd = new FileReader(); rd.onerror = () => note('Impossible de lire ce fichier.', 4200);
-  rd.onload = () => { let o = null; try { o = JSON.parse(String(rd.result).replace(/^\ufeff/, '')); } catch (e) { } const s = partieDe(o); if (!s) return note('Ce fichier n’est pas une sauvegarde de PokeWixel.', 4200);
-    enAttente = s; const vieux = lire(n); if (!vieux) return installe(n);
+  rd.onload = () => { const l = lisFichier(rd.result), s = l.s; if (!s) return note(REFUS[l.non], 5200);
+    enAttente = s; vieuxFichier = !!l.vieux; const vieux = lire(n); if (!vieux) return installe(n);
     $('remplaceTitre').textContent = 'Remplacer la Sauvegarde ' + n + '\u00a0?'; $('remplaceAvant').innerHTML = 'Maintenant&nbsp;:<br><b>' + esc(resumeDe(vieux)) + '</b>'; $('remplaceApres').innerHTML = 'Le fichier&nbsp;:<br><b>' + esc(resumeDe(s)) + '</b>';
     montre('remplace'); $('bRemplaceNon').focus(); };
   rd.readAsText(f); };
 function installe(n) { const s = enAttente; enAttente = null; if (!s) return; const vieux = (() => { try { return localStorage.getItem(CLES[n - 1]); } catch (e) { return null; } })();
   if (vieux) try { localStorage.setItem(CLE_REMPLACEE, vieux); } catch (e) { }   // la partie écrasée : gardée une fois, au cas où
   if (!ecrire(s, n)) { note('Pas de place dans le navigateur : la sauvegarde n’a pas pu être chargée.', 5200); return montreParties(n); }
-  marque(CLE_COPIES, n); auDossier(n, true); schling(); note('Sauvegarde ' + n + ' chargée !', 3200); montreParties(n); }
+  protege(n, s.quand); if (!vieuxFichier) marque(CLE_COPIES, n); auDossier(n, true); schling(); note('Sauvegarde ' + n + ' chargée !' + (vieuxFichier ? ' Télécharge-la de nouveau : ton ancien fichier ne marchera plus après le ' + MOT_FIN + '.' : ''), vieuxFichier ? 8000 : 3200); montreParties(n); }
 $('bRemplaceNon').onclick = () => { enAttente = null; montreParties(aCharger); };
 $('bRemplaceOui').onclick = () => installe(aCharger);
 // jouer une partie : avant, le rappel (une fois par semaine au plus, après 10 minutes de jeu)
 let aJouer = 0;
-const rappelDu = (n, s) => { if (ZIP || (s.temps | 0) < 600) return false;   /* la version zip écrit déjà dans le dossier : pas de rappel */ const t = Math.max(lisObj(CLE_COPIES)[n] || 0, lisObj(CLE_RAPPELS)[n] || 0); return Date.now() - t > SEMAINE; };
+const vieilleCopie = n => { const c = lisObj(CLE_COPIES)[n] || 0; return c > 0 && c < (protegees()[n] || 0); };   // sa copie date d'avant la protection : bientôt, elle ne marchera plus
+const rappelDu = (n, s) => { if (ZIP || (s.temps | 0) < 600) return false;   /* la version zip écrit déjà dans le dossier : pas de rappel */ const r = lisObj(CLE_RAPPELS)[n] || 0; if (vieilleCopie(n) && r < (protegees()[n] || 0)) return true; const t = Math.max(vieilleCopie(n) ? 0 : lisObj(CLE_COPIES)[n] || 0, r); return Date.now() - t > SEMAINE; };
 function lance(n, s) { if (!DOS.pret) return note('Un instant : je lis le dossier « Sauvegardes »…', 1500); choisis(n); schling(); if (!rappelDu(n, s)) return jouer('ville', s, null);
-  aJouer = n; marque(CLE_RAPPELS, n); const c = lisObj(CLE_COPIES)[n]; $('rappelQui').textContent = 'Sauvegarde ' + n + ' : ' + (c ? 'dernière copie le ' + leJour(c) + '.' : 'jamais téléchargée.'); montre('rappel'); $('bRappelOui').focus(); }
+  aJouer = n; marque(CLE_RAPPELS, n); const c = lisObj(CLE_COPIES)[n]; $('rappelQui').textContent = 'Sauvegarde ' + n + ' : ' + (vieilleCopie(n) ? 'ta copie est un ancien fichier. ' + (enTemps() ? 'Il ne marchera plus après le ' + MOT_FIN + '.' : 'Il ne marche plus.') : c ? 'dernière copie le ' + leJour(c) + '.' : 'jamais téléchargée.'); montre('rappel'); $('bRappelOui').focus(); }
 $('bRappelNon').onclick = () => { const n = aJouer, s = lire(n); aJouer = 0; if (s) jouer('ville', s, null); else montreParties(n); };
 /* ---------- la version téléchargée (zip, lanceur « Jouer ») : chaque sauvegarde est AUSSI un fichier du dossier « Sauvegardes » (demande du 2026-12-15)
    - « Sauvegarde 1.json »… : écrits par le jeu 1 s après chaque sauvegarde, au même format que « Télécharger ».
@@ -499,8 +527,8 @@ const CLE_DOSSIER = 'pokewixel-dossier', DOS = { pret: !ZIP, minuteurs: {}, gard
 const appel = (u, corps) => fetch(u, corps === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'X-PokeWixel': '1', 'Content-Type': 'text/plain;charset=utf-8' }, body: corps }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r; });
 const nomSlot = n => 'Sauvegarde ' + n + '.json', brutDe = n => { try { return localStorage.getItem(CLES[n - 1]); } catch (e) { return null; } };
 function auDossier(n, garde) { if (!ZIP) return; if (garde) DOS.garde[n] = true; clearTimeout(DOS.minuteurs[n]); DOS.minuteurs[n] = setTimeout(() => envoie(n), garde ? 0 : 1000); }
-async function envoie(n) { const brut = brutDe(n); if (!brut) return; const g = DOS.garde[n]; DOS.garde[n] = false;
-  try { const r = await (await appel('/__ecris?nom=' + encodeURIComponent(nomSlot(n)) + (g ? '&garde=1' : ''), '{"jeu":"PokeWixel","format":1,"sauvegarde":' + n + ',"date":' + Date.now() + ',"partie":' + brut + '}')).json(); const o = lisObj(CLE_DOSSIER); o[n] = r.modif; metsObj(CLE_DOSSIER, o); }
+async function envoie(n) { const s = lire(n); if (!s) return; const g = DOS.garde[n]; DOS.garde[n] = false;
+  try { const r = await (await appel('/__ecris?nom=' + encodeURIComponent(nomSlot(n)) + (g ? '&garde=1' : ''), fichierDe(n, s))).json(); const o = lisObj(CLE_DOSSIER); o[n] = r.modif; metsObj(CLE_DOSSIER, o); }
   catch (e) { if (!DOS.averti) { DOS.averti = true; note('Attention : la partie n’a pas pu s’écrire dans le dossier « Sauvegardes ».', 6000); } } }
 const rangeFichier = nom => appel('/__range?nom=' + encodeURIComponent(nom), '').catch(() => { });
 function horsDossier(n) { if (!ZIP) return; clearTimeout(DOS.minuteurs[n]); const o = lisObj(CLE_DOSSIER); delete o[n]; metsObj(CLE_DOSSIER, o); rangeFichier(nomSlot(n)); }   // effacée : son fichier part dans « anciennes »
@@ -508,8 +536,8 @@ async function synchro() {
   const dits = [];
   try {
     const liste = (await (await appel('/__sauvegardes')).json()).fichiers || [], ecrit = lisObj(CLE_DOSSIER);
-    const lisF = async f => { try { const o = JSON.parse((await (await appel('/__fichier?nom=' + encodeURIComponent(f.nom))).text()).replace(/^\ufeff/, '')), s = partieDe(o); return s ? { o, s } : null; } catch (e) { return null; } };
-    const pose = (n, s) => { const v = brutDe(n); if (v === JSON.stringify(s)) return false; if (v) try { localStorage.setItem(CLE_REMPLACEE, v); } catch (e) { } return ecrire(s, n); };
+    const lisF = async f => { try { const l = lisFichier(await (await appel('/__fichier?nom=' + encodeURIComponent(f.nom))).text()); return l.s ? l : null; } catch (e) { return null; } };
+    const pose = (n, s) => { const v = brutDe(n); if (texteDe(n) === JSON.stringify(s)) return false; if (v) try { localStorage.setItem(CLE_REMPLACEE, v); } catch (e) { } protege(n, s.quand); return ecrire(s, n); };
     for (const n of [1, 2, 3]) {   // les trois fichiers du jeu
       const f = liste.find(x => x.nom.toLowerCase() === nomSlot(n).toLowerCase()), local = lire(n);
       if (f && (!local || f.modif !== ecrit[n])) { const l = await lisF(f); if (l) { if (pose(n, l.s)) dits.push('Sauvegarde ' + n + ' reprise du dossier.'); continue; } if (local) { auDossier(n, true); continue; } }
@@ -549,7 +577,7 @@ $('bOptRetour').onclick = () => majTitre($('bOptions'));
 // revenir en arrière (Échap, ou B à la manette) : le bouton Retour de l'écran ouvert
 const retour = () => { for (const [e, b] of [['efface', 'bEffaceNon'], ['remplace', 'bRemplaceNon'], ['rappel', 'bRappelNon'], ['options', 'bOptRetour'], ['parties', 'bPartiesRetour'], ['choix', 'bRetour'], ['heros', 'bHerosRetour']]) if ($(e).classList.contains('on')) { $(b).click(); return true; } return false; };
 $('bRetour').onclick = montreHeros;
-$('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; if (lire(emplacement)) { note('Cette sauvegarde est déjà prise : choisis-en une vide.', 3200); return montreParties(); } try { localStorage.removeItem(CLES[emplacement - 1]); } catch (er) { } choisis(emplacement); schling(); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }, { name: $('nom').value.trim(), skin: SKINS[choixSkin] }); };
+$('cartes').onclick = e => { const b = e.target.closest('.carte'); if (!b) return; if (lire(emplacement) || abimee(emplacement)) { note('Cette sauvegarde est déjà prise : choisis-en une vide.', 3200); return montreParties(); } vide(emplacement); choisis(emplacement); schling(); jouer('voyage', null, { dex: +b.dataset.d, shiny: false, nick: null }, { name: $('nom').value.trim(), skin: SKINS[choixSkin] }); };
 for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, () => { try { if (ac && ac.state !== 'running') ac.resume(); } catch (e) { } }, { passive: true });   // le son se rendort quand on quitte la page (téléphone)
 /* ---------- la manette, hors du jeu (dans le jeu, c'est iles-celestes/manette.js) : croix = changer de bouton, A = valider, B = retour ---------- */
 const bouge = sens => { const L = [...document.querySelectorAll('.ecran.on button:not([disabled]), .ecran.on input')], i = L.indexOf(document.activeElement); if (L.length) L[(i + sens + L.length) % L.length].focus(); };
