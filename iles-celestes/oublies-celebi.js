@@ -115,6 +115,7 @@ C.OubliCelebi = K => {
   function act(fx, fy, r) {
     if (r === jardin) { const [tx, ty] = jardin.tronc; if (a().h && abs(fx - tx) < 2 && fy === ty) { ask(['(La porte de racines est ouverte. Dedans, on entend des cloches.)', 'Entrer dans le BOIS DU TEMPS ?'], null, ['Entrer', 'Pas encore'], s => { if (s) return; C.sfx('vent'); g.flash(0.7); g.warp(...bois.arrivee, 3); persist(); }); return true; }
       if (a().f && jardin.toiles.some(p => est(p, fx, fy))) { const k = jardin.toiles.findIndex(p => est(p, fx, fy)); say([k ? '(MÉGA-CELEBI. La peinture est encore fraîche. Elle brille un peu.)' : '(CELEBI, peinte d\'un seul coup de pinceau. Personne ne tenait le pinceau.)']); return true; }
+      if (a().f && !Z[DEX] && est(jardin.centre, fx, fy)) { defi(); return true; }   /* elle est assise sur le coussin : sans cette ligne, le Jardin répondait « un coussin tout neuf » et le combat ne se lançait jamais */
       if (Z[DEX] && est(jardin.centre, fx, fy)) { say(['(Le coussin garde la forme de Celebi. Il attendra encore mille ans. Il a l\'habitude.)']); return true; } return false; }
     if (r !== bois) return false; const k = bois.cloches.findIndex(p => est(p, fx, fy)); if (k >= 0) { cloche(); return true; }
     if (est(bois.horloge.levier, fx, fy)) { levier(); return true; }
