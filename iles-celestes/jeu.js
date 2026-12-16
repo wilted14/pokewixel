@@ -1533,7 +1533,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
       if (best < 0 || noir > plein * 0.5) { o.data[i] = nr / (noir || 1); o.data[i + 1] = ng / (noir || 1); o.data[i + 2] = nb / (noir || 1); } else { o.data[i] = best >> 16; o.data[i + 1] = (best >> 8) & 255; o.data[i + 2] = best & 255; } }
     rx.putImageData(o, 0, 0); return REDUIT[cle] = r; }
   function dessineDom(c, n, sx, sy) { const im = CB.sprite(n.spr, false, false), bob = Math.sin(T * 3 + (+n.spr || n.boss || 0)) > 0 ? -1 : 0; c.globalAlpha = 0.3; ell(c, sx + 8, sy + 14, 13, 4, '#0c0c30'); c.globalAlpha = 0.14 + 0.07 * Math.sin(T * 2.5); c.globalCompositeOperation = 'lighter'; disc(c, sx + 8, sy - 3, 19, n.halo); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    if (!ok(im)) return; const r = reduit(im, n.spr + (n.taille || ''), n.taille || 40); if (r) c.drawImage(r, sx + 8 - (r.width >> 1), sy + 16 - r.height + bob); else c.drawImage(im, sx - 14, sy - 26 + bob, 44, 44); }
+    if (!ok(im)) return; const r = reduit(im, n.spr + (n.taille || ''), n.taille || 40); const fi = C.DENS > 1 && c === g ? C.fineDe(im) : null; if (r && fi) C.poseFine(c, fi, sx + 8 - (r.width >> 1), sy + 16 - r.height + bob, r.width, r.height); else if (r) c.drawImage(r, sx + 8 - (r.width >> 1), sy + 16 - r.height + bob); else c.drawImage(im, sx - 14, sy - 26 + bob, 44, 44); }
   function drawOutside(c, cx, cy, z) { if (z && z.ciel) z.ciel(c, cx, cy, T); else c.drawImage(C.sky, 0, 0);
     if (!z || !z.ciel) for (const cl of C.clouds) { const x = (((cl.x - cx * cl.f + T * cl.v) % cl.sx) + cl.sx) % cl.sx - 100, y = (((cl.y - cy * cl.f) % cl.sy) + cl.sy) % cl.sy - 30; c.drawImage(cl.img, x | 0, y | 0); }
     if (z) c.drawImage(z.img, z.px - cx, z.py - cy); else {
@@ -1645,6 +1645,8 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     else if (bz === 1 && !hideHero) for (let i = 0; i < 18; i++) { const x = Math.round((((hash(i, 1, 90) * 360 + T * (9 + hash(i, 2, 91) * 10) + Math.sin(T * 1.6 + i) * 9 - cx) % 340) + 340) % 340 - 10), y = Math.round((((hash(i, 3, 92) * 200 + T * (10 + hash(i, 4, 93) * 10) - cy) % 200) + 200) % 200 - 10), q = ['#e8542c', '#f0a03c', '#c83a30'][i % 3], f = Math.sin(T * 4 + i) > 0; R(c, x, y, f ? 3 : 2, f ? 1 : 2, q); P(c, x, y, '#ffd08a'); }
     else if (!room && bz !== 2) for (let i = 0; i < 14; i++) { const x = (((hash(i, 1, 90) * 360 + T * (8 + hash(i, 2, 91) * 10) - cx * 0.9) % 340) + 340) % 340 - 10, y = (((hash(i, 3, 92) * 200 + T * (5 + hash(i, 4, 93) * 6) + Math.sin(T + i) * 4 - cy * 0.9) % 200) + 200) % 200 - 10; R(c, x, y, 2, 1, '#ffd2e4'); P(c, x + 1, y + 1, '#ff9cc4'); }
   }
+  /* l'écran du jeu fait 320 sur 180. Quand un dessin fin est à l'écran (les Évolis et leurs Méga), on dessine tout à la pleine résolution : les pixels du décor restent les mêmes carrés, mais le dessin fin garde ses détails. C.DENS : combien de fois plus fin. */
+  C.DENS = 1; const densite = () => { const r = scene === 'ville' && !CB.full ? roomOf() : null, veut = CB.full ? CB.fin : !!(r && /^ev[A-Z]/.test(r.cle || '')); let n = 1; if (veut) { n = Math.max(1, Math.round(S)); while (n > 8) n = n % 2 ? 4 : n / 2; } if (n === C.DENS) return; C.DENS = n; buf.width = W * n; buf.height = H * n; g.setTransform(n, 0, 0, n, 0, 0); g.imageSmoothingEnabled = false; };
   function drawVille() { if (CB.full) { CB.draw(); if (fade > 0) { g.globalAlpha = clamp(fade); R(g, 0, 0, W, H, '#101a40'); g.globalAlpha = 1; } present(); return; }
     if (C.gen && C.gen.plein) { C.gen.dessine(g); if (fade > 0) { g.globalAlpha = clamp(fade); R(g, 0, 0, W, H, '#05050f'); g.globalAlpha = 1; } return present(); }   // le film des souvenirs et le générique (generique.js)
     drawWorld(g, camX, camY, false);
@@ -1708,7 +1710,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     });
   }
   function update(dt) { T += dt; st += dt; tune(); if (scene === 'bourg') upBourg(dt); else if (scene === 'voyage') upVoyage(dt); else if (scene === 'retour') upRetour(dt); else upVille(dt); act = false; }
-  function draw() { bars = 0; aide.style.opacity = scene === 'voyage' || scene === 'retour' || dlg || enc || CB.active ? 0 : 1; if (scene === 'bourg') drawBourg(); else if (scene === 'voyage') drawVoyage(); else if (scene === 'retour') drawRetour(); else drawVille(); }
+  function draw() { densite(); bars = 0; aide.style.opacity = scene === 'voyage' || scene === 'retour' || dlg || enc || CB.active ? 0 : 1; if (scene === 'bourg') drawBourg(); else if (scene === 'voyage') drawVoyage(); else if (scene === 'retour') drawRetour(); else drawVille(); }
   addEventListener('contextmenu', e => { e.preventDefault(); if (CB.active) CB.back(); else if (menu) menu = null; });   // clic droit : revenir en arrière
   C.onOrder = () => { syncFollowers(); persist(); };   // l'ordre de l'équipe a changé (écran Équipe, plaques de gauche : equipe.js)
   Object.assign(window.BEAU, { text, box, ZT }); const M = C.M = { pause: false, persist, syncFollowers, get scene() { return scene; }, get st() { return st; }, hero, followers, wilds, npcs, buf, cv, held,
