@@ -11,13 +11,15 @@ C.EchangeInit = () => {
 
   /* ---------- un Pokémon venu d'ailleurs : on ne garde que ce qu'on connaît, et on le refait entièrement ---------- */
   const ent = (v, a, b, d) => Number.isFinite(+v) ? max(a, min(b, Math.trunc(+v))) : d;
+  const donnable = id => { const it = Object.prototype.hasOwnProperty.call(ITEM, id) && ITEM[id]; return !!it && !it.key && !it.tm; };   // tout, sauf les objets d'histoire et les CT (infinies)
   function verifie(s) {
     try {
       if (!s || typeof s !== 'object') return null; const dex = ent(s.dex, 0, 1027, 0), lv = ent(s.lv, 1, 100, 0); if (!dex || !lv || dex !== s.dex || !C.BR || !C.BR.species(dex)) return null; K.spec(dex);
       const sh = s.shiny === 2 ? 2 : !!s.shiny, mv = [], vu = new Set();
       for (const q of Array.isArray(s.moves) ? s.moves.slice(0, 4) : []) { const n = String(q && q[0]), M = MOVES[n]; if (M && !vu.has(n)) { vu.add(n); mv.push([n, ent(q[1], 0, M[4], M[4])]); } }
       if (!mv.length) return null;
-      const T = K.talents(dex), o = { dex, shiny: sh, nick: propre(s.nick, 10) || null, lv, exp: ent(s.exp, lv ** 3, (lv + 1) ** 3 - 1, lv ** 3), hp: ent(s.hp, 0, 9999, 1), moves: mv, ab: T.includes(s.ab) ? s.ab : null, item: null, st: K.STA[s.st] ? s.st : null, tox: s.tox ? 1 : 0, zz: ent(s.zz, 0, 5, 0), na: ent(s.na, 0, 24, 0), gn: s.gn === 'M' || s.gn === 'F' ? s.gn : 0 };
+      const obj = s.item == null ? null : String(s.item); if (obj && !donnable(obj)) return null;   // un objet inconnu ici : on refuse l'échange, plutôt que de le perdre
+      const T = K.talents(dex), o = { dex, shiny: sh, nick: propre(s.nick, 10) || null, lv, exp: ent(s.exp, lv ** 3, (lv + 1) ** 3 - 1, lv ** 3), hp: ent(s.hp, 0, 9999, 1), moves: mv, ab: T.includes(s.ab) ? s.ab : null, item: obj, st: K.STA[s.st] ? s.st : null, tox: s.tox ? 1 : 0, zz: ent(s.zz, 0, 5, 0), na: ent(s.na, 0, 24, 0), gn: s.gn === 'M' || s.gn === 'F' ? s.gn : 0 };
       if (s.sx && !sh) o.sx = 1;
       if (sh === 2 && s.tu) { o.tu = ent(s.tu, 1, (1 << 14) - 1, 1); o.te = ent(s.te, 0, 13, 0); if (s.pg) o.pg = ent(s.pg, 1, 2, 1); if (s.ne === 11 || s.ne === 12) o.ne = s.ne; }
       return o;
@@ -28,24 +30,30 @@ C.EchangeInit = () => {
   let LIEN = null, MODS = null;
   const charge = () => MODS || (MODS = Promise.all([import('../js/echange.js?v=' + V), import('../js/coffre.js?v=' + V)]).catch(e => { MODS = null; throw e; }));
   const range = (m, ou) => { if (ou >= 0 && team.length < 6) team.splice(min(ou, team.length), 0, m); else pc.push(m); };
+  /* l'objet voyage avec le Pokémon (demande du 2026-12-16) : celui qu'il tient, ou un objet du Sac qu'on joint (L.joint). Il est dans s.item, donc protégé par la même règle que le Pokémon.
+     Reçu : il le tient s'il peut ; sinon (Master Ball, ou un autre de l'équipe tient déjà le même), l'objet va dans le Sac. */
+  const ote = id => { const b = C.bag.find(q => q.id === id); if (!b || b.q < 1) return false; if (--b.q <= 0) C.bag.splice(C.bag.indexOf(b), 1); return true; };
+  const confie = (s, ou) => { const m = K.load({ ...s, item: null }), id = s.item && ITEM[s.item] ? s.item : null, pris = id && ou >= 0 && team.length < 6 && team.some(q => q.item === id), sac = !!id && (!ITEM[id].hold || pris); if (id) { if (sac) K.give(id); else m.item = id; } K.ab(m); return [m, id && { id, n: ITEM[id].n, sac }]; };
+  const paquet = L => { const A = ami(L), o = ser(L.mien); o.item = A && A.ob ? L.mien.item || L.joint || null : null; return o; };
   const maj = () => { if (C.onOrder) C.onOrder(); else C.persist(); };
   const crochets = L => ({
     verifie,
     engage(tx, s, A, vers) {
       const m = L.mien, d = D(), i = team.indexOf(m), j = i < 0 ? pc.indexOf(m) : -1; if (d.p || (i < 0 && j < 0) || (i >= 0 && !debout(m))) return false;
-      const it = m.item, suivi = C.follow === m; m.item = null;
-      d.p = { tx, s, vers, pid: A.pid, nom: propre(A.nom, 10) || 'Ami', code: L.code, mien: ser(m), ou: i, suivi: suivi ? 1 : 0 };
-      if (i >= 0) team.splice(i, 1); else pc.splice(j, 1); if (suivi) C.follow = null; if (it) K.give(it);
+      const of = L.s && L.s.S.M.offre, part = of && of.s.item || null, it = m.item, sac = part && part !== it, suivi = C.follow === m; if (part && !A.ob || sac && (it || !ote(part))) return false;
+      const reste = part ? null : it; if (reste) m.item = null;   // son jeu est trop vieux pour recevoir l'objet : il reste chez moi
+      d.p = { tx, s, vers, pid: A.pid, nom: propre(A.nom, 10) || 'Ami', code: L.code, mien: ser(m), ou: i, suivi: suivi ? 1 : 0, ...(sac ? { sac: part } : {}) };
+      if (i >= 0) team.splice(i, 1); else pc.splice(j, 1); if (suivi) C.follow = null; if (reste) K.give(reste);
       if (C.persist()) return true;
       // rien n'a pu s'écrire : on remet tout comme avant
-      d.p = null; if (it) { const b = C.bag.find(q => q.id === it); if (b && --b.q <= 0) C.bag.splice(C.bag.indexOf(b), 1); m.item = it; } if (i >= 0) team.splice(i, 0, m); else pc.splice(j, 0, m); if (suivi) C.follow = m; L.note = 'Sauvegarde pleine : échange annulé.'; return false;
+      d.p = null; if (reste) { ote(reste); m.item = reste; } if (sac) K.give(part); if (i >= 0) team.splice(i, 0, m); else pc.splice(j, 0, m); if (suivi) C.follow = m; L.note = 'Sauvegarde pleine : échange annulé.'; return false;
     },
     conclut(tx) {
-      const d = D(), p = d.p; if (!p) return; const m = K.load(p.s); K.ab(m); range(m, p.ou); if (p.suivi && team.includes(m)) C.follow = m;
-      d.f = d.f.concat(tx).slice(-12); d.n = (d.n | 0) + 1; d.nom = p.nom; d.p = null; K.shMark(m.dex, m.shiny === 2 ? 2 : m.shiny ? 1 : 0); K.dexMark(m.dex, 2); maj(); L.mien = null;
-      L.ev.push({ recu: m, donne: K.load(p.mien), nom: p.nom, boite: !team.includes(m) });
+      const d = D(), p = d.p; if (!p) return; const [m, obj] = confie(p.s, p.ou); range(m, p.ou); if (p.suivi && team.includes(m)) C.follow = m;
+      d.f = d.f.concat(tx).slice(-12); d.n = (d.n | 0) + 1; d.nom = p.nom; d.p = null; K.shMark(m.dex, m.shiny === 2 ? 2 : m.shiny ? 1 : 0); K.dexMark(m.dex, 2); maj(); L.mien = L.joint = null;
+      L.ev.push({ recu: m, obj, donne: K.load(p.mien), nom: p.nom, boite: !team.includes(m) });
     },
-    annule() { const d = D(), p = d.p; if (!p) return; const m = K.load(p.mien); range(m, p.ou); if (p.suivi && team.includes(m)) C.follow = m; d.p = null; maj(); L.mien = m; L.ev.push({ rendu: m, nom: p.nom }); }
+    annule() { const d = D(), p = d.p; if (!p) return; const [m] = confie(p.mien, p.ou); if (p.sac) K.give(p.sac); range(m, p.ou); if (p.suivi && team.includes(m)) C.follow = m; d.p = null; maj(); L.mien = m; L.ev.push({ rendu: m, nom: p.nom }); }
   });
   function ouvre(code, reprise) {
     if (LIEN) ferme(); const L = LIEN = { code, ev: [], etat: 'charge', t0: performance.now(), mien: null, reprise: !!reprise, note: null }, d = D();
@@ -67,7 +75,7 @@ C.EchangeInit = () => {
       const d = F.ech; if (!C.seul) return false;
       if (LIEN && LIEN.ev.length) {
         const e = LIEN.ev.shift(); if (!LIEN.ev.length) ferme(!!e.recu);
-        if (e.recu) { sfx(e.recu.shiny ? 'shiny' : 'grand'); K.cry(e.recu.dex); C.ditJeu(['(Une Poké Ball arrive en glissant. Elle est tiède. Elle sent le fromage.)', 'Ton échange avec ' + e.nom + ' est fini ! ' + e.recu.name + (e.boite ? ' t\'attend dans ta Boîte PC.' : ' rejoint ton équipe.')], null); }
+        if (e.recu) { sfx(e.recu.shiny ? 'shiny' : 'grand'); K.cry(e.recu.dex); C.ditJeu(['(Une Poké Ball arrive en glissant. Elle est tiède. Elle sent le fromage.)', 'Ton échange avec ' + e.nom + ' est fini ! ' + e.recu.name + (e.boite ? ' t\'attend dans ta Boîte PC.' : ' rejoint ton équipe.'), ...(e.obj ? [e.obj.n + (e.obj.sac ? ' : c\'est dans ton Sac.' : ' : il l\'a apporté avec lui !')] : [])], null); }
         else C.ditJeu(['L\'échange avec ' + e.nom + ' n\'a pas pu se finir.', e.rendu.name + ' est revenu chez toi. Il n\'a même pas eu peur. Enfin, il dit ça.'], null);
         return true;
       }
@@ -111,19 +119,30 @@ C.EchangeInit = () => {
     const A = () => team.concat(pc), s = { kind: 'ech', sel: 0, top: 0, back: true, dessine: drawChoix, A, L, move(d) { const n = A().length + 1; if (d === 3) this.sel = (this.sel + n - 1) % n; else if (d === 0) this.sel = (this.sel + 1) % n; else this.sel = max(0, min(n - 1, this.sel + (d === 2 ? 5 : -5))); } };
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0 || i >= A().length) return null; const m = A()[i]; if (i < team.length && !debout(m)) { s.note = 'Garde un Pokémon en forme avec toi.'; sfx('bump'); continue; } return m; }
   }
+  /* joindre un objet du Sac à un Pokémon qui ne tient rien (une Master Ball, une Méga-Gemme...) */
+  function* joint(m) {
+    const A = C.bag.filter(b => b.q > 0 && donnable(b.id)); if (!A.length) return null;
+    const s = { kind: 'ech', sel: 0, top: 0, back: true, dessine: drawJoint, A, m, move(d) { const n = A.length + 1; if (d === 3) this.sel = (this.sel + n - 1) % n; else if (d === 0) this.sel = (this.sel + 1) % n; else this.sel = max(0, min(n - 1, this.sel + (d === 2 ? 5 : -5))); } };
+    const i = yield* pick(s, 'screen'); return i > 0 ? A[i - 1].id : null;
+  }
+  function drawJoint(s) {
+    const g = K.g; ciel(''); frame('Avec un objet ?', null);
+    listRows(s, s.A.length + 1, (i, y, on) => { const c = on ? '#8a5a00' : '#303850'; if (!i) return text(g, 'Sans objet', 64, y + 3, c); const b = s.A[i - 1], q = 'x' + b.q; if (ITEM[b.id].ic) g.drawImage(ITEM[b.id].ic, 44, y + 1); text(g, ITEM[b.id].n, 64, y + 3, c); text(g, q, 262 - q.length * 8, y + 3, '#2c4a9a'); });
+    notes(s.sel ? ['Il part avec ' + s.m.name + ',', 'et il ne revient pas !'] : [s.m.name + ' part', 'les mains vides.']);
+  }
   function drawChoix(s) {
     const g = K.g, A = s.A(), ca = ami(s.L) && ami(s.L).cap; ciel(''); frame('Que proposer ?', null);
     listRows(s, A.length + 1, (i, y, on) => { if (i === A.length) { text(g, 'Retour', 46, y + 3, on ? '#8a5a00' : '#303850'); return; } const m = A[i], ic = C.petite(m.dex, C.vue(m)); if (ok(ic)) g.drawImage(ic, 44, y - 11); if (i < team.length) R(g, 41, y + 1, 3, 17, '#3fbf6a'); text(g, m.name, 86, y + 3, on ? '#8a5a00' : '#303850'); if (m.shiny) star(88 + m.name.length * 8, y + 6, sk(m)); const lv = 'N.' + m.lv; text(g, lv, 262 - lv.length * 8, y + 3, ca && m.lv > ca ? '#c8202c' : '#2c4a9a'); genreIc(262 - lv.length * 8 - 9, y + 4, m.g); });
-    const m = A[s.sel]; notes(s.note ? wrap(s.note, 28) : !m ? ['Revenir à la table.'] : ca && m.lv > ca ? ['Trop fort pour ton ami :', 'niveau ' + ca + ' au maximum.'] : m.item ? ['Tu gardes son objet :', ITEM[m.item].n] : [s.sel < team.length ? 'Il est dans ton équipe.' : 'Il est dans ta Boîte.', 'Valide pour le proposer.'], !!s.note);
+    const m = A[s.sel]; notes(s.note ? wrap(s.note, 28) : !m ? ['Revenir à la table.'] : ca && m.lv > ca ? ['Trop fort pour ton ami :', 'niveau ' + ca + ' au maximum.'] : m.item ? ami(s.L) && !ami(s.L).ob ? ['Ton ami a un vieux jeu :', 'tu gardes l\'objet.'] : ['Son objet part avec lui :', ITEM[m.item].n] : [s.sel < team.length ? 'Il est dans ton équipe.' : 'Il est dans ta Boîte.', 'Valide pour le proposer.'], !!s.note);
   }
 
   /* voir de près ce que l'ami propose */
-  function* loupe(m, nom) { yield* pick({ kind: 'ech', sel: 0, back: true, m, nom, dessine: drawLoupe, move() { } }, 'screen'); }
+  function* loupe(m, nom, obj) { yield* pick({ kind: 'ech', sel: 0, back: true, m, nom, obj, dessine: drawLoupe, move() { } }, 'screen'); }
   function drawLoupe(s) {
     const g = K.g, m = s.m, l = 'N.' + m.lv, N = K.NAT[m.nat | 0], T = K.tname(m.ab || K.ab(m)) || ''; ciel('PROPOSÉ PAR ' + s.nom.toUpperCase());
     rbox(8, 22, 128, 128, '#27254a'); rbox(9, 23, 126, 126, '#f4f8ff'); hiSprite(sprite(m.dex, false, C.vue(m)), 16, 30, 112, 88, sin(K.t * 3) > 0.6 ? 1 : 0); ctext(m.name, 8, 121, 128, 13, '#303850'); ctext(l, 8, 134, 128, 13, '#2c4a9a'); genreIc(72 + l.length * 4 + 5, 136, m.g); if (m.shiny) star(14, 28, sk(m));
-    rbox(142, 22, 170, 128, '#27254a'); rbox(143, 23, 168, 126, '#fdf9ee'); m.types.forEach((t, i) => pill(t, 148 + i * 78, 28)); text(g, 'Nature', 149, 47, '#8a94b0'); text(g, String(Array.isArray(N) ? N[0] : N), 205, 47, '#303850'); text(g, 'Talent', 149, 60, '#8a94b0'); text(g, T.slice(0, 13), 205, 60, '#6a3ab8'); R(g, 148, 75, 158, 1, '#d8ccb0');
-    m.moves.forEach((v, i) => text(g, v.n.slice(0, 19), 149, 79 + i * 14, '#303850')); if (m.stator) text(g, 'Statator : ' + C.statX, 149, 135, '#1f8a4c'); bouton(s, 'Retour', 122, 157, 76, 0);
+    rbox(142, 22, 170, 128, '#27254a'); rbox(143, 23, 168, 126, '#fdf9ee'); m.types.forEach((t, i) => pill(t, 148 + i * 78, 28)); text(g, 'Nature', 149, 47, '#8a94b0'); text(g, String(Array.isArray(N) ? N[0] : N), 205, 47, '#303850'); text(g, 'Talent', 149, 59, '#8a94b0'); text(g, T.slice(0, 13), 205, 59, '#6a3ab8'); if (s.obj) { R(g, 147, 72, 161, 15, '#fff3c4'); if (ITEM[s.obj].ic) g.drawImage(ITEM[s.obj].ic, 148, 72); text(g, ITEM[s.obj].n.slice(0, 17), 167, 74, '#8a5a00'); } else R(g, 148, 75, 158, 1, '#d8ccb0');
+    m.moves.forEach((v, i) => text(g, v.n.slice(0, 19), 149, s.obj ? 88 + i * 12 : 79 + i * 14, '#303850')); if (m.stator) text(g, 'Statator : ' + C.statX, 149, s.obj ? 136 : 135, '#1f8a4c'); bouton(s, 'Retour', 122, 157, 76, 0);
   }
 
   /* la table d'échange */
@@ -142,7 +161,8 @@ C.EchangeInit = () => {
       while (L.ev.length) { const e = L.ev.shift(); if (e.recu) { yield* film(L, e); s.note = 'Merci ! Un autre échange ?'; } else s.note = e.rendu.name + ' est revenu chez toi.'; if (L.reprise) return e.recu ? 'recu' : 'rendu'; s.sel = 0; s.ph = 'fait'; ecran(); }
       const ph = phase(L), A = ami(L), nom = A ? propre(A.nom, 10) || 'Ami' : null;
       if (ph !== s.ph) { if (ph === 'table' && s.ph === 'attente') sfx('grand'); s.note = L.note ? L.note : ph === 'attente' && vuAmi ? vuAmi + ' est parti. Le code marche encore.' : s.ph === 'fait' ? s.note : null; L.note = null; s.ph = ph; s.sel = 0; sur = false; } if (nom) vuAmi = nom;
-      const ko = A && A.offre ? A.offre.k : null; if (ko !== offreA) { if (ko && ph === 'table') sfx('pop'); offreA = ko; if (sur !== 'fin') s.note = null; }
+      const ko = A && A.offre ? A.offre.k : null; if (ko !== offreA) { if (ko && ph === 'table') sfx('pop'); offreA = ko; if (sur !== 'fin') { s.note = null; sur = false; } }
+      if (ph === 'table' && L.mien && L.s.S.M.offre && !L.s.S.M.ok && (L.s.S.M.offre.s.item || null) !== paquet(L).item) L.s.S.offre(paquet(L));   // un autre ami est arrivé, avec un jeu plus vieux ou plus récent
       s.A = actions(L, ph); if (s.sel >= s.A.length) s.sel = 0; if (IN.dir != null) { s.move(IN.dir); if (!sur) s.note = null; }
       if (IN.back) { if (ph === 'table' && L.s.S.M.ok) { L.s.S.retire(); sfx('tick'); } else if (ph !== 'engage') { if (sur === 'fin' || ph !== 'table') return 'parti'; sur = 'fin'; s.sel = s.A.length - 1; s.note = 'Partir ? Valide encore.'; sfx('tick'); } }
       else if (IN.act && s.A[s.sel] && K.t - debut > 0.6) {   // un double appui en ouvrant ne doit pas faire « Partir »
@@ -152,24 +172,25 @@ C.EchangeInit = () => {
         else if (k === 'rends') { if (sur) { L.s.S.abandonne(); sur = false; } else { sur = 'rends'; s.note = 'Tout annuler ? Valide encore.'; } }
         else if (k === 'copie') { let bien = false; try { yield* attends(navigator.clipboard.writeText(L.code).then(() => { bien = true; }, () => { }), 1.5); } catch (e) { } s.note = bien ? 'Copié ! Envoie-le à ton ami.' : 'Recopie-le à la main : ' + L.code; }
         else if (k === 'non') L.s.S.retire();
-        else if (k === 'choix') { const m = yield* choix(L); if (m && phase(L) === 'table') { L.mien = m; const o = ser(m); o.item = null; L.s.S.offre(o); s.note = null; sfx('pop'); } ecran(); }
-        else if (k === 'voir') { if (A.offre) { const m = K.load(A.offre.s); K.ab(m); K.cry(m.dex); yield* loupe(m, nom); ecran(); } else { s.note = nom + ' n\'a encore rien proposé.'; sfx('bump'); } }
-        else if (k === 'ok') { const r = refus(L); s.note = null; if (r) { s.note = r !== 'pas encore' ? r : L.s.S.M.offre ? nom + ' n\'a encore rien proposé.' : 'Choisis d\'abord ton Pokémon.'; sfx('bump'); } else if (team.includes(L.mien) && !debout(L.mien)) { s.note = 'Garde un Pokémon en forme avec toi.'; sfx('bump'); } else { L.s.S.accepte(); s.sel = 0; } }
+        else if (k === 'choix') { const m = yield* choix(L); const id = m && !m.item && phase(L) === 'table' && A.ob ? yield* joint(m) : null; if (m && phase(L) === 'table') { L.mien = m; L.joint = id; L.s.S.offre(paquet(L)); s.note = m.item && !A.ob ? 'Son jeu est vieux : l\'objet reste.' : null; sfx('pop'); } ecran(); }
+        else if (k === 'voir') { if (A.offre) { const m = K.load(A.offre.s); K.ab(m); K.cry(m.dex); yield* loupe(m, nom, A.offre.s.item); ecran(); } else { s.note = nom + ' n\'a encore rien proposé.'; sfx('bump'); } }
+        else if (k === 'ok') { const r = refus(L); s.note = null; if (r) { s.note = r !== 'pas encore' ? r : L.s.S.M.offre ? nom + ' n\'a encore rien proposé.' : 'Choisis d\'abord ton Pokémon.'; sfx('bump'); } else if (team.includes(L.mien) && !debout(L.mien)) { s.note = 'Garde un Pokémon en forme avec toi.'; sfx('bump'); } else if (/^mega:/.test(L.s.S.M.offre.s.item || '') && !sur) { sur = 'ok'; s.note = 'Ta Méga-Gemme part aussi ! Encore ?'; } else { sur = false; L.s.S.accepte(); s.sel = 0; } }
       }
       yield;
     }
   }
   function* attends(p, t) { let fini = false; p.then(() => { fini = true; }); while (!fini && (t -= K.dt) > 0) yield; }
   const points = () => '.'.repeat(1 + (K.t * 2 | 0) % 3).padEnd(3), memo = new WeakMap(), vuDe = s => { let m = memo.get(s); if (!m) { m = K.load(s); memo.set(s, m); } return m; };
-  function carte(x, titre, col, m, vide, pret) {
-    const g = K.g; rbox(x, 20, 148, 104, pret ? '#f8d038' : '#27254a'); rbox(x + 2, 22, 144, 100, '#f4f8ff'); R(g, x + 2, 23, 144, 13, col); ctext(titre, x + 2, 22, 144, 14, '#ffffff', '#27254a'); if (!m) { vide.forEach((l, i) => ctext(l, x, 72 + i * 13 - vide.length * 6, 148, 13, '#8a94b0')); return; }
-    const l = 'N.' + m.lv; hiSprite(sprite(m.dex, false, C.vue(m)), x + 34, pret ? 54 : 40, 80, pret ? 41 : 55, sin(K.t * 3 + x) > 0.6 ? 1 : 0); ctext(m.name, x, 96, 148, 13, '#303850'); if (m.shiny) star(x + 77 + m.name.length * 4, 99, sk(m)); ctext(l, x, 108, 148, 13, '#2c4a9a'); genreIc(x + 77 + l.length * 4, 110, m.g); if (pret) { rbox(x + 47, 38, 54, 14, '#1f7a44'); ctext('Prêt !', x + 47, 38, 54, 14, '#ffffff'); }
+  function carte(x, titre, col, m, vide, pret, obj) {
+    const g = K.g; rbox(x, 20, 148, 104, pret ? '#f8d038' : '#27254a'); rbox(x + 2, 22, 144, 100, '#f4f8ff'); R(g, x + 2, 23, 144, 13, pret ? '#1f7a44' : col); ctext(titre + (pret ? ' prêt !' : ''), x + 2, 22, 144, 14, '#ffffff', '#27254a'); if (!m) { vide.forEach((l, i) => ctext(l, x, 72 + i * 13 - vide.length * 6, 148, 13, '#8a94b0')); return; }
+    const l = 'N.' + m.lv; const o = obj && ITEM[obj], y = o ? -14 : 0; hiSprite(sprite(m.dex, false, C.vue(m)), x + 34, 40, 80, 55 + y, sin(K.t * 3 + x) > 0.6 ? 1 : 0); ctext(m.name, x, 96 + y, 148, 13, '#303850'); if (m.shiny) star(x + 77 + m.name.length * 4, 99 + y, sk(m)); ctext(l, x, 108 + y, 148, 13, '#2c4a9a'); genreIc(x + 77 + l.length * 4, 110 + y, m.g);
+    if (o) { const n = o.n.slice(0, 15), w = n.length * 8 + (o.ic ? 18 : 0), X = round(x + 74 - w / 2); R(g, x + 2, 106, 144, 16, '#fff3c4'); if (o.ic) g.drawImage(o.ic, X, 106); text(g, n, X + (o.ic ? 18 : 0), 108, '#8a5a00'); }
   }
   function drawSalon(s) {
     const L = s.L, ph = phase(L); ciel(ph === 'table' || ph === 'engage' ? 'L\'ÉCHANGE' : 'LE SALON D\'ÉCHANGE');
     if (ph === 'table' || ph === 'engage') {
       const S = L.s.S, A = S.L.ami, M = S.M, eng = ph === 'engage', p = D().p, nom = propre(A ? A.nom : p && p.nom, 10) || 'Ami', mien = eng ? p && vuDe(p.mien) : M.offre && vuDe(M.offre.s), sien = eng ? p && vuDe(p.s) : A && A.offre && vuDe(A.offre.s), T = S.tx(), dac = !!(T && A && A.ok === T), r = eng ? null : refus(L), non = r && r !== 'pas encore';
-      carte(8, propre(C.heroName, 10) || 'Toi', '#3f6fd8', mien, ['Choisis un', 'Pokémon.'], !!M.ok || eng); carte(164, nom, '#c8444c', sien, A && A.faux ? ['Je ne connais', 'pas celui-là.'] : ['Il choisit' + points()], dac || eng); fleches(160, 74, eng);
+      carte(8, propre(C.heroName, 10) || 'Toi', '#3f6fd8', mien, ['Choisis un', 'Pokémon.'], !!M.ok || eng, eng ? p && (p.sac || p.mien.item) : M.offre && M.offre.s.item); carte(164, nom, '#c8444c', sien, A && A.faux ? ['Je ne connais', 'pas celui-là.'] : ['Il choisit' + points()], dac || eng, eng ? p && p.s.item : A && A.offre && A.offre.s.item); fleches(160, 74, eng);
       const t = s.note ? [s.note] : eng ? absent(A) ? [nom + ' a été coupé. Rien n\'est perdu :', 'l\'échange se finira tout seul.'] : ['Échange en cours' + points()] : absent(A) ? [nom + ' s\'est absenté' + points()] : M.ok ? ['On attend le oui de ' + nom + points()] : non ? [r] : dac ? [nom + ' est d\'accord ! Et toi ?'] : !M.offre ? ['Choisis le Pokémon que tu donnes.'] : !A.offre ? ['On attend le choix de ' + nom + points()] : ['Regarde bien, puis Échanger !'];
       bande(t, t.length > 1 ? 125 : 131, !!s.note || !!non);
     } else {
@@ -191,7 +212,7 @@ C.EchangeInit = () => {
   const bille = (x, y, r, rouge) => { const g = K.g; x = round(x); y = round(y); C.disc(g, x, y, r + 1, '#27254a'); C.disc(g, x, y, r, '#ffffff'); for (let j = -r; j < 0; j++) { const w = Math.floor(Math.sqrt(r * r - j * j)); R(g, x - w, y + j, w * 2 + 1, 1, rouge ? '#e8443c' : '#3f8fe8'); } R(g, x - r, y, r * 2 + 1, 1, '#27254a'); C.disc(g, x, y, 2, '#27254a'); P(g, x, y, '#ffffff'); P(g, x - 3, y - 4, '#ffffff'); };
   function drawFilm(s) {
     const g = K.g, t = s.k, cl = (a, b) => max(0, min(1, (t - a) / (b - a))), e = u => u * u * (3 - 2 * u), Y = 84; ciel(s.fin ? 'ÉCHANGE RÉUSSI !' : 'L\'ÉCHANGE');
-    if (s.fin) { rbox(90, 22, 140, 98, '#f8d038'); rbox(92, 24, 136, 94, '#f4f8ff'); for (let i = 0; i < 12; i++) { const an = i / 12 * 2 * PI + K.t * 0.5; for (let q = 12; q < 44; q += 4) R(g, 160 + cos(an) * q * 1.3, 66 + sin(an) * q * 0.9, 3, 2, '#ffe894'); } hiSprite(sprite(s.b.dex, false, C.vue(s.b)), 106, 28, 108, 74, sin(K.t * 4) > 0.5 ? 2 : 0); ctext(s.b.name + '  N.' + s.b.lv, 90, 103, 140, 14, '#303850'); if (s.b.shiny) star(97, 29, sk(s.b)); bande([s.e.nom + ' t\'a donné ' + s.b.name + ' !', s.e.boite ? 'Il t\'attend dans ta Boîte PC.' : 'Il prend la place de ' + s.a.name + '.'], 125); if (sin(K.t * 5) > -0.3) ctext('Valide pour continuer', 0, 161, W, 13, '#cfe6ff', '#16306e'); return; }
+    if (s.fin) { rbox(90, 22, 140, 98, '#f8d038'); rbox(92, 24, 136, 94, '#f4f8ff'); for (let i = 0; i < 12; i++) { const an = i / 12 * 2 * PI + K.t * 0.5; for (let q = 12; q < 44; q += 4) R(g, 160 + cos(an) * q * 1.3, 66 + sin(an) * q * 0.9, 3, 2, '#ffe894'); } hiSprite(sprite(s.b.dex, false, C.vue(s.b)), 106, 28, 108, 74, sin(K.t * 4) > 0.5 ? 2 : 0); ctext(s.b.name + '  N.' + s.b.lv, 90, 103, 140, 14, '#303850'); if (s.b.shiny) star(97, 29, sk(s.b)); bande([s.e.nom + ' t\'a donné ' + s.b.name + ' !', s.e.boite ? 'Il t\'attend dans ta Boîte PC.' : 'Il prend la place de ' + s.a.name + '.', ...(s.e.obj ? [s.e.obj.sac ? 'Dans ton Sac : ' + s.e.obj.n : 'Il tient : ' + s.e.obj.n] : [])], s.e.obj ? 121 : 125); if (sin(K.t * 5) > -0.3) ctext('Valide pour continuer', 0, s.e.obj ? 165 : 161, W, 13, '#cfe6ff', '#16306e'); return; }
     for (let i = 0; i < 80; i++) { const u = i / 79, X = 60 + u * 200; for (const d of [-1, 1]) C.disc(g, round(X), round(Y - sin(u * PI) * 44 * d), 4, '#4484d0'); } for (let i = 0; i < 80; i++) { const u = i / 79, X = 60 + u * 200; for (const d of [-1, 1]) R(g, round(X), round(Y - sin(u * PI) * 44 * d) - 1, 3, 2, ((i - (K.t * 20 | 0) * d) % 10 + 10) % 10 < 2 ? '#ffffff' : '#8cc4ff'); }
     const g1 = 1 - cl(0.5, 1), g2 = cl(4.1, 4.8), u = e(cl(1.4, 3.9)), q = round(t > 4.1 ? 9 * (1 - g2) : 9); if (g1 > 0) for (const [x, m] of [[60, s.a], [260, s.b]]) hiSprite(sprite(m.dex, false, C.vue(m)), x - g1 * 35, Y - g1 * 35, g1 * 70, g1 * 70);
     if (t > 0.9 && q >= 2) { const y = sin(u * PI) * 44; bille(60 + u * 200, Y - y, q, true); bille(260 - u * 200, Y + y, q, false); } if (g2 > 0) { const z = e(g2) * 70; for (const [x, m] of [[260, s.a], [60, s.b]]) hiSprite(sprite(m.dex, false, C.vue(m)), x - z / 2, Y - z / 2, z, z); }

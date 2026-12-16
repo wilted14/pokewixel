@@ -95,7 +95,7 @@ C.MANUEL = u => {
       ['Où aller ?', pnj('Gédéon Groisdanslefrigo', 'Centre, à l\'étage'), '- L\'escalier est à gauche.', '- Ton ami y va aussi, dans son jeu.'],
       ['Se retrouver', '- L\'un : Créer un code.', '- Il envoie les six signes.', '- L\'autre : J\'ai un code.', '! Gardez le jeu ouvert tous les deux.'],
       ['Échanger', '- Choisir : celui que tu donnes.', '- Voir : celui de ton ami.', '- Échanger : il faut deux oui.', '! Tu changes d\'avis ? Annule.'],
-      ['Les règles', '- Pas plus fort que tes badges.', '- Garde un Pokémon en forme avec toi.', '- L\'objet tenu revient dans ton Sac.'],
+      ['Les règles', '- Pas plus fort que tes badges.', '- Garde un Pokémon en forme avec toi.', '- L\'objet tenu part AVEC lui, même une Méga-Gemme !', '- Tu peux joindre un objet du Sac.'],
       ['Et si ça coupe ?', 'Rien ne se perd !', '- L\'échange se finit tout seul quand vous rejouez.', '- Ou va voir Gédéon.', '! Ne recharge pas une vieille copie.']] }] : []),
     { n: 'Équipe et Boîte PC', d: 'Ranger, échanger, équiper.', ic: 'pc_portable', P: [
       ['Ton équipe', '- 6 Pokémon au maximum.', '- Glisse une ligne pour changer l\'ordre.', '- Valide un Pokémon pour voir sa fiche.', '- Bouton Suivre : il marche derrière toi.'],

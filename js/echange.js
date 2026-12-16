@@ -25,7 +25,7 @@ export function creeSalon({ moi, garde, crochets, envoie, maintenant = Date.now,
   // un accord défait change TOUJOURS le numéro de l'offre : l'ancien ne doit plus jamais pouvoir servir (sinon un Pokémon pourrait être doublé)
   const lache = () => { if ((M.ok || M.engage) && M.offre) M.offre = { k: hasard(8), s: M.offre.s }; M.engage = M.ok = M.sien = null; };
   const faits = () => garde.faits(), clair = o => o && typeof o.k === 'string' && o.s && typeof o.s === 'object' ? { k: o.k.slice(0, 12), s: o.s } : null;
-  const etat = () => ({ v: 1, sid, pid: moi.pid, d: depart, n: ++L.seq, nom: moi.nom, skin: moi.skin, cap: moi.cap, avec: L.ami ? L.ami.sid : null, offre: M.offre, ok: M.ok, engage: M.engage, fait: faits() });
+  const etat = () => ({ v: 1, ob: 1, sid, pid: moi.pid, d: depart, n: ++L.seq, nom: moi.nom, skin: moi.skin, cap: moi.cap, avec: L.ami ? L.ami.sid : null, offre: M.offre, ok: M.ok, engage: M.engage, fait: faits() });
   const dis = () => { sale = false; dernier = maintenant(); envoie(etat()); };
   const tx = () => M.offre && L.ami && L.ami.offre ? [M.offre.k, L.ami.offre.k].sort().join('+') : null;
   const avance = () => { const A = L.ami; if (!A) return;
@@ -45,7 +45,7 @@ export function creeSalon({ moi, garde, crochets, envoie, maintenant = Date.now,
         if (M.ok && !M.engage) lache();
         L.ami = { sid: m.sid, pid: m.pid, d: m.d, n: 0, vu: vieux ? 0 : t, offre: null, ok: null, engage: null, fait: [], apres: false }; L.plein = 0; L.parti = 0; sale = true; }
       const B = L.ami; if (!vieux) B.vu = t; if (m.n <= B.n) return; B.n = m.n;
-      B.nom = String(m.nom || 'Ami'); B.skin = m.skin; B.cap = m.cap | 0; B.avec = m.avec; if (!M.engage && B.avec && B.avec !== sid) { L.ami = null; L.plein = t; lache(); return; }   /* il échange déjà avec quelqu'un d'autre */ B.fait = Array.isArray(m.fait) ? m.fait.filter(q => typeof q === 'string').slice(-12) : []; B.ok = m.ok || null; B.engage = m.engage || null;
+      B.nom = String(m.nom || 'Ami'); B.skin = m.skin; B.cap = m.cap | 0; B.ob = m.ob ? 1 : 0;   /* ob : ce jeu-là sait recevoir un objet avec le Pokémon (depuis le 2026-12-16) ; un vieux jeu encore ouvert le perdrait */ B.avec = m.avec; if (!M.engage && B.avec && B.avec !== sid) { L.ami = null; L.plein = t; lache(); return; }   /* il échange déjà avec quelqu'un d'autre */ B.fait = Array.isArray(m.fait) ? m.fait.filter(q => typeof q === 'string').slice(-12) : []; B.ok = m.ok || null; B.engage = m.engage || null;
       const o = clair(m.offre), F = faits(); if (!o || F.some(q => q.split('+').includes(o.k))) B.offre = null; else if (!B.offre || B.offre.k !== o.k) { const s = crochets.verifie(o.s); B.offre = s ? { k: o.k, s } : null; B.faux = !s; }
       /* « apres » : cet état-là est plus récent que son accord (M.vers, gardé avec l'échange) et n'en parle plus. Un vieux message en retard ne doit surtout pas annuler */
       if (M.engage) B.apres = B.ok !== M.engage && B.engage !== M.engage && !B.fait.includes(M.engage) && !vieux && (B.d > M.vers[0] || B.d === M.vers[0] && B.n > M.vers[1]);
