@@ -7523,7 +7523,7 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   const bits = C.teintesDe = m => m.teintes || (m.shiny === 2 ? 1 : 0);   // bit 0 : la couleur super chromatique d'origine
   C.aTeinte = (m, n) => !!(bits(m) & (1 << n));
   C.estSup = s => s === 2 || s > 20;
-  C.natif = m => m.pig ? m.pig - 1 : m.shiny === 2 ? 2 : m.shiny ? 1 : 0;   // ce qu'il était sans pigment (prix de revente, Pokédex)
+  C.natif = m => m.pig ? m.pig - 1 : m.shiny === 2 ? 2 : m.shiny ? 1 : 0;   // ce qu'il était sans pigment (prix de revente ; le Pokédex compte aussi la couleur d'un pigment)
   C.peutPig = m => C.natif(m) > 0;   // un pigment ne se donne qu'à un Pokémon né chromatique ou super chromatique (demande du 2026-12-15) ; un normal déjà peint garde ses couleurs, sans nouveau tirage
   /* le tirage pour le Pokémon m : 3 % pour l'Éclat, 3 % pour l'Ombre, et le reste entre les dix Types. Peu de doublons (demande du 2026-12-15) : tant qu'il reste un Type à débloquer, 1 tirage sur 20 seulement retombe sur un Type déjà là ;
      une rare déjà débloquée laisse sa place à un Type. L'Éclat et l'Ombre restent à 3 % chacune, TOUJOURS (sa demande). */
@@ -7704,12 +7704,12 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-16zz', date: '16 décembre',
+  C.MAJ = { id: '2026-12-16zzz', date: '16 décembre',
     // en bref, dans le message du début : trois lignes au plus
     bref: F => [F.lg && F.lg.d && F.lg.d.fini ? 'ARCEUS t\'attend, TOUT EN HAUT du ciel !' : F.ligue ? 'Gagne la 2e LIGUE : un SECRET t\'attend...' : 'Évoli a DEUX NOUVELLES évolutions !', 'Ta BOÎTE PC est toute neuve : 30 boîtes !', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont de retour, jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Les PIGMENTS changent de règle.'])],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, l3 = F.lg && F.lg.d && F.lg.d.fini, ou = F.ou || {}, retour = C.retourOuvert(); return [
       ['Mise à jour du ' + C.MAJ.date, '- La BOÎTE PC, en 30 boîtes !', ...(l3 ? ['- Deux nouveaux DOMINANTS.'] : l2 ? ['- Un secret après la 2e LIGUE...', '- Maître WiWi est plus FORT.'] : ['- ÉCHANGE avec un ami !']), '- Deux NOUVEAUX Évolis.', ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
-      ['La Boîte PC', '- 30 BOÎTES de 30 places !', '- Change leur nom, leur décor.', '- Glisse tes Pokémon.', '- « Mes équipes » : garde cinq équipes prêtes !'],
+      ['Boîte PC et Pokédex', '- 30 BOÎTES de 30 places !', '- Change leur nom, leur décor.', '- Glisse tes Pokémon.', '- « Mes équipes » : garde cinq équipes prêtes !', '! Un pigment compte au POKÉDEX.'],
       ...(l3 ? [['La Tour Céleste', '- Savane, à gauche : le GRAND ESCALATOR.', '- Quatre étages, quatre énigmes.', '- Des Pokémon jamais vus.', '! Plus FLUIDE, et ARCEUS a de plus belles couleurs.'],
         (ou.arc || {}).cap ? ['Arceus', 'Il te devait quelque chose : sa MÉGA-GEMME !', '- Elle est dans ton Sac.', '- Fais-la tenir à ARCEUS.', '! Puis MÉGA-ÉVOLUE, en combat.'] : ['Arceus', 'Il a TROIS visages !', '- Trois royaumes : X, Y et Z.', '- Choisis-en UN, pour toujours.', '- Il tient sa MÉGA-GEMME.', '! R relance la rencontre.']] : []),
       ...(ou.o && !l3 ? [['Le Grand Escalator', 'Tout à gauche de la SAVANE, dans les fleurs.', '- Il monte au PORTAIL DU CIEL.', '- La corde tombe après la 2e LIGUE.', '! Retiens bien l\'endroit.']] : []),
@@ -9500,7 +9500,7 @@ C.Combat = ui => {
       move(d) { const n = L.length, t = this.sel; if (t >= n) { if (d === 1 || d === 2) this.sel = t === n ? n + 1 : n; else this.sel = d === 0 ? (t === n ? 0 : 1) : n - (t === n && n % 2 === 0 ? 2 : 1); return; }
         if (d === 1 || d === 2) { const u = t ^ 1; if (u < n) this.sel = u; } else { const u = t + (d === 0 ? 2 : -2); this.sel = u < 0 ? n + (t & 1) : u >= n ? n + (t & 1) : u; } } };
     const maj = () => { L.length = 12; if (C.aTeinte(m, 0)) L.push(0); if (C.aTeinte(m, 13)) L.push(13); }, porte = m.shiny === 2 ? L.indexOf(m.teinte | 0) : -1; maj(); s.sel = m.shiny === 2 ? Math.max(0, L.indexOf(m.teinte | 0)) : L.length;
-    const tirage = function* (it, c) { it.q--; s.av = { teintes: C.teintesDe(m), shiny: m.shiny, teinte: m.teinte | 0 }; const neuf = C.pigmente(m, c), R_ = C.teinteInfo(c); sprite(m.dex, false, 20 + c); sprite(m.dex, true, 20 + c); if (C.persist) C.persist();   /* tiré et noté tout de suite */
+    const tirage = function* (it, c) { it.q--; s.av = { teintes: C.teintesDe(m), shiny: m.shiny, teinte: m.teinte | 0 }; const neuf = C.pigmente(m, c); shMon(m); const R_ = C.teinteInfo(c); sprite(m.dex, false, 20 + c); sprite(m.dex, true, 20 + c); if (C.persist) C.persist();   /* tiré et noté tout de suite */
       s.note = null; s.tir = { t: 0, pur: it.pur | 0 }; let tic = 0; while (s.tir.t < 2.7) { s.tir.t += DT; const u = 2.2 * Math.pow(s.tir.t / 2.7, 0.55) * 12 | 0; if (u !== tic) { tic = u; sfx('tick'); } yield; }
       s.tir = null; s.t1 = time; s.eclat = { t: time, c }; maj(); s.sel = L.indexOf(c); sfx(R_.rare ? 'grand' : 'pop'); sfx('shiny'); s.note = it.pur ? (it.pur === 11 ? 'L\'ÉCLAT est à lui !' : 'L\'OMBRE est à lui !') : neuf ? 'Nouvelle couleur !' : 'Tu l\'avais déjà !'; IN.act = IN.back = IN.click = false; IN.dir = null; if (C.onOrder) C.onOrder(); };
     if (pur) { B.screen = s; yield* tirage(pur, pur.pur); }
@@ -9937,7 +9937,7 @@ C.Combat = ui => {
       if (IN.back) { stop = true; break; } yield; }
     if (stop) { IN.back = false; s.show = 'from'; yield* tween(0.4, k => { s.white = 1 - k; }); s.white = 0; yield* say('Hein ? ' + old + " n'a pas évolué !"); B.screen = null; return false; }
     s.show = 'to'; s.flash = 1; sfx('statUp'); for (let i = 0; i < 40; i++) s.parts.push({ a: Math.random() * Math.PI * 2, r: 4, out: 60 + Math.random() * 60, life: 0.8 });
-    const D = spec(to), hp0 = m.max, sh = C.natif(m); shMark(m.dex, sh); shMark(to, sh); m.dex = to; if (!m.nick) m.name = D[0].slice(0, 10); m.types = D[1]; m.base = D[2]; m.rate = D[3]; m.bexp = D[4]; calc(m); if (m.hp > 0) m.hp = Math.min(m.max, m.hp + m.max - hp0); ab(m); dexMark(to, 2);
+    const D = spec(to), hp0 = m.max; shMon(m); shMon(m, to); m.dex = to; if (!m.nick) m.name = D[0].slice(0, 10); m.types = D[1]; m.base = D[2]; m.rate = D[3]; m.bexp = D[4]; calc(m); if (m.hp > 0) m.hp = Math.min(m.max, m.hp + m.max - hp0); ab(m); dexMark(to, 2);
     yield* tween(0.7, k => { s.flash = 1 - k; s.white = 1 - k; }); s.flash = s.white = 0; cry(to); if (C.music) C.music.battle('capture');   // l'air de fête
     yield* say('Félicitations ! ' + old + ' a évolué en ' + D[0] + ' !'); yield* learn(m, true); B.screen = null; return true; }
   function* evolveAll() { if (!B || B.solo || !team.some(m => m.hp > 0)) return; for (const m of team.slice()) if (m.lvUp) { m.lvUp = 0; yield* evolve(m); } }
@@ -10257,10 +10257,10 @@ C.Combat = ui => {
   // le Pokédex retient ce qu'on a vu (1) et attrapé (2) là-haut ; ce qui est dans l'équipe ou la Boîte compte comme attrapé
   const DX = () => C.flags.dex || (C.flags.dex = {}), dexMark = (dex, v) => { const d = DX(); if ((d[dex] | 0) < v) d[dex] = v; }, dexState = dex => owned(dex) ? 2 : DX()[dex] | 0;
   // les couleurs rares déjà eues (1 : chromatique, 2 : super chromatique, 3 : les deux) ; on note à la capture, à l'évolution, et en regardant l'équipe et la Boîte
-  const SH = () => C.flags.dexs || (C.flags.dexs = {}), shMark = (dex, sh) => { if (sh) { const d = SH(), b = sh === 2 ? 2 : 1; if (((d[dex] | 0) & b) === 0) d[dex] = (d[dex] | 0) | b; } }, shScan = () => { for (const m of team.concat(pc)) shMark(m.dex, C.natif(m)); }, shCount = () => { let a = 0, b = 0; for (const k in SH()) { if (SH()[k] & 1) a++; if (SH()[k] & 2) b++; } return [a, b]; };
+  const SH = () => C.flags.dexs || (C.flags.dexs = {}), shMark = (dex, sh) => { if (sh) { const d = SH(), b = sh === 2 ? 2 : 1; if (((d[dex] | 0) & b) === 0) d[dex] = (d[dex] | 0) | b; } }, /* un Pokémon entier : sa couleur de naissance ET celle d'un pigment comptent (demande du 2026-12-16 : un starter peint manquait au Pokédex) */ shMon = (m, dex = m.dex) => { shMark(dex, C.natif(m)); if (m.shiny === 2) shMark(dex, 2); }, shScan = () => { for (const m of team.concat(pc)) shMon(m); }, shCount = () => { let a = 0, b = 0; for (const k in SH()) { if (SH()[k] & 1) a++; if (SH()[k] & 2) b++; } return [a, b]; };
   // les Méga du Pokédex : en couleur si le Pokémon est capturé, en gris si on a seulement croisé la Méga en combat, et sinon une ombre sans nom (demandé le 2026-12-14 : ça gâchait la surprise) ; celles qui n'ont pas encore d'image n'y sont pas
-  // la couleur d'un super chromatique dans le Pokédex : celle du super qu'on possède vraiment (pas repeint au pigment), sinon l'ancienne
-  const supVu = d => { const m = team.concat(C.pc || []).find(q => q && q.dex === +d && C.natif(q) === 2 && q.teinte); return m ? 20 + m.teinte : 2; };
+  // la couleur d'un super chromatique dans le Pokédex : celle du super qu'on possède (né ainsi d'abord, sinon peint au pigment), sinon l'ancienne
+  const supVu = d => { const L = team.concat(C.pc || []).filter(q => q && q.dex === +d && q.shiny === 2 && q.teinte), m = L.find(q => C.natif(q) === 2) || L[0]; return m ? 20 + m.teinte : 2; };
   const dexDe = k => +(MEGA[k].d || k), eue = k => dexState(dexDe(k)) === 2 && (k !== '150w' || !!(C.flags.zal && C.flags.zal['150w'])) /* Méga-Mewtwo W : il faut avoir capturé CELUI du temple */ && (!/^493[xyz]$/.test(k) || !!C.flags.ou && !!C.flags.ou.arc && C.flags.ou.arc.cap === k[3]) /* les trois Méga-Arceus : seulement celle qu'on a choisie et capturée */, vueM = k => eue(k) || !!(C.flags.dexm && C.flags.dexm[k]), nomM = k => vueM(k) ? MEGA[k].n : '- - - - -', imM = k => { const im = sprite(MEGA[k].spr, false, false); return eue(k) ? im : vueM(k) ? gris(im, k) : sombre(im, 'M' + k); };
   let MXL = null; const megaIds = () => MXL || (MXL = Object.keys(MEGA).filter(k => { const p = MEGA[k].spr; return spec(dexDe(k)) && !(typeof p === 'string' && p[0] === 'd' && C.dominants && !C.dominants.IMAGES.includes(+p.slice(1))); }).sort((a, b) => dexDe(a) - dexDe(b) || (a < b ? -1 : 1))), megasDe = d => megaIds().filter(k => dexDe(k) === d), megaCount = () => megaIds().filter(eue).length;
   const dexIds = () => [...new Set(Object.keys(DEX).concat(Object.keys(DX())).map(Number))].filter(d => spec(d)).sort((a, b) => a - b);
@@ -10713,7 +10713,7 @@ C.Combat = ui => {
         if (res === 'capture') { delete S[key]; delete N[key]; }   /* fuite, défaite ou K.O. : un chromatique garde ses couleurs et nous attend ; seuls la capture et le Reset l'effacent */ cb(res); }); }; go(); }
   const begin = (gen, state, cb) => { B = state; if (!state.solo) { state.pics = [0, 0]; state.cote = [{}, {}]; for (const k of ['rain', 'sun', 'sand', 'snow']) { let v = 0; Object.defineProperty(state, k, { configurable: true, enumerable: true, get: () => v && B === state && calme() ? 0 : v, set: x => { v = x; } }); } } onEnd = cb; if (!state.solo) for (const m of team) m.held0 = m.item || null; IN.act = IN.back = IN.click = IN.redo = false; IN.dir = null; script = state.solo ? gen : (function* () { const r = yield* gen; for (const m of team) if (!m.mega) propre(m);   /* avant d'évoluer : plus de talent bloqué, de type changé ni d'apparence copiée */ if (r === 'victoire') yield* ramasse(); if (r !== 'ko' && r !== 'reset') yield* evolveAll(); return r; })(); script.next(); };
   // les outils des écrans faits dans un autre fichier (echange.js) : s.dessine(s) dessine l'écran
-  C.outilsCB = { R, P, text, ctext, rbox, row, frame, listRows, notes, pill, star, sk, genreIc, hiSprite, sprite, ok, sfx, cry, load, give, spec, talents, tname, ab, dexMark, shMark, wrap, ITEM, MOVES, STA, NAT, LET, IN, pick, mkMon, get actif() { return !!script; }, get g() { return g; }, get hits() { return hits; }, get B() { return B; }, get t() { return time; }, get dt() { return DT; }, fiche: ficheScreen, ecrire, plusFort, lance: (gen, cb) => begin(gen, { solo: true, cur: -1 }, cb) };
+  C.outilsCB = { R, P, text, ctext, rbox, row, frame, listRows, notes, pill, star, sk, genreIc, hiSprite, sprite, ok, sfx, cry, load, give, spec, talents, tname, ab, dexMark, shMark, shMon, wrap, ITEM, MOVES, STA, NAT, LET, IN, pick, mkMon, get actif() { return !!script; }, get g() { return g; }, get hits() { return hits; }, get B() { return B; }, get t() { return time; }, get dt() { return DT; }, fiche: ficheScreen, ecrire, plusFort, lance: (gen, cb) => begin(gen, { solo: true, cur: -1 }, cb) };
   C.snapshot();   /* pose C.snapshot1, un seul Pokémon : pour les échanges */
   return { nomDe: s => s.nick || spec(s.dex)[0], team, bag, pc, heal, sprite, update, draw, get active() { return !!script; }, get full() { return !!B && !B.solo; }, /* y a-t-il un Évoli finement dessiné au combat ? */ get fin() { if (!B || B.solo) return false; const L = B.duo ? B.duo.foe.concat(B.duo.me) : [B.foe, B.me]; return L.some(S => S && S.mon && SOEUR.has(spriteOf(S.mon, S.mine))); }, get state() { return B; }, get choosing() { return !!(B && (B.screen || B.menu)); },
     manuel(cb, direct) { begin(manuelScreen(direct), { solo: true, cur: -1 }, cb); }, options(cb) { begin(optScreen(), { solo: true, cur: -1 }, cb); }, dex(cb) { begin(dexScreen(), { solo: true, cur: -1 }, cb); }, pcBox(cb) { begin(pcScreen(), { solo: true, cur: -1 }, cb); }, map(cb) { begin(mapScreen(), { solo: true, cur: -1 }, cb); }, card(cb) { begin(pageScreen('card'), { solo: true, cur: -1 }, cb); },
@@ -10968,7 +10968,7 @@ C.EchangeInit = () => {
     },
     conclut(tx) {
       const d = D(), p = d.p; if (!p) return; const [m, obj] = confie(p.s, p.ou); range(m, p.ou); if (p.suivi && team.includes(m)) C.follow = m;
-      d.f = d.f.concat(tx).slice(-12); d.n = (d.n | 0) + 1; d.nom = p.nom; d.p = null; K.shMark(m.dex, m.shiny === 2 ? 2 : m.shiny ? 1 : 0); K.dexMark(m.dex, 2); maj(); L.mien = L.joint = null;
+      d.f = d.f.concat(tx).slice(-12); d.n = (d.n | 0) + 1; d.nom = p.nom; d.p = null; K.shMon(m); K.dexMark(m.dex, 2); maj(); L.mien = L.joint = null;
       L.ev.push({ recu: m, obj, donne: K.load(p.mien), nom: p.nom, boite: !team.includes(m) });
     },
     annule() { const d = D(), p = d.p; if (!p) return; const [m] = confie(p.mien, p.ou); if (p.sac) K.give(p.sac); range(m, p.ou); if (p.suivi && team.includes(m)) C.follow = m; d.p = null; maj(); L.mien = m; L.ev.push({ rendu: m, nom: p.nom }); }
