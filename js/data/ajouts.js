@@ -4,8 +4,8 @@
    Pamo → Pamoss → Pohmarmotte (le partenaire du Maître Kinku, 5e Arène).
    Les attaques citées existent toutes dans MOVES.
    ===================================================================== */
-import { DEX, MOVES } from './pokedex.js?v=13e9234f36';
-import { DEX_TALENTS, TALENTS } from './talents.js?v=13e9234f36';
+import { DEX, MOVES } from './pokedex.js?v=55e797f17e';
+import { DEX_TALENTS, TALENTS } from './talents.js?v=55e797f17e';
 
 const ADD = {
   648: { name: 'Meloetta', types: ['Normal', 'Psy'], stats: { pv: 100, atk: 77, def: 77, spa: 128, spd: 128, spe: 90 }, exp: 270, h: 0.6, kg: 6.5, growth: 'lent', catch: 3, gender: -1, legend: true,

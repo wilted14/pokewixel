@@ -1,14 +1,14 @@
 /* Les espèces et leurs attaques du jeu 3D, traduites pour le monde en pixels (Îles Célestes).
    Utilisé par le jeu 3D (celeste.js) et par la page qui lance directement le jeu en pixels (pixel.html). */
-import { DEX, MOVES } from './data/pokedex.js?v=13e9234f36';
-import { ZA } from './data/ajouts-za.js?v=13e9234f36';   // les espèces des Méga de Légendes Z-A, seulement ici
-import { OUB } from './data/ajouts-oublies.js?v=13e9234f36';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
-import { SIG, SIG_MOVES } from './data/signatures.js?v=13e9234f36';   // les attaques signature, seulement ici
-import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=13e9234f36';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
-import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=13e9234f36';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
-import { EVL, EVL_APP } from './data/ajouts-evolis.js?v=13e9234f36';   // Ryuli et Metali, les deux évolutions d'Évoli de la Vallée aux Neuf Lanternes, seulement ici
-import { ARC, ARC_APP } from './data/ajouts-arceus.js?v=13e9234f36';   // les espèces de la Tour Céleste et des mondes d'Arceus, seulement ici
-import './data/ajouts.js?v=13e9234f36';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
+import { DEX, MOVES } from './data/pokedex.js?v=55e797f17e';
+import { ZA } from './data/ajouts-za.js?v=55e797f17e';   // les espèces des Méga de Légendes Z-A, seulement ici
+import { OUB } from './data/ajouts-oublies.js?v=55e797f17e';   // les espèces des Terres Oubliées (après la Ligue), seulement ici
+import { SIG, SIG_MOVES } from './data/signatures.js?v=55e797f17e';   // les attaques signature, seulement ici
+import { SIG2, SIG_MOVES2 } from './data/signatures-oubliees.js?v=55e797f17e';   // celles des Terres Oubliées (Lame en Peine, Canon Blindé…)
+import { AT_MOVES, IDS, SEUIL, APP } from './data/attaques-toutes.js?v=55e797f17e';   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
+import { EVL, EVL_APP } from './data/ajouts-evolis.js?v=55e797f17e';   // Ryuli et Metali, les deux évolutions d'Évoli de la Vallée aux Neuf Lanternes, seulement ici
+import { ARC, ARC_APP } from './data/ajouts-arceus.js?v=55e797f17e';   // les espèces de la Tour Céleste et des mondes d'Arceus, seulement ici
+import './data/ajouts.js?v=55e797f17e';   // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
 /* ---------- les espèces et leurs attaques, traduites pour le moteur de combat 2D ---------- */
 const STAT_DROP = { growl: 'atk', charm: 'atk', 'baby-doll-eyes': 'atk', 'play-nice': 'atk', 'feather-dance': 'atk', 'tail-whip': 'def', leer: 'def', screech: 'def' };
@@ -37,6 +37,7 @@ const FIXED = { 'natures-madness': 'half', 'sonic-boom': 20, 'dragon-rage': 40 }
 // attaques de statut que le moteur ne sait pas jouer en entier : on ne les apprend pas
 const SKIP_STA = new Set(['stockpile', 'aromatic-mist', 'stuff-cheeks', 'magnetic-flux', 'memento', 'flatter', 'swagger', 'toxic-thread', 'rototiller', 'flower-shield', 'strength-sap', 'captivate', 'venom-drench', 'defog', 'sweet-scent', 'swallow', 'heal-pulse']);
 const special = (id, m, o) => { if (id === 'thunder' || id === 'hurricane') o.wa = 'rain'; if (id === 'blizzard') o.wa = 'snow';   /* wa : ne rate jamais sous cette météo */ if (m.pow > 0) { if (m.hits) { o.hits = m.hits; if (id === 'triple-kick' || id === 'triple-axel') o.inc = 1; } if (m.crit) o.crit = m.crit; if (m.fixed || FIXED[id]) o.fx = m.fixed || FIXED[id]; if (RECHARGE.has(id)) o.rech = 1; if (RAMPAGE.has(id)) o.ramp = 1; if (CHARGE2[id]) o.chg = CHARGE2[id]; if (TRAPPING.has(id)) o.trap = 1; if (PIVOT.has(id)) o.pv = 1; if (CRASH.has(id)) o.crash = 1; if (id === 'false-swipe' || id === 'hold-back') o.fs = 1; if (VAR_POW[id]) o.vp = VAR_POW[id]; if (RECOIL[id] && !o.dr) o.dr = RECOIL[id]; if (id === 'tri-attack') o.tri = 20; if (id === 'future-sight' || id === 'doom-desire') o.fut = 1; if (SELF_DROP.has(id) && o.sx) o.sf = 1; }
+  if (id === 'first-impression') o.first = 1;   /* Escarmouche : seulement au premier tour sur le terrain, comme Bluff */
   if (FORCE_OUT.has(id)) o.sw = 1; if (POWDER.has(id)) o.pw = 1; return o; };   // les stats que le combat en pixels sait monter et baisser (pas la Précision)
 export function move2d(id) {
   const m = MOVES[id]; if (!m || SKIP.has(id)) return null;
