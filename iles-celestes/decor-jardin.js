@@ -92,6 +92,6 @@
       vie(ar, (c, X0, Y1, T) => { halo(c, X0 + 37, Y1 + 46, 26, '#ffd0e4', 0.16 + 0.05 * sin(T * 2)); for (let q = 0; q < 12; q++) { const u = mod(T * 0.32 + q / 12, 1), a = X0 + 37 + (hash(q, 1, 3373) - 0.5) * (20 + u * 60) + sin(T * 2 + q) * 4, b = Y1 + 34 + hash(q, 2, 3373) * 16 + u * 44; c.globalAlpha = sin(u * PI); R(c, a, b, sin(T * 5 + q) > 0 ? 3 : 2, 2, RO[3 + q % 3]); } c.globalAlpha = 1; });
       objs.push({ img: ar, x: X * 16 + 8 - 37, y: Y * 16 + 17 - ar.height + 1, by: Y * 16 + 10 }); for (let b = 2; b <= 4; b++) for (let a = -2; a <= 2; a++) if (s.g(35 + a, b) !== '#') solid[I(s.x0 + 35 + a, s.y0 + b)] = 1; s.ombres.push([35 * 16 + 8, 5 * 16 - 2, 36, 5]);
       for (const [i, j] of [[33, 6], [37, 6], [33, 7], [37, 7]]) if (s.g(i, j) !== '#' && !solid[I(...s.abs(i, j))] && !s.signeT) { s.signeT = 1; signe(s, i, j, ['ARCHE FLEURIE. Derrière : LE JARDIN QUI ATTEND. Personne ne sait ce qu\'il attend. Lui non plus.', 'Attention : si tu passes, ta visite du Safari est finie. Tu gardes tes Pokémon, promis.']); } }
-    O.jardinQ.RO = RO;
+    O.jardinQ.RO = RO; O.kitJ = { houppe, cerisier, CE, RO, TR, PI_, lampe, massif, VE, rosace, ciel: r.ciel };   // pour le Bois du Temps (decor-celebi.js)
   });
 })();

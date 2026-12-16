@@ -60,6 +60,7 @@
     { dex: 1006, p: OB.mewtwo.jardin.abs(38, 42), lv: 86, aura: 'lames', col: ['#1c4c3c', '#ff4c90', '#b8fff4'], types: null, plus: [0, 40, 15, 15, 15, 15], ab: 'sharpness', gem: 'Gardeferite' });
   /* les mêmes auras, mais sans case : les as de Menthe (189) et de Brook (730), les Méga des gros dresseurs et des cadeaux des champions (oublies-champions.js), celle de WiWi (1007), les deux autres légendaires des sanctuaires (894, 792 : oublies-antres.js), ceux du ciel et des deux tanières (151, 642, 1005, 895, 853 : oublies-ciel.js), et les cinq Rois du Safari (oublies-safari.js) */
   const X = [
+    { dex: 251, aura: 'feuilles', col: ['#1c5c4c', '#7cf0d8', '#f4fff8'], types: ['Plante', 'Fée'], plus: [0, 10, 15, 40, 15, 20], ab: 'natural-cure', gem: 'Celebite' },   // Méga-Celebi : son dessin (2026-12-16), l'histoire du Jardin Qui Attend (oublies-celebi.js)
     { dex: 189, aura: 'feuilles', col: ['#3c6c2c', '#b0f070', '#ffffff'], types: null, plus: [0, 0, 30, 45, 15, 10], ab: 'chlorophyll' },
     { dex: 730, aura: 'feuilles', col: ['#1c3c6c', '#70c8e8', '#ffd0d8'], types: null, plus: [0, 0, 20, 44, 20, 16], ab: 'liquid-voice' },
     { dex: 184, aura: 'roche', col: ['#1c3c7c', '#58a8f0', '#e8fcff'], types: ['Eau', 'Glace'], plus: [0, 10, 35, 20, 35, 0], ab: 'huge-power' },
@@ -101,7 +102,7 @@
     { dex: 818, aura: 'foudre', col: ['#1c5c8c', '#8ce0ff', '#ffffff'], types: ['Eau', 'Vol'], plus: [0, 0, 15, 45, 20, 20], ab: 'drizzle' },
     { dex: 908, aura: 'feuilles', col: ['#1c4c2c', '#f05c9c', '#ffe0f0'], types: null, plus: [0, 35, 10, 10, 15, 30], ab: 'technician' },
     { dex: 914, aura: 'lames', col: ['#1c2c8c', '#6cd0f0', '#ffe070'], types: null, plus: [0, 30, 15, 10, 15, 30], ab: 'dancer' }];
-  const IMAGES = [157, 389, 395, 503, 724, 815, 818, 908, 914, 24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 937, 975, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
+  const IMAGES = [251, 157, 389, 395, 503, 724, 815, 818, 908, 914, 24, 55, 76, 78, 128, 135, 141, 150, 151, 154, 160, 169, 184, 189, 217, 235, 245, 249, 250, 275, 286, 289, 330, 332, 335, 336, 365, 367, 392, 405, 411, 426, 429, 430, 461, 462, 466, 467, 468, 469, 472, 473, 474, 477, 497, 534, 547, 553, 571, 579, 635, 642, 693, 695, 727, 730, 758, 778, 784, 792, 812, 823, 844, 853, 861, 880, 887, 894, 895, 911, 937, 975, 1005, 1006, 1007];   // les numéros dont l'image de Méga est dans mega-images/
   const SANS_DOS = [128, 275];   // l'image de dos manque encore : de dos, ils gardent leur image normale
   const D = window.C.dominants = { L, X, IMAGES, SANS_DOS, de: {} }; for (const q of L.concat(X)) D.de[q.dex] = q; D.de['150w'] = { aura: 'foudre', col: ['#4c1c8c', '#e070ff', '#f4e8ff'] };   // Méga-Mewtwo W : la seule rangée par sa clé, l'autre Méga de Mewtwo n'a pas d'aura
 

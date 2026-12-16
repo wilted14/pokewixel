@@ -119,6 +119,13 @@ C.MANUEL = u => {
       ['Les 8 adeptes', 'Ils sont bien cachés. Enfin, ils croient.', '- 3 dans les Jardins.', '- 4 dans la Nef.', '- Le dernier devant l\'autel.', '! Les Pokémon rares aiment les herbes violettes.'],
       ['La Grande Porte', 'Elle est tout au fond.', '- Frappe. Écoute.', '- Il demande du PAPIER.', '! Pas assez épais ? Plie.'],
       ['Le Grand W', 'Il méga-évolue en plein combat.', '- R relance la rencontre.', '- Tu peux le capturer : il a sa Méga-Gemme.']] }] : []),
+    ...((F.ou || {}).cb ? [{ n: 'Le Bois du Temps', d: 'Celebi et le grand sablier.', ic: 'masterball', P: [
+      ['Le Bois du Temps', 'Derrière l\'arbre du Jardin Qui Attend.', '- Hortense ouvre la porte.', '- Pas de chrono, ici.', '! Une infirmière, près de l\'entrée.'],
+      ['Les saisons', 'Une cloche change la saison.', '- Chaque passage a SA saison.', '- Une cloche sur chaque île.', '! Lis les panneaux.'],
+      ['L\'écho', 'Ton écho refait tes pas, 5 secondes après.', '- Deux dalles, en même temps.', '! Une pour toi, une pour lui.'],
+      ['L\'Horloge-Fleur', 'Le levier fait avancer l\'aiguille.', '- Quelle heure ? Celle où Celebi est partie.', '! Éloi s\'en souvient.'],
+      ['Méga-Celebi', 'Au combat, elle est déjà en Méga.', '- R relance la rencontre.', '- Elle porte sa Méga-Gemme.', '- Elle te suit en Méga.', '! Normale ? Parle à Hortense.'],
+      ['Les herbes du Bois', 'Des Pokémon jamais vus ailleurs !', '- Pas les mêmes dans les trois parties du Bois.']] }] : []),
     { n: C.seul ? 'Options, sauvegardes' : 'Les Options', d: C.seul ? 'Réglages, trois parties.' : 'Sons, texte, touches.', ic: C.seul ? 'sauve' : 'ctrl', P: [
       ['Les Options', '- Ouvre le Menu, puis Options.', '- Sons et Musique : le volume.', '- Vitesse du texte.', doigt ? '- Taille de la croix.' : '- Les touches du clavier.', '! ' + (C.seul ? 'Elles sont aussi sur l\'écran titre.' : 'Les réglages restent, même si tu quittes.')],
       ...(C.seul ? [['Ta partie', 'Le jeu garde ta partie tout seul, à chaque étape.', '- Menu, Sauver : au cas où.', '- Menu, Titre : pour sortir.'],

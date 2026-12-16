@@ -22,7 +22,9 @@ C.OubliSafari = K => {
     [0.085, [[906, 2.6], [909, 2.6], [912, 2.6], [987, 2.2], [862, 1.9], [998, 1.6], [1000, 1.6]]]], RARE = new Set();
   RARES.forEach(([part, L], k) => { const T = ET[k].T, tot = T.reduce((a, q) => a + q[1], 0); L = L.filter(([d]) => C.spec(d)); for (const [d, p] of L) { RARE.add(d); T.push([d, tot * part / (1 - part) / L.length, p]); } });
   const SA = [1, 2, 3, 4, 5].map(k => O['saf' + k]), OUV = [() => true, () => B(1), () => B(2), () => B(4), fini], QUI = ['', 'la Fourchette de Menthe', 'le Couteau de Brook', 'les couverts du Mont Boum', 'la fin de toute cette histoire'];
-  ET.forEach((e, k) => zone('sf' + (k + 1), SA[k], e.lv, e.T, 7));
+  // onze Pokémon par étage (sept avant, demande du 2026-12-16 : « un peu plus, mais garde le taux »). Le jeu évite de montrer deux fois la même espèce : à onze, cela ferait sortir bien plus d'introuvables (6 % deviendrait 10 %).
+  // Chacun ne se compare donc qu'à sept voisins (vois) : les parts restent celles d'avant, espèce par espèce (6, 8, 10, 12 et 13 %, calculé ; à refaire si on change l'un des deux nombres)
+  ET.forEach((e, k) => { zone('sf' + (k + 1), SA[k], e.lv, e.T, 11); const L = g.wilds.filter(w => w.zone === 'sf' + (k + 1)); L.forEach((w, i) => { w.vois = [1, 2, 3, 4, 5, 6, 7].map(q => L[(i + q) % L.length]); }); });
   let S = null;   // la visite en cours : t secondes, b Balls, n captures, dit : les annonces faites
   const temps = () => S ? S.t : 0, X0 = (k, pct, X) => ({ lv: round(ET[k].lv[0] + Math.random() * (ET[k].lv[1] - ET[k].lv[0])), pct, balls: () => S ? S.b : 0, lance: () => { if (S) S.b--; }, temps: () => S ? S.t - (S.d0 != null ? CB.temps - S.d0 : 0) : 0, passe: s => { if (S) { S.t -= s; S.d0 = null; } }, ...X });
   // le coup de pouce des chromatiques (demande du 2026-12-15) : x1,5, x2 et x3 aux étages 3, 4 et 5, pour ceux qui sortent à l'étage où l'on est, pendant une visite. Tout en haut, Éclat et Ombre : 4 % chacune (2 % ailleurs)
