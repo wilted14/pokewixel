@@ -1723,6 +1723,73 @@ const EVL_TAL = {
 };
 
 return { EVL, EVL_APP, EVL_TAL }; })();
+__m['data/ajouts-nuamea'] = (() => { 'use strict';
+/* Écrit par outils/generer-nuamea.mjs : les espèces marines de Nuaméa (jeu en pixels seulement). */
+const NUA = {
+  "550": {"name":"Bargantua","types":["Eau"],"stats":{"pv":70,"atk":92,"def":65,"spa":80,"spd":55,"spe":98},"exp":161,"catch":25,"gender":4,"learn":[[1,"tail-whip"],[1,"water-gun"],[4,"tackle"],[8,"flail"],[12,"aqua-jet"],[16,"bite"],[20,"scary-face"],[24,"headbutt"],[28,"soak"],[32,"crunch"],[36,"take-down"],[40,"final-gambit"],[44,"wave-crash"],[48,"thrash"],[52,"double-edge"],[56,"head-smash"]],"evo":[{"to":902,"level":40}]},
+  "564": {"name":"Carapagos","types":["Eau","Roche"],"stats":{"pv":54,"atk":78,"def":103,"spa":53,"spd":45,"spe":22},"exp":71,"catch":45,"gender":1,"learn":[[1,"water-gun"],[1,"withdraw"],[3,"protect"],[6,"aqua-jet"],[9,"smack-down"],[12,"ancient-power"],[15,"bite"],[18,"wide-guard"],[21,"brine"],[24,"rock-slide"],[27,"crunch"],[30,"curse"],[33,"iron-defense"],[36,"aqua-tail"],[39,"rain-dance"],[42,"hydro-pump"],[45,"shell-smash"]],"evo":[{"to":565,"level":37}]},
+  "565": {"name":"Mégapagos","types":["Eau","Roche"],"stats":{"pv":74,"atk":108,"def":133,"spa":83,"spd":65,"spe":32},"exp":173,"catch":45,"gender":1,"learn":[[1,"water-gun"],[1,"withdraw"],[1,"protect"],[1,"aqua-jet"],[9,"smack-down"],[12,"ancient-power"],[15,"bite"],[18,"wide-guard"],[21,"brine"],[24,"rock-slide"],[27,"crunch"],[30,"curse"],[33,"iron-defense"],[36,"aqua-tail"],[41,"rain-dance"],[46,"hydro-pump"],[51,"shell-smash"]],"evo":[]},
+  "594": {"name":"Mamanbo","types":["Eau"],"stats":{"pv":165,"atk":75,"def":80,"spa":40,"spd":45,"spe":65},"exp":165,"catch":75,"gender":4,"learn":[[1,"pound"],[1,"play-nice"],[5,"aqua-ring"],[9,"aqua-jet"],[13,"helping-hand"],[13,"wide-guard"],[21,"protect"],[25,"water-pulse"],[29,"healing-wish"],[33,"soak"],[37,"wish"],[41,"brine"],[45,"safeguard"],[49,"whirlpool"],[55,"hydro-pump"]],"evo":[]},
+  "746": {"name":"Froussardine","types":["Eau"],"stats":{"pv":45,"atk":20,"def":20,"spa":25,"spd":25,"spe":40},"exp":61,"catch":60,"gender":4,"learn":[[1,"growl"],[1,"water-gun"],[4,"helping-hand"],[8,"beat-up"],[12,"brine"],[16,"tearful-look"],[20,"dive"],[24,"soak"],[28,"uproar"],[32,"aqua-tail"],[36,"aqua-ring"],[40,"endeavor"],[44,"hydro-pump"],[48,"double-edge"]],"evo":[]},
+  "747": {"name":"Vorastérie","types":["Poison","Eau"],"stats":{"pv":50,"atk":53,"def":62,"spa":43,"spd":52,"spe":45},"exp":61,"catch":190,"gender":4,"learn":[[1,"poison-sting"],[1,"peck"],[5,"wide-guard"],[10,"bite"],[15,"venoshock"],[20,"recover"],[25,"pin-missile"],[30,"toxic-spikes"],[35,"liquidation"],[40,"acid-spray"],[45,"poison-jab"],[50,"toxic"]],"evo":[{"to":748,"level":38}]},
+  "771": {"name":"Concombaffe","types":["Eau"],"stats":{"pv":55,"atk":60,"def":130,"spa":30,"spd":130,"spe":5},"exp":144,"catch":60,"gender":4,"learn":[[1,"harden"],[1,"baton-pass"],[5,"helping-hand"],[10,"taunt"],[15,"safeguard"],[20,"counter"],[30,"curse"],[35,"gastro-acid"],[40,"pain-split"],[45,"recover"],[50,"soak"],[55,"toxic"],[60,"memento"]],"evo":[]},
+  "779": {"name":"Denticrisse","types":["Eau","Psy"],"stats":{"pv":68,"atk":105,"def":70,"spa":70,"spd":70,"spe":92},"exp":166,"catch":80,"gender":4,"learn":[[1,"water-gun"],[4,"astonish"],[9,"confusion"],[12,"bite"],[17,"aqua-jet"],[20,"disable"],[25,"psyshock"],[28,"crunch"],[33,"aqua-tail"],[36,"screech"],[44,"wave-crash"]],"evo":[]},
+  "846": {"name":"Embrochet","types":["Eau"],"stats":{"pv":41,"atk":63,"def":40,"spa":40,"spd":30,"spe":66},"exp":56,"catch":255,"gender":4,"learn":[[1,"peck"],[1,"aqua-jet"],[6,"fury-attack"],[12,"bite"],[18,"agility"],[24,"dive"],[30,"focus-energy"],[36,"crunch"],[42,"liquidation"],[48,"double-edge"]],"evo":[{"to":847,"level":26}]},
+  "847": {"name":"Hastacuda","types":["Eau"],"stats":{"pv":61,"atk":123,"def":60,"spa":60,"spd":50,"spe":136},"exp":172,"catch":60,"gender":4,"learn":[[1,"fury-attack"],[1,"bite"],[1,"peck"],[1,"aqua-jet"],[1,"throat-chop"],[18,"agility"],[24,"dive"],[32,"focus-energy"],[40,"crunch"],[48,"liquidation"],[56,"double-edge"]],"evo":[]},
+  "883": {"name":"Hydragla","types":["Eau","Glace"],"stats":{"pv":90,"atk":90,"def":100,"spa":80,"spd":90,"spe":55},"exp":177,"catch":45,"gender":-1,"learn":[[1,"water-gun"],[1,"powder-snow"],[7,"protect"],[14,"icy-wind"],[21,"ancient-power"],[28,"bite"],[35,"aurora-veil"],[42,"freeze-dry"],[49,"super-fang"],[56,"crunch"],[70,"icicle-crash"],[77,"blizzard"]],"evo":[]},
+  "960": {"name":"Taupikeau","types":["Eau"],"stats":{"pv":10,"atk":55,"def":25,"spa":35,"spd":25,"spe":95},"exp":49,"catch":255,"gender":4,"learn":[[1,"sand-attack"],[1,"water-gun"],[4,"mud-slap"],[8,"wrap"],[12,"aqua-jet"],[20,"slam"],[20,"water-pulse"],[24,"headbutt"],[28,"dig"],[32,"sucker-punch"],[36,"throat-chop"],[40,"liquidation"]],"evo":[{"to":961,"level":26}]},
+  "961": {"name":"Triopikeau","types":["Eau"],"stats":{"pv":35,"atk":100,"def":50,"spa":50,"spd":70,"spe":120},"exp":149,"catch":50,"gender":4,"learn":[[1,"sand-attack"],[1,"wrap"],[1,"water-gun"],[1,"mud-slap"],[12,"aqua-jet"],[16,"slam"],[20,"water-pulse"],[24,"headbutt"],[36,"dig"],[42,"sucker-punch"],[48,"throat-chop"],[54,"liquidation"]],"evo":[]},
+  "963": {"name":"Dofin","types":["Eau"],"stats":{"pv":70,"atk":45,"def":40,"spa":45,"spd":40,"spe":75},"exp":63,"catch":200,"gender":4,"learn":[[1,"supersonic"],[1,"water-gun"],[7,"astonish"],[10,"focus-energy"],[13,"aqua-jet"],[17,"double-hit"],[21,"dive"],[25,"charm"],[29,"acrobatics"],[34,"encore"],[39,"aqua-tail"],[44,"mist"],[50,"hydro-pump"]],"evo":[{"to":964,"level":38}]},
+  "964": {"name":"Superdofin","types":["Eau"],"stats":{"pv":100,"atk":70,"def":72,"spa":53,"spd":62,"spe":100},"exp":160,"catch":45,"gender":4,"learn":[[1,"supersonic"],[1,"water-gun"],[7,"astonish"],[10,"focus-energy"],[13,"aqua-jet"],[17,"double-hit"],[21,"dive"],[25,"charm"],[29,"acrobatics"],[34,"encore"],[39,"aqua-tail"],[44,"mist"],[50,"hydro-pump"],[55,"focus-punch"],[61,"wave-crash"]],"evo":[]},
+  "976": {"name":"Délestin","types":["Eau","Psy"],"stats":{"pv":90,"atk":102,"def":73,"spa":78,"spd":65,"spe":70},"exp":167,"catch":100,"gender":4,"learn":[[1,"tackle"],[1,"aqua-jet"],[7,"pluck"],[11,"water-pulse"],[15,"focus-energy"],[20,"slash"],[25,"aqua-cutter"],[35,"night-slash"],[40,"psycho-cut"],[45,"liquidation"],[50,"crunch"],[55,"final-gambit"]],"evo":[]}
+};
+const NUA_APP = {
+  "550": ["02bt4i4j4k4l240c9d0d0f4o2w0o0p0q770s4s0x101213141518604v6z4x1b789q796f1g5053a5549h56bd7z2b83591u985c1z885e4d5g21df5i","",""],
+  "564": ["7n054i4j4k07c4252t0c0f0j4o0o0p0q4q4s3z0x4t101213141531181a4v1b1f1g503c5327549l9hcnej2a5996971u5c2d1z5eag","",""],
+  "565": ["054i4j4k248z07252t0c0f0j4o0o0p0q4s3z0x4t101213141531181a4v1b9q1f1g503c5327549l9hcnej3j2a2b595a96971u5c2ddg1z5eag","",""],
+  "594": ["9r052m4h4i4j4k240c5s0f0h4o0o0p0q4s0x10121314158a5y18604u61624x1ba11f634z1g508ia5bv8ja72b591u5caq3pae8o1z5e4d5g21df5i8t","",""],
+  "746": ["2m4h4i4j250c0f4o0o0p0q0s6w0x10121314153118604v4x1b53547abv9h651u5c2d1z5e4d5g","",""],
+  "747": ["bt4i4j4k0f4ne00o0p0q7q0s0t4s0x1012131415168a18607r7s7t4x1ba11f535q547a9h566g7x9e1s1u5cdv1z9i686p215h6r5i","",""],
+  "771": ["6c0f0h0i0j0o0p7q0s0x101213604u614xa2518i27bvad1z9i","",""],
+  "779": ["012mbt4i4j4k240c5s9d0d0f0h0i4o5u5v0o900p0q0s264s0x1012131415168a3118604v6z7u1b78a17v5k3dc78j9h6g3g2b83co1rbx1u5cdv1zcq5eba5g215ib9","","8815"],
+  "846": ["2m9nbt4i4o2w0oeb0p0q0s0x1213604v1b39a59hd7cdbd2995831u5c6m6n6o884d5g215i","",""],
+  "847": ["2mbt4i4j4k244o2w0o0p0q0s260x1213604v1b39a59hcdbd292b831u5c6m6n884d5g215i","",""],
+  "883": ["05bt4i4j244o0o2y0p0q0x13604v4x1b503cdr5q9l562b5m83595a961u885eag","",""],
+  "960": ["2mbt4i4j4k9d2w0o0p0s3z0x13604vas1b1d53542aay7g2d2e215i","",""],
+  "961": ["2mbt4i4j4k249d2w0o0p0s3z0x138a604v1b1d53542a2bay2d2e215i","",""],
+  "963": ["052m4i4j4k2q9d4n4o2w0o0p0s4s0x1360611b1d8ia59h3g598n67fh5e215i","",""],
+  "964": ["4g052m4i4j4k242q9d4n4o2w0o0p770s4s0v0x1360614v1b781d6fa48ic7a59hcd3g588v3j2b595a1q8n67fh6o5e215idc","","5g01"],
+  "976": ["052m9n06bt4i4j4k245s9df54o0o0p0s4s0x138a606f2b8359ap6mcq88ba4d5g21df5i","",""]
+};
+const NUA_TAL = {
+  "550": {"n":["reckless","adaptability"],"h":"mold-breaker"},
+  "564": {"n":["solid-rock","sturdy"],"h":"swift-swim"},
+  "565": {"n":["solid-rock","sturdy"],"h":"swift-swim"},
+  "594": {"n":["healer","hydration"],"h":"regenerator"},
+  "746": {"n":["schooling"]},
+  "747": {"n":["merciless","limber"],"h":"regenerator"},
+  "771": {"n":["innards-out"],"h":"unaware"},
+  "779": {"n":["dazzling","strong-jaw"],"h":"wonder-skin"},
+  "846": {"n":["swift-swim"],"h":"propeller-tail"},
+  "847": {"n":["swift-swim"],"h":"propeller-tail"},
+  "883": {"n":["water-absorb","ice-body"],"h":"slush-rush"},
+  "960": {"n":["gooey","rattled"],"h":"sand-veil"},
+  "961": {"n":["gooey","rattled"],"h":"sand-veil"},
+  "963": {"n":["water-veil"]},
+  "964": {"n":["zero-to-hero"]},
+  "976": {"n":["mold-breaker"],"h":"sharpness"}
+};
+const NUA_NOMS = {
+  "schooling": {"name":"Banc","desc":"Le Pokémon se rassemble avec ses congénères quand ses PV sont élevés. Quand il ne lui reste plus beaucoup de PV, le banc se disperse."},
+  "merciless": {"name":"Cruauté","desc":"Lorsque le Pokémon attaque un adversaire empoisonné, le coup est forcément critique."},
+  "propeller-tail": {"name":"Propulseur","desc":"Permet d’ignorer l’effet des capacités ou des talents qui attirent les capacités."},
+  "gooey": {"name":"Poisseux","desc":"Baisse la Vitesse de l’attaquant lorsque le Pokémon subit une attaque directe."},
+  "dazzling": {"name":"Corps Coloré","desc":"L’adversaire est abasourdi par le Pokémon, ce qui l’empêche de viser ce dernier et ses alliés avec une capacité prioritaire."},
+  "innards-out": {"name":"Expuls’Organes","desc":"Le Pokémon inflige à l’adversaire l’ayant mis K.O. des dégâts égaux au nombre de PV qu’il lui restait avant le coup de grâce."},
+  "zero-to-hero": {"name":"Supermutation","desc":"Le Pokémon prend sa Forme Super en quittant le combat."}
+};
+
+return { NUA, NUA_APP, NUA_TAL, NUA_NOMS }; })();
 __m['data/ajouts-arceus'] = (() => { 'use strict';
 /* Écrit par outils/generer-arceus.mjs : les espèces de la Tour Céleste et des mondes d'Arceus (jeu en pixels seulement). */
 const ARC = {
@@ -1860,8 +1927,9 @@ const ARC_NOMS = {
   "hunger-switch": {"name":"Déclic Fringale","desc":"À la fin de chaque tour, le Pokémon alterne entre ses formes Mode Rassasié et Mode Affamé."},
   "costar": {"name":"Collab","desc":"Quand le Pokémon entre sur le terrain, il copie les changements de stats de son allié."}
 };
+const { NUA_TAL, NUA_NOMS } = __m['data/ajouts-nuamea'];   // les talents des espèces marines de Nuaméa, lus au même endroit
 
-return { ARC, ARC_APP, ARC_TAL, ARC_NOMS }; })();
+return { NUA_TAL, NUA_NOMS, ARC, ARC_APP, ARC_TAL, ARC_NOMS }; })();
 __m['data/ajouts'] = (() => { 'use strict';
 /* =====================================================================
    POKÉMON AJOUTÉS À LA MAIN (absents du Pokédex généré)
@@ -2042,6 +2110,7 @@ const { SIG2, SIG_MOVES2 } = __m['data/signatures-oubliees'];   // celles des Te
 const { AT_MOVES, IDS, SEUIL, APP } = __m['data/attaques-toutes'];   // toutes les attaques apprises par CT, donneurs… et celles qui manquaient (outils/generer-attaques.mjs)
 const { EVL, EVL_APP } = __m['data/ajouts-evolis'];   // Ryuli et Metali, les deux évolutions d'Évoli de la Vallée aux Neuf Lanternes, seulement ici
 const { ARC, ARC_APP } = __m['data/ajouts-arceus'];   // les espèces de la Tour Céleste et des mondes d'Arceus, seulement ici
+const { NUA: NUA_, NUA_APP } = __m['data/ajouts-nuamea'];   // les espèces marines de Nuaméa, la Haute-Mer
    // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
 /* ---------- les espèces et leurs attaques, traduites pour le moteur de combat 2D ---------- */
@@ -2094,17 +2163,18 @@ function move2d(id) {
 }
 const droit = s => s.replace(/’/g, "'"), TOUTES = IDS.map(id => AT_MOVES[id] || SIG_MOVES2[id] || SIG_MOVES[id] || move2d(id)), b36 = (s, k) => parseInt(s.substr(k, 2), 36);
 const GENRE = { 696: 1, 697: 1, 870: -1, 622: -1, 623: -1, 703: -1, 718: -1, 801: -1, 807: -1, 532: 2, 533: 2, 534: 2, 561: 4, 615: -1, 627: 0, 628: 0, 629: 8, 630: 8, 642: 0, 757: 1, 758: 8, 774: -1, 792: -1, 859: 0, 860: 0, 861: 0, 880: -1, 894: -1, 895: -1, 1006: -1, 548: 8, 549: 8, 641: 0, 645: 0 };   // 2026-12-15 : le sexe des Pokémon
+const NUA = NUA_;
 function species2d(dex) {
-  const s = DEX[dex] || ZA[dex] || OUB[dex] || EVL[dex] || ARC[dex]; if (!s) return null;
+  const s = DEX[dex] || ZA[dex] || OUB[dex] || EVL[dex] || ARC[dex] || NUA[dex]; if (!s) return null;
   const learn = []; for (const [l, id] of s.learn || []) { const v = move2d(id); if (v) learn.push([l, v]); }
   const sig = (SIG[dex] || []).concat(SIG2[dex] || []).map(([l, id]) => [l, SIG_MOVES2[id] || SIG_MOVES[id] || move2d(id)]).filter(e => e[1]);   // ses attaques signature : Mémoria les apprend dès ce niveau
   // app : tout ce qu'il peut apprendre en plus (niveau, nom) ; mont : ce qu'il apprend en montant de niveau et que le jeu ne savait pas jouer avant
-  const A = APP[dex] || EVL_APP[dex] || ARC_APP[dex] || ['', '', ''], app = [], mont = [], met = (L, i, l) => { const v = TOUTES[i]; if (v) L.push([l, droit(v.n)]); };
+  const A = APP[dex] || EVL_APP[dex] || ARC_APP[dex] || NUA_APP[dex] || ['', '', ''], app = [], mont = [], met = (L, i, l) => { const v = TOUTES[i]; if (v) L.push([l, droit(v.n)]); };
   for (let k = 0; k < A[0].length; k += 2) { const i = b36(A[0], k); met(app, i, SEUIL[i]); } for (let k = 0; k < A[1].length; k += 4) met(app, b36(A[1], k), b36(A[1], k + 2)); for (let k = 0; k < A[2].length; k += 4) met(mont, b36(A[2], k), b36(A[2], k + 2));
   if (+dex === 718) sig.push([999, SIG_MOVES['nihil-light']]);   // Lux Nihilum : seulement quand il méga-évolue
   if (+dex === 251) sig.push([999, SIG_MOVES['time-rift']]);   // Faille du Temps : seulement quand Celebi méga-évolue
   if (+dex === 1026) sig.push([999, SIG_MOVES['draconic-wind']]); if (+dex === 1027) sig.push([999, SIG_MOVES['electro-cannon']]);   // Vent Draconique et Électrocanon : seulement en Méga-Ryuli et en Méga-Metali
-  return { gender: s.gender != null ? s.gender : GENRE[dex] != null ? GENRE[dex] : 4, sig, app, mont, neuf: !DEX[dex] && !ZA[dex] && !EVL[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to] || EVL[e.to] || ARC[e.to]).map(e => ({ ...e })) };
+  return { gender: s.gender != null ? s.gender : GENRE[dex] != null ? GENRE[dex] : 4, sig, app, mont, neuf: !DEX[dex] && !ZA[dex] && !EVL[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to] || EVL[e.to] || ARC[e.to] || NUA[e.to]).map(e => ({ ...e })) };
 }
 species2d.toutes = TOUTES.filter(Boolean);   // combat.js les range une fois pour toutes au démarrage
 
