@@ -8152,10 +8152,10 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.retourOuvert = () => Date.now() < C.RETOUR.fin;
   /* le cadeau de Corvaux (jeu.js) : un Kraknoix chromatique, exceptionnel, à retirer plus tard. On ne l'annonce plus à qui l'a déjà reçu. */
   C.corvaux = F => !(F.dons && F.dons.corvaux);
-  C.MAJ = { id: '2026-12-17l', date: '17 décembre',
+  C.MAJ = { id: '2026-12-17m', date: '17 décembre',
     // en bref, dans le message du début : trois lignes au plus
-    bref: F => [((F.ou || {}).dx || {}).w || (F.zal || {})[386] ? 'Une ÉTOILE t\'attend au CRATÈRE DES ÉTOILES...' : F.ligue && F.mai && F.mai.d ? 'Le TEMPLE DES VENTS est OUVERT, à Aubenuée !' : 'Le TEMPLE DES VENTS s\'ouvre après la LIGUE...', (F.nu || {}).v ? 'NIMBALÈNE : SIX Pokémon dominants !' : F.ligue ? 'Derrière NUAMÉA, une région immense...' : 'Gagne la LIGUE : un TRAIN t\'attend...', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont là jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Et la touche pour relancer se choisit.'])],
-    pages: F => { const etoile = ((F.ou || {}).dx || {}).w || (F.zal || {})[386], temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, l3 = F.lg && F.lg.d && F.lg.d.fini, nu = F.nu || {}, retour = C.retourOuvert(); return [
+    bref: F => [((F.ou || {}).dx || {}).w || (F.zal || {}).dx ? 'Une ÉTOILE t\'attend au CRATÈRE DES ÉTOILES...' : F.ligue && F.mai && F.mai.d ? 'Le TEMPLE DES VENTS est OUVERT, à Aubenuée !' : 'Le TEMPLE DES VENTS s\'ouvre après la LIGUE...', (F.nu || {}).v ? 'NIMBALÈNE : SIX Pokémon dominants !' : F.ligue ? 'Derrière NUAMÉA, une région immense...' : 'Gagne la LIGUE : un TRAIN t\'attend...', ...(C.retourOuvert() ? ['MEWTWO et LUGIA sont là jusqu\'au ' + C.RETOUR.mot + ' !'] : ['Et la touche pour relancer se choisit.'])],
+    pages: F => { const etoile = ((F.ou || {}).dx || {}).w || (F.zal || {}).dx, temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, l3 = F.lg && F.lg.d && F.lg.d.fini, nu = F.nu || {}, retour = C.retourOuvert(); return [
       ['Mise à jour du ' + C.MAJ.date, etoile ? '- Une ÉTOILE au CRATÈRE !' : temple ? '- TEMPLE DES VENTS : ouvert !' : '- Le TEMPLE DES VENTS bouge...', '- Attaques : PHYSIQUE ou SPÉCIALE ?', ...(nu.v ? ['- SIX dominants à NIMBALÈNE !'] : F.ligue ? ['- NUAMÉA cache une région.'] : ['- Un TRAIN, après la LIGUE...']), ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
       ...(etoile ? [['Une étoile filante', 'Tu as calmé le CRATÈRE DES ÉTOILES.', '- Retournes-y.', '- Lève les yeux.', '! Quelqu\'un a fait un vœu. Sur toi.']] : []),
       ['Physique ou spéciale ?', 'Chaque attaque a son signe :', '- un ROND : spéciale.', '- une ÉTOILE à PICS : physique.', '- Sac, CT, Boutique...', '! Les rondes ne piquent pas.'],
@@ -15618,7 +15618,7 @@ C.OubliJirachi = K => {
   function rentre() { C.sfx('vent'); g.flash(0.7); g.warp(PORT[0], PORT[1] + 1, 0); armeP = false; persist(); }
 
   /* ================= le fil des pas ================= */
-  const pretF = () => !!(Z[386] && E().dx && E().dx.g || E().dx && E().dx.w);   // Deoxys battu ou capturé (et les gemmes données)
+  const pretF = () => { const d = E().dx || {}; return !!((Z.dx || Z[386]) && d.g || d.w); };   // Deoxys battu, ou capturé (oublies-vents.js écrit F.zal.dx) et ses gemmes données
   let calme = 0;
   function tick(dt, r) { if (scene) return true; if (r !== dern) { dern = r; arme = armeP = false; calme = 0; teint = null; TR.length = 0; dansS = null; if (r === roy) { for (const f of FL) OK[f.k] = ouverte(f.k) ? 1 : 0; for (const k of ORD) roy.aurore[k] = a().a ? cible(k) : 1; sync(); pontK = a().b ? 1 : 0; } if (r === crat && pretF()) { CB.sprite('d' + DEX, false, 0); } }
     if (r === crat) { if (pretF() && !a().v) { if (hero.mv > 0 || C.M.dlg || C.M.menu) { calme = 0; return false; } calme += dt; if (calme > 1) { apparition(); return true; } return false; }
