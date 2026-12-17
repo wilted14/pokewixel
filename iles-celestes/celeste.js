@@ -7878,7 +7878,7 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, l3 = F.lg && F.lg.d && F.lg.d.fini, nu = F.nu || {}, retour = C.retourOuvert(); return [
       ['Mise à jour du ' + C.MAJ.date, '- Le jeu s\'ouvre plus vite !', ...(nu.v ? ['- NIMBALÈNE, réparée et rangée.'] : F.ligue ? ['- NUAMÉA cache une région.'] : ['- Un TRAIN, après la LIGUE...']), '- 49 nouvelles CT, les PP Plus.', ...(retour ? ['- MEWTWO et LUGIA !'] : []), '! Tourne la page !'],
       ['Ça démarre !', 'Le jeu s\'ouvre environ deux fois plus vite.', '- Une Ball tourne, avec le pourcentage.', '! La Ball a le vertige. Elle assume.'],
-      ...(nu.v ? [['Nimbalène, réparée', '- Les dresseurs se battent pour de vrai.', '- Plus jamais coincé à la sortie.', '- On vole seulement là où l\'on est déjà allé.', '! Pardon pour les siestes forcées.'],
+      ...(nu.v ? [['Nimbalène, réparée', '- Les dresseurs se battent pour de vrai.', '- Plus jamais coincé à la sortie.', '- On vole où on est allé.', '! Pardon pour les siestes.'],
         ['Nimbalène, rangée', '- Deux fois moins d\'arbres.', '- Deux fois moins de Pokémon dans la nature.', '- On voit tout, on passe partout.', '! Les chances de chromatiques n\'ont pas bougé.'],
         ['Les maisons', 'Jeu réussi ? Le Pokémon reste dans la pièce !', '- Parle-lui pour le défier.', '- Relance-le, là ou en combat.', '- Fuite ou K.O. : il t\'attend.', '! Jusqu\'à ce que tu l\'attrapes.'],
         ['Maître Méninge', 'Il rend les attaques oubliées.', '- À PLOUF-LES-BAINS.', '- Dans les villes de NIMBALÈNE.', '- Cherche le grand livre !', '! Il a oublié où il habite.']] : []),
