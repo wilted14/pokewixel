@@ -2859,6 +2859,8 @@ if (ZIP) { $('dossierInfo').hidden = false; $('bDossier').onclick = () => appel(
 $('bRappelOui').onclick = () => { const n = aJouer, s = lire(n); aJouer = 0; if (!s) return montreParties(n); telecharge(n); setTimeout(() => jouer('ville', s, null), 900); };
 
 /* ---------- les options, dès l'écran titre : les mêmes réglages que dans le jeu (Menu, Options) ---------- */
+// le jeu vient de recharger la page pour se mettre à jour (voir ferme-portes.cjs) : on le dit, et on remet l'adresse au propre
+if (/[?&]maj=/.test(location.search)) { history.replaceState(null, '', location.pathname); setTimeout(() => note('Le jeu vient de se mettre à jour. Ta partie est bien gardée : relance-la !', 8000), 400); }
 const TACT = TACTILE || /[?&]tactile\b/.test(location.search), VITESSES = [[0.5, 'Lente'], [1, 'Normale'], [2.2, 'Rapide']], TAILLES = ['Normale', 'Grande', 'Géante'];
 const lsLis = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, lsMets = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
 const REGLAGES = [
