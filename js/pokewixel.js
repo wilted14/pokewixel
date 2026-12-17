@@ -2502,7 +2502,19 @@ const fit = () => { const k = Math.min(innerWidth / W, innerHeight / H); for (co
 addEventListener('resize', fit); fit();
 // téléphone ou tablette : on le dit autrement, et la bande-annonce (15 Mo) ne se charge que si on la lance
 const TACTILE = navigator.maxTouchPoints > 0 && !!window.matchMedia && matchMedia('(pointer: coarse)').matches;
-if (TACTILE) $('lancer').innerHTML = '<p>Touche l’écran</p><small>pour lancer PokeWixel</small>'; else $('bande').preload = 'auto';
+if (TACTILE) $('lancer').innerHTML = '<p>Touche l’écran</p><small>pour lancer PokeWixel</small>';
+
+/* ---------- charger le jeu en avance (2026-12-17 : des personnes attendaient trop longtemps) ----------
+   Dès l'écran titre, on fait venir le jeu. La bande-annonce (15 Mo, dix fois plus lourde) passe APRÈS : avant, elle prenait toute la place. */
+const JEU = { p: 0, fini: false, t: performance.now(), suite: null };
+JEU.suite = (async () => { try {
+  const page = await (await fetch('iles-celestes/index.html?h=' + Date.now())).text(), m = /src="(celeste\.js\?v=\w+)"(?: data-t="(\d+)")?/.exec(page); if (!m) return;
+  const r = await fetch('iles-celestes/' + m[1]), l = r.body.getReader(), tout = +m[2] || 5e6; let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; n += value.length; JEU.p = Math.min(1, n / tout); JEU.t = performance.now(); }
+} catch (e) { /* tant pis : le jeu se chargera en l'ouvrant */ } finally { JEU.p = 1; JEU.fini = true; } })();
+const BANDE = 'pokewixel/bande-annonce.mp4', bandeLa = () => { const b = $('bande'); if (!b.getAttribute('src')) b.src = BANDE; return b; };
+JEU.suite.then(() => { if (!TACTILE && mode === 'attente' && ![1, 2, 3].some(lire)) { bandeLa().preload = 'auto'; } });   // la première fois seulement ; ensuite elle se charge si on la regarde
+const MOTS = ['La première fois, c\'est un peu plus long.', 'On réveille les Pokémon. Doucement. Sauf Ronflex.', 'On gonfle les nuages, un par un.', 'On peint les îles. Ne touche à rien, c\'est frais.', 'On cherche la tong de Castafiole.'];
+const attente = { on() { $('chargeM').textContent = MOTS[Math.random() * MOTS.length | 0]; $('charge').classList.add('on'); const u = () => { if (!$('charge').classList.contains('on')) return; $('chargeB').style.transform = 'scaleX(' + JEU.p + ')'; $('chargeT').textContent = JEU.fini ? 'Les îles se dessinent...' : 'Le jeu se charge... ' + Math.floor(JEU.p * 100) + ' %'; if (!JEU.fini) setTimeout(u, 120); }; u(); }, off() { $('charge').classList.remove('on'); } };
 
 /* ---------- la sauvegarde de PokeWixel (à part de celle de PokeWiwi) ---------- */
 // Trois sauvegardes (2026-12-14). La 1 reste sous la clé de toujours (« pokewixel-partie ») : la partie d'avant est donc la Sauvegarde 1 sans rien déplacer,
@@ -2546,7 +2558,7 @@ const img = src => { const i = new Image(); i.src = src; return i; };
 const P = n => img('pokewixel/' + n + '.png');
 const IM = { fond: P('07-fond') };
 // « Pixel Battle » accompagne la bande-annonce puis l'écran titre, sans coupure. VOL : le volume, exprès bas (le morceau est enregistré fort)
-const VOL = 0.16, volTitre = () => VOL * optLis().music / 70, musique = new Audio('pokewixel/ouverture.mp3'); musique.loop = true; musique.volume = volTitre();   // le réglage « Musique » des Options (70 au départ) la monte ou la baisse
+const VOL = 0.16, volTitre = () => VOL * optLis().music / 70, musique = new Audio(); musique.preload = 'none'; /* elle ne vient qu'au premier clic : le jeu passe d'abord */ musique.src = 'pokewixel/ouverture.mp3'; musique.loop = true; musique.volume = volTitre();   // le réglage « Musique » des Options (70 au départ) la monte ou la baisse
 // iPhone : le volume d'un son ne se règle pas (il reste à fond). On le fait donc passer par notre propre réglage, branché au premier geste du joueur.
 { let fixe = false; try { const a = new Audio(); a.volume = 0.5; fixe = a.volume !== 0.5; } catch (e) { }
   if (fixe) { let v = volTitre(), gain = null; Object.defineProperty(musique, 'volume', { configurable: true, get: () => v, set: x => { v = x; if (gain) gain.gain.value = x; } });
@@ -2639,11 +2651,12 @@ function boucle(now) {
   for (let i = etincelles.length - 1; i >= 0; i--) { const e = etincelles[i]; e.l -= dt; if (e.l <= 0) { etincelles.splice(i, 1); continue; } e.x += e.vx * dt; e.y += e.vy * dt; g.fillStyle = e.c; g.globalAlpha = Math.min(1, e.l * 2); g.fillRect(Math.round(e.x), Math.round(e.y), 2, 2); g.globalAlpha = 1; }
   if (mode !== 'jeu') requestAnimationFrame(boucle);
 }
-document.fonts && document.fonts.load('32px "Press Start 2P"').then(() => { LOGO = null; for (const k in glyphes) delete glyphes[k]; }).catch(() => { });
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.PW = { image: async t => { mode = 'test'; if (t < FIN) { bande.currentTime = t; await new Promise(r => { bande.onseeked = r; }); } scene(t, 0); }, schling, etat: () => ({ mode, parti, film: bande.currentTime, musique: musique.currentTime, joue: !musique.paused, vol: musique.volume }) };   // sur l'ordinateur seulement : dessiner un instant précis du film (pour le vérifier)
+const police = $('polices'); document.fonts && (police.media === 'print' ? new Promise(r => { police.addEventListener('load', r); police.addEventListener('error', r); }) : Promise.resolve()).then(() => document.fonts.load('32px "Press Start 2P"')).then(() => { LOGO = null; for (const k in glyphes) delete glyphes[k]; }).catch(() => { });
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.PW = { image: async t => { bandeLa(); mode = 'test'; if (t < FIN) { bande.currentTime = t; await new Promise(r => { bande.onseeked = r; }); } scene(t, 0); }, schling, etat: () => ({ mode, parti, film: bande.currentTime, musique: musique.currentTime, joue: !musique.paused, vol: musique.volume }) };   // sur l'ordinateur seulement : dessiner un instant précis du film (pour le vérifier)
 requestAnimationFrame(boucle);
 
-function film() {
+function film(voulu) {
+  bandeLa(); if (!voulu) setTimeout(() => { if (mode === 'film' && !parti) versTitre(); }, 4000);   // connexion lente : pas de film, on joue
   mode = 'film'; parti = false; t0 = performance.now(); titreFond.b = 0; $('lancer').classList.remove('on'); $('titre').classList.remove('on'); $('passer').style.display = 'block';
   if (bande.error) return versTitre();   // la vidéo n'est pas arrivée : on va droit à l'écran titre
   bande.currentTime = 0; musique.pause(); musique.currentTime = 0; musique.volume = volTitre();
@@ -2653,7 +2666,7 @@ function film() {
 }
 function versTitre() {
   if (mode === 'titre') return; mode = 'titre'; t0 = performance.now(); $('passer').style.display = 'none';
-  bande.pause(); bande.style.display = 'none'; if (musique.paused) { musique.volume = 0; musique.play().catch(() => { }); fondu(musique, volTitre(), 1200); }   // la même musique continue
+  bande.pause(); bande.style.display = 'none'; bande.removeAttribute('src'); bande.load(); /* on arrête de la télécharger */ if (musique.paused) { musique.volume = 0; musique.play().catch(() => { }); fondu(musique, volTitre(), 1200); }   // la même musique continue
   majTitre();
 }
 /* ---------- les écrans du titre : un seul à la fois ---------- */
@@ -2894,7 +2907,7 @@ function jouer(m, state, start, heros) {
   let joue = state && state.temps || 0, averti = false; const tic = setInterval(() => { if (!document.hidden) joue++; }, 1000);   // le temps de jeu, en secondes (la page cachée ne compte pas)
   mode = 'jeu'; montre(''); fondu(musique, 0, 600, () => musique.pause());
   const f = document.createElement('iframe'); f.id = 'jeu'; f.title = 'PokeWixel'; f.allow = 'autoplay';
-  const fermer = () => { clearInterval(tic); f.style.opacity = '0'; setTimeout(() => { f.remove(); __pont = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
+  const fermer = () => { clearInterval(tic); attente.off(); f.style.opacity = '0'; setTimeout(() => { f.remove(); __pont = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
   __pont = { mods: __m,
     mode: m, photos: null, state, start, seul: true, hero: HEROS, species: species2d, volume: () => 1, slot: N, temps: () => joue,   // le temps de jeu de cette sauvegarde, en secondes : affiché dans le Menu et sur la Carte de dresseur
    
@@ -2903,10 +2916,10 @@ function jouer(m, state, start, heros) {
     store(s) { const bien = ecrire(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS, temps: joue }), N); if (!bien && !averti) { averti = true; note('Attention : la sauvegarde n’a pas pu s’écrire (mémoire du navigateur pleine ?)', 7000); } return !!bien; },   // chaque étape est gardée tout de suite, dans SA sauvegarde
     save() { /* déjà gardé par store */ },
     title() { if (confirm('Retourner à l’écran titre ? Ta partie est sauvegardée.')) fermer(); },
-    ready() { f.style.opacity = '1'; try { f.focus(); f.contentWindow.focus(); } catch (e) { } },
+    ready() { attente.off(); f.style.opacity = '1'; try { f.focus(); f.contentWindow.focus(); } catch (e) { } },
     back() { note('Bon retour à Bourg-Pépère ! Ta partie est sauvegardée.', 3500); fermer(); },
   };
-  f.src = 'iles-celestes/index.html?h=' + Date.now();
-  document.body.appendChild(f);
+  attente.on(); const ouvre_ = () => { if (f.src) return; f.src = 'iles-celestes/index.html?h=' + Date.now(); document.body.appendChild(f); }, garde = setInterval(() => { if (f.src) clearInterval(garde); else if (performance.now() - JEU.t > 20000) ouvre_(); }, 1000);   // rien ne vient depuis vingt secondes : on essaie autrement
+  JEU.suite.then(() => requestAnimationFrame(() => setTimeout(ouvre_, 30)));   // le temps d'afficher l'attente
 }
 addEventListener('focus', () => { const f = $('jeu'); if (f) try { f.contentWindow.focus(); } catch (e) { } });
