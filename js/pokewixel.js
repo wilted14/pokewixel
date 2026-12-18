@@ -609,6 +609,7 @@ __m['data/signatures-oubliees'] = (() => { 'use strict';
    Puissance, précision et PP : PokéAPI. Les effets (ex) sont ceux que joue combat.js. */
 const A = (n, type, cat, pow, acc, pp, ex = {}) => ({ n, type, cat, pow, acc, pp, ex });
 const SIG_MOVES2 = {
+  doodle: A('Décalquage', 'Normal', 'E', 0, 100, 10, { tal: 'copie', vise: 1 }),   // Tag-Tag (Safari) : prend le talent d'en face
   // les Paradoxe de la Quête des Âges (2026-12-18, fiches de la personne), puis Koraili et Miraili
   'crimson-talons': A('Serres Carmin', 'Combat', 'P', 100, 100, 10, { crit: 1 }),
   'plasma-link': A('Maillon Plasma', 'Électrik', 'P', 90, 100, 10, { ail: 'PAR', p: 30 }),
@@ -687,6 +688,7 @@ const SIG2 = {
   956: [[35, 'lumina-crash']],
   974: [[30, 'ice-spinner']],
   975: [[44, 'ice-spinner']],
+  972: [[30, 'last-respects']], 945: [[28, 'doodle']],   // Tomberro et Tag-Tag, exclusifs du Safari
   983: [[40, 'kowtow-cleave']],
   1018: [[40, 'electro-shot']],
   1028: [[49, 'crimson-talons']], 1029: [[49, 'plasma-link']], 1030: [[14, 'bone-club'], [49, 'root-club']], 1031: [[49, 'thunder-gore']], 1032: [[49, 'cryo-uppercut']], 1033: [[49, 'prism-laser']], 1034: [[49, 'first-sun']], 1035: [[49, 'last-signal']],   // les Paradoxe de la Quête des Âges
@@ -1733,6 +1735,99 @@ const EVL_TAL = {
 };
 
 return { EVL, EVL_APP, EVL_TAL }; })();
+__m['data/ajouts-safari'] = (() => { 'use strict';
+/* Écrit par outils/generer-safari.mjs : les Pokémon exclusifs du Safari (jeu en pixels seulement). */
+const SAF = {
+  "511": {"name":"Feuillajou","types":["Plante"],"stats":{"pv":50,"atk":53,"def":48,"spa":53,"spd":48,"spe":64},"exp":63,"catch":190,"gender":1,"learn":[[1,"scratch"],[1,"play-nice"],[4,"leer"],[7,"lick"],[10,"vine-whip"],[13,"fury-swipes"],[16,"leech-seed"],[19,"bite"],[22,"seed-bomb"],[25,"torment"],[28,"fling"],[31,"acrobatics"],[37,"recycle"],[43,"crunch"]],"evo":[{"to":512,"item":"p_plante"}]},
+  "512": {"name":"Feuiloutan","types":["Plante"],"stats":{"pv":75,"atk":98,"def":63,"spa":98,"spd":63,"spe":101},"exp":174,"catch":75,"gender":1,"learn":[[1,"leer"],[1,"lick"],[1,"fury-swipes"],[1,"seed-bomb"]],"evo":[]},
+  "513": {"name":"Flamajou","types":["Feu"],"stats":{"pv":50,"atk":53,"def":48,"spa":53,"spd":48,"spe":64},"exp":63,"catch":190,"gender":1,"learn":[[1,"scratch"],[1,"play-nice"],[4,"leer"],[7,"lick"],[10,"incinerate"],[13,"fury-swipes"],[16,"yawn"],[19,"bite"],[25,"amnesia"],[28,"fling"],[31,"acrobatics"],[34,"fire-blast"],[37,"recycle"],[43,"crunch"]],"evo":[{"to":514,"item":"p_feu"}]},
+  "514": {"name":"Flamoutan","types":["Feu"],"stats":{"pv":75,"atk":98,"def":63,"spa":98,"spd":63,"spe":101},"exp":174,"catch":75,"gender":1,"learn":[[1,"leer"],[1,"lick"],[1,"fury-swipes"]],"evo":[]},
+  "515": {"name":"Flotajou","types":["Eau"],"stats":{"pv":50,"atk":53,"def":48,"spa":53,"spd":48,"spe":64},"exp":63,"catch":190,"gender":1,"learn":[[1,"scratch"],[1,"play-nice"],[4,"leer"],[7,"lick"],[10,"water-gun"],[13,"fury-swipes"],[16,"water-sport"],[19,"bite"],[22,"scald"],[25,"taunt"],[28,"fling"],[31,"acrobatics"],[34,"brine"],[37,"recycle"],[43,"crunch"]],"evo":[{"to":516,"item":"p_eau"}]},
+  "516": {"name":"Flotoutan","types":["Eau"],"stats":{"pv":75,"atk":98,"def":63,"spa":98,"spd":63,"spe":101},"exp":174,"catch":75,"gender":1,"learn":[[1,"leer"],[1,"lick"],[1,"fury-swipes"],[1,"scald"]],"evo":[]},
+  "538": {"name":"Judokrak","types":["Combat"],"stats":{"pv":120,"atk":100,"def":85,"spa":30,"spd":85,"spe":45},"exp":163,"catch":45,"gender":0,"learn":[[1,"bind"],[1,"leer"],[5,"focus-energy"],[15,"wide-guard"],[20,"revenge"],[25,"bulk-up"],[30,"storm-throw"],[35,"vital-throw"],[40,"seismic-toss"],[45,"endure"],[50,"reversal"],[55,"superpower"]],"evo":[]},
+  "539": {"name":"Karaclée","types":["Combat"],"stats":{"pv":75,"atk":125,"def":75,"spa":30,"spd":75,"spe":85},"exp":163,"catch":45,"gender":0,"learn":[[1,"leer"],[1,"rock-smash"],[5,"focus-energy"],[10,"double-kick"],[15,"quick-guard"],[20,"low-sweep"],[25,"bulk-up"],[30,"retaliate"],[35,"brick-break"],[40,"counter"],[45,"endure"],[50,"reversal"],[55,"close-combat"]],"evo":[]},
+  "674": {"name":"Pandespiègle","types":["Combat"],"stats":{"pv":67,"atk":82,"def":62,"spa":46,"spd":48,"spe":43},"exp":70,"catch":220,"gender":4,"learn":[[1,"tackle"],[1,"leer"],[4,"arm-thrust"],[8,"taunt"],[16,"low-sweep"],[20,"work-up"],[24,"slash"],[28,"vital-throw"],[33,"crunch"],[36,"body-slam"],[40,"parting-shot"],[44,"entrainment"]],"evo":[{"to":675,"level":32}]},
+  "675": {"name":"Pandarbare","types":["Combat","Ténèbres"],"stats":{"pv":95,"atk":124,"def":78,"spa":69,"spd":71,"spe":58},"exp":173,"catch":65,"gender":4,"learn":[[0,"night-slash"],[1,"tackle"],[1,"leer"],[1,"taunt"],[1,"arm-thrust"],[1,"night-slash"],[1,"bullet-punch"],[16,"low-sweep"],[20,"work-up"],[24,"slash"],[28,"vital-throw"],[35,"crunch"],[40,"body-slam"],[46,"parting-shot"],[52,"entrainment"],[58,"hammer-arm"]],"evo":[]},
+  "759": {"name":"Nounourson","types":["Normal","Combat"],"stats":{"pv":70,"atk":75,"def":50,"spa":45,"spd":50,"spe":50},"exp":68,"catch":140,"gender":4,"learn":[[1,"tackle"],[1,"leer"],[4,"baby-doll-eyes"],[8,"payback"],[12,"brutal-swing"],[16,"endure"],[20,"strength"],[24,"take-down"],[28,"flail"],[32,"hammer-arm"],[36,"thrash"],[40,"pain-split"],[44,"double-edge"],[48,"superpower"]],"evo":[{"to":760,"level":27}]},
+  "760": {"name":"Chelours","types":["Normal","Combat"],"stats":{"pv":120,"atk":125,"def":80,"spa":55,"spd":60,"spe":60},"exp":175,"catch":70,"gender":4,"learn":[[0,"bind"],[1,"bind"],[1,"tackle"],[1,"leer"],[1,"payback"],[1,"baby-doll-eyes"],[12,"brutal-swing"],[16,"endure"],[20,"strength"],[24,"take-down"],[30,"flail"],[36,"hammer-arm"],[42,"thrash"],[48,"pain-split"],[54,"double-edge"],[60,"superpower"]],"evo":[]},
+  "920": {"name":"Gambex","types":["Insecte","Ténèbres"],"stats":{"pv":71,"atk":102,"def":78,"spa":52,"spd":55,"spe":92},"exp":158,"catch":30,"gender":4,"learn":[[0,"lunge"],[1,"tackle"],[1,"leer"],[1,"low-kick"],[1,"detect"],[4,"struggle-bug"],[6,"astonish"],[9,"assurance"],[11,"double-kick"],[14,"screech"],[18,"endure"],[22,"bug-bite"],[28,"feint"],[32,"agility"],[36,"throat-chop"],[40,"sucker-punch"],[44,"first-impression"],[48,"bounce"],[53,"axe-kick"]],"evo":[]},
+  "931": {"name":"Tapatoès","types":["Normal","Vol"],"stats":{"pv":82,"atk":96,"def":51,"spa":45,"spd":51,"spe":92},"exp":146,"catch":190,"gender":4,"learn":[[1,"growl"],[1,"peck"],[1,"mimic"],[6,"quick-attack"],[10,"torment"],[13,"aerial-ace"],[17,"fury-attack"],[20,"taunt"],[24,"uproar"],[27,"copycat"],[30,"fly"],[34,"facade"],[38,"swagger"],[42,"brave-bird"],[47,"roost"],[52,"reversal"]],"evo":[]},
+  "942": {"name":"Grondogue","types":["Ténèbres"],"stats":{"pv":60,"atk":78,"def":60,"spa":40,"spd":51,"spe":51},"exp":68,"catch":150,"gender":4,"learn":[[1,"tackle"],[1,"leer"],[1,"scary-face"],[4,"lick"],[7,"snarl"],[10,"hone-claws"],[14,"bite"],[18,"roar"],[22,"headbutt"],[26,"payback"],[31,"crunch"],[35,"swagger"],[39,"reversal"],[49,"double-edge"]],"evo":[{"to":943,"level":30}]},
+  "943": {"name":"Dogrino","types":["Ténèbres"],"stats":{"pv":80,"atk":120,"def":90,"spa":60,"spd":70,"spe":85},"exp":177,"catch":75,"gender":4,"learn":[[0,"comeuppance"],[1,"tackle"],[1,"leer"],[1,"scary-face"],[4,"lick"],[7,"snarl"],[10,"hone-claws"],[14,"bite"],[18,"roar"],[22,"headbutt"],[26,"payback"],[34,"crunch"],[39,"swagger"],[43,"reversal"],[55,"double-edge"],[60,"outrage"]],"evo":[]},
+  "944": {"name":"Gribouraigne","types":["Poison","Normal"],"stats":{"pv":40,"atk":65,"def":35,"spa":40,"spd":35,"spe":75},"exp":58,"catch":190,"gender":4,"learn":[[1,"scratch"],[1,"leer"],[5,"acid-spray"],[8,"bite"],[8,"fury-swipes"],[11,"switcheroo"],[14,"poison-fang"],[18,"flatter"],[21,"slash"],[25,"u-turn"],[29,"poison-jab"],[33,"taunt"],[36,"substitute"],[40,"knock-off"],[45,"gunk-shot"]],"evo":[{"to":945,"level":28}]},
+  "945": {"name":"Tag-Tag","types":["Poison","Normal"],"stats":{"pv":63,"atk":95,"def":65,"spa":80,"spd":72,"spe":110},"exp":170,"catch":90,"gender":4,"learn":[[1,"scratch"],[1,"leer"],[5,"acid-spray"],[8,"fury-swipes"],[11,"switcheroo"],[14,"poison-fang"],[18,"flatter"],[21,"slash"],[25,"u-turn"],[33,"poison-jab"],[37,"taunt"],[40,"substitute"],[45,"knock-off"],[51,"gunk-shot"]],"evo":[]},
+  "953": {"name":"Léboulérou","types":["Insecte"],"stats":{"pv":41,"atk":50,"def":60,"spa":31,"spd":58,"spe":30},"exp":54,"catch":190,"gender":4,"learn":[[1,"tackle"],[1,"defense-curl"],[4,"sand-attack"],[7,"struggle-bug"],[11,"rollout"],[15,"mud-shot"],[20,"bug-bite"],[24,"take-down"],[29,"dig"],[35,"lunge"]],"evo":[{"to":954,"level":40}]},
+  "954": {"name":"Bérasca","types":["Insecte","Psy"],"stats":{"pv":75,"atk":50,"def":85,"spa":115,"spd":100,"spe":45},"exp":165,"catch":45,"gender":4,"learn":[[1,"tackle"],[1,"confusion"],[1,"defense-curl"],[4,"sand-attack"],[7,"struggle-bug"],[11,"rollout"],[15,"psybeam"],[20,"bug-bite"],[24,"take-down"],[29,"extrasensory"],[35,"lunge"],[40,"power-swap"],[40,"guard-swap"],[45,"bug-buzz"],[50,"psychic"]],"evo":[]},
+  "957": {"name":"Forgerette","types":["Fée","Acier"],"stats":{"pv":50,"atk":45,"def":45,"spa":35,"spd":64,"spe":58},"exp":59,"catch":190,"gender":8,"learn":[[1,"astonish"],[1,"fairy-wind"],[5,"baby-doll-eyes"],[8,"metal-claw"],[11,"covet"],[14,"rock-smash"],[17,"draining-kiss"],[21,"sweet-kiss"],[24,"brutal-swing"],[27,"slam"],[31,"flash-cannon"],[35,"play-rough"],[39,"fake-out"],[43,"flatter"],[52,"knock-off"]],"evo":[{"to":958,"level":24}]},
+  "958": {"name":"Forgella","types":["Fée","Acier"],"stats":{"pv":65,"atk":55,"def":55,"spa":45,"spd":82,"spe":78},"exp":133,"catch":90,"gender":8,"learn":[[1,"astonish"],[1,"fairy-wind"],[5,"baby-doll-eyes"],[8,"metal-claw"],[11,"covet"],[14,"rock-smash"],[17,"draining-kiss"],[21,"sweet-kiss"],[24,"brutal-swing"],[27,"slam"],[31,"flash-cannon"],[35,"play-rough"],[39,"fake-out"],[43,"flatter"],[52,"knock-off"]],"evo":[{"to":959,"level":38}]},
+  "962": {"name":"Lestombaile","types":["Vol","Ténèbres"],"stats":{"pv":70,"atk":103,"def":85,"spa":60,"spd":85,"spe":82},"exp":243,"catch":25,"gender":4,"learn":[[1,"wing-attack"],[1,"leer"],[1,"peck"],[1,"memento"],[1,"hone-claws"],[7,"thief"],[11,"rock-throw"],[16,"whirlwind"],[20,"pluck"],[24,"torment"],[29,"rock-tomb"],[36,"payback"],[42,"dual-wingbeat"],[47,"rock-slide"],[53,"knock-off"],[60,"parting-shot"]],"evo":[]},
+  "971": {"name":"Toutombe","types":["Spectre"],"stats":{"pv":50,"atk":61,"def":60,"spa":30,"spd":55,"spe":34},"exp":58,"catch":120,"gender":4,"learn":[[1,"tackle"],[1,"growl"],[3,"lick"],[6,"tail-whip"],[6,"bite"],[9,"roar"],[12,"headbutt"],[16,"dig"],[24,"rest"],[28,"crunch"],[32,"play-rough"],[37,"helping-hand"],[41,"phantom-force"],[46,"charm"],[52,"double-edge"]],"evo":[{"to":972,"level":30}]},
+  "972": {"name":"Tomberro","types":["Spectre"],"stats":{"pv":72,"atk":101,"def":100,"spa":50,"spd":97,"spe":68},"exp":171,"catch":60,"gender":4,"learn":[[1,"tackle"],[1,"growl"],[3,"lick"],[6,"tail-whip"],[6,"bite"],[9,"roar"],[12,"headbutt"],[16,"dig"],[24,"rest"],[28,"crunch"],[36,"play-rough"],[41,"helping-hand"],[46,"phantom-force"],[51,"charm"],[58,"double-edge"]],"evo":[]},
+  "999": {"name":"Mordudor","types":["Spectre"],"stats":{"pv":45,"atk":30,"def":70,"spa":75,"spd":70,"spe":10},"exp":60,"catch":45,"gender":-1,"learn":[[1,"tackle"],[1,"astonish"]],"evo":[{"to":1000,"level":40}]}
+};
+const SAF_APP = {
+  "511": ["02042l8z3x2t0c0f2w0n0o2y0p5w0q0s0w0x101213141531bf18191a6z1b381c781da0391f6f1g7m3c1i8i1j547a1k6g7x1m3j1nax3k1o9e3lbz1u1w1x8n1zfr3s22","","1l141q0y"],
+  "512": ["02ex042l2o248z093x2t0c0f2w0n0o2y0p5w0q0s0w0x101213141531bf1819331a4w6z7u1b381c781da09qa2391f6f1g3c1j547a1k6g3g7x1m8v3j1n2bax3k1o9e1q3lbz1u3p1w1x871z3sbk6ofq2022","",""],
+  "513": ["2h02042lb19k8z3x3v2t0c0f2w0o2y0p5w760q0s0x10121314153118191a6z367u371b38781da0391f6f1g7m3b3c8i547a6g7xaw3jax3k9e1q3l3nbz1u3q1x878n1z3s","","1l143m0m"],
+  "514": ["2h02042l2ob19k248z3x3v2t0c0f2v2w0m0o2y0p5w760q0s0x1012131415311819331a4w6z367u371b38781da09qa2394y1f6f1g423b3c547a6g3g7xaw3j2bax3k9e1q3l3nbz1u3o3p3q1x871z3s6ofqb04f3u","","3m01"],
+  "515": ["4g02042lbt4i4j4k4l8z2t0c0f4o2w0o2y0p5w0q0s4s0x10121314153118601a6z4x7u1b381da0391f6f1g50517m3c8i547a9h6g7x577z3jax3k9e1q3lbz1u5d1x8n1z3s5g5i","","1l14"],
+  "516": ["4g02042l2o72bt4i4j4k4l248z2t0c0f4o2w0o2y0p5w0q0s4s0x1012131415311860331a4w6z4x7u1b38781da09qa2391f6f1g503c547a9h6g3g7x577z3j2bax3k9e1q3lbz1u3p5d1x871z3s6o5efq5g5i","",""],
+  "538": ["2g2h4g2i2k058z07252t0c0f0j0l0m0o2y0p0q0s260v4t10121314158a301860191a1b38781d391f1g3c5q279lcd6g3g29803j2b599e5a961qbz1u7f2d1x1z3s6n4c2ecj","","c90a"],
+  "539": ["c2c32g2h4g2i012k058z07252t0c0f0j0o2y0p0q0sct266x0v10121314158a301860191b38781d9q791f1g423c276g3g298v3j2b595a961q1u2d1xca1z3s6n6ocj","",""],
+  "674": ["c2c32g2h4g2i01022k234i8z2r072t0c0f0o2y0p0q7q0s0t6x0x0z10121314151860191a6z7u1b381d9q391f6f1ga43ceh3d27c77a6g3g7c5l8v3k599e5a961qc8ay1u1v7f2dca1z3scb89cj","","c90c"],
+  "675": ["c2c32g2h4g2i01022k234i248z2r07252t0c0f6e0o2y0p5w0q777q0s260t6x0v0w0x0z10121314151860191a356z7u1b381d9q79391f6f1ga43ceh3d273ec77acd6g3g295l6i8v3j2b3k599e5a961q3lc8ay1u1v7f2dca861z683sci6n6ocb4c2e89cjg5f9","","c90c"],
+  "759": ["2g4g2i0103de2k23250c0f0g0j0o2y0p0q0s0y4t1012131415181b3878a0393c3dc73gg33j595abz1u2d1xca1z2ecj","",""],
+  "760": ["2g4g2i012k0523248z250c0f0j0o2y0p0q770s0y1012131415181b3878a079393c3d3ec7cd3g8v3j2b3k595abz1u2d1xca1zci9a2e5ocj","",""],
+  "920": ["012m067p0o0p5w777q0s261360191b78391f3d653g5l6i6j2bbz6q89216r22","",""],
+  "931": ["042m06240l6v0o0p5w0s260x1319369g1d1f6f7la48h3ac7456580ao2b5aay7g1x4afl6p894e216r","",""],
+  "942": ["052m2t6e0o0p5w0se20x0y1360191a1b781d1f6f8ha55l808283847f8o6p88892122","","gf17"],
+  "943": ["052m242t6e0l0o0p5w0r7q0s0x0y138a60191a1b781d1f6fa48ha55l802b8283847h8o6p88892122","","gf1c"],
+  "944": ["012m062t0c0e0h0i9v0o905w0s0t0u0x10135y8e6019611b1d6f543ga9ab6hax6k1r1say3pfl6o6q216r22","",""],
+  "945": ["00012m062o8z2t0c0e0h0i9v0o7k905w0s260t0u0x10135y8e6019611b1d6f547w3ga96h806i2bax3k1r1sbzay3pfldn6o6q216r22","",""],
+  "953": ["f57p0o0p5w0s0t0u0x13as1b1h3can5q3g6i6j9e6q216r","",""],
+  "954": ["242tb20h0i7p0o0p5w0s0t0u3z0x131660196162am1b9z63a31h3c5q548ja63g6ibs1n2a2b59co9eac8lap8xcqba6qe3216rb9","","8y14"],
+  "957": ["012l74c46c0h0i9v0o2y0p5w0s0x0z138e1b1d396f638h3cecdl3g9697ay2d3sfydk216r","","6q1b"],
+  "958": ["012l74c46c0h0i9v0o2y0p5w0s0x0z138e1b1d396f638h3cecc73g9697ay2d3sdk216r","","6q1b"],
+  "962": ["3w2m246v0o0p0r0s264s3z0x13601961361b786f7la43a3d9l4445657y5laobs712bax9697ay3p6m4a86cb8921","",""],
+  "971": ["2m7o9t2ub25u0p5w0s260ue23z0x10138a6019626z37as1b9z4y6fau54828384dy59479m2d86882ee321","",""],
+  "972": ["2m7o249t2ub25u0p5w0s260ue23z0x10138a6019626z37as1b9z4y6fau54802b3k828384dy59479m2d1x86882e5oe321","",""],
+  "999": ["2m9tb20h0i0o0p5w0s0x13621bbsax9m21","",""]
+};
+const SAF_TAL = {
+  "511": {"n":["gluttony"],"h":"overgrow"},
+  "512": {"n":["gluttony"],"h":"overgrow"},
+  "513": {"n":["gluttony"],"h":"blaze"},
+  "514": {"n":["gluttony"],"h":"blaze"},
+  "515": {"n":["gluttony"],"h":"torrent"},
+  "516": {"n":["gluttony"],"h":"torrent"},
+  "538": {"n":["guts","inner-focus"],"h":"mold-breaker"},
+  "539": {"n":["sturdy","inner-focus"],"h":"mold-breaker"},
+  "674": {"n":["iron-fist","mold-breaker"],"h":"scrappy"},
+  "675": {"n":["iron-fist","mold-breaker"],"h":"scrappy"},
+  "759": {"n":["fluffy","klutz"],"h":"cute-charm"},
+  "760": {"n":["fluffy","klutz"],"h":"unnerve"},
+  "920": {"n":["swarm"],"h":"tinted-lens"},
+  "931": {"n":["intimidate","hustle"],"h":"guts"},
+  "942": {"n":["intimidate","run-away"],"h":"stakeout"},
+  "943": {"n":["intimidate","guard-dog"],"h":"stakeout"},
+  "944": {"n":["unburden","pickpocket"],"h":"prankster"},
+  "945": {"n":["unburden","poison-touch"],"h":"prankster"},
+  "953": {"n":["compound-eyes"],"h":"shed-skin"},
+  "954": {"n":["synchronize"],"h":"telepathy"},
+  "957": {"n":["mold-breaker","own-tempo"],"h":"pickpocket"},
+  "958": {"n":["mold-breaker","own-tempo"],"h":"pickpocket"},
+  "962": {"n":["big-pecks","keen-eye"],"h":"rocky-payload"},
+  "971": {"n":["pickup"],"h":"fluffy"},
+  "972": {"n":["sand-rush"],"h":"fluffy"},
+  "999": {"n":["rattled"]}
+};
+const SAF_NOMS = {
+  "guard-dog": {"name":"Chien de Garde","desc":"L’Attaque du Pokémon augmente s’il subit l’effet du talent Intimidation. Les capacités ou objets qui font changer de Pokémon n’ont aucun effet sur lui."},
+  "fluffy": {"name":"Boule de Poils","desc":"Divise par deux les dégâts des attaques directes subies par le Pokémon, mais double les dégâts des capacités de type Feu."},
+  "rocky-payload": {"name":"Porte-Roche","desc":"Augmente la puissance des capacités de type Roche."}
+};
+
+return { SAF, SAF_APP, SAF_TAL, SAF_NOMS }; })();
 __m['data/ajouts-ages'] = (() => { 'use strict';
 /* Écrit par outils/generer-ages.mjs : les Pokémon rares des grottes du Plateau des Âges (jeu en pixels seulement). */
 const AGE = {
@@ -2137,10 +2232,11 @@ const ARC_NOMS = {
   "hunger-switch": {"name":"Déclic Fringale","desc":"À la fin de chaque tour, le Pokémon alterne entre ses formes Mode Rassasié et Mode Affamé."},
   "costar": {"name":"Collab","desc":"Quand le Pokémon entre sur le terrain, il copie les changements de stats de son allié."}
 };
+const { SAF_TAL, SAF_NOMS } = __m['data/ajouts-safari'];   // ceux des exclusifs du Safari
 const { AGE_TAL, AGE_NOMS } = __m['data/ajouts-ages'];   // ceux des grottes du Plateau des Âges
 const { NUA_TAL, NUA_NOMS } = __m['data/ajouts-nuamea'];   // les talents des espèces marines de Nuaméa, lus au même endroit
 
-return { AGE_TAL, AGE_NOMS, NUA_TAL, NUA_NOMS, ARC, ARC_APP, ARC_TAL, ARC_NOMS }; })();
+return { SAF_TAL, SAF_NOMS, AGE_TAL, AGE_NOMS, NUA_TAL, NUA_NOMS, ARC, ARC_APP, ARC_TAL, ARC_NOMS }; })();
 __m['data/ajouts'] = (() => { 'use strict';
 /* =====================================================================
    POKÉMON AJOUTÉS À LA MAIN (absents du Pokédex généré)
@@ -2323,6 +2419,7 @@ const { EVL, EVL_APP } = __m['data/ajouts-evolis'];   // Ryuli et Metali, les de
 const { ARC, ARC_APP } = __m['data/ajouts-arceus'];   // les espèces de la Tour Céleste et des mondes d'Arceus, seulement ici
 const { NUA: NUA_, NUA_APP } = __m['data/ajouts-nuamea'];   // les espèces marines de Nuaméa, la Haute-Mer
 const { AGE, AGE_APP } = __m['data/ajouts-ages'];   // les Pokémon rares des deux grottes du Plateau des Âges
+const { SAF, SAF_APP } = __m['data/ajouts-safari'];   // les exclusifs du Safari : ils ne vivent nulle part ailleurs
    // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
 /* ---------- les espèces et leurs attaques, traduites pour le moteur de combat 2D ---------- */
@@ -2379,17 +2476,17 @@ const NUA = NUA_;
 // Par Ici et Poudre Fureur (2026-12-17) : en duo, les ennemis visent celui qui les utilise. Les espèces qui les apprennent vraiment (PokéAPI).
 const ATTIRE = [[{ n: 'Poudre Fureur', type: 'Insecte', cat: 'E', pow: 0, acc: 0, pp: 20, ex: { attire: 2, moi: 1, prio: 2 } }, new Set([12, 46, 47, 48, 114, 167, 168, 187, 188, 189, 455, 590, 591, 637, 664, 666, 948, 951, 952, 986, 1012, 1013])], [{ n: 'Par Ici', type: 'Normal', cat: 'E', pow: 0, acc: 0, pp: 20, ex: { attire: 1, moi: 1, prio: 2 } }, new Set([35, 36, 122, 125, 126, 161, 162, 175, 176, 239, 240, 417, 447, 468, 925, 1017])]];
 function species2d(dex) {
-  const s = DEX[dex] || ZA[dex] || OUB[dex] || EVL[dex] || ARC[dex] || NUA[dex] || AGE[dex]; if (!s) return null;
+  const s = DEX[dex] || ZA[dex] || OUB[dex] || EVL[dex] || ARC[dex] || NUA[dex] || AGE[dex] || SAF[dex]; if (!s) return null;
   const learn = []; for (const [l, id] of s.learn || []) { const v = move2d(id); if (v) learn.push([l, v]); }
   const sig = (SIG[dex] || []).concat(SIG2[dex] || []).map(([l, id]) => [l, SIG_MOVES2[id] || SIG_MOVES[id] || move2d(id)]).filter(e => e[1]);   // ses attaques signature : Mémoria les apprend dès ce niveau
   // app : tout ce qu'il peut apprendre en plus (niveau, nom) ; mont : ce qu'il apprend en montant de niveau et que le jeu ne savait pas jouer avant
-  const A = APP[dex] || EVL_APP[dex] || ARC_APP[dex] || NUA_APP[dex] || AGE_APP[dex] || ['', '', ''], app = [], mont = [], met = (L, i, l) => { const v = TOUTES[i]; if (v) L.push([l, droit(v.n)]); };
+  const A = APP[dex] || EVL_APP[dex] || ARC_APP[dex] || NUA_APP[dex] || AGE_APP[dex] || SAF_APP[dex] || ['', '', ''], app = [], mont = [], met = (L, i, l) => { const v = TOUTES[i]; if (v) L.push([l, droit(v.n)]); };
   for (let k = 0; k < A[0].length; k += 2) { const i = b36(A[0], k); met(app, i, SEUIL[i]); } for (let k = 0; k < A[1].length; k += 4) met(app, b36(A[1], k), b36(A[1], k + 2)); for (let k = 0; k < A[2].length; k += 4) met(mont, b36(A[2], k), b36(A[2], k + 2));
   for (const [v, L] of ATTIRE) if (L.has(+dex)) app.push([1, v.n]);
   if (+dex === 718) sig.push([999, SIG_MOVES['nihil-light']]);   // Lux Nihilum : seulement quand il méga-évolue
   if (+dex === 251) sig.push([999, SIG_MOVES['time-rift']]);   // Faille du Temps : seulement quand Celebi méga-évolue
   if (+dex === 1026) sig.push([999, SIG_MOVES['draconic-wind']]); if (+dex === 1027) sig.push([999, SIG_MOVES['electro-cannon']]);   // Vent Draconique et Électrocanon : seulement en Méga-Ryuli et en Méga-Metali
-  return { gender: s.gender != null ? s.gender : GENRE[dex] != null ? GENRE[dex] : 4, sig, app, mont, neuf: !DEX[dex] && !ZA[dex] && !EVL[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to] || EVL[e.to] || ARC[e.to] || NUA[e.to] || AGE[e.to]).map(e => ({ ...e })) };
+  return { gender: s.gender != null ? s.gender : GENRE[dex] != null ? GENRE[dex] : 4, sig, app, mont, neuf: !DEX[dex] && !ZA[dex] && !EVL[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to] || EVL[e.to] || ARC[e.to] || NUA[e.to] || AGE[e.to] || SAF[e.to]).map(e => ({ ...e })) };
 }
 species2d.toutes = TOUTES.concat(ATTIRE.map(a => a[0])).filter(Boolean);   // combat.js les range une fois pour toutes au démarrage
 
@@ -2645,12 +2742,12 @@ const ouvreCarnet = coffre => (pid, recoit, reseau = {}) => {
    Trois sortes de messages : « e » mon état (qui je suis, où ; toutes les 2,5 s), « m » mes derniers pas (au plus huit par seconde, seulement si je bouge), « v » un événement (un signe, une belle prise ; dit deux fois).
    Quatre au plus : en arrivant on écoute 2,5 s ; s'il y a déjà quatre joueurs, on repart. Si deux arrivent en même temps à la quatrième place, le rang puis le numéro départagent, pareil chez tout le monde. ---------- */
 function creeGroupe({ envoie, etat, pas, parti = () => { }, maintenant = Date.now, max = 4 }) {
-  const sid = hasard(8), G = new Map(), vus = new Set(), file = []; let n = 0, rang = null, pret = 0, dern = -1e9, bonjour = 0, sale = true, plein = false;
+  const sid = hasard(8), G = new Map(), vus = new Set(), dehors = new Set(), file = []; let n = 0, rang = null, pret = 0, dern = -1e9, bonjour = 0, sale = true, plein = false;
   const dedans = () => [...G.values()].filter(a => a.r != null), dis = () => { sale = false; dern = maintenant(); envoie({ v: 1, t: 'e', sid, n: ++n, r: rang, e: etat() }, false); };
   const place = () => { if (rang == null) return; const T = dedans().map(a => [a.r, a.sid]).concat([[rang, sid]]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)); if (T.findIndex(q => q[1] === sid) >= max) plein = true; };
   return { sid, get rang() { return rang; }, get plein() { return plein; }, dedans, sale() { sale = true; },
     recoit(m) {
-      if (!m || m.v !== 1 || typeof m.sid !== 'string' || !m.sid || m.sid.length > 12 || m.sid === sid) return null; let a = G.get(m.sid); const t = maintenant();
+      if (!m || m.v !== 1 || typeof m.sid !== 'string' || !m.sid || m.sid.length > 12 || m.sid === sid) return null; if (dehors.has(m.sid)) return m.t === 'e' ? { k: 'exclu', a: { sid: m.sid } } : null; let a = G.get(m.sid); const t = maintenant();
       if (m.t === 'bye') { if (!a) return null; G.delete(m.sid); return a.r != null ? { k: 'part', a } : null; }
       if (!Number.isFinite(m.n)) return null;
       if (m.t === 'v') { const c = m.sid + m.id; if (!a || a.r == null || vus.has(c)) return null; vus.add(c); if (vus.size > 400) vus.clear(); a.vu = t; return { k: 'ev', a, e: m.e }; }
@@ -2666,6 +2763,7 @@ function creeGroupe({ envoie, etat, pas, parti = () => { }, maintenant = Date.no
       if (sale && t - dern > 300 || t - dern > 2500) dis(); },
     monde(p) { if (rang != null && dedans().length) envoie({ v: 1, t: 'w', sid, n: ++n, p }, true); },
     evenement(e) { const m = { v: 1, t: 'v', sid, n: ++n, id: hasard(4), e }; envoie(m, false); file.push([maintenant() + 600, m]); },
+    chasse(id) { dehors.add(id); G.delete(id); },   // l'hôte a exclu ce joueur : on ne l'écoute plus, sa place est libre
     adieu() { envoie({ v: 1, t: 'bye', sid }, false); } };
 }
 const VITE = [1, 0, 2];   // mesuré le 2026-12-18, quatre joueurs et huit messages par seconde : hivemq 32 ms, emqx 1,9 s
