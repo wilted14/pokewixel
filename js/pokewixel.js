@@ -609,6 +609,15 @@ __m['data/signatures-oubliees'] = (() => { 'use strict';
    Puissance, précision et PP : PokéAPI. Les effets (ex) sont ceux que joue combat.js. */
 const A = (n, type, cat, pow, acc, pp, ex = {}) => ({ n, type, cat, pow, acc, pp, ex });
 const SIG_MOVES2 = {
+  // les Paradoxe de la Quête des Âges (2026-12-18, fiches de la personne), puis Koraili et Miraili
+  'crimson-talons': A('Serres Carmin', 'Combat', 'P', 100, 100, 10, { crit: 1 }),
+  'plasma-link': A('Maillon Plasma', 'Électrik', 'P', 90, 100, 10, { ail: 'PAR', p: 30 }),
+  'root-club': A('Massue Racine', 'Sol', 'P', 100, 90, 10, { fl: 30 }),
+  'thunder-gore': A('Encorne-Éclair', 'Électrik', 'P', 90, 100, 10, { ail: 'PAR', p: 20 }),
+  'cryo-uppercut': A('Uppercut Cryo', 'Glace', 'P', 90, 100, 10, { ail: 'GEL', p: 10 }),
+  'prism-laser': A('Laser Prisme', 'Dragon', 'S', 90, 100, 10),
+  'first-sun': A('Premier Soleil', 'Feu', 'P', 100, 100, 5, { ail: 'BRN', p: 20 }),
+  'last-signal': A('Dernier Signal', 'Électrik', 'S', 100, 100, 5, { ail: 'PAR', p: 20 }),
   'armor-cannon': A('Canon Blindé', 'Feu', 'S', 120, 100, 5, { sx: [['def', -1], ['spd', -1]], sp: 100, sf: 1 }),
   'bitter-blade': A('Lame en Peine', 'Feu', 'P', 90, 100, 10, { dr: 50 }),
   'clanging-scales': A('Vibrécaille', 'Dragon', 'S', 110, 100, 5, { sx: [['def', -1]], sp: 100, sf: 1 }),
@@ -680,6 +689,7 @@ const SIG2 = {
   975: [[44, 'ice-spinner']],
   983: [[40, 'kowtow-cleave']],
   1018: [[40, 'electro-shot']],
+  1028: [[49, 'crimson-talons']], 1029: [[49, 'plasma-link']], 1030: [[14, 'bone-club'], [49, 'root-club']], 1031: [[49, 'thunder-gore']], 1032: [[49, 'cryo-uppercut']], 1033: [[49, 'prism-laser']], 1034: [[49, 'first-sun']], 1035: [[49, 'last-signal']],   // les Paradoxe de la Quête des Âges
 };
 
 return { SIG_MOVES2, SIG2 }; })();
@@ -1740,7 +1750,27 @@ const AGE = {
   "933": {"name":"Amassel","types":["Roche"],"stats":{"pv":60,"atk":60,"def":100,"spa":35,"spd":65,"spe":35},"exp":124,"catch":120,"gender":4,"learn":[[1,"tackle"],[1,"harden"],[5,"rock-throw"],[7,"mud-shot"],[10,"smack-down"],[13,"rock-polish"],[16,"headbutt"],[20,"iron-defense"],[30,"recover"],[34,"rock-slide"],[38,"stealth-rock"],[41,"heavy-slam"],[45,"earthquake"],[51,"stone-edge"]],"evo":[]},
   "938": {"name":"Têtampoule","types":["Électrik"],"stats":{"pv":61,"atk":31,"def":41,"spa":59,"spd":35,"spe":45},"exp":54,"catch":190,"gender":4,"learn":[[1,"tackle"],[1,"mud-slap"],[7,"thunder-shock"],[11,"water-gun"],[17,"charge"],[21,"spark"],[24,"mud-shot"],[25,"flail"],[32,"discharge"],[36,"weather-ball"],[40,"electric-terrain"],[45,"sucker-punch"],[50,"zap-cannon"]],"evo":[{"to":939,"level":40}]},
   "939": {"name":"Ampibidou","types":["Électrik"],"stats":{"pv":109,"atk":64,"def":91,"spa":103,"spd":83,"spe":45},"exp":173,"catch":50,"gender":4,"learn":[[1,"tackle"],[1,"mud-slap"],[1,"slack-off"],[7,"thunder-shock"],[11,"water-gun"],[17,"charge"],[21,"spark"],[24,"mud-shot"],[25,"flail"],[32,"discharge"],[36,"weather-ball"],[40,"electric-terrain"],[45,"sucker-punch"],[50,"zap-cannon"]],"evo":[]},
-  "950": {"name":"Craparoi","types":["Roche"],"stats":{"pv":70,"atk":100,"def":115,"spa":35,"spd":55,"spe":75},"exp":158,"catch":120,"gender":4,"learn":[[1,"vice-grip"],[1,"rock-throw"],[6,"harden"],[9,"rock-smash"],[13,"rock-tomb"],[17,"metal-claw"],[21,"protect"],[24,"rock-blast"],[29,"x-scissor"],[33,"swords-dance"],[37,"flail"],[42,"rock-slide"],[47,"high-horsepower"],[51,"iron-defense"],[56,"guillotine"]],"evo":[]}
+  "950": {"name":"Craparoi","types":["Roche"],"stats":{"pv":70,"atk":100,"def":115,"spa":35,"spd":55,"spe":75},"exp":158,"catch":120,"gender":4,"learn":[[1,"vice-grip"],[1,"rock-throw"],[6,"harden"],[9,"rock-smash"],[13,"rock-tomb"],[17,"metal-claw"],[21,"protect"],[24,"rock-blast"],[29,"x-scissor"],[33,"swords-dance"],[37,"flail"],[42,"rock-slide"],[47,"high-horsepower"],[51,"iron-defense"],[56,"guillotine"]],"evo":[]},
+  "984": {"name":"Fort-Ivoire","types":["Sol","Combat"],"stats":{"pv":115,"atk":131,"def":131,"spa":53,"spd":53,"spe":87},"exp":285,"catch":30,"gender":-1,"learn":[[1,"horn-attack"],[1,"defense-curl"],[1,"rollout"],[1,"sunny-day"],[7,"bulldoze"],[14,"taunt"],[21,"rapid-spin"],[28,"brick-break"],[35,"stomping-tantrum"],[42,"knock-off"],[49,"earthquake"],[56,"giga-impact"],[63,"close-combat"],[70,"endeavor"],[77,"megahorn"],[84,"head-smash"],[91,"headlong-rush"]],"evo":[]},
+  "989": {"name":"Pelage-Sablé","types":["Électrik","Sol"],"stats":{"pv":85,"atk":81,"def":97,"spa":121,"spd":85,"spe":101},"exp":285,"catch":30,"gender":-1,"learn":[[1,"supersonic"],[1,"thunder-shock"],[1,"thunder-wave"],[1,"electric-terrain"],[7,"spark"],[14,"bulldoze"],[21,"charge-beam"],[28,"tri-attack"],[35,"screech"],[42,"heavy-slam"],[49,"metal-sound"],[56,"discharge"],[63,"earth-power"],[70,"mirror-coat"],[77,"gravity"],[84,"zap-cannon"],[91,"magnetic-flux"]],"evo":[]},
+  "990": {"name":"Roue-de-Fer","types":["Sol","Acier"],"stats":{"pv":90,"atk":112,"def":120,"spa":72,"spd":70,"spe":106},"exp":285,"catch":30,"gender":-1,"learn":[[1,"horn-attack"],[1,"defense-curl"],[1,"rollout"],[1,"electric-terrain"],[7,"bulldoze"],[21,"rapid-spin"],[28,"iron-head"],[35,"stomping-tantrum"],[42,"knock-off"],[49,"earthquake"],[56,"heavy-slam"],[63,"wild-charge"],[70,"endeavor"],[77,"megahorn"],[84,"giga-impact"]],"evo":[]},
+  "991": {"name":"Hotte-de-Fer","types":["Glace","Eau"],"stats":{"pv":56,"atk":80,"def":114,"spa":124,"spd":60,"spe":136},"exp":285,"catch":50,"gender":-1,"learn":[[1,"present"],[7,"powder-snow"],[14,"whirlpool"],[21,"take-down"],[28,"drill-peck"],[35,"helping-hand"],[42,"freeze-dry"],[56,"ice-beam"],[63,"agility"],[70,"snowscape"],[77,"hydro-pump"],[84,"aurora-veil"],[91,"blizzard"]],"evo":[]},
+  "992": {"name":"Paume-de-Fer","types":["Combat","Électrik"],"stats":{"pv":154,"atk":140,"def":108,"spa":50,"spd":68,"spe":50},"exp":285,"catch":50,"gender":-1,"learn":[[1,"sand-attack"],[1,"tackle"],[1,"focus-energy"],[1,"arm-thrust"],[7,"fake-out"],[14,"whirlwind"],[21,"thunder-punch"],[28,"slam"],[35,"force-palm"],[42,"seismic-toss"],[49,"charge"],[56,"wild-charge"],[63,"close-combat"],[70,"detect"],[77,"heavy-slam"],[84,"belly-drum"],[91,"focus-punch"]],"evo":[]},
+  "993": {"name":"Têtes-de-Fer","types":["Ténèbres","Vol"],"stats":{"pv":94,"atk":80,"def":86,"spa":122,"spd":80,"spe":108},"exp":285,"catch":30,"gender":-1,"learn":[[1,"focus-energy"],[1,"tri-attack"],[1,"air-cutter"],[1,"work-up"],[1,"electric-terrain"],[7,"roar"],[14,"assurance"],[21,"dragon-breath"],[28,"snarl"],[35,"crunch"],[42,"hyper-voice"],[56,"air-slash"],[63,"knock-off"],[70,"dark-pulse"],[77,"outrage"],[84,"dragon-pulse"],[91,"hyper-beam"]],"evo":[]},
+  "1009": {"name":"Serpente-Eau","types":["Eau","Dragon"],"stats":{"pv":99,"atk":83,"def":91,"spa":125,"spd":83,"spe":109},"exp":295,"catch":5,"gender":-1,"learn":[[1,"leer"],[1,"roar"],[1,"twister"],[1,"aqua-jet"],[7,"bite"],[14,"water-pulse"],[21,"noble-roar"],[28,"dragon-breath"],[42,"dragon-rush"],[63,"dragon-pulse"],[70,"outrage"],[77,"flamethrower"],[84,"hydro-pump"]],"evo":[]},
+  "1010": {"name":"Vert-de-Fer","types":["Plante","Psy"],"stats":{"pv":90,"atk":130,"def":88,"spa":70,"spd":108,"spe":104},"exp":295,"catch":5,"gender":-1,"learn":[[1,"leer"],[1,"quick-attack"],[1,"helping-hand"],[1,"work-up"],[7,"magical-leaf"],[14,"retaliate"],[21,"quick-guard"],[28,"night-slash"],[35,"swords-dance"],[42,"sacred-sword"],[49,"leaf-blade"],[63,"close-combat"],[70,"imprison"],[77,"megahorn"],[84,"ally-switch"]],"evo":[]},
+  "1020": {"name":"Feu-Perçant","types":["Feu","Dragon"],"stats":{"pv":105,"atk":115,"def":121,"spa":65,"spd":93,"spe":91},"exp":295,"catch":10,"gender":-1,"learn":[[1,"stomp"],[1,"leer"],[1,"sunny-day"],[1,"incinerate"],[7,"fire-fang"],[14,"howl"],[21,"bite"],[28,"dragon-claw"],[35,"crush-claw"],[42,"morning-sun"],[56,"dragon-rush"],[63,"fire-blast"],[70,"lava-plume"],[77,"outrage"],[84,"flare-blitz"],[91,"raging-fury"]],"evo":[]},
+  "1021": {"name":"Ire-Foudre","types":["Électrik","Dragon"],"stats":{"pv":125,"atk":73,"def":91,"spa":137,"spd":89,"spe":75},"exp":295,"catch":10,"gender":-1,"learn":[[1,"stomp"],[1,"twister"],[1,"sunny-day"],[1,"shock-wave"],[7,"charge"],[14,"dragon-breath"],[21,"electric-terrain"],[28,"discharge"],[35,"dragon-tail"],[42,"calm-mind"],[70,"dragon-pulse"],[77,"zap-cannon"],[84,"body-press"],[91,"thunder"]],"evo":[]},
+  "1022": {"name":"Roc-de-Fer","types":["Roche","Psy"],"stats":{"pv":90,"atk":120,"def":80,"spa":68,"spd":108,"spe":124},"exp":295,"catch":10,"gender":-1,"learn":[[1,"horn-attack"],[1,"leer"],[1,"rock-throw"],[1,"electric-terrain"],[7,"quick-attack"],[14,"slash"],[21,"agility"],[28,"psycho-cut"],[35,"counter"],[42,"rock-tomb"],[49,"sacred-sword"],[63,"swords-dance"],[70,"megahorn"],[77,"quick-guard"],[84,"stone-edge"],[91,"giga-impact"]],"evo":[]},
+  "1023": {"name":"Chef-de-Fer","types":["Acier","Psy"],"stats":{"pv":90,"atk":72,"def":100,"spa":122,"spd":108,"spe":98},"exp":295,"catch":10,"gender":-1,"learn":[[1,"leer"],[1,"confusion"],[1,"metal-claw"],[1,"electric-terrain"],[7,"smart-strike"],[14,"slash"],[21,"iron-defense"],[28,"psyshock"],[35,"psycho-cut"],[42,"flash-cannon"],[49,"sacred-sword"],[63,"future-sight"],[70,"volt-switch"],[77,"quick-guard"],[84,"metal-burst"],[91,"hyper-beam"]],"evo":[]},
+  "1028": {"name":"Griffe-Écarlate","types":["Vol","Combat"],"stats":{"pv":95,"atk":135,"def":80,"spa":50,"spd":75,"spe":135},"exp":295,"catch":10,"gender":-1,"learn":[[1,"quick-attack"],[1,"wing-attack"],[1,"leer"],[7,"aerial-ace"],[14,"double-team"],[21,"brick-break"],[28,"air-slash"],[35,"agility"],[42,"swords-dance"],[56,"close-combat"],[63,"brave-bird"]],"evo":[]},
+  "1029": {"name":"Chaîne-de-Fer","types":["Acier","Électrik"],"stats":{"pv":90,"atk":115,"def":160,"spa":70,"spd":80,"spe":55},"exp":295,"catch":10,"gender":-1,"learn":[[1,"harden"],[1,"bind"],[1,"thunder-shock"],[7,"iron-defense"],[14,"metal-sound"],[21,"spark"],[28,"stealth-rock"],[35,"thunder-punch"],[42,"iron-tail"],[56,"earthquake"],[63,"wild-charge"]],"evo":[]},
+  "1030": {"name":"Cogne-Os","types":["Sol","Plante"],"stats":{"pv":110,"atk":140,"def":110,"spa":40,"spd":80,"spe":90},"exp":295,"catch":10,"gender":-1,"learn":[[1,"growl"],[1,"mud-slap"],[1,"vine-whip"],[7,"headbutt"],[21,"leech-seed"],[28,"iron-head"],[35,"razor-leaf"],[42,"swords-dance"],[56,"power-whip"],[63,"earthquake"]],"evo":[]},
+  "1031": {"name":"Corne-Tonnerre","types":["Électrik","Ténèbres"],"stats":{"pv":75,"atk":125,"def":70,"spa":100,"spd":70,"spe":130},"exp":295,"catch":10,"gender":-1,"learn":[[1,"thunder-shock"],[1,"tail-whip"],[1,"bite"],[7,"quick-attack"],[14,"thunder-wave"],[21,"spark"],[28,"sucker-punch"],[35,"ice-punch"],[42,"crunch"],[56,"thunderbolt"],[63,"wild-charge"]],"evo":[]},
+  "1032": {"name":"Ouïe-de-Fer","types":["Glace","Combat"],"stats":{"pv":85,"atk":130,"def":85,"spa":55,"spd":85,"spe":130},"exp":295,"catch":10,"gender":-1,"learn":[[1,"pound"],[1,"defense-curl"],[1,"powder-snow"],[7,"quick-attack"],[14,"mach-punch"],[21,"ice-shard"],[28,"bulk-up"],[35,"ice-punch"],[42,"agility"],[56,"close-combat"],[63,"high-jump-kick"]],"evo":[]},
+  "1033": {"name":"Prisme-de-Fer","types":["Dragon","Insecte"],"stats":{"pv":80,"atk":70,"def":85,"spa":130,"spd":85,"spe":120},"exp":295,"catch":10,"gender":-1,"learn":[[1,"twister"],[1,"supersonic"],[1,"struggle-bug"],[7,"dragon-breath"],[14,"silver-wind"],[28,"earth-power"],[35,"dragon-pulse"],[42,"bug-buzz"],[56,"quiver-dance"],[63,"draco-meteor"]],"evo":[]},
+  "1034": {"name":"Koraili","types":["Dragon","Feu"],"stats":{"pv":105,"atk":140,"def":95,"spa":80,"spd":95,"spe":155},"exp":335,"catch":3,"gender":-1,"learn":[[1,"tackle"],[1,"tail-whip"],[1,"growl"],[1,"sunny-day"],[7,"quick-attack"],[14,"bite"],[21,"fire-fang"],[28,"dragon-claw"],[35,"agility"],[42,"swords-dance"],[49,"lava-plume"],[56,"flare-blitz"],[63,"outrage"]],"evo":[]},
+  "1035": {"name":"Miraili","types":["Dragon","Acier"],"stats":{"pv":105,"atk":80,"def":95,"spa":140,"spd":95,"spe":155},"exp":335,"catch":3,"gender":-1,"learn":[[1,"tackle"],[1,"tail-whip"],[1,"growl"],[1,"electric-terrain"],[7,"quick-attack"],[14,"swift"],[21,"charge-beam"],[28,"dragon-pulse"],[35,"agility"],[42,"calm-mind"],[56,"flash-cannon"],[63,"thunderbolt"]],"evo":[]}
 };
 const AGE_APP = {
   "557": ["01022q073x252t0c0f0o0p0q0r0s6w913z0x1012131415181a1b1c1f1g3c943d5q2729953k963l1u662d991z6q","",""],
@@ -1757,7 +1787,27 @@ const AGE_APP = {
   "933": ["052m06243y2t0l0o0p0r0s3z0x136019341b1d3cbs2a2b59e65a2d2e5oag21","",""],
   "938": ["737475b20h0i2w0o0p0s0x1360a4539h7e8lby1t8m5p7hf28p215i","",""],
   "939": ["247374750cb20h0i2w0o0p0s0x1360a4539h2b7e8lby1t8m5p7hf28p215iee","",""],
-  "950": ["052m242tg80o0p5w77260u3z0x136019341b1d391f6f543gbs2a2b3k96975n2d6o2eag6q21223u","",""]
+  "950": ["052m242tg80o0p5w77260u3z0x136019341b1d391f6f543gbs2a2b3k96975n2d6o2eag6q21223u","",""],
+  "984": ["052m0623242t0o2y0p770s260u3z0x131b3cc7542a82838459e65a9697ac5ncv8o9a6o9p5o215h3uee","",""],
+  "989": ["052m247375250h0i2w0o0p0s913z0x13191b8f945q54bs2be6978l8m5p7h8p9a2e5o4f21ee","",""],
+  "990": ["052m0624750o2y0p0s260u3z131b3cec5q54552a828359e696978l8m9a9p5odk215hdcee","","9b2j"],
+  "991": ["4g05242w0o0p5w0s4s0x138e601b783a9h653g2b5m3p8o8q215h5i","","5g1d"],
+  "992": ["2h4g01052m06248z7375259v0o2y0p770s260x131b393c5q3g8v3j2b5abz8m2d8o8q2e5o21dcee","",""],
+  "993": ["3w052m069kbt2v0o0p0s260x136019361b783cec45653j2a2b8459e65a7e3p3r4a6oag894e21","",""],
+  "1009": ["052m064i248z9d4o2w0o0p0s260x136019334v1b1f1h3e543f2b84eu3l5c3r4a865e5g215i","","3t0z"],
+  "1010": ["2m06243x9d2w0o0p770s260w0x0z131b7839ec3d5q8ja6ao6i3j1n2b1o1q7h1y8q6ocq9pcj2122","","bk2j"],
+  "1020": ["8c052m06239k243v250o0p770s260x133334361b1h3b3f3h2b82eu5a963n2d3r4986gc9p882e3t4d4f213u","",""],
+  "1021": ["052m0623243x7374250o0p0s260v0x1333341b78a41h2b82eu7ecv8l8m5p7h868p2e3t21ee","","8s1r"],
+  "1022": ["052m0624255s0o0p0s263z0x131b78393d5q9lcd29ao6i595aac2d7hbk6oag21","",""],
+  "1023": ["01052m065s9d0o0p0s260x131b39ec8ja6ao6i3j2b595acvap2dbkdkba21eeb9","",""],
+  "1028": ["003w240c6e2w0l6v0o0p5w0q0s0u0v0x104012131415184160196z367u1b1d1f1g423ac71l704565bw3j461p47bz1u1v3p7f661x4a1z6n4e212l6t6f7i2m7geb","",""],
+  "1029": ["04052m23073y0c0e0f0g0jb50ld90o0p0q4q0s260u0x101213141518411961341a7u1b1c781g273f9l1l6g3h2ae62c5a1pcv1u3r6m991z4c2e5oag4fe52lc45nejcc0r2y6c947n3z2t960673ev8m55","",""],
+  "1030": ["2g2h2i2k052maj9k724j4k4l242p8z2q2r073y2t0c0e0f0j2v2w0l0o2y0p5w0q0r0s4s0v3z0x10111213141530311819341a6z1b38391f1g3c3d5q1l3j2a2b2c961p975n1u1v3o1z3s6n6o4fbo0z7f3g2e6e6f9n06g480bf","",""],
+  "1031": ["2g8b2k04052m064i242p2q2r072t0c0d0e0g0i0j0l0n0o0p5w0q0r4q770s0u8d6x0x4t1012131415163018601a6z1b381d8g391f6f1g8h8i5k7a8j7b1l3g8k8v3j2b8w1p1q7e1u1v8m5p8n678o1z8p8q8x8r6n8y4c8s21228t8u2i6t759d0f0hak0y31dlaxev8lb8fn95ay5l6o","",""],
+  "1032": ["c32g2h2i01022k4j4k248z073x7374752t0c0o0p0q4q770sak0u101112139y158e186019621a4w6z1b381d6f1gbga48han7a7b9h1l656gbd3gab7d588v3j812b1p1q7ebz1uc93p7f1x1z6ndt6r229x4ua18r8c0y5y04ds9ga5a8f730","",""],
+  "1033": ["2g2h2i3w2k04052m069k073x3v0c9d0e0f6e2v2w0o0p0q0s0w0x101140121314153118191a361b1d1g3a3c3d54441l4565aobw2b46961p975r473l1u3o1z3s6o4c3t4d4e4f218tb93e6s2d0u943r6c3z256z3ifh9s8xe6","","5k0l"],
+  "1034": ["8b0405232t0c0d0f0i0j0l0o0p0q0r4q0s0u6x0x1012139y1415311860621b4y1ga41h8h8i1l1pbx1u1vap7f1x1z6n21228t2m06248z3x3v2v7726336z3638781d3bc754653h3j3k828359eu5acv3nbz3p2d3r7h49862e5o4dag4e3ucc1a348v399k6c2qcd2b2h3f","",""],
+  "1035": ["8b0405232t0c0d0f0i0j0l0o0p0q0r4q0s0u6x0x1012139y141531186019621b4y1ga41h8h8i1l1pbx1u1vap7f1x1z6n21228t012m3x74b20h2633781d3e65bs2b59eucv8l3p8m3r7h868p8xeefmcc7b8fevec4u0v753b24dj40","",""]
 };
 const AGE_TAL = {
   "557": {"n":["sturdy","shell-armor"],"h":"weak-armor"},
@@ -1774,15 +1824,35 @@ const AGE_TAL = {
   "933": {"n":["purifying-salt","sturdy"],"h":"clear-body"},
   "938": {"n":["own-tempo","static"],"h":"damp"},
   "939": {"n":["electromorphosis","static"],"h":"damp"},
-  "950": {"n":["anger-shell","shell-armor"],"h":"regenerator"}
+  "950": {"n":["anger-shell","shell-armor"],"h":"regenerator"},
+  "984": {"n":["protosynthesis"]},
+  "989": {"n":["protosynthesis"]},
+  "990": {"n":["quark-drive"]},
+  "991": {"n":["quark-drive"]},
+  "992": {"n":["quark-drive"]},
+  "993": {"n":["quark-drive"]},
+  "1009": {"n":["protosynthesis"]},
+  "1010": {"n":["quark-drive"]},
+  "1020": {"n":["protosynthesis"]},
+  "1021": {"n":["protosynthesis"]},
+  "1022": {"n":["quark-drive"]},
+  "1023": {"n":["quark-drive"]},
+  "1028": {"n":["protosynthesis"]},
+  "1029": {"n":["quark-drive"]},
+  "1030": {"n":["protosynthesis"]},
+  "1031": {"n":["protosynthesis"]},
+  "1032": {"n":["quark-drive"]},
+  "1033": {"n":["quark-drive"]},
+  "1034": {"n":["orichalcum-pulse"]},
+  "1035": {"n":["hadron-engine"]}
 };
 const AGE_NOMS = {
-  "defeatist": {"name":"Défaitiste","desc":"Le Pokémon devient défaitiste quand ses PV tombent à la moitié, et son Attaque et son Attaque Spéciale sont divisées par deux."},
   "purifying-salt": {"name":"Sel Purificateur","desc":"Le sel pur immunise le Pokémon contre les altérations de statut, et diminue de moitié les dégâts des capacités de type Spectre."},
-  "iron-barbs": {"name":"Épine de Fer","desc":"Inflige des dégâts à l’attaquant lorsque le Pokémon subit une attaque directe."},
-  "anger-shell": {"name":"Courroupace","desc":"Le Pokémon enrage s’il a moins de la moitié de ses PV après avoir subi une attaque. Sa Déf. et sa Déf. Spé. baissent, et son Atq., son Atq. Spé. et sa Vit. augmentent."},
+  "defeatist": {"name":"Défaitiste","desc":"Le Pokémon devient défaitiste quand ses PV tombent à la moitié, et son Attaque et son Attaque Spéciale sont divisées par deux."},
   "battery": {"name":"Batterie","desc":"Augmente la puissance des capacités spéciales des alliés."},
   "ball-fetch": {"name":"Ramasse Ball","desc":"Si le Pokémon ne tient aucun objet, il ramassera la Poké Ball lors du premier lancer raté du combat."},
+  "anger-shell": {"name":"Courroupace","desc":"Le Pokémon enrage s’il a moins de la moitié de ses PV après avoir subi une attaque. Sa Déf. et sa Déf. Spé. baissent, et son Atq., son Atq. Spé. et sa Vit. augmentent."},
+  "iron-barbs": {"name":"Épine de Fer","desc":"Inflige des dégâts à l’attaquant lorsque le Pokémon subit une attaque directe."},
   "electromorphosis": {"name":"Grecharge","desc":"Si le Pokémon subit des dégâts, il se charge en électricité."}
 };
 
