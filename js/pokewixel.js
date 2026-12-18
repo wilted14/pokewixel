@@ -2604,23 +2604,24 @@ function creeSalon({ moi, garde, crochets, envoie, maintenant = Date.now, repris
 /* ---------- le réseau : un tout petit client MQTT 3.1.1 sur WebSocket (se connecter, s'abonner, publier), vers tous les relais à la fois ---------- */
 const te = new TextEncoder(), td = new TextDecoder(), mot = s => { const b = te.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
 const paquet = (h, b) => { const l = []; let n = b.length; do { const d = n & 127; n >>= 7; l.push(n ? d | 128 : d); } while (n); const r = new Uint8Array(1 + l.length + b.length); r[0] = h; r.set(l, 1); r.set(b, 1 + l.length); return r; };
-function ouvreRelais(base, recoit, { urls = RELAIS, WS = globalThis.WebSocket, tous = null } = {}) {   // tous : une liste (Map) à redire en entier à chaque connexion, au lieu du dernier message
-  const P = urls.map(u => ({ u, w: null, pret: false, essais: 0, t: 0 })); let fini = false, dernier = null;
+function ouvreRelais(base, recoit, { urls = RELAIS, WS = globalThis.WebSocket, tous = null, entete = 0x31, arrive = null } = {}) {   // entete 0x30 : rien n'est gardé par le relais (jouer ensemble)
+    // tous : une liste (Map) à redire en entier à chaque connexion, au lieu du dernier message
+  const P = urls.map(u => ({ u, w: null, pret: false, essais: 0, t: 0 })); let fini = false, dernier = null; const plus = new Set(), abonne = (p, b) => p.w.send(paquet(0x82, [0, 1, ...mot(b + '/+'), 0]));   // plus : d'autres sujets à suivre (la liste d'amis)
   const lance = p => { if (fini || p.w) return; let w; try { w = new WS(p.u, 'mqtt'); } catch (e) { p.essais++; p.t = Date.now(); return; } p.w = w; p.pret = false; p.ne = Date.now(); w.binaryType = 'arraybuffer';
     const mort = () => { if (p.w !== w) return; p.w = null; p.pret = false; p.essais++; p.t = Date.now(); };
     w.onopen = () => { try { w.send(paquet(0x10, [...mot('MQTT'), 4, 2, 0, 45, ...mot('pw' + hasard(14))])); } catch (e) { } }; w.onclose = w.onerror = mort;
     w.onmessage = e => { const b = new Uint8Array(e.data); let i = 0; p.vu = Date.now();
       while (i < b.length) { const h = b[i++]; let n = 0, s = 0, c; do { c = b[i++]; n |= (c & 127) << s; s += 7; } while (c & 128); const q = b.subarray(i, i + n); i += n; const k = h >> 4;
-        if (k === 2) { if (q[1]) { try { w.close(); } catch (er) { } return; } p.pret = true; p.essais = 0; w.send(paquet(0x82, [0, 1, ...mot(base + '/+'), 0])); if (tous) for (const q of tous) publie(p, q); else if (dernier) publie(p, dernier); }
+        if (k === 2) { if (q[1]) { try { w.close(); } catch (er) { } return; } p.pret = true; p.essais = 0; abonne(p, base); for (const b of plus) abonne(p, b); if (arrive) arrive(); if (tous) for (const q of tous) publie(p, q); else if (dernier) publie(p, dernier); }
         else if (k === 3) { const l = q[0] << 8 | q[1]; if (q.length > 2 + l && q.length < 9000) recoit(td.decode(q.subarray(2 + l)), !!(h & 1)); } } }; };
-  const publie = (p, [s, t]) => { try { if (p.pret && p.w.readyState === 1 && p.w.bufferedAmount < 400000) p.w.send(paquet(0x31, [...mot(base + '/' + s), ...te.encode(t)])); } catch (e) { } };   // 0x31 : le relais garde le dernier état (quand il sait le faire) pour un ami absent
+  const publie = (p, [s, t, b = base]) => { try { if (p.pret && p.w.readyState === 1 && p.w.bufferedAmount < 400000) p.w.send(paquet(entete, [...mot(b + '/' + s), ...te.encode(t)])); } catch (e) { } };   // 0x31 : le relais garde le dernier état (quand il sait le faire) pour un ami absent
   const veille = setInterval(() => { const t = Date.now(); for (const p of P) { if (!p.w) { if (t - p.t > Math.min(15000, 1000 * 2 ** p.essais)) lance(p); } else if (p.pret) { if (t - (p.ping || 0) > 15000) { p.ping = t; try { p.w.send(new Uint8Array([0xC0, 0])); } catch (e) { } } if (t - p.vu > 40000) coupe(p); } else if (t - p.ne > 12000) coupe(p); } }, 1000);
   const coupe = p => { const w = p.w; p.w = null; p.pret = false; p.essais++; p.t = Date.now(); try { w && w.close(); } catch (e) { } };
   // le téléphone revient d'une autre application (on est allé envoyer le code) : on vérifie tout de suite
   const revient = () => { if (typeof document !== 'undefined' && document.hidden) return; for (const p of P) { if (p.w && p.w.readyState > 1) coupe(p); if (!p.w) { p.essais = 0; p.t = 0; lance(p); } else p.ping = 0; } };
   if (typeof document !== 'undefined') { document.addEventListener('visibilitychange', revient); addEventListener('online', revient); }
   P.forEach(lance);
-  return { prets: () => P.filter(p => p.pret).length, perdu: () => P.every(p => !p.pret && p.essais > 1), publie(s, t) { if (tous) tous.set(s, t); else dernier = [s, t]; P.forEach(p => publie(p, [s, t])); }, vide(s) { dernier = null; P.forEach(p => publie(p, [s, ''])); },
+  return { suis(b) { plus.add(b); for (const p of P) if (p.pret) try { abonne(p, b); } catch (e) { } }, lache(b) { plus.delete(b); for (const p of P) if (p.pret) try { p.w.send(paquet(0xA2, [0, 2, ...mot(b + '/+')])); } catch (e) { } }, dis(b, s, t) { P.forEach(p => publie(p, [s, t, b])); }, prets: () => P.filter(p => p.pret).length, perdu: () => P.every(p => !p.pret && p.essais > 1), publie(s, t, i = -1) { if (tous) tous.set(s, t); else if (entete === 0x31) dernier = [s, t]; P.forEach((p, k) => { if (i < 0 || i === k) publie(p, [s, t]); }); }, masque: () => P.reduce((a, p, i) => a | (p.pret ? 1 << i : 0), 0), vide(s) { dernier = null; P.forEach(p => publie(p, [s, ''])); },
     ferme() { fini = true; clearInterval(veille); if (typeof document !== 'undefined') { document.removeEventListener('visibilitychange', revient); removeEventListener('online', revient); } for (const p of P) { try { p.w && p.pret && p.w.send(new Uint8Array([0xE0, 0])); p.w && p.w.close(); } catch (e) { } p.w = null; } } };
 }
 
@@ -2640,7 +2641,54 @@ const ouvreCarnet = coffre => (pid, recoit, reseau = {}) => {
   return { note(r) { R.publie(sujet(r.t), coffre.ferme(tete + JSON.stringify(r))); }, oublie(t) { R.publie(sujet(t), ''); }, get prets() { return R.prets(); }, ferme() { R.ferme(); } };
 };
 
-return { LETTRES, nouveauCode, lisCode, creeSalon, ouvreRelais, ouvreSalon, ouvreCarnet }; })();
+/* ---------- jouer ensemble, quatre au plus (2026-12-18) : on se voit marcher, on se fait signe. Rien de ce qui a de la valeur ne passe ici (ni Pokémon, ni argent) : le pire qui puisse arriver, c'est de ne plus se voir.
+   Trois sortes de messages : « e » mon état (qui je suis, où ; toutes les 2,5 s), « m » mes derniers pas (au plus huit par seconde, seulement si je bouge), « v » un événement (un signe, une belle prise ; dit deux fois).
+   Quatre au plus : en arrivant on écoute 2,5 s ; s'il y a déjà quatre joueurs, on repart. Si deux arrivent en même temps à la quatrième place, le rang puis le numéro départagent, pareil chez tout le monde. ---------- */
+function creeGroupe({ envoie, etat, pas, parti = () => { }, maintenant = Date.now, max = 4 }) {
+  const sid = hasard(8), G = new Map(), vus = new Set(), file = []; let n = 0, rang = null, pret = 0, dern = -1e9, bonjour = 0, sale = true, plein = false;
+  const dedans = () => [...G.values()].filter(a => a.r != null), dis = () => { sale = false; dern = maintenant(); envoie({ v: 1, t: 'e', sid, n: ++n, r: rang, e: etat() }, false); };
+  const place = () => { if (rang == null) return; const T = dedans().map(a => [a.r, a.sid]).concat([[rang, sid]]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)); if (T.findIndex(q => q[1] === sid) >= max) plein = true; };
+  return { sid, get rang() { return rang; }, get plein() { return plein; }, dedans, sale() { sale = true; },
+    recoit(m) {
+      if (!m || m.v !== 1 || typeof m.sid !== 'string' || !m.sid || m.sid.length > 12 || m.sid === sid) return null; let a = G.get(m.sid); const t = maintenant();
+      if (m.t === 'bye') { if (!a) return null; G.delete(m.sid); return a.r != null ? { k: 'part', a } : null; }
+      if (!Number.isFinite(m.n)) return null;
+      if (m.t === 'v') { const c = m.sid + m.id; if (!a || a.r == null || vus.has(c)) return null; vus.add(c); if (vus.size > 400) vus.clear(); a.vu = t; return { k: 'ev', a, e: m.e }; }
+      if (!a) { if (m.t !== 'e') { sale = true; return null; } if (G.size >= 12) return null; a = { sid: m.sid, n: -1, np: -1, r: null, vu: 0, rl: 0, e: null }; G.set(m.sid, a); sale = true; }
+      a.vu = t; if (m.t === 'm') { if (a.r == null || m.n <= a.np) return null; a.np = m.n; return { k: 'pas', a, p: m.p }; }
+      if (m.t === 'w') { if (a.r == null || m.n <= (a.nw || 0)) return null; a.nw = m.n; return { k: 'monde', a, p: m.p }; }   // les Pokémon sauvages, envoyés par l'hôte
+      if (m.t !== 'e' || m.n <= a.n) return null; a.n = m.n; const avant = a.r; a.r = Number.isInteger(m.r) && m.r >= 0 ? m.r : null; a.rl = m.rl | 0; a.e = m.e; place(); if (avant == null && a.r != null) { sale = true; return { k: 'arrive', a }; } return a.r != null ? { k: 'etat', a } : null; },
+    bat(la) { const t = maintenant(); for (const a of [...G.values()]) if (t - a.vu > 90000) { G.delete(a.sid); if (a.r != null) parti(a); }
+      if (!la || plein) return; if (!pret) { pret = t; dis(); } else if (rang == null && !bonjour && t - pret > 1100) { bonjour = 1; dis(); }
+      if (rang == null) { if (t - pret < 2500) return; const c = dedans().length; if (c >= max) { plein = true; return; } rang = c; dis(); }
+      if (dedans().length) { const p = pas(); if (p) envoie({ v: 1, t: 'm', sid, n: ++n, p }, true); }
+      while (file.length && file[0][0] <= t) envoie(file.shift()[1], false);
+      if (sale && t - dern > 300 || t - dern > 2500) dis(); },
+    monde(p) { if (rang != null && dedans().length) envoie({ v: 1, t: 'w', sid, n: ++n, p }, true); },
+    evenement(e) { const m = { v: 1, t: 'v', sid, n: ++n, id: hasard(4), e }; envoie(m, false); file.push([maintenant() + 600, m]); },
+    adieu() { envoie({ v: 1, t: 'bye', sid }, false); } };
+}
+const VITE = [1, 0, 2];   // mesuré le 2026-12-18, quatre joueurs et huit messages par seconde : hivemq 32 ms, emqx 1,9 s
+const ouvreGroupe = coffre => (code, o) => {
+  const base = 'pw2/' + coffre.sujet('ENSEMBLE' + code), tete = 'G1|' + code + '|'; let clos = false, R = null;
+  // les pas vont au relais le plus rapide que TOUT le groupe entend ; sinon, à tous
+  const rapide = () => { let m = R.masque(); for (const a of S.dedans()) m &= a.rl; const i = VITE.find(k => m >> k & 1); return i == null ? -1 : i; };
+  const S = creeGroupe({ ...o, envoie: (m, vite) => { if (!R) return; if (m.t === 'e') m.rl = R.masque(); R.publie(m.sid, coffre.ferme(tete + JSON.stringify(m)), vite ? rapide() : -1); } });
+  R = ouvreRelais(base, t => { const q = t && coffre.ouvre(t); if (!q || !q.startsWith(tete)) return; let m = null; try { m = JSON.parse(q.slice(tete.length)); } catch (e) { return; } const r = S.recoit(m); if (r && !clos) o.recu(r); }, { ...o.reseau, entete: 0x30 });
+  const bat = setInterval(() => S.bat(R.prets() > 0), 125);
+  return { code, S, get relais() { return R.prets(); }, get perdu() { return R.perdu(); }, quitte() { if (clos) return; clos = true; clearInterval(bat); S.adieu(); setTimeout(() => R.ferme(), 300); } }; };
+
+/* ---------- la liste d'amis (2026-12-18) : chaque joueur a son sujet, tiré de son code d'ami. On y dit « je suis là » ; ses amis l'écoutent. On y reçoit les demandes et les invitations.
+   Rien n'est gardé par les relais, et rien ne contient l'adresse ou le vrai nom de personne : le nom du héros, où il est dans le jeu, et le code de son groupe s'il est ouvert. ---------- */
+const codeAmi = coffre => pid => { const h = coffre.sujet('AMI' + pid); let c = ''; for (let i = 0; i < 6; i++) c += LETTRES[parseInt(h.slice(i * 2, i * 2 + 2), 16) & 31]; return c; };
+const ouvreAmis = coffre => (moi, recu, reseau = {}) => {
+  const sujet = c => 'pw2/' + coffre.sujet('AMIS' + c), vus = new Set(), sid = hasard(4); let n = 0;
+  const R = ouvreRelais(sujet(moi), t => { const q = t && coffre.ouvre(t); if (!q || !q.startsWith('A1|')) return; let m = null; try { m = JSON.parse(q.slice(3)); } catch (e) { return; } if (!m || m.v !== 1 || typeof m.id !== 'string' || m.id.length > 20 || vus.has(m.id)) return; vus.add(m.id); if (vus.size > 600) vus.clear(); recu(m); }, { ...reseau, entete: 0x30 });
+  const dis = (c, m) => R.dis(sujet(c), moi, coffre.ferme('A1|' + JSON.stringify({ v: 1, id: sid + (++n), c: moi, ...m })));
+  return { dis, suis: c => R.suis(sujet(c)), lache: c => R.lache(sujet(c)), bye: c => dis(c, { t: 'bye' }), get prets() { return R.prets(); }, ferme() { setTimeout(() => R.ferme(), 200); } };
+};
+
+return { LETTRES, nouveauCode, lisCode, creeSalon, ouvreRelais, ouvreSalon, ouvreCarnet, creeGroupe, ouvreGroupe, codeAmi, ouvreAmis }; })();
 
 const { species2d } = __m['celeste-especes'];
 const { BIND, setKey, resetKeys, keyName } = __m['touches'];
