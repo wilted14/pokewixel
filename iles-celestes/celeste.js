@@ -10169,81 +10169,19 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   /* l'événement du week-end (jeu.js, Corvette devant l'Arène de Max) : trois Pokémon au choix (L), leur Méga-Gemme (G), leur niveau (lv). Il s'ouvre et se ferme tout seul. Pour en refaire un : nouvel id, nouvelle fin, nouveaux Pokémon. */
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
-  // la Quête des Âges s'ouvre : le Temple des Vents ET l'histoire d'Évolia sont finis
-  const agesF = F => !!((F.zal || {}).dx || (F.zal || {})[386] || ((F.ou || {}).dx || {}).g) && !!((F.ou || {}).ev || {}).cap;
+  // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
   C.MAJ = { id: '2026-12-19i', date: '19 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
     bref: F => ['Trois COULEURS OUBLIÉES sont revenues !', 'Les plus rares de tout le jeu.'],
-    pages: F => { const etoile = ((F.ou || {}).dx || {}).w || (F.zal || {}).dx, temple = F.ligue && F.mai && F.mai.d, l2 = F.ligue && F.mai, l3 = F.lg && F.lg.d && F.lg.d.fini, nu = F.nu || {}, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, '- Trois couleurs OUBLIÉES.', '- Et un jeu plus fluide.', '! La suite : les pages d\'après.'],
+    pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
+      ['Mise à jour du ' + C.MAJ.date, '- Trois couleurs OUBLIÉES.', 'Et juste avant :', '- Un jeu plus fluide.', '- Une nouvelle arrivée.', '! La suite : les pages d\'après.'],
       ['Les 3 oubliées', '- OBSIDIENNE ROYALE.', '- DIAMANT IMPÉRIAL.', '- MERCURE.', '- Les trois ensemble : 0,1 %.', '- Une seule par Pokémon.', '! Même les légendes n\'en parlaient plus.'],
       ['Plus fluide', 'Le jeu s\'ouvre plus VITE !', '- Entrer quelque part : plus de gros arrêts.', '- Il prend moins de mémoire.', '! Il a rangé sa chambre.'],
       ['La nouvelle arrivée', 'Une PREMIÈRE partie commence sur un nuage.', '- Toi, ton Pokémon, le ciel.', '- Atterrissage à AUBENUÉE.', '! Le nuage ne prend pas les bagages.'],
       ['Le cadre de combat', 'Choisis ton FOND et ton TRAIT !', '- Menu, puis Options.', '- Cinq fonds, neuf traits.', '! 45 mélanges. On a compté.'],
       ['Réparé', '- Les PAYSAGES de combat.', '- Plus de carrés, plus d\'à-coups.', '- La fontaine d\'Aubenuée : au MILIEU.', '! Elle n\'avait rien dit.'],
-      ['Les héros', 'Redessinés, tous les SIX !', '- Ils marchent et courent pour de vrai.', '- Ils respirent. Ils clignent.', '! Avant, ils retenaient leur souffle.'],
-      ['Les hautes herbes', 'De vraies belles feuilles !', '- De GLACE, dans la neige.', '- Tes jambes passent dedans.', '- Les Pokémon aussi. Juste les pattes !', '! Ils se croient bien cachés.'],
-      ['Relancer, sans forcer', '- Reste appuyé sur {R}.', '- Ça relance tout seul.', '- Un chromatique ? STOP, tout seul aussi.', '! Ton doigt te dit merci.'],
-      ['Le menu de combat', 'Plus grand, plus clair !', '- B : relancer ta dernière Ball.', '- MÉGA : sous les PP.', '! Les boutons ont fait du sport.'],
+      // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
-      ['Les paysages', '132 décors, bien NETS, et animés !', '- Eau, feu, vent, orages...', '- Chaque lieu a le sien.', '- Le Grand Colisée aussi.', '! Regarde le décor. Mais joue, quand même.'],
-      ...(C.seul ? [['Le chrono', '30 SECONDES par attaque !', '- Il tourne au milieu.', '- Gris : c\'est l\'autre qui cherche.', '- Trop tard ? Le jeu choisit.', '! Comme les pros. Sans les sponsors.'], ['Le nouveau chat', 'Il tient dans UNE bulle.', '- Touche T, ou la petite bulle.', '- Trois points : des phrases.', '- Là aussi : couper quelqu\'un.', '! Il a fait un régime.'], ['Le Grand Colisée', 'Bats-toi contre tes AMIS !', '- Au SUD d\'Aubenuée, un pont.', F.ligue ? '- Jouez ensemble, puis parle-lui.' : '- Gagne d\'abord la LIGUE.', '- Tous au NIVEAU 50.', '! Personne ne perd rien. Sauf la face.'], ['Le public', 'Regarde, et ÉCRIS !', '- Le groupe monte dans la loge.', '- Un ami de loin peut venir.', '- Les messages s\'affichent.', '! Pas de gros mots. Même tout bas.']] : []),
-      ...((F.ou || {}).o ? [['Les merveilles', 'Au SAFARI, une ÉTOILE ROUGE !', '- 1 rencontre sur 100.', '- À chaque étage, les siennes.', '- On ne les voit QUE là.', '! Le garde en a vu une. Il n\'a plus cligné des yeux.']] : []),
-      ['Après la Ligue', ...(F.ligue ? ['On ne se réveille plus au lit.', '- Réveil à AUBENUÉE.', '- La suite commence aussitôt.', '! Toi, tu as eu la grasse matinée.'] : ['Deviens Maître : la suite commence TOUT DE SUITE.', '- Réveil à AUBENUÉE.', '! Oui, il y a une suite.'])],
-      ['Les talents', 'Une vingtaine ne marchaient plus.', '- PEAU DURE, POSE SPORE...', '- Ils se sont réveillés.', '! Attention à ce que tu touches.'],
-      ['Pashmilla', 'CHINCHIDOU évolue, enfin !', '- Avec une PIERRE ÉCLAT.', '- À n\'importe quel niveau.', '- En boutique, filtre « Pierres ».', '! Il a une écharpe. C\'est sa queue.'],
-      ...(F.ligue ? [['Les Six Effacés', 'Une fresque a été GOMMÉE !', '- Six Pokémon en sont sortis.', '- Ils se cachent. Mal.', '- Un endroit BIZARRE ? Entre.', '! La gomme est en miettes.']] : []),
-      ...(C.aGemme && C.aGemme('mega:350') ? [['Méga-Milobellus', 'Elle sort de chez le coiffeur !', '- Une toute nouvelle image.', '- De face et de dos.', '! Elle le sait. Elle se regarde.']] : []),
-      ...((F.ou || {}).o ? [['Les exclusifs', 'Le SAFARI a de nouveaux habitants !', '- Une ÉTOILE BLEUE les signale.', '- Ils ne vivent QUE là.', '! Le garde les a vus arriver. En bus.'], ...(C.seul ? [['Le tarif invité', 'Le Safari, chez un ami ?', '- L\'hôte paie plein tarif.', '- Ses invités : 1500 ₽, au lieu de 2000.', '! Moins de couleurs rares, moins cher. C\'est Safran qui a calculé. Sur ses doigts.']] : [])] : []),
-      ...(C.seul ? [['Faire sortir quelqu\'un', 'C\'est TON monde ? Tu décides.', '- Menu, Ensemble, choisis l\'ami.', '- Exclure, deux fois.', '! Tu l\'invites ? Il peut revenir.'], ['Jouer ensemble', 'À SIX, chacun chez soi !', '- Menu, puis Ensemble.', '- Ouvre ton monde : un code.', '- Tes amis arrivent près de toi.', F.ligue ? '! Ou va voir Gédéon.' : '! Gagne d\'abord la LIGUE.'],
-        ['Parle à tes amis', 'Devant toi ? Parle-lui !', '- Propose un ÉCHANGE.', '- Un Pokémon, ou des ₽.', '- Il dit oui, ou non.', '! Gédéon prête sa table.'],
-        ['Qui attrape quoi ?', 'Les Pokémon de l\'hôte, pour tous.', '- Le premier dessus se bat.', '- Chromatiques : pour tous !', '- Couleurs rares : pour l\'hôte.', '! Alors cours vite.'],
-        ['Tes amis', 'Menu, Ensemble, Mes amis.', '- Donne-leur ton code d\'ami.', '- Vois qui est EN LIGNE.', '- Invite-les, ou rejoins-les.', '! Plus besoin de code, après.'],
-        ['Vendre à un ami', 'Un Pokémon contre des ₽ !', '- Au Centre, à l\'ÉTAGE.', '- Un code de six signes.', '- Vous décidez du prix.', '! Gédéon a mordu les pièces.'],
-        ['Le carnet de Gédéon', 'Il note TOUT.', '- Une vieille sauvegarde ?', '- Le marché est refait tout seul.', '! Il n\'oublie rien. Sauf ses clés.']] : []),
-      ['Tes CT sont là !', 'Avec plus de 100 CT, les dernières se cachaient. C\'est réparé !', '- Rien n\'était perdu.', '- 14 CT par page, de A à Z.', '- Un bouton par type.', '! La n° 101 boudait.'],
-      ...(((F.ou || {}).ag || {}).a ? [['Une nouvelle carte', 'La QUÊTE DES ÂGES a sa page !', '- Un lieu s\'ajoute quand tu y es allé.', '- Après, tu peux y voler.', '! Le reste ? Chut. Va voir.']] : []),
-      ['Chez Gédéon', 'Le Revendeur a tout refait !', '- Tes Pokémon en rayon, avec leur prix.', '- Glisse pour en cocher plusieurs.', '! Il a payé les rideaux. Seul.'],
-      ['Le cadenas', 'Protège tes préférés !', '- Sur la fiche d\'un Pokémon.', '- Ou dans la Boîte PC.', '- Ni vendu, ni échangé.', '! Fini, les ventes par erreur.'],
-      ...((F.ou || {}).fin ? [['Le Boost Chroma', 'UNE minute de folie !', '- Super chromatiques : x2.', '- Herbes ET relances.', '- Plus de couleurs rares.', '! Ni Safari, ni pigments.'], ['Les Jetons', 'L\'étal VIOLET, dans la Tour !', '- Le Boost : 50 Jetons.', '- FINIS toute la Tour :', '- 2, 5 ou 8 Jetons.', '! Plus c\'est dur, plus ça paie.'],
-        ['La Tour de Combat', 'Trois escaliers, au DOMAINE !', '- Facile : 60 000 ₽.', '- Moyen : 200 000 ₽.', '- DIFFICILE : 500 000 ₽ !', '! 20, 40 ou 60 étages.'],
-        ['Le DIFFICILE', '- Ton SAC reste en bas.', '- Soignés tous les 5 étages.', '- Des équipes TORDUES.', '- Au bout : 6 SUPER BONBONS.', '! L\'un d\'eux ne fait qu\'endormir.'],
-        ['Le défi du jour', 'Un combat par jour, une règle drôle !', '- 15 000 ₽ si tu gagnes.', '- Dans le hall de la TOUR.', '- Au PALAIS, on te le rappelle.', '! On te le crie, même.']] : []),
-      ...(F.lg && F.lg.d && F.lg.d.fini3 ? [['La Ligue, encore !', 'Refais-la autant que tu veux !', '- 60 000 ₽ en tout.', '- Rien d\'autre : ni bonbon, ni pigment, ni photo.', '! Va voir Firmin, au Palais.']] : []),
-      ...(agesF(F) ? [['La Quête des Âges', 'Au PLATEAU DES ÂGES, deux grottes.', '- Au fond, deux géants dorment.', '- Réveille-les.', '- Puis va en ÉVOLIA, au NORD.', '! Deux portails t\'attendent.'], ['Deux mondes', 'L\'un est AVANT tout. L\'autre APRÈS tout.', '- Une énigme, trois antres chacun.', '- Des Pokémon JAMAIS vus.', '! Au bout, quelqu\'un appelle.']] : temple ? [['Un vent bizarre', 'À l\'OUEST du Temple des Vents, il souffle fort.', '- Finis le Temple.', '- Finis l\'histoire d\'ÉVOLIA.', '! Le garde tient son chapeau.']] : []),
-      ...((nu.f || {}).terre ? [['Nimbalène raconte', 'Les habitants ont des choses à te dire !', '- Reparle-leur.', '- Une TISSEUSE, à MOUSSEVAL.', '! Et au LAC DU CŒUR, quand les TROIS sont avec toi... ouvre grand les yeux.']] : []),
-      ...(nu.v ? [C.versNimbalene && C.versNimbalene() ? ['Vers Nimbalène', 'Une messagère vient te voir !', '- Suis les BOUÉES, vers l\'EST.', '- Une flèche, en bas à gauche.', '! Elle ne se trompe jamais.'] : ['Vers Nimbalène', 'On y va en PARAPLUIE, par la porte de l\'EST.', '- Il faut les 3 Arènes de la mer.', '- Et les 3 oiseaux.', '! Avant : aucun vol là-haut.']] : []),
-      ...(F.ligue && (F.ou || {}).o ? [['Koraidon', 'Il a quitté le DÉSERT. Sans dire au revoir.', ...((F.zal || {})[1007] ? ['- Le tien reste avec toi !'] : ['- On l\'entend ronfler, très loin.']), '- Sa MÉGA a changé d\'allure.', '! Il a laissé du sable.']] : []),
-      ...(F.badge ? [['Deux Méga refaites', 'Elles ont changé d\'allure !', '- MÉGA-MEWTWO V, celui de Max.', (F.ou || {}).o ? '- Et une autre, aux TERRES OUBLIÉES.' : '- Et une autre, bien plus loin.', '! Max a pleuré. De joie. Enfin, il a oublié pourquoi.']] : []),
-      ['Des noms entiers', 'Plus aucun nom de Pokémon coupé !', '- Les longs s\'écrivent plus fin.', ...(agesF(F) ? ['- Les géants des grottes : visibles, et bien centrés.'] : []), '! Ils respirent enfin.'],
-      ['Téléphone et manette', 'La FLÈCHE ne reste plus appuyée toute seule.', '- La croix obéit au dernier doigt.', '- La MANETTE aussi.', '! Ton héros peut enfin s\'arrêter.'],
-      ['Les prix', '- Plus FORT, plus ÉVOLUÉ : plus cher.', '- ÉCLAT et OMBRE : bien mieux.', '- Couleur SECRÈTE : encore plus.', '! Métalosse boude.'],
-      ...(etoile ? [['Une étoile filante', 'Tu as calmé le CRATÈRE DES ÉTOILES.', '- Retournes-y.', '- Lève les yeux.', '! Quelqu\'un a fait un vœu. Sur toi.']] : []),
-      ...(F.ligue ? [['Le Safari', 'Le chrono s\'ARRÊTE en combat !', '- Contre les Rois aussi.', '- Étages 1 à 3 : plus de couleurs SECRÈTES.', '! Prends ton temps. Lui, il le prend.']] : []),
-      ['Physique ou spéciale ?', 'Le signe ne cache plus les PP !', '- Un ROND : spéciale.', '- Une ÉTOILE : physique.', '! Les rondes ne piquent pas.'],
-      ['Un nouveau dominant', 'Dans les ÎLES DU GRAND CIEL.', '- Il a un collier à pics.', '- Il est très gentil.', '! Enfin... avant sa Méga.'],
-      temple ? ['Le Temple des Vents', 'À AUBENUÉE, ses portes sont enfin ouvertes !', '- Suis le grand « ! » doré.', '- Quatre adeptes, et leur Grand Maître.', '! Ils n\'arrivent pas à se décider. Aide-les.'] : ['Le Temple des Vents', 'Tout en haut d\'AUBENUÉE, il est encore fermé.', '- Gagne d\'abord la LIGUE.', '! Derrière la porte, quelqu\'un dit : « Oui. Non. Oui. »'],
-      ...(F.ligue || F.badge7 ? [['Une équipe, une seule', 'La Boîte PC est fermée pendant :', '- la LIGUE,', '- la TOUR DE COMBAT.', '! Choisis tes six avant d\'entrer. Les autres regardent.']] : []),
-      ...(((F.lib | 0) & 3) === 3 ? [['Raikou et Entei', ...(nu.v ? ['Ils vivent à NIMBALÈNE, avec SUICUNE.'] : ['Partis à l\'est, avec SUICUNE.']), '- Capturés ? Tu les gardes !', '! Ils ont laissé un mot.']] : []),
-      ['Ça démarre !', 'Le jeu s\'ouvre environ deux fois plus vite.', '- Il se met à jour tout seul.', '! La Ball a le vertige. Elle assume.'],
-      ...(nu.v ? [['Six dominants', '- HYPOROI et TARTARD.', '- Quatre NOUVEAUX à trouver !', '- Une Méga-Gemme chacun.', '- {R} pour relancer.', '! Les Champions ont les mêmes. Ils boudent.'],
-        ['Nimbalène, réparée', '- Les dresseurs se battent pour de vrai.', '- Plus jamais coincé à la sortie.', '- On vole où on est allé.', '! Pardon pour les siestes.'],
-        ['Nimbalène, rangée', '- Deux fois moins d\'arbres.', '- Deux fois moins de Pokémon dans la nature.', '- On voit tout, on passe partout.', '! Les chances de chromatiques n\'ont pas bougé.'],
-        ['Les maisons', 'Jeu réussi ? Le Pokémon reste dans la pièce !', '- Parle-lui pour le défier.', '- Relance-le, là ou en combat.', '- Fuite ou K.O. : il t\'attend.', '! Jusqu\'à ce que tu l\'attrapes.'],
-        ['Maître Méninge', 'Il rend les attaques oubliées.', '- À PLOUF-LES-BAINS.', '- Dans les villes de NIMBALÈNE.', '- Cherche le grand livre !', '! Il a oublié où il habite.']] : []),
-      ['Six couleurs secrètes', '- Or céleste, Prisme, Aurore.', '- Galaxie, Éclipse, Foudre noire.', '- Pigment ou nature : 0,6 %.', '- En Reset : 1 sur 102 400.', '! Une seule par Pokémon.'],
-      ['Plus fluide', 'Marcher fatigue trois fois moins ton ordinateur.', '- En bas, en mer, en haut.', '- Rien n\'est moins beau.', '! Et la table qui bougeait ? Elle s\'est calmée.'],
-      ...(nu.v ? [['Nimbalène', 'Une île immense, derrière le mur de vent, à l\'EST.', '- Il faut les 3 badges et les 3 oiseaux de Nuaméa.', '- Quatre Arènes : Acier, Vol, Ténèbres, Psy.', '! Jusqu\'au niveau 100.'],
-        ['Tout se visite', '- Chaque maison s\'ouvre !', '- Dedans : un combat, une énigme, un cadeau...', '- Au milieu : MOUSSEVAL, son Centre, son magasin.', '! Les arbres creux ont de l\'humour.'],
-        ['On te voit venir', '- Les dresseurs viennent vers toi quand tu croises leur regard.', '- Les Pokémon se voient tous, dans les herbes.', '- Et douze MÉGA jamais vues.', '! Chut... il y a un secret.']] : []),
-      ...(F.ligue ? [[nu.v ? 'En haut, en bas' : 'Nuaméa, la Haute-Mer', ...(nu.v ? [] : ['Une MER dans le CIEL ! Va à la Gare, aux Terres Oubliées.']), '- Niveaux GAGNÉS en haut : gardés en bas !', ...(nu.v ? ['- Déjà perdus ? Ils reviennent.', '- MOUSSEVAL a un TÉLÉPORTEUR.'] : ['- Pas de LÉGENDAIRES !']), '! Un soigneur par Arène.']] : []),
-      ['Relancer une rencontre', 'Tu choisis ta touche !', '- Menu, puis Options.', '- « Relancer » : au clavier.', '- « Relancer (manette) » : ton bouton.', '! Sur téléphone, avec une manette, la croix se cache.'],
-      ['49 nouvelles CT', '- Papillodanse, Provoc...', '- Pièges : Picots, Pics Toxik, Piège de Roc.', '- Poudre Fureur : en duo, elle attire tous les coups.', '! Boutique, comptoir des CT.'],
-      ['Les PP Plus', 'À la Boutique : 9 800 ₽.', '- +20 % de PP pour une attaque, pour toujours.', '- Trois fois par attaque.', '! Rayon des soins, filtre PP.'],
-      ['La carte', '- Elle s\'ouvre là où TU ES, même en terre inconnue.', '- Glisse-la : souris ou doigt.', '- Molette : zoomer.', '! Le rond rouge te ramène à toi.'],
-      ['Boîte PC et Pokédex', '- 30 BOÎTES de 30 places !', '- Change leur nom, leur décor.', '- Glisse tes Pokémon.', '- « Mes équipes » : garde cinq équipes prêtes !', '! Un pigment compte au POKÉDEX.'],
-      ...(l2 && !l3 ? [['La deuxième Ligue', 'Le Conseil veut sa revanche !', '- Nouveaux Pokémon, super chromatiques.', '- Beaucoup plus dure.', '- Au bout : un pigment unique.', '! Va voir Firmin, au Palais.']] : []),
-      ...(C.seul ? [['Sauvegarde protégée', 'Rien n\'est perdu ! Mais refais ta copie : Télécharger, à l\'écran titre.', '- Les vieux fichiers : jusqu\'au 31 janvier.', '! Modifié ou triché : refusé.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
         : ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ', un de plus à capturer !', '- Il porte sa Méga-Gemme.', '- Il faut d\'abord finir la Ligue.', '! Ensuite, lis le mot de Max, devant son Arène.'],
         F.lug ? ['Lugia est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple Céleste.', '- Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
@@ -10291,13 +10229,14 @@ C.MANUEL = u => {
 
   const M4 = ['up', 'left', 'down', 'right'].map(k), marche = M4.join(M4.every(t => t.length === 1) ? '' : ' ');
   return [
-    { n: 'Dernière mise à jour', d: 'Ce qui a changé le ' + C.MAJ.date + '.', ic: 'maj', maj: 1, P: C.MAJ.pages(F) },
+    { n: 'Dernières mises à jour', d: 'Les deux dernières, et les événements.', ic: 'maj', maj: 1, P: C.MAJ.pages(F) },
     { n: 'Les touches', d: 'Marcher, parler, ouvrir le menu.', ic: 'ctrl', P: [
       ...(doigt ? [['La croix', 'Tu la veux plus grande ?', '- Va dans Menu, puis Options.', '- Touche « Taille de la croix ».', '! Normale, Grande ou Géante.'], ['Avec les doigts', '- Croix : marcher.', '- A : parler et valider.', '- B : revenir en arrière.', '- B gardé enfoncé : courir.', '- Petits boutons : Menu, Carte', '! Dans les listes, touche la ligne voulue.'], ['Ranger son équipe', '- Glisse un Pokémon à sa place.', '- Ou touche « Ranger », puis sa nouvelle place.', '- Marche aussi dans la Boîte PC.', '! « Infos » : lire une attaque.']]
         : [['Au clavier', '- Marcher : flèches ou ' + marche, '- Parler, valider : ' + k('act') + ' ou Entrée', '- Courir : garde ' + k('run') + ' enfoncé', '- Menu et retour : Échap'],
           ['Raccourcis', '- Sac : ' + k('bag'), '- Équipe : ' + k('team'), '- Carte : Tab', '- Les changer : Options', '! À la souris, tout se clique : lignes, onglets, flèches.']]),
       ['Avec une manette', '- A : parler et valider', '- B : retour, ou courir', '- Y : Sac', '- L : Équipe', '- Start : Menu. Select : Carte.', '! Téléphone : croix cachée.'],
       ['Manette : l\'équipe', '- Y : prendre un Pokémon. Haut, bas, puis A.', '- A : sa fiche. Droite : la page Talent, puis A.', '- Pareil dans la Boîte PC.', '! L et R : pages, et boîtes du PC.'],
+      ['Le cadre de combat', 'Choisis ton FOND et ton TRAIT !', '- Menu, puis Options.', '- Cinq fonds, neuf traits.', '! Ça ne change que les couleurs.'],
       ['Manette : en combat', '- Y sur une attaque : ce qu\'elle fait.', '- Y au menu : types et talents.', '- {R} face à un légendaire : recommencer la rencontre.', '! Il se change dans Options.']] },
     { n: 'Soigner ses Pokémon', d: 'C\'est gratuit, au Centre Pokémon.', ic: 'potion', P: [
       ['Au Centre', pnj('Infirmière Iluna', 'Centre, au comptoir'), 'Le Centre a un toit rouge. Parle à l\'infirmière : elle soigne tout, gratuitement.', '! Tous K.O. ? Tu reviens au Centre, déjà soigné.'],
@@ -10324,6 +10263,7 @@ C.MANUEL = u => {
       ['Utiliser une CT', '- Ouvre le Menu, puis le Sac.', '- Va sur l\'onglet CT.', '- Choisis la CT, puis le Pokémon.', '! Attaque oubliée ? Ta CT est toujours dans le Sac.'],
       ['Trouver une CT', 'Dans le Sac : de A à Z.', '- Au bord : page suivante.', '- Les lettres : un type.', '- « Équipe » : les utiles.', '! En haut : les autres poches.'],
       ['Les neuf Évolis', 'Évoli a deux NOUVELLES évolutions !', '- Pierre Dragon : RYULI.', '- Pierre Métal : METALI.', '! Ses pierres sont en boutique, filtre « Pierres ».'],
+      ['Chinchidou', 'Il évolue en PASHMILLA !', '- Avec une PIERRE ÉCLAT.', '- À n\'importe quel niveau.', '! En boutique aussi, filtre « Pierres ».'],
       ['Leurs attaques uniques', 'Seulement en MÉGA. Elles prennent la place d\'une attaque.', '- METALI : Électrocanon.', 'Il peut paralyser.', '- RYULI : Vent Draconique.', 'La Vitesse d\'en face baisse.'],
       ['Au même comptoir', rayons, '- Filtre « Pierres » : pour faire évoluer.', '- Filtre « À tenir » : des objets à donner à tes Pokémon.']] },
     { n: 'Le Statator', d: 'Stats ' + __prive.C.statX + '. 10 achats maximum !', ic: 'statator', P: [
