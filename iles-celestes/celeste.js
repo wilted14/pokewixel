@@ -11962,6 +11962,9 @@ C.Combat = ui => {
   const sk = C.signe = m => m.shiny === 2 ? (m.teinte > 10 && m.teinte !== 13 ? m.teinte : true) : false, skc = v => v > 30 && v !== 33 ? v - 20 : C.estSup(v);   // ce qu'on donne à star : faux (jaune), vrai (rouge), 11 (Éclat) ou 12 (Ombre)
   const genreIc = C.genreIc = (x, y, s, c = g, nuit) => { if (s !== 'M' && s !== 'F') return; const f = (L, a, b) => L.forEach((l, j) => { for (let i = 0; i < l.length; i++) if (l[i] !== '.') { c.fillStyle = l[i] === 'o' ? a : b; c.fillRect(x + i, y + j, 1, 1); } }); if (s === 'M') f(['...ooo', '....oo', '...o.o', '.oo...', 'o..o..', 'o..o..', '.oo...'], nuit ? '#78b4ff' : '#2f6fe0', nuit ? '#78b4ff' : '#2f6fe0'); else f(['.ooo.', 'o...o', 'o...o', '.ooo.', '..o..', '.ooo.', '..o..'], nuit ? '#ff8cbc' : '#e0407a', nuit ? '#ff8cbc' : '#e0407a'); };
   const star = (x, y, red, gris) => { if (RARE_S[red]) { RARE_S[red].forEach((l, j) => { const d = (l.length - 5) >> 1; for (let i = 0; i < l.length; i++) if (l[i] !== '.') P(g, x - d + i, y - 1 + j, gris || RARE_K[l[i]]); }); return; } if (RARE[red]) { RARE[red].forEach((l, j) => { for (let i = 0; i < 7; i++) if (l[i] !== '.') P(g, x - 1 + i, y - 1 + j, RARE_C[l[i]]); }); return; } const a = red ? '#b8141f' : '#e8a820', b = red ? '#ff4a4a' : '#ffd84a'; R(g, x + 2, y, 1, 5, a); R(g, x, y + 2, 5, 1, a); R(g, x + 1, y + 1, 3, 3, b); P(g, x + 2, y + 2, red ? '#ffd0d0' : '#ffffff'); }, plusFort = (x, y) => { for (let j = 0; j < 4; j++) R(g, x + 3 - j, y + j, 1 + j * 2, 1, '#1f8a4c'); R(g, x + 2, y + 4, 3, 3, '#1f8a4c'); R(g, x + 3, y + 1, 1, 5, '#8cf0b0'); R(g, x + 2, y + 2, 3, 1, '#8cf0b0'); };   // flèche verte : il a un Statator ; étoile jaune : chromatique ; étoile rouge : super chromatique
+  /* les mêmes signes en petite image, pour l'équipe à gauche de l'écran (equipe.js) : un point du dessin = k points de l'écran (sa demande du 2026-12-20) */
+  const ETOILE = ['...b...', '...c...', 'bbcccbb', '.bbcbb.', '..bbb..', '.abbba.', '.a...a.'], SIGN = {}, CLAIR = { 12: { O: '#5c38b0' }, 17: { O: '#6a44c8' }, 19: { O: '#4a3c90' }, 22: { g: '#6c80b0' } };   /* CLAIR : le bord sombre de ces quatre signes disparaissait sur la bande noire */
+  C.signeIm = (m, k) => { const s = sk(m), q = s + ':' + k; if (SIGN[q]) return SIGN[q]; const L = RARE_S[s] || RARE[s] || ETOILE, K = { ...(RARE_S[s] ? RARE_K : RARE[s] ? RARE_C : s ? { a: '#d81c2c', b: '#ff3f48', c: '#ff8c8c' } : { a: '#f0a818', b: '#ffd23c', c: '#fff2a8' }), ...CLAIR[s] }, w = Math.max(...L.map(l => l.length)), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w * k; c.height = L.length * k; L.forEach((l, j) => { for (let i = 0; i < l.length; i++) if (l[i] !== '.') { x.fillStyle = K[l[i]]; x.fillRect(i * k, j * k, k, k); } }); return SIGN[q] = { src: c.toDataURL(), w: c.width, h: c.height }; };
   const tri = (x, y, col = '#e8483c') => { for (let j = 0; j < 4; j++) R(g, x + j, y + j, 1, 7 - j * 2, col); };
 
   /* ---------- état ---------- */
@@ -25275,8 +25278,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
 #equipe .eq-slot.ko .eq-pic.suit{filter:grayscale(1) brightness(.7) drop-shadow(0 0 3px #fff)}
 #equipe .eq-slot.lead .eq-pl{filter:drop-shadow(0 0 calc(var(--u) * 16) rgba(255,255,255,.75))}
 #equipe .eq-slot.ko .eq-pl,#equipe .eq-slot.ko .eq-pic{filter:grayscale(1) brightness(.7)}
-#equipe .eq-star{position:absolute;left:calc(var(--eqw) * -0.27);top:0;font:800 calc(var(--eqw) / 11) 'Barlow Condensed',sans-serif;color:#ffd84a;text-shadow:0 1px 0 #000,0 0 4px rgba(0,0,0,.8);pointer-events:none}
-#equipe .eq-star.sup{color:#ff3b4a}
+#equipe .eq-star{position:absolute;left:calc(var(--eqw) * -0.25);top:calc(var(--eqw) * 0.045);transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000);pointer-events:none}
 body.eq-sorting,body.eq-sorting .eq-slot{cursor:grabbing!important}
 body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
 #equipe .eq-slot.eq-drag{transition:none!important;z-index:6;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) brightness(1.08)}
@@ -25300,18 +25302,20 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
       else { const w = Math.round(q.w * k), h = Math.round(q.h * k); let s = im, a = [q.x, q.y, q.w, q.h]; x.imageSmoothingEnabled = k % 1 !== 0; if (k % 1) { s = document.createElement('canvas'); s.width = q.w * 4; s.height = q.h * 4; const y = s.getContext('2d'); y.imageSmoothingEnabled = false; y.drawImage(im, ...a, 0, 0, s.width, s.height); a = [0, 0, s.width, s.height]; x.imageSmoothingQuality = 'high'; } x.drawImage(s, ...a, (L - w) >> 1, H - h, w, h); }
       return faites[kk] = c.toDataURL(); } catch (e) { return im.src || null; } };
 
+  /* le signe de sa couleur, le même que partout ailleurs : étoile jaune, étoile rouge, losange de l'Éclat, lune de l'Ombre, couronne... (avant, toujours une grosse étoile rouge). Un point du dessin vaut un nombre entier de points de l'écran : toujours net. */
+  const signe = m => { if (!m.shiny) return ''; const p = window.devicePixelRatio || 1, s = C.signeIm(m, Math.max(1, Math.round(cote / 0.26 * 0.0066 * p))); return `<img class="eq-star" src="${s.src}" alt="" draggable="false" style="width:${s.w / p}px;height:${s.h / p}px">`; };
   let key = '', drag = null, justDragged = false;
   function render() {
     const show = M.scene === 'ville' && M.intro === 2 && !CB.active && !M.dlg && !(M.menu && M.menu.carte) && !(C.Z && C.Z.lg && C.Z.lg.film()) && team.length > 0;
     box.classList.toggle('cache', !show); if (!show || drag) return;
-    const b0 = box.querySelector('.eq-pl'); if (b0) cote = b0.offsetWidth * 0.26 || cote; const pics = team.map(picOf), k = team.map((m, i) => [m.dex, C.vue(m), m.lv, m.hp, m.max, m.name, pics[i] ? 1 : 0].join(':')).join('|') + '|' + Math.round(cote) + '|' + innerHeight + '|' + innerWidth + '|' + document.body.classList.contains('tactile') + '|' + (C.croix ? C.croix.nom() + document.body.classList.contains('aumenu') : '') + '|' + team.indexOf(C.follow);   /* la taille des cadres dépend de la fenêtre, du mode tactile et de la taille de la croix (manette.js) */
+    const b0 = box.querySelector('.eq-pl'); if (b0) cote = b0.offsetWidth * 0.26 || cote; const pics = team.map(picOf), k = team.map((m, i) => [m.dex, C.vue(m), C.signe(m), m.lv, m.hp, m.max, m.name, pics[i] ? 1 : 0].join(':')).join('|') + '|' + Math.round(cote) + '|' + innerHeight + '|' + innerWidth + '|' + document.body.classList.contains('tactile') + '|' + (C.croix ? C.croix.nom() + document.body.classList.contains('aumenu') : '') + '|' + team.indexOf(C.follow);   /* la taille des cadres dépend de la fenêtre, du mode tactile et de la taille de la croix (manette.js) */
     if (k === key) return; key = k; box.innerHTML = '';
     team.forEach((m, i) => {
       const r = Math.max(0, m.hp) / Math.max(1, m.max), cls = r > 0.5 ? '' : r > 0.2 ? 'mid' : 'low', ko = m.hp <= 0, t = m.types[0];
       const w = document.createElement('div'); w.className = 'eq-slot' + (ko ? ' ko' : '') + (i === 0 ? ' lead' : '');
       w.innerHTML = `<div class="eq-pl" data-t="${slug(t)}"><span class="eq-nom">${esc(m.name.toUpperCase())}</span><span class="eq-niv">Niv.${m.lv}</span><span class="eq-tag"><b>${esc(t.toUpperCase())}</b></span>
         <span class="eq-pv">${Math.max(0, m.hp)}/${m.max}</span><span class="eq-bar"><i class="${cls}" style="width:${r * 100}%"></i></span></div>
-        ${pics[i] ? `<img class="eq-pic${C.follow === m ? ' suit' : ''}" src="${pics[i]}" alt="" draggable="false" title="${C.follow === m ? 'Clic : il rentre dans sa Ball' : 'Clic : il te suit'}">` : ''}${m.shiny ? `<b class="eq-star${m.shiny === 2 ? ' sup' : ''}">★</b>` : ''}`;
+        ${pics[i] ? `<img class="eq-pic${C.follow === m ? ' suit' : ''}" src="${pics[i]}" alt="" draggable="false" title="${C.follow === m ? 'Clic : il rentre dans sa Ball' : 'Clic : il te suit'}">` : ''}${signe(m)}`;
       w.title = m.name + ' · Niv. ' + m.lv + ' · ' + m.types.join(' / ') + '\n(clic : ton équipe · glisse pour changer l\'ordre)';
       w.addEventListener('pointerdown', e => { if (e.button !== 0) return; e.preventDefault(); drag = { w, i, to: i, x0: e.clientX, y0: e.clientY, on: false }; });
       w.addEventListener('click', e => { if (justDragged) return;
