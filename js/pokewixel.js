@@ -2851,8 +2851,8 @@ const ouvreCarnet = coffre => (pid, recoit, reseau = {}) => {
 
 /* ---------- jouer ensemble, quatre au plus (2026-12-18) : on se voit marcher, on se fait signe. Rien de ce qui a de la valeur ne passe ici (ni Pokémon, ni argent) : le pire qui puisse arriver, c'est de ne plus se voir.
    Trois sortes de messages : « e » mon état (qui je suis, où ; toutes les 2,5 s), « m » mes derniers pas (au plus huit par seconde, seulement si je bouge), « v » un événement (un signe, une belle prise ; dit deux fois).
-   Quatre au plus : en arrivant on écoute 2,5 s ; s'il y a déjà quatre joueurs, on repart. Si deux arrivent en même temps à la quatrième place, le rang puis le numéro départagent, pareil chez tout le monde. ---------- */
-function creeGroupe({ envoie, etat, pas, parti = () => { }, maintenant = Date.now, max = 4 }) {
+   Six au plus (quatre jusqu'au 2026-12-19) : en arrivant on écoute 2,5 s ; s'il y a déjà six joueurs, on repart. Si deux arrivent en même temps à la dernière place, le rang puis le numéro départagent, pareil chez tout le monde. ---------- */
+function creeGroupe({ envoie, etat, pas, parti = () => { }, maintenant = Date.now, max = 6 }) {
   const sid = hasard(8), G = new Map(), vus = new Set(), dehors = new Set(), file = []; let n = 0, rang = null, pret = 0, dern = -1e9, bonjour = 0, sale = true, plein = false;
   const dedans = () => [...G.values()].filter(a => a.r != null), dis = () => { sale = false; dern = maintenant(); envoie({ v: 1, t: 'e', sid, n: ++n, r: rang, e: etat() }, false); };
   const place = () => { if (rang == null) return; const T = dedans().map(a => [a.r, a.sid]).concat([[rang, sid]]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)); if (T.findIndex(q => q[1] === sid) >= max) plein = true; };
@@ -2878,14 +2878,37 @@ function creeGroupe({ envoie, etat, pas, parti = () => { }, maintenant = Date.no
     adieu() { envoie({ v: 1, t: 'bye', sid }, false); } };
 }
 const VITE = [1, 0, 2];   // mesuré le 2026-12-18, quatre joueurs et huit messages par seconde : hivemq 32 ms, emqx 1,9 s
-const ouvreGroupe = coffre => (code, o) => {
-  const base = 'pw2/' + coffre.sujet('ENSEMBLE' + code), tete = 'G1|' + code + '|'; let clos = false, R = null;
+const groupe = (mot, marque) => coffre => (code, o) => {
+  const base = 'pw2/' + coffre.sujet(mot + code), tete = marque + '|' + code + '|'; let clos = false, R = null;
   // les pas vont au relais le plus rapide que TOUT le groupe entend ; sinon, à tous
   const rapide = () => { let m = R.masque(); for (const a of S.dedans()) m &= a.rl; const i = VITE.find(k => m >> k & 1); return i == null ? -1 : i; };
   const S = creeGroupe({ ...o, envoie: (m, vite) => { if (!R) return; if (m.t === 'e') m.rl = R.masque(); R.publie(m.sid, coffre.ferme(tete + JSON.stringify(m)), vite ? rapide() : -1); } });
   R = ouvreRelais(base, t => { const q = t && coffre.ouvre(t); if (!q || !q.startsWith(tete)) return; let m = null; try { m = JSON.parse(q.slice(tete.length)); } catch (e) { return; } const r = S.recoit(m); if (r && !clos) o.recu(r); }, { ...o.reseau, entete: 0x30 });
   const bat = setInterval(() => S.bat(R.prets() > 0), 125);
   return { code, S, get relais() { return R.prets(); }, get perdu() { return R.perdu(); }, quitte() { if (clos) return; clos = true; clearInterval(bat); S.adieu(); setTimeout(() => R.ferme(), 300); } }; };
+const ouvreGroupe = groupe('ENSEMBLE', 'G1');
+
+/* ---------- un combat au Grand Colisée (2026-12-19) : les deux combattants et huit spectateurs au plus, dans une salle à part (un ami d'un combattant peut venir sans être du groupe).
+   On n'y envoie que des CHOIX. Le combat, lui, est recalculé chez chacun (combat.js, duelP). Le carnet J garde les choix de chaque place, dans l'ordre. Chacun dit combien il en a (« a » de son état) ; ce qui manque est redit, aussi pour qui arrive en retard.
+   Une place appartient au premier qui la prend, jusqu'à la fin. Rien de ce qui a de la valeur ne passe ici. ---------- */
+const ouvreArene = groupe('ARENE', 'C1');
+function creeDuel({ place, dis, maintenant = Date.now }) {
+  const J = [[], []], siege = [null, null], vu = new Map(), attend = [new Map(), new Map()]; let fin = null, dern = 0;
+  const bon = v => Number.isInteger(v) && v >= 0 && v < 4000, coupe = (c, i) => { const L = []; let n = 0; for (; i < J[c].length && L.length < 60; i++) { const q = J[c][i], z = JSON.stringify([q.v, q.h]).length; if (L.length && n + z > 4200) break; L.push([q.v, q.h]); n += z; } return L; };
+  const range = c => { while (attend[c].has(J[c].length)) { const q = attend[c].get(J[c].length); attend[c].delete(J[c].length); J[c].push(q); } };
+  return { J, siege, get fin() { return fin; }, ai: () => [J[0].length, J[1].length],
+    ecris(v, h) { if (place < 0 || fin) return; J[place].push({ v, h }); dis({ k: 'j', c: place, i: J[place].length - 1, L: [[v, h]] }); },
+    // l'état d'un autre : sa place, et ce qu'il a déjà reçu
+    etat(sid, e) { if (!e || typeof e !== 'object') return false; const p = e.p; if (p === 0 || p === 1) { if (p === place) return false; if (!siege[p]) siege[p] = sid; } if (Array.isArray(e.a) && bon(e.a[0]) && bon(e.a[1])) vu.set(sid, { a: e.a, t: maintenant() }); if (e.f && !fin && (siege[0] === sid || siege[1] === sid)) this.finir(e.f); return true; },
+    part(sid) { vu.delete(sid); },
+    recoit(sid, e) { if (!e || typeof e !== 'object') return false; if (e.k === 'j') { const c = e.c; if (c !== 0 && c !== 1 || c === place || siege[c] !== sid || !bon(e.i) || !Array.isArray(e.L) || e.L.length > 60) return false; e.L.forEach((q, n) => { const i = e.i + n; if (!Array.isArray(q) || !Array.isArray(q[0]) || !Number.isInteger(q[1]) || i < J[c].length || i > J[c].length + 80) return; attend[c].set(i, { v: q[0], h: q[1] }); }); range(c); return true; }
+      if (e.k === 'fin' && (siege[0] === sid || siege[1] === sid)) { this.finir(e.f); return true; } return false; },
+    // la fin décidée par un combattant (l'autre n'est plus là, ou tout est joué)
+    finir(f) { if (fin || !f || typeof f !== 'object' || !['part', 'coupe', 'fini', 'abandon', 'accord', 'equipe', 'panne'].includes(f.k)) return; fin = { k: f.k, c: f.c === 1 ? 1 : 0, g: f.g === 0 || f.g === 1 ? f.g : -1 }; },
+    annonce(f) { this.finir(f); if (place >= 0 && fin) dis({ k: 'fin', f: fin }); },
+    // ce qui manque à quelqu'un depuis plus d'une seconde et demie est redit, une fois pour tous
+    bat() { if (place < 0) return; const t = maintenant(), n = J[place].length; if (t - dern < 1500) return; let m = n; for (const v of vu.values()) if (t - v.t < 8000) m = Math.min(m, v.a[place]); if (m >= n) return; dern = t; dis({ k: 'j', c: place, i: m, L: coupe(place, m) }); } };
+}
 
 /* ---------- la liste d'amis (2026-12-18) : chaque joueur a son sujet, tiré de son code d'ami. On y dit « je suis là » ; ses amis l'écoutent. On y reçoit les demandes et les invitations.
    Rien n'est gardé par les relais, et rien ne contient l'adresse ou le vrai nom de personne : le nom du héros, où il est dans le jeu, et le code de son groupe s'il est ouvert. ---------- */
@@ -2897,7 +2920,7 @@ const ouvreAmis = coffre => (moi, recu, reseau = {}) => {
   return { dis, suis: c => R.suis(sujet(c)), lache: c => R.lache(sujet(c)), bye: c => dis(c, { t: 'bye' }), get prets() { return R.prets(); }, ferme() { setTimeout(() => R.ferme(), 200); } };
 };
 
-return { LETTRES, nouveauCode, lisCode, creeSalon, ouvreRelais, ouvreSalon, ouvreCarnet, creeGroupe, ouvreGroupe, codeAmi, ouvreAmis }; })();
+return { LETTRES, nouveauCode, lisCode, creeSalon, ouvreRelais, ouvreSalon, ouvreCarnet, creeGroupe, ouvreGroupe, ouvreArene, creeDuel, codeAmi, ouvreAmis }; })();
 
 const { species2d } = __m['celeste-especes'];
 const { BIND, setKey, resetKeys, keyName } = __m['touches'];
