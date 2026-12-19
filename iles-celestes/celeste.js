@@ -9263,6 +9263,10 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.tireTeinte = (m, a = Math.random(), b = Math.random(), c = Math.random()) => { const a_ = n => !!m && C.aTeinte(m, n), dix = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], neufs = dix.filter(n => !a_(n)), vus = dix.filter(a_), k = 0.03;
     if (a < k && !a_(11)) return 11; if (a >= k && a < 2 * k && !a_(12)) return 12; if (a >= 2 * k && a < 2 * k + 0.006 && !(m && C.secreteDe(m))) return 14 + Math.min(5, (b * 6) | 0);
     const L = !neufs.length || vus.length && c < 0.05 ? vus : neufs; return L[Math.min(L.length - 1, (b * L.length) | 0)]; };
+  /* le pigment du Sac */
+  const suite = (cle, n, k) => { const t = cle + '|' + n + '|' + k; let a = 0xDEADBEEF, b = 0x41C6CE57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)) / 9007199254740992; };
+  C.tirePigment = m => { const F = C.flags, cle = C.echange.D().pid, n = F.pgn | 0; F.pgn = n + 1; return C.tireTeinte(m, suite(cle, n, 'a'), suite(cle, n, 'b'), suite(cle, n, 'c')); };
   C.toutesTeintes = m => { for (let n = 1; n < 13; n++) if (!C.aTeinte(m, n)) return false; return !!C.secreteDe(m); };   // les 12, et sa secrète
   C.teinteSauvage = (a = Math.random(), b = Math.random(), r = 0.02, s = 0.006) => a > 1 - s ? 14 + Math.min(5, (b * 6) | 0) : /* 0,6 % : une des six secrètes */ a < r ? 11 : a < 2 * r ? 12 : 1 + Math.min(9, (b * 10) | 0);   // dans la nature : 2 % pour chacune des deux rares (r : 4 % au dernier étage du Safari)
   C.prixPigment = () => C.flags && C.flags.ligue ? 80000 : 50000;
@@ -11457,7 +11461,7 @@ C.Combat = ui => {
     for (;;) { const i = yield* pick(s, 'screen'), n = L.length; if (i < 0 || i === n + 1) { B.screen = null; return; }
       if (i < n) { const c = L[i]; if (!C.aTeinte(m, c)) { const se = C.secreteDe(m); s.note = c > 13 ? se ? 'Fermée : il a déjà ' + C.teinteInfo(se).n + ' !' : 'Secrète ! 0,6 % de chance par pigment.' : bag.some(b => b.pur === c && b.q > 0) ? 'Ton pigment est dans le Sac !' : 'Cadenas ! Tire un pigment.'; continue; } if (m.shiny === 2 && (m.teinte | 0) === c) { s.note = 'Il la porte déjà.'; continue; } m.teinte = c; sfx('pop'); s.t1 = time; s.note = 'Couleur choisie !'; if (C.onOrder) C.onOrder(); continue; }
       if (!C.peutPig(m)) { s.note = 'Né normal : plus de nouveau tirage.'; continue; } const it = bag.find(b => b.id === 'pigment' && b.q > 0); if (!it) { s.note = 'Il te faut un Pigment étincelant.'; continue; } if (C.toutesTeintes(m)) { s.note = 'Il les a toutes !'; continue; }
-      yield* tirage(it, C.tireTeinte(m)); } }
+      yield* tirage(it, C.tirePigment(m)); } }
   /* ---------- la Pierre des Formes : trois Deoxys, on en choisit un, et il change sous nos yeux ---------- */
   const FO_N = ['Normale', 'Force', 'Vitesse'], FO_C = ['#e8603c', '#d83ce8', '#f0a020'], FO_T = ['Équilibrée en tout', 'Cogne très, très fort', 'Attaque avant tout le monde'];
   function* formeScreen(m) { const s = { kind: 'formes', m, sel: m.fo | 0, back: true, dessine: drawFormes, move(d) { if (d === 1 || d === 2) this.sel = (this.sel + (d === 2 ? 1 : 2)) % 3; this.note = null; } }; for (const f of [0, 1, 2]) sprite(f ? FORMES[f].spr : 386, false, C.vue(m));
