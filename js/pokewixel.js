@@ -653,6 +653,12 @@ const SIG_MOVES2 = {
   'electro-shot': A('Fulgurayon', 'Électrik', 'S', 130, 100, 10, { chg: ["accumule de l'électricité !", 0, 'spa'] }),
   'dragon-energy': A('Draco-Énergie', 'Dragon', 'S', 150, 100, 5, { vp: 'full' }),
   'octolock': A('Octoprise', 'Combat', 'E', 0, 100, 15, { stat: 'def', dn: [['def', -1], ['spd', -1]], trap: 1 }),
+  // les formes rares et les Ultra-Chimères du 6e étage du Safari (2026-12-19)
+  'ivy-cudgel': A('Massue Liane', 'Plante', 'P', 100, 100, 10, { crit: 1 }),
+  'jet-punch': A('Poing Sonique', 'Eau', 'P', 60, 100, 15, { prio: 1 }),
+  overdrive: A('Overdrive', 'Électrik', 'S', 80, 100, 10),
+  shelter: A('Mur Fumigène', 'Acier', 'E', 0, 0, 10, { up: [['def', 2]] }),
+  'mind-blown': A('Caboche-Kaboum', 'Feu', 'S', 150, 100, 5, { self: 50 }),
   'wildbolt-storm': A('Typhon Fulgurant', 'Électrik', 'S', 100, 80, 10, { ail: 'PAR', p: 20 }),
 };
 // espèce : [[niveau, attaque], …] (les autres attaques, comme Poing Dard, sont dans signatures.js)
@@ -696,6 +702,8 @@ const SIG2 = {
   975: [[44, 'ice-spinner']],
   972: [[30, 'last-respects']], 945: [[28, 'doodle']],   // Tomberro et Tag-Tag, exclusifs du Safari
   882: [[42, 'fishious-rend']], 881: [[42, 'bolt-beak']], 841: [[40, 'grav-apple']], 842: [[40, 'apple-acid']], 1011: [[40, 'syrup-bomb']], 1019: [[40, 'syrup-bomb']], 966: [[40, 'spin-out']],   // les merveilles du Safari
+  10238: [[24, 'bitter-malice']], 10239: [[40, 'bitter-malice']], 10241: [[35, 'shelter']], 10242: [[40, 'shelter']], 10237: [[40, 'victory-dance']], 10243: [[40, 'mountain-gale']], 10240: [[40, 'esper-wing']], 10232: [[50, 'chloroblast']], 10114: [[40, 'dragon-hammer']], 10115: [[40, 'shadow-bone']],   // le 6e étage du Safari
+  10165: [[40, 'shell-side-arm']], 10172: [[40, 'eerie-spell']], 10167: [[40, 'strange-steam']], 10061: [[50, 'light-of-ruin']], 10256: [[40, 'jet-punch']], 10272: [[50, 'blood-moon']], 10184: [[40, 'overdrive']], 1017: [[40, 'ivy-cudgel']], 806: [[50, 'mind-blown']],
   983: [[40, 'kowtow-cleave']],
   1018: [[40, 'electro-shot']],
   1028: [[49, 'crimson-talons']], 1029: [[49, 'plasma-link']], 1030: [[14, 'bone-club'], [49, 'root-club']], 1031: [[49, 'thunder-gore']], 1032: [[49, 'cryo-uppercut']], 1033: [[49, 'prism-laser']], 1034: [[49, 'first-sun']], 1035: [[49, 'last-signal']],   // les Paradoxe de la Quête des Âges
@@ -2206,6 +2214,281 @@ const NUA_NOMS = {
 };
 
 return { NUA, NUA_APP, NUA_TAL, NUA_NOMS }; })();
+__m['data/ajouts-formes'] = (() => { 'use strict';
+/* Écrit par outils/generer-formes.mjs : les formes rares et les Ultra-Chimères du 6e étage du Safari (jeu en pixels seulement). */
+const FRM = {
+  "10238": {"name":"Zorua","base":570,"forme":"de Hisui","types":["Normal","Spectre"],"stats":{"pv":35,"atk":60,"def":40,"spa":85,"spd":40,"spe":70},"exp":66,"catch":75,"gender":1,"learn":[[1,"scratch"],[1,"leer"],[4,"torment"],[8,"hone-claws"],[12,"shadow-sneak"],[16,"curse"],[20,"taunt"],[24,"knock-off"],[32,"agility"],[36,"shadow-ball"],[44,"nasty-plot"],[48,"foul-play"]],"evo":[{"to":10239,"level":30}]},
+  "10239": {"name":"Zoroark","base":571,"forme":"de Hisui","types":["Normal","Spectre"],"stats":{"pv":55,"atk":100,"def":60,"spa":125,"spd":60,"spe":110},"exp":179,"catch":45,"gender":1,"learn":[[0,"shadow-claw"],[1,"scratch"],[1,"leer"],[1,"torment"],[1,"u-turn"],[1,"hone-claws"],[12,"shadow-sneak"],[16,"curse"],[20,"taunt"],[24,"knock-off"],[28,"spite"],[34,"agility"],[40,"shadow-ball"],[52,"nasty-plot"],[58,"foul-play"]],"evo":[]},
+  "10229": {"name":"Caninos","base":58,"forme":"de Hisui","types":["Feu","Roche"],"stats":{"pv":60,"atk":75,"def":45,"spa":65,"spd":50,"spe":55},"exp":70,"catch":190,"gender":2,"learn":[[1,"leer"],[1,"ember"],[4,"howl"],[8,"bite"],[12,"flame-wheel"],[16,"helping-hand"],[24,"fire-fang"],[28,"retaliate"],[32,"crunch"],[36,"take-down"],[40,"flamethrower"],[44,"roar"],[48,"rock-slide"],[52,"reversal"],[56,"flare-blitz"]],"evo":[{"to":10230,"item":"p_feu"}]},
+  "10230": {"name":"Arcanin","base":59,"forme":"de Hisui","types":["Feu","Roche"],"stats":{"pv":95,"atk":115,"def":80,"spa":95,"spd":80,"spe":90},"exp":194,"catch":75,"gender":2,"learn":[[0,"extreme-speed"],[1,"take-down"],[1,"leer"],[1,"bite"],[1,"roar"],[1,"ember"],[1,"rock-throw"],[1,"agility"],[1,"rock-slide"],[1,"flame-wheel"],[1,"reversal"],[1,"crunch"],[1,"helping-hand"],[1,"howl"],[1,"flare-blitz"],[1,"fire-fang"],[1,"retaliate"],[5,"flamethrower"],[64,"raging-fury"]],"evo":[]},
+  "10241": {"name":"Colimucus","base":705,"forme":"de Hisui","types":["Acier","Dragon"],"stats":{"pv":58,"atk":75,"def":83,"spa":83,"spd":113,"spe":40},"exp":158,"catch":45,"gender":4,"learn":[[1,"tackle"],[1,"water-gun"],[1,"absorb"],[1,"acid-armor"],[1,"dragon-breath"],[15,"protect"],[20,"flail"],[25,"water-pulse"],[30,"rain-dance"],[35,"dragon-pulse"],[43,"curse"],[49,"iron-head"],[56,"muddy-water"]],"evo":[{"to":10242,"level":50}]},
+  "10242": {"name":"Muplodocus","base":706,"forme":"de Hisui","types":["Acier","Dragon"],"stats":{"pv":80,"atk":100,"def":100,"spa":110,"spd":150,"spe":60},"exp":270,"catch":45,"gender":4,"learn":[[0,"iron-tail"],[1,"tackle"],[1,"water-gun"],[1,"absorb"],[1,"dragon-breath"],[1,"feint"],[1,"acid-spray"],[1,"tearful-look"],[15,"protect"],[20,"flail"],[25,"water-pulse"],[30,"rain-dance"],[35,"dragon-pulse"],[43,"curse"],[49,"body-slam"],[49,"iron-head"],[58,"muddy-water"],[67,"heavy-slam"]],"evo":[]},
+  "10240": {"name":"Gueriaigle","base":628,"forme":"de Hisui","types":["Psy","Vol"],"stats":{"pv":110,"atk":83,"def":70,"spa":112,"spd":70,"spe":65},"exp":179,"catch":60,"gender":0,"learn":[[1,"wing-attack"],[1,"leer"],[1,"peck"],[1,"sky-attack"],[1,"superpower"],[1,"hone-claws"],[18,"tailwind"],[24,"scary-face"],[30,"aerial-ace"],[36,"slash"],[42,"whirlwind"],[48,"crush-claw"],[57,"air-slash"],[64,"defog"],[72,"thrash"],[80,"hurricane"]],"evo":[]},
+  "10237": {"name":"Fragilady","base":549,"forme":"de Hisui","types":["Plante","Combat"],"stats":{"pv":70,"atk":105,"def":75,"spa":50,"spd":75,"spe":105},"exp":168,"catch":75,"gender":8,"learn":[[1,"mega-kick"],[1,"absorb"],[1,"mega-drain"],[1,"leech-seed"],[1,"growth"],[1,"stun-spore"],[1,"sleep-powder"],[1,"giga-drain"],[1,"synthesis"],[1,"sunny-day"],[1,"helping-hand"],[1,"teeter-dance"],[1,"magical-leaf"],[1,"leaf-blade"],[1,"energy-ball"],[1,"defog"],[1,"leaf-storm"],[1,"entrainment"],[1,"after-you"],[1,"petal-blizzard"],[5,"axe-kick"]],"evo":[]},
+  "10243": {"name":"Séracrawl","base":713,"forme":"de Hisui","types":["Glace","Roche"],"stats":{"pv":95,"atk":127,"def":184,"spa":34,"spd":36,"spe":38},"exp":180,"catch":55,"gender":4,"learn":[[0,"rock-slide"],[1,"tackle"],[1,"harden"],[1,"powder-snow"],[1,"rapid-spin"],[1,"wide-guard"],[9,"curse"],[12,"icy-wind"],[15,"protect"],[18,"avalanche"],[21,"bite"],[24,"ice-fang"],[27,"iron-defense"],[30,"recover"],[33,"crunch"],[36,"take-down"],[41,"blizzard"],[46,"double-edge"],[51,"stone-edge"]],"evo":[]},
+  "10235": {"name":"Farfuret","base":215,"forme":"de Hisui","types":["Combat","Poison"],"stats":{"pv":55,"atk":95,"def":55,"spa":35,"spd":75,"spe":115},"exp":86,"catch":60,"gender":4,"learn":[[1,"scratch"],[1,"leer"],[1,"rock-smash"],[6,"taunt"],[12,"quick-attack"],[18,"metal-claw"],[24,"poison-jab"],[30,"brick-break"],[36,"hone-claws"],[42,"slash"],[48,"agility"],[54,"screech"],[60,"close-combat"]],"evo":[{"to":903,"level":40}]},
+  "10234": {"name":"Qwilfish","base":211,"forme":"de Hisui","types":["Ténèbres","Poison"],"stats":{"pv":65,"atk":95,"def":85,"spa":55,"spd":55,"spe":85},"exp":88,"catch":45,"gender":4,"learn":[[1,"tackle"],[1,"poison-sting"],[4,"harden"],[8,"bite"],[12,"fell-stinger"],[16,"minimize"],[20,"spikes"],[24,"brine"],[28,"barb-barrage"],[32,"pin-missile"],[36,"toxic-spikes"],[40,"stockpile"],[40,"spit-up"],[44,"toxic"],[48,"crunch"],[52,"acupressure"],[56,"destiny-bond"]],"evo":[{"to":904,"level":40}]},
+  "10231": {"name":"Voltorbe","base":100,"forme":"de Hisui","types":["Électrik","Plante"],"stats":{"pv":40,"atk":30,"def":50,"spa":55,"spd":55,"spe":100},"exp":66,"catch":190,"gender":-1,"learn":[[1,"tackle"],[1,"charge"],[4,"thunder-shock"],[6,"stun-spore"],[9,"bullet-seed"],[11,"rollout"],[13,"screech"],[16,"charge-beam"],[20,"swift"],[22,"electro-ball"],[26,"self-destruct"],[29,"energy-ball"],[34,"seed-bomb"],[34,"discharge"],[41,"explosion"],[46,"gyro-ball"],[50,"grassy-terrain"]],"evo":[{"to":10232,"item":"p_plante"}]},
+  "10232": {"name":"Électrode","base":101,"forme":"de Hisui","types":["Électrik","Plante"],"stats":{"pv":60,"atk":50,"def":70,"spa":80,"spd":80,"spe":150},"exp":172,"catch":60,"gender":-1,"learn":[[1,"tackle"],[1,"charge"],[4,"thunder-shock"],[6,"stun-spore"],[9,"bullet-seed"],[11,"rollout"],[13,"screech"],[16,"charge-beam"],[20,"swift"],[22,"electro-ball"],[26,"self-destruct"],[29,"energy-ball"],[34,"seed-bomb"],[34,"discharge"],[41,"explosion"],[46,"gyro-ball"],[50,"grassy-terrain"]],"evo":[]},
+  "10103": {"name":"Goupix","base":37,"forme":"d'Alola","types":["Glace"],"stats":{"pv":38,"atk":41,"def":40,"spa":50,"spd":65,"spe":65},"exp":60,"catch":190,"gender":6,"learn":[[1,"tail-whip"],[1,"powder-snow"],[4,"disable"],[8,"ice-shard"],[12,"spite"],[16,"icy-wind"],[20,"confuse-ray"],[24,"aurora-beam"],[28,"extrasensory"],[32,"ice-beam"],[36,"imprison"],[40,"mist"],[44,"aurora-veil"],[48,"freeze-dry"],[52,"blizzard"]],"evo":[{"to":10104,"item":"p_glace"}]},
+  "10104": {"name":"Feunard","base":38,"forme":"d'Alola","types":["Glace","Fée"],"stats":{"pv":73,"atk":67,"def":75,"spa":81,"spd":100,"spe":109},"exp":177,"catch":75,"gender":6,"learn":[[0,"dazzling-gleam"],[1,"tail-whip"],[1,"blizzard"],[1,"icy-wind"],[1,"imprison"]],"evo":[]},
+  "10100": {"name":"Raichu","base":26,"forme":"d'Alola","types":["Électrik","Psy"],"stats":{"pv":60,"atk":85,"def":50,"spa":95,"spd":85,"spe":110},"exp":243,"catch":75,"gender":4,"learn":[[0,"psychic"],[1,"tail-whip"],[1,"growl"],[1,"thunder-shock"],[1,"thunder-wave"],[1,"thunder"],[1,"agility"],[1,"quick-attack"],[1,"double-team"],[1,"light-screen"],[1,"sweet-kiss"],[1,"charm"],[1,"spark"],[1,"iron-tail"],[1,"feint"],[1,"nasty-plot"],[1,"discharge"],[1,"electro-ball"],[1,"play-nice"],[1,"nuzzle"],[5,"thunderbolt"]],"evo":[]},
+  "10101": {"name":"Sabelette","base":27,"forme":"d'Alola","types":["Glace","Acier"],"stats":{"pv":50,"atk":75,"def":90,"spa":10,"spd":35,"spe":40},"exp":60,"catch":255,"gender":4,"learn":[[1,"scratch"],[1,"defense-curl"],[3,"mist"],[6,"powder-snow"],[9,"rollout"],[12,"fury-cutter"],[15,"rapid-spin"],[18,"metal-claw"],[21,"swift"],[24,"fury-swipes"],[27,"iron-defense"],[30,"slash"],[33,"iron-head"],[36,"gyro-ball"],[39,"swords-dance"],[42,"snowscape"],[45,"blizzard"]],"evo":[{"to":10102,"item":"p_glace"}]},
+  "10102": {"name":"Sablaireau","base":28,"forme":"d'Alola","types":["Glace","Acier"],"stats":{"pv":75,"atk":100,"def":120,"spa":25,"spd":65,"spe":65},"exp":158,"catch":90,"gender":4,"learn":[[0,"icicle-spear"],[1,"swords-dance"],[1,"slash"],[1,"metal-claw"],[1,"icicle-crash"]],"evo":[]},
+  "10115": {"name":"Ossatueur","base":105,"forme":"d'Alola","types":["Feu","Spectre"],"stats":{"pv":60,"atk":80,"def":110,"spa":50,"spd":80,"spe":45},"exp":149,"catch":75,"gender":4,"learn":[[1,"headbutt"],[1,"double-edge"],[1,"tail-whip"],[1,"growl"],[1,"fire-spin"],[1,"focus-energy"],[1,"mud-slap"],[1,"false-swipe"],[1,"retaliate"],[12,"flame-wheel"],[16,"hex"],[20,"fling"],[24,"stomping-tantrum"],[31,"bone-rush"],[36,"will-o-wisp"],[42,"endeavor"],[48,"bonemerang"],[54,"thrash"],[60,"flare-blitz"]],"evo":[]},
+  "10110": {"name":"Gravalanch","base":75,"forme":"d'Alola","types":["Roche","Électrik"],"stats":{"pv":55,"atk":95,"def":115,"spa":45,"spd":45,"spe":35},"exp":137,"catch":120,"gender":4,"learn":[[1,"tackle"],[1,"defense-curl"],[1,"charge"],[1,"rock-polish"],[10,"rollout"],[12,"spark"],[16,"rock-throw"],[18,"smack-down"],[22,"thunder-punch"],[24,"self-destruct"],[30,"stealth-rock"],[34,"rock-blast"],[40,"discharge"],[44,"explosion"],[50,"double-edge"],[54,"stone-edge"]],"evo":[{"to":10111,"level":40}]},
+  "10111": {"name":"Grolem","base":76,"forme":"d'Alola","types":["Roche","Électrik"],"stats":{"pv":80,"atk":120,"def":130,"spa":55,"spd":65,"spe":45},"exp":223,"catch":45,"gender":4,"learn":[[1,"tackle"],[1,"defense-curl"],[1,"charge"],[1,"rock-polish"],[1,"heavy-slam"],[12,"spark"],[16,"rock-throw"],[18,"smack-down"],[22,"thunder-punch"],[24,"self-destruct"],[30,"stealth-rock"],[34,"rock-blast"],[40,"discharge"],[44,"explosion"],[50,"double-edge"],[54,"stone-edge"]],"evo":[]},
+  "10114": {"name":"Noadkoko","base":103,"forme":"d'Alola","types":["Plante","Dragon"],"stats":{"pv":95,"atk":105,"def":85,"spa":125,"spd":75,"spe":45},"exp":186,"catch":45,"gender":4,"learn":[[1,"absorb"],[1,"mega-drain"],[1,"leech-seed"],[1,"solar-beam"],[1,"confusion"],[1,"hypnosis"],[1,"reflect"],[1,"giga-drain"],[1,"synthesis"],[1,"uproar"],[1,"extrasensory"],[1,"bullet-seed"],[1,"worry-seed"],[1,"seed-bomb"],[1,"leaf-storm"],[1,"wood-hammer"],[1,"psyshock"]],"evo":[]},
+  "10112": {"name":"Tadmorv","base":88,"forme":"d'Alola","types":["Poison","Ténèbres"],"stats":{"pv":80,"atk":80,"def":50,"spa":40,"spd":50,"spe":25},"exp":65,"catch":190,"gender":4,"learn":[[1,"pound"],[1,"poison-gas"],[4,"harden"],[7,"bite"],[12,"disable"],[15,"acid-spray"],[18,"poison-fang"],[21,"minimize"],[26,"toxic"],[29,"knock-off"],[32,"crunch"],[37,"screech"],[40,"gunk-shot"],[43,"acid-armor"],[46,"belch"],[48,"memento"]],"evo":[{"to":10113,"level":38}]},
+  "10113": {"name":"Grotadmorv","base":89,"forme":"d'Alola","types":["Poison","Ténèbres"],"stats":{"pv":105,"atk":105,"def":75,"spa":65,"spd":100,"spe":50},"exp":175,"catch":75,"gender":4,"learn":[[1,"pound"],[1,"bite"],[1,"harden"],[1,"poison-gas"],[12,"disable"],[15,"acid-spray"],[18,"poison-fang"],[21,"minimize"],[26,"toxic"],[29,"knock-off"],[32,"crunch"],[37,"screech"],[40,"gunk-shot"],[46,"acid-armor"],[52,"belch"],[57,"memento"]],"evo":[]},
+  "10107": {"name":"Miaouss","base":52,"forme":"d'Alola","types":["Ténèbres"],"stats":{"pv":40,"atk":35,"def":35,"spa":50,"spd":40,"spe":90},"exp":58,"catch":255,"gender":4,"learn":[[1,"growl"],[1,"fake-out"],[4,"feint"],[8,"scratch"],[12,"pay-day"],[16,"bite"],[20,"taunt"],[24,"assurance"],[29,"fury-swipes"],[32,"screech"],[36,"night-slash"],[40,"nasty-plot"],[44,"play-rough"]],"evo":[{"to":10108,"level":28}]},
+  "10108": {"name":"Persian","base":53,"forme":"d'Alola","types":["Ténèbres"],"stats":{"pv":65,"atk":60,"def":60,"spa":75,"spd":65,"spe":115},"exp":154,"catch":90,"gender":4,"learn":[[0,"power-gem"],[1,"scratch"],[1,"growl"],[1,"fake-out"],[1,"feint"],[1,"switcheroo"],[1,"quash"],[12,"pay-day"],[16,"bite"],[20,"taunt"],[24,"assurance"],[31,"fury-swipes"],[36,"screech"],[42,"night-slash"],[48,"nasty-plot"],[54,"play-rough"]],"evo":[]},
+  "10162": {"name":"Ponyta","base":77,"forme":"de Galar","types":["Psy"],"stats":{"pv":50,"atk":85,"def":55,"spa":65,"spd":65,"spe":90},"exp":82,"catch":190,"gender":4,"learn":[[1,"tackle"],[1,"growl"],[5,"tail-whip"],[10,"confusion"],[15,"fairy-wind"],[20,"agility"],[25,"psybeam"],[30,"stomp"],[35,"heal-pulse"],[41,"take-down"],[45,"dazzling-gleam"],[50,"psychic"],[55,"healing-wish"]],"evo":[{"to":10163,"level":40}]},
+  "10163": {"name":"Galopa","base":78,"forme":"de Galar","types":["Psy","Fée"],"stats":{"pv":65,"atk":100,"def":70,"spa":80,"spd":80,"spe":105},"exp":175,"catch":60,"gender":4,"learn":[[0,"psycho-cut"],[1,"tackle"],[1,"tail-whip"],[1,"growl"],[1,"confusion"],[1,"quick-attack"],[1,"megahorn"],[1,"psycho-cut"],[15,"fairy-wind"],[20,"agility"],[25,"psybeam"],[30,"stomp"],[35,"heal-pulse"],[43,"take-down"],[49,"dazzling-gleam"],[56,"psychic"],[63,"healing-wish"]],"evo":[]},
+  "10176": {"name":"Darumarond","base":554,"forme":"de Galar","types":["Glace"],"stats":{"pv":70,"atk":90,"def":45,"spa":15,"spd":45,"spe":50},"exp":63,"catch":120,"gender":4,"learn":[[1,"tackle"],[1,"powder-snow"],[4,"taunt"],[8,"bite"],[12,"avalanche"],[16,"work-up"],[20,"ice-fang"],[24,"headbutt"],[28,"ice-punch"],[32,"uproar"],[36,"belly-drum"],[40,"blizzard"],[44,"thrash"],[48,"superpower"]],"evo":[{"to":10177,"item":"p_glace"}]},
+  "10177": {"name":"Darumacho","base":555,"forme":"de Galar","types":["Glace"],"stats":{"pv":105,"atk":140,"def":55,"spa":30,"spd":55,"spe":95},"exp":168,"catch":60,"gender":4,"learn":[[0,"icicle-crash"],[1,"tackle"],[1,"bite"],[1,"powder-snow"],[1,"taunt"],[1,"icicle-crash"],[12,"avalanche"],[16,"work-up"],[20,"ice-fang"],[24,"headbutt"],[28,"ice-punch"],[32,"uproar"],[38,"belly-drum"],[44,"blizzard"],[50,"thrash"],[56,"superpower"]],"evo":[]},
+  "10173": {"name":"Corayon","base":222,"forme":"de Galar","types":["Spectre"],"stats":{"pv":60,"atk":55,"def":100,"spa":65,"spd":100,"spe":30},"exp":144,"catch":60,"gender":6,"learn":[[1,"tackle"],[1,"harden"],[5,"astonish"],[10,"disable"],[15,"spite"],[20,"ancient-power"],[25,"hex"],[30,"curse"],[35,"strength-sap"],[40,"power-gem"],[45,"night-shade"],[50,"grudge"],[55,"mirror-coat"]],"evo":[{"to":864,"level":38}]},
+  "10166": {"name":"Canarticho","base":83,"forme":"de Galar","types":["Combat"],"stats":{"pv":52,"atk":95,"def":55,"spa":58,"spd":62,"spe":55},"exp":132,"catch":45,"gender":4,"learn":[[1,"sand-attack"],[1,"peck"],[5,"leer"],[10,"fury-cutter"],[15,"rock-smash"],[20,"brutal-swing"],[25,"detect"],[30,"knock-off"],[35,"defog"],[40,"brick-break"],[45,"swords-dance"],[50,"slam"],[55,"leaf-blade"],[60,"final-gambit"],[65,"brave-bird"]],"evo":[{"to":865,"level":40}]},
+  "10168": {"name":"M. Mime","base":122,"forme":"de Galar","types":["Glace","Psy"],"stats":{"pv":50,"atk":65,"def":65,"spa":90,"spd":90,"spe":100},"exp":161,"catch":45,"gender":4,"learn":[[1,"pound"],[1,"mimic"],[1,"light-screen"],[1,"reflect"],[1,"protect"],[1,"safeguard"],[1,"baton-pass"],[1,"encore"],[1,"rapid-spin"],[1,"role-play"],[1,"recycle"],[1,"copycat"],[1,"ice-shard"],[1,"misty-terrain"],[1,"dazzling-gleam"],[12,"confusion"],[16,"ally-switch"],[20,"icy-wind"],[24,"double-kick"],[28,"psybeam"],[32,"hypnosis"],[36,"mirror-coat"],[40,"sucker-punch"],[44,"freeze-dry"],[48,"psychic"],[52,"teeter-dance"]],"evo":[{"to":866,"level":42}]},
+  "10167": {"name":"Smogogo","base":110,"forme":"de Galar","types":["Poison","Fée"],"stats":{"pv":65,"atk":90,"def":120,"spa":85,"spd":70,"spe":60},"exp":172,"catch":60,"gender":4,"learn":[[0,"double-hit"],[1,"tackle"],[1,"smokescreen"],[1,"haze"],[1,"smog"],[1,"poison-gas"],[1,"heat-wave"],[1,"defog"],[1,"aromatic-mist"],[12,"clear-smog"],[16,"assurance"],[20,"sludge"],[24,"fairy-wind"],[28,"self-destruct"],[32,"sludge-bomb"],[38,"toxic"],[44,"belch"],[50,"explosion"],[56,"memento"],[62,"destiny-bond"],[68,"misty-terrain"]],"evo":[]},
+  "10165": {"name":"Flagadoss","base":80,"forme":"de Galar","types":["Poison","Psy"],"stats":{"pv":95,"atk":100,"def":95,"spa":100,"spd":70,"spe":30},"exp":172,"catch":75,"gender":4,"learn":[[1,"tackle"],[1,"growl"],[1,"acid"],[1,"withdraw"],[1,"curse"],[9,"yawn"],[12,"confusion"],[15,"disable"],[18,"water-pulse"],[21,"headbutt"],[24,"zen-headbutt"],[27,"amnesia"],[30,"surf"],[33,"slack-off"],[36,"psychic"],[39,"psych-up"],[42,"rain-dance"],[45,"heal-pulse"]],"evo":[]},
+  "10172": {"name":"Roigada","base":199,"forme":"de Galar","types":["Poison","Psy"],"stats":{"pv":95,"atk":65,"def":80,"spa":110,"spd":110,"spe":30},"exp":172,"catch":70,"gender":4,"learn":[[1,"tackle"],[1,"growl"],[1,"acid"],[1,"curse"],[1,"swagger"],[1,"power-gem"],[1,"nasty-plot"],[9,"yawn"],[12,"confusion"],[15,"disable"],[18,"water-pulse"],[21,"headbutt"],[24,"zen-headbutt"],[27,"amnesia"],[30,"surf"],[33,"slack-off"],[36,"psychic"],[39,"psych-up"],[42,"rain-dance"],[45,"heal-pulse"]],"evo":[]},
+  "10179": {"name":"Tutafeh","base":562,"forme":"de Galar","types":["Sol","Spectre"],"stats":{"pv":38,"atk":55,"def":85,"spa":30,"spd":65,"spe":30},"exp":61,"catch":190,"gender":4,"learn":[[1,"protect"],[1,"astonish"],[4,"haze"],[8,"night-shade"],[12,"disable"],[16,"brutal-swing"],[24,"hex"],[28,"mean-look"],[32,"slam"],[36,"curse"],[40,"shadow-ball"],[44,"earthquake"],[48,"guard-split"],[48,"power-split"],[52,"destiny-bond"]],"evo":[{"to":867,"level":34}]},
+  "10251": {"name":"Tauros","base":128,"forme":"de Paldea (Feu)","types":["Combat","Feu"],"stats":{"pv":75,"atk":110,"def":105,"spa":30,"spd":70,"spe":100},"exp":172,"catch":45,"gender":0,"learn":[[1,"tackle"],[1,"tail-whip"],[5,"work-up"],[10,"double-kick"],[15,"flame-charge"],[20,"headbutt"],[25,"scary-face"],[30,"zen-headbutt"],[35,"raging-bull"],[40,"rest"],[45,"swagger"],[50,"thrash"],[55,"flare-blitz"],[60,"close-combat"]],"evo":[]},
+  "10252": {"name":"Tauros","base":128,"forme":"de Paldea (Eau)","types":["Combat","Eau"],"stats":{"pv":75,"atk":110,"def":105,"spa":30,"spd":70,"spe":100},"exp":172,"catch":45,"gender":0,"learn":[[1,"tackle"],[1,"tail-whip"],[5,"work-up"],[10,"double-kick"],[15,"aqua-jet"],[20,"headbutt"],[25,"scary-face"],[30,"zen-headbutt"],[35,"raging-bull"],[40,"rest"],[45,"swagger"],[50,"thrash"],[55,"wave-crash"],[60,"close-combat"]],"evo":[]},
+  "10250": {"name":"Tauros","base":128,"forme":"de Paldea","types":["Combat"],"stats":{"pv":75,"atk":110,"def":105,"spa":30,"spd":70,"spe":100},"exp":172,"catch":45,"gender":0,"learn":[[1,"tackle"],[1,"tail-whip"],[5,"work-up"],[10,"double-kick"],[15,"assurance"],[20,"headbutt"],[25,"scary-face"],[30,"zen-headbutt"],[35,"raging-bull"],[40,"rest"],[45,"swagger"],[50,"thrash"],[55,"double-edge"],[60,"close-combat"]],"evo":[]},
+  "10253": {"name":"Axoloto","base":194,"forme":"de Paldea","types":["Poison","Sol"],"stats":{"pv":55,"atk":45,"def":45,"spa":25,"spd":25,"spe":15},"exp":42,"catch":255,"gender":4,"learn":[[1,"tail-whip"],[1,"mud-shot"],[4,"tackle"],[8,"poison-tail"],[12,"toxic-spikes"],[16,"slam"],[21,"yawn"],[24,"poison-jab"],[28,"sludge-wave"],[32,"amnesia"],[36,"toxic"],[40,"earthquake"]],"evo":[{"to":980,"level":20}]},
+  "10061": {"name":"Floette","base":670,"forme":"Fleur Éternelle","types":["Fée"],"stats":{"pv":74,"atk":65,"def":67,"spa":125,"spd":128,"spe":92},"exp":243,"catch":120,"gender":8,"learn":[[1,"vine-whip"],[1,"tackle"],[1,"fairy-wind"],[6,"fairy-wind"],[15,"razor-leaf"],[20,"wish"],[25,"magical-leaf"],[27,"grassy-terrain"],[33,"petal-blizzard"],[38,"aromatherapy"],[43,"misty-terrain"],[46,"moonblast"],[51,"petal-dance"],[58,"solar-beam"]],"evo":[]},
+  "10272": {"name":"Ursaking","base":901,"forme":"Lune Vermeille","types":["Sol","Normal"],"stats":{"pv":113,"atk":70,"def":120,"spa":135,"spd":65,"spe":52},"exp":275,"catch":75,"gender":4,"learn":[[1,"scratch"],[1,"leer"],[1,"lick"],[1,"headlong-rush"],[8,"fury-swipes"],[13,"payback"],[17,"harden"],[22,"slash"],[25,"play-nice"],[35,"scary-face"],[41,"rest"],[41,"snore"],[48,"earth-power"],[56,"moonblast"],[64,"hammer-arm"]],"evo":[]},
+  "10152": {"name":"Lougaroc","base":745,"forme":"Crépusculaire","types":["Roche"],"stats":{"pv":75,"atk":117,"def":65,"spa":55,"spd":65,"spe":110},"exp":170,"catch":90,"gender":4,"learn":[[0,"crush-claw"],[1,"sand-attack"],[1,"tackle"],[1,"leer"],[1,"counter"],[1,"quick-attack"],[1,"double-team"],[1,"reversal"],[1,"endure"],[1,"taunt"],[1,"sucker-punch"],[1,"quick-guard"],[1,"accelerock"],[12,"rock-throw"],[16,"howl"],[20,"bite"],[24,"rock-tomb"],[30,"roar"],[36,"rock-slide"],[42,"crunch"],[48,"scary-face"],[54,"stealth-rock"],[60,"stone-edge"]],"evo":[]},
+  "10126": {"name":"Lougaroc","base":745,"forme":"Nocturne","types":["Roche"],"stats":{"pv":85,"atk":115,"def":75,"spa":55,"spd":75,"spe":82},"exp":170,"catch":90,"gender":4,"learn":[[0,"counter"],[1,"sand-attack"],[1,"tackle"],[1,"leer"],[1,"double-team"],[1,"reversal"],[1,"endure"],[1,"taunt"],[12,"rock-throw"],[16,"howl"],[20,"bite"],[24,"rock-tomb"],[30,"roar"],[36,"rock-slide"],[42,"crunch"],[48,"scary-face"],[54,"stealth-rock"],[60,"stone-edge"]],"evo":[]},
+  "10256": {"name":"Superdofin","base":964,"forme":"Forme Super","types":["Eau"],"stats":{"pv":100,"atk":160,"def":97,"spa":106,"spd":87,"spe":100},"exp":160,"catch":45,"gender":4,"learn":[[1,"supersonic"],[1,"water-gun"],[7,"astonish"],[10,"focus-energy"],[13,"aqua-jet"],[17,"double-hit"],[21,"dive"],[25,"charm"],[29,"acrobatics"],[34,"encore"],[39,"aqua-tail"],[44,"mist"],[50,"hydro-pump"],[55,"focus-punch"],[61,"wave-crash"]],"evo":[]},
+  "10008": {"name":"Motisma","base":479,"forme":"Chaleur","types":["Électrik","Feu"],"stats":{"pv":50,"atk":65,"def":107,"spa":105,"spd":107,"spe":86},"exp":182,"catch":45,"gender":-1,"learn":[[1,"double-team"],[1,"astonish"],[1,"overheat"],[5,"thunder-shock"],[10,"confuse-ray"],[15,"charge"],[20,"electro-ball"],[25,"thunder-wave"],[30,"shock-wave"],[35,"hex"],[40,"substitute"],[45,"trick"],[50,"discharge"],[55,"uproar"]],"evo":[]},
+  "10009": {"name":"Motisma","base":479,"forme":"Lavage","types":["Électrik","Eau"],"stats":{"pv":50,"atk":65,"def":107,"spa":105,"spd":107,"spe":86},"exp":182,"catch":45,"gender":-1,"learn":[[1,"double-team"],[1,"astonish"],[1,"hydro-pump"],[5,"thunder-shock"],[10,"confuse-ray"],[15,"charge"],[20,"electro-ball"],[25,"thunder-wave"],[30,"shock-wave"],[35,"hex"],[40,"substitute"],[45,"trick"],[50,"discharge"],[55,"uproar"]],"evo":[]},
+  "10010": {"name":"Motisma","base":479,"forme":"Froid","types":["Électrik","Glace"],"stats":{"pv":50,"atk":65,"def":107,"spa":105,"spd":107,"spe":86},"exp":182,"catch":45,"gender":-1,"learn":[[1,"double-team"],[1,"astonish"],[1,"blizzard"],[5,"thunder-shock"],[10,"confuse-ray"],[15,"charge"],[20,"electro-ball"],[25,"thunder-wave"],[30,"shock-wave"],[35,"hex"],[40,"substitute"],[45,"trick"],[50,"discharge"],[55,"uproar"]],"evo":[]},
+  "10011": {"name":"Motisma","base":479,"forme":"Hélice","types":["Électrik","Vol"],"stats":{"pv":50,"atk":65,"def":107,"spa":105,"spd":107,"spe":86},"exp":182,"catch":45,"gender":-1,"learn":[[1,"double-team"],[1,"astonish"],[1,"air-slash"],[5,"thunder-shock"],[10,"confuse-ray"],[15,"charge"],[20,"electro-ball"],[25,"thunder-wave"],[30,"shock-wave"],[35,"hex"],[40,"substitute"],[45,"trick"],[50,"discharge"],[55,"uproar"]],"evo":[]},
+  "10012": {"name":"Motisma","base":479,"forme":"Tonte","types":["Électrik","Plante"],"stats":{"pv":50,"atk":65,"def":107,"spa":105,"spd":107,"spe":86},"exp":182,"catch":45,"gender":-1,"learn":[[1,"double-team"],[1,"astonish"],[1,"leaf-storm"],[5,"thunder-shock"],[10,"confuse-ray"],[15,"charge"],[20,"electro-ball"],[25,"thunder-wave"],[30,"shock-wave"],[35,"hex"],[40,"substitute"],[45,"trick"],[50,"discharge"],[55,"uproar"]],"evo":[]},
+  "10901": {"name":"Prismillon","base":666,"forme":"Poké Ball","types":["Insecte","Vol"],"stats":{"pv":80,"atk":52,"def":50,"spa":90,"spd":50,"spe":89},"exp":185,"catch":45,"gender":4,"learn":[[0,"gust"],[1,"poison-powder"],[1,"stun-spore"],[1,"sleep-powder"],[1,"struggle-bug"],[12,"light-screen"],[17,"psybeam"],[21,"supersonic"],[25,"draining-kiss"],[31,"safeguard"],[35,"bug-buzz"],[45,"quiver-dance"],[50,"hurricane"]],"evo":[]},
+  "10902": {"name":"Prismillon","base":666,"forme":"Fantaisie","types":["Insecte","Vol"],"stats":{"pv":80,"atk":52,"def":50,"spa":90,"spd":50,"spe":89},"exp":185,"catch":45,"gender":4,"learn":[[0,"gust"],[1,"poison-powder"],[1,"stun-spore"],[1,"sleep-powder"],[1,"struggle-bug"],[12,"light-screen"],[17,"psybeam"],[21,"supersonic"],[25,"draining-kiss"],[31,"safeguard"],[35,"bug-buzz"],[45,"quiver-dance"],[50,"hurricane"]],"evo":[]},
+  "10127": {"name":"Froussardine","base":746,"forme":"Forme Banc","types":["Eau"],"stats":{"pv":45,"atk":140,"def":130,"spa":140,"spd":135,"spe":30},"exp":217,"catch":60,"gender":4,"learn":[[1,"growl"],[1,"water-gun"],[4,"helping-hand"],[8,"beat-up"],[12,"brine"],[16,"tearful-look"],[20,"dive"],[24,"soak"],[28,"uproar"],[32,"aqua-tail"],[36,"aqua-ring"],[40,"endeavor"],[44,"hydro-pump"],[48,"double-edge"]],"evo":[]},
+  "10184": {"name":"Salarsen","base":849,"forme":"Forme Grave","types":["Électrik","Poison"],"stats":{"pv":75,"atk":98,"def":70,"spa":114,"spd":70,"spe":75},"exp":176,"catch":45,"gender":4,"learn":[[0,"spark"],[1,"leer"],[1,"growl"],[1,"acid"],[1,"thunder-shock"],[1,"flail"],[1,"acid-spray"],[1,"belch"],[1,"noble-roar"],[1,"nuzzle"],[1,"tearful-look"],[4,"charge"],[8,"shock-wave"],[12,"scary-face"],[16,"taunt"],[24,"screech"],[28,"swagger"],[32,"toxic"],[36,"discharge"],[40,"poison-jab"],[48,"boomburst"],[52,"magnetic-flux"]],"evo":[]},
+  "1017": {"name":"Ogerpon","types":["Plante"],"stats":{"pv":80,"atk":120,"def":84,"spa":60,"spd":96,"spe":110},"exp":275,"catch":5,"gender":8,"learn":[[1,"vine-whip"],[1,"leech-seed"],[1,"quick-attack"],[1,"follow-me"],[6,"focus-energy"],[12,"growth"],[18,"slam"],[24,"low-sweep"],[36,"throat-chop"],[42,"synthesis"],[48,"spiky-shield"],[54,"power-whip"],[60,"superpower"],[66,"wood-hammer"]],"evo":[]},
+  "793": {"name":"Zéroïd","types":["Roche","Poison"],"stats":{"pv":109,"atk":53,"def":47,"spa":127,"spd":131,"spe":103},"exp":257,"catch":45,"gender":-1,"learn":[[1,"pound"],[1,"wrap"],[5,"acid"],[10,"tickle"],[15,"acid-spray"],[20,"clear-smog"],[25,"guard-split"],[25,"power-split"],[30,"venoshock"],[35,"headbutt"],[40,"toxic-spikes"],[45,"venom-drench"],[50,"power-gem"],[55,"stealth-rock"],[60,"mirror-coat"],[65,"wonder-room"],[70,"head-smash"]],"evo":[]},
+  "794": {"name":"Mouscoto","types":["Insecte","Combat"],"stats":{"pv":107,"atk":139,"def":139,"spa":53,"spd":53,"spe":79},"exp":257,"catch":45,"gender":-1,"learn":[[1,"harden"],[5,"taunt"],[10,"fell-stinger"],[15,"vital-throw"],[20,"bulk-up"],[25,"endure"],[30,"reversal"],[35,"mega-punch"],[40,"lunge"],[45,"focus-energy"],[50,"dynamic-punch"],[55,"counter"],[60,"hammer-arm"],[65,"superpower"],[70,"focus-punch"]],"evo":[]},
+  "795": {"name":"Cancrelove","types":["Insecte","Combat"],"stats":{"pv":71,"atk":137,"def":37,"spa":137,"spd":37,"spe":151},"exp":257,"catch":45,"gender":-1,"learn":[[1,"rapid-spin"],[1,"feint"],[5,"leer"],[10,"quick-guard"],[15,"bug-bite"],[20,"low-kick"],[25,"double-kick"],[30,"triple-kick"],[35,"stomp"],[40,"agility"],[45,"lunge"],[50,"bounce"],[60,"bug-buzz"],[65,"quiver-dance"],[70,"high-jump-kick"]],"evo":[]},
+  "796": {"name":"Câblifère","types":["Électrik"],"stats":{"pv":83,"atk":89,"def":71,"spa":173,"spd":71,"spe":83},"exp":257,"catch":45,"gender":-1,"learn":[[1,"wrap"],[1,"thunder-shock"],[5,"charge"],[10,"thunder-wave"],[15,"ingrain"],[20,"spark"],[25,"shock-wave"],[30,"hypnosis"],[35,"eerie-impulse"],[40,"thunder-punch"],[45,"discharge"],[50,"magnet-rise"],[55,"thunderbolt"],[60,"electric-terrain"],[65,"power-whip"],[70,"zap-cannon"]],"evo":[]},
+  "797": {"name":"Bamboiselle","types":["Acier","Vol"],"stats":{"pv":97,"atk":101,"def":103,"spa":107,"spd":101,"spe":61},"exp":257,"catch":45,"gender":-1,"learn":[[1,"tackle"],[1,"absorb"],[5,"harden"],[10,"wide-guard"],[15,"mega-drain"],[20,"smack-down"],[25,"ingrain"],[30,"autotomize"],[35,"giga-drain"],[40,"flash-cannon"],[45,"metal-sound"],[50,"iron-defense"],[55,"leech-seed"],[60,"heavy-slam"],[65,"double-edge"]],"evo":[]},
+  "798": {"name":"Katagami","types":["Plante","Acier"],"stats":{"pv":59,"atk":181,"def":131,"spa":59,"spd":31,"spe":109},"exp":257,"catch":45,"gender":-1,"learn":[[1,"fury-cutter"],[1,"vacuum-wave"],[5,"razor-leaf"],[10,"false-swipe"],[15,"cut"],[20,"air-cutter"],[25,"aerial-ace"],[30,"detect"],[35,"night-slash"],[40,"synthesis"],[50,"defog"],[55,"leaf-blade"],[60,"sacred-sword"],[65,"swords-dance"],[70,"guillotine"]],"evo":[]},
+  "803": {"name":"Vémini","types":["Poison"],"stats":{"pv":67,"atk":73,"def":67,"spa":73,"spd":67,"spe":73},"exp":189,"catch":45,"gender":-1,"learn":[[1,"growl"],[1,"acid"],[1,"peck"],[1,"helping-hand"],[1,"dragon-pulse"],[7,"fury-attack"],[14,"fell-stinger"],[21,"charm"],[28,"venoshock"],[35,"venom-drench"],[42,"nasty-plot"],[49,"poison-jab"],[56,"gastro-acid"],[63,"toxic"]],"evo":[{"to":804,"level":50}]},
+  "804": {"name":"Mandrillon","types":["Poison","Dragon"],"stats":{"pv":73,"atk":73,"def":73,"spa":127,"spd":73,"spe":121},"exp":243,"catch":45,"gender":-1,"learn":[[0,"air-cutter"],[1,"growl"],[1,"acid"],[1,"peck"],[1,"helping-hand"],[1,"air-cutter"],[1,"air-slash"],[1,"dragon-pulse"],[7,"fury-attack"],[14,"fell-stinger"],[21,"charm"],[28,"venoshock"],[35,"venom-drench"],[42,"nasty-plot"],[49,"poison-jab"],[56,"gastro-acid"],[63,"toxic"],[70,"dragon-rush"]],"evo":[]},
+  "806": {"name":"Pierroteknik","types":["Feu","Spectre"],"stats":{"pv":53,"atk":127,"def":53,"spa":151,"spd":79,"spe":107},"exp":257,"catch":30,"gender":-1,"learn":[[1,"fire-spin"],[1,"astonish"],[5,"light-screen"],[10,"ember"],[15,"night-shade"],[20,"confuse-ray"],[25,"magic-coat"],[30,"incinerate"],[35,"hypnosis"],[40,"mystical-fire"],[45,"shadow-ball"],[50,"calm-mind"],[55,"will-o-wisp"],[60,"trick"],[65,"fire-blast"]],"evo":[]}
+};
+const FRM_APP = {
+  "10238": ["2m23242t9tb22w0oeb0p5w7q0s0t4s6x0x138a606137as1b389za38hb33d8j653g5l2b3k9m86e46qb08921dff9","",""],
+  "10239": ["012k052m239k248z2t5s9tb22w0oeb0p5w0q0s260t4s6x0x138a6033611a6z37as1b381d9z39a3a48hb33da58j6gbd3g5l3j2b1q47bz1u9m86e46o6qb089e321dff9","",""],
+  "10229": ["8c2l059n063v2t9d2v2w0o0p0s260v3z0x13315z191a36371b3b3c3d7a9lcdbs8296979o5n3n7h868o9p884f213u","",""],
+  "10230": ["2l059n06243x3v2t2v2w0o0p5w0q0s260v3z0x13315z191a36371ba43b3c3d7a9lcd3hbs2b825a96979o5n3n1u2d7h49868oce9p884f213u","",""],
+  "10241": ["052mbt4i4j4k73750c4p0o2y0p0t0v3z0x0y1331191b3c5q5455e6eu8w1scv1tdk6q215h5i","",""],
+  "10242": ["2h2i2m9kbt4i4j4k242q7375250c2v4pf80o2y0p260t0v3z0x0y1319341a1b1f1h3c5q3e54552be6eu8w1s2d3r2e5o3t5fdk6q89215h5i","",""],
+  "10240": ["3w052m069s245s9d7j9tb22w0o2y0p770s4s0x13324160196162am1a361b1d7la43a3cc78j4465cdbw712b3k5947acap3p864b8xcqba4ee521b9","",""],
+  "10237": ["012m248z3xd00af56e9v0o0p0s0x0y138e60611a1b391h1j3dcd2980ao8vbw2b1qbz3p4a1y8rey6920cjdt215h228u","","bk01"],
+  "10243": ["05bt4i4j24252t0l0o0p263z0x13604u341a1bch3cdudr9l9h552a2bf6e65a97cv2d9aen2e5oage5215hdf5idc","",""],
+  "10235": ["012m8z2q2t0c6e2w0o0p5w777q0s0t0x0z13316019624w1b383dc77w8jdl3g6h956i8vbw3j812bax3k9e1q6l1r1sbz1t866o89cj2122","",""],
+  "10234": ["012m069f72bt4i4j4k4l749d4nb54o2w0o0p0r4q777q0s260t4s0x138a60621b78ch7m547w9h55295l7z2b9e5b1r1t9m6o5e4d89215i","",""],
+  "10231": ["2m06093x7374759d0i0o0p5w0s0w0xeo13601b78a2ch1k1m1o1qay8m5p7h8q2021","",""],
+  "10232": ["2m06243x7374759d0i0o0p5w0r0s260w0xeo13601b78ch1k2b1o1qay8m5p7h8q2021ee","",""],
+  "10103": ["042l052m06232t0car9d7j0f0i2w0o0p0q4q0s6w0x0y1012139y1415168a5y8e311860614x1b1da0at1g1h8hdudrau7a6gav5l7z1nax83591pay1uap9mdvaz8n67ae8ob71z8x8r21df5i","",""],
+  "10104": ["042l052m06237o4h4jd4243x2t0car9d7j0fb20i2w5u0o0p0q4q7qfz0s0x0y1012139y1415168a5y8e311860614x1b1da0at1h8hb3dudrau7a8j6gav5l7z1n2bax5mf68359acay1uap9mdvazep8n67ae8ob71z8r6nendt21df5i","",""],
+  "10100": ["2g8b2i7n2k04052m4i242r2t0c5t0i2w0l0o0p5w0q4q770s8d0x1012131415168e1860am4w6z1b388f1d8ga1a2391f6f638h8i5k7a8j7b3g8k3j2b8w1q7eac1u1vap8m5p7h678o1z8p8q8x6ncq8yba8s21228tb98u","",""],
+  "10101": ["4g04052m064j8z2q2r252t0c0f0j0m7p0o2y900p5w0q0r4q0s4s0x1012131415163118194u4x1b38391f6fch933c3ddr7a3g29957z6i5mf63ke6973l1u982ddv1xf71z6oendk9bdt215h","",""],
+  "10102": ["4gfs04052m069c4h4j4k248z2q2r252t0c9d0f0g0j2w0m7p2x0o2y900p5w0q0rfz0s914s0x4t0z10111213141516d63118194x1b38391f6fch3c3d5q7a55ei3g297z6i3j2b5mf63ke65a971u2ddv1x6m1z6oendk9bdt215hdf","",""],
+  "10115": ["2g2h2i012k2l052n9k4j4k248z2r7375253y2t0c0d6c0f2v2w0l5u0o2y0p5w0q0r7q0sb64s6x0v3z0x10121314158a3118601934626z361b38391fa33c3d5q5l3j2a2b5a96975n3n1u1v2d1z3s6n6o4cb0e34f","",""],
+  "10110": ["2h04052m9k2rfm737475252t0c0f0j9v2v0o2y0p0q0r0s260u3z0x101213141518191b381c9q393c5q27547b553g8k3j2a7e1u8m2d5p7h1z8q9a4c2e21dcee","",""],
+  "10111": ["2g2h04052m239k242rfm737475252t0c0f0j9v2v0o2y0p0q0r0s260u3z0x101213141518191b381c9q393c5q27547b553g8k3j2a2b5a7e1u1v8m2d5p7h1z8q4c2e5oag21dcee","",""],
+  "10114": ["0104052m069k9s248zczd1250c5s5t0f0hb5ef5ud90o0p5w0q0r0s0t0v0x1012131415311819611b1c1d9z9q391f63a3271k8ja6av3h1n2b59coeud25a1q1uap2d3r1y1z68cq4c2e3t202f2122b9","",""],
+  "10112": ["2h4g2i04052m9k240873752t0f9vb52v2wd90o2y0p5w0q0r7q0s260t0u3z0w0x10bc121314158a6y186019627r7s7t7u1b781da239a33c547b6gbd3g7xej295l8v2bdy59961r1s1uc19m861z683s4c21","",""],
+  "10113": ["2h4g2i04052m9k240873752t0f4n9vb52v2wd90o2y0p5w0q0r7q0s260t0u3z0w0x10121314158a186019627u1b38781da239a33c27547b6g3g7xej295l8v3j2b59961r1say1u9m86b71z9i684c8921","",""],
+  "10107": ["04052m06bo7374752t0car9d0e0fb29v2w0m5u0oeb0p5w0q0r4q7q0s6w914s0x0y0z1012131415313218601961626z7u9g1b1dbp1f6fa48h3d7a7b9h656ga9br7d5l80bs3k9e1pay1u1v7f1x86fl1z6o8921225i","",""],
+  "10108": ["04052m06bo23247374752t0car9d0e0fb29v2w0m5u0oeb0p5w0q0r7q0s6w914s0x0y0z101213141531321860196162356z7u1b1d1f6fa48h3d7a7b9h656ga97d6h5l802b3k9e1p5nay1u1v7f1x86fl1z6o6qb08921225i","",""],
+  "10162": ["8c9j059n068zar2w0o0p0q0s0x0y1213315zam1ba3a58j591uap7h8o4b9aba","",""],
+  "10163": ["8b0105248z2w0o0p0q0s0x0y12135y31am1ba3a58j2b59co1uap7h6mae8o4b9a6ocq9pba","",""],
+  "10176": ["2g2h2k2m9k4j3x3v2t6e2v0o2y0p5w760q0s0x12138e1936371b38394y3b3cda55653gaw84591q1u3oep3s","",""],
+  "10177": ["2g2h2k059k4j243x3v252t5s6e2v0o2y0p5w0q770s0x12138e1936371b393b3c5qc755656g3gaw3j2b84595a961q1u2d5ob089","",""],
+  "10173": ["05bt4i4j4k252t5s6cb20h4n0ib50m0o2y0p0q0se24s3z0w0x1213166019624v4x371b1c3cdr5q8j9l9h562a96979o1u5c2d6o2e5eag","",""],
+  "10166": ["003w05062q9d7j6e2w6v0oeb0p0q0r4q0s0x0z40121331191b1d9q797l3d7adl65cdbd2995bwc01u7f1xdnbk6o4e","",""],
+  "10168": ["c32g4g2i2k042l054h4j4k243x7374756c2ub24n9v5u0o0p5w0q0x0y101213601962am4w6z4x7u1b781d9z39638idudr5q8j6g3ga9avcn8v3j1n2bax5m59co8w971q7ee8acay1uapdv68dncq2ebadt5i","",""],
+  "10167": ["052m069k9s2473756c2v0o0p5w0q0r7q0s260x12138a6019626z371b78bj3b556g6h5l2b9e1r1s1t1u8o9i8x4cahbl21","",""],
+  "10165": ["2g8b2h4g2i2k052m069k72bt4j4k9s2474252t0c0h4n9v2v4o2w0l5u0o7k0p0q0s262z0t4s3z0x12131631193462am4v4x1b1d9z3963a3501h535q27548j9l563ga96h29bs8v3j2bax5m83co9e1qac1r5n1s1tay1uap5c2ddg87cq4c5e5oba21df5i","",""],
+  "10172": ["2g8b2h4g2i2k052m9k72bt4j4k9s2474252t0c0h9v2v4o2w0l5u0o7k0p0q0s262z0t4s0x12131631193462am4v4x1b781d9z3963a3501h535q27548j563ga96h298v3j2b5mco9e1q47ac1r1sbz1tay1uap5c9m2ddg86879icq2e5eba21df5ib9","",""],
+  "10179": ["744m5sb2b55u0o2y0p5w0q3z0x1213166037as1b9z1f63a38h3cdx5q548j6ga96h5l1n2aax3k59co9747ac1ue4fl68e3","",""],
+  "10251": ["052m069k243v252t2v2y0p5w0q0r770s0v3z0x13dq3160196z371b6f3b3cc72b5a961u2d7h6m9a9p2e5o8921223u","",""],
+  "10252": ["052m06bt4i24252t2y0p5w0q0r770s0v3z0x13dq31604v6z1b6f3cc79h2b5a961u2d7h6m9a9p2e5e5o8921225i","",""],
+  "10250": ["052m4i24252t2y0p5w0q0r770s0v3z0x13dq3160196z1b6f3cc72b5a961u2d7h6m9a6o9p2e5o892122","",""],
+  "10253": ["8c052m064hbt4i8z2q2tf54n4o0o2y0p0r0s0t0u913z0x1360347r7s7t1b1d3c9h2a9e96971r1t2d2e5e5o21225i","",""],
+  "10061": ["240c5s0f0h9v2w0n0o0p0q0s0w0x0y1012139y1415165ybf1860191b1c1d9za16f631g647a8jab1m801n1q471u1vap671z8xbk69fo225i8t","","aa0a"],
+  "10272": ["2h4g2i01052m0623248z252t2w2y0p5w0s0x1332al6019336z1b38781d39a43c548j3g80bw3j2b5m3k9e965ncv2d869a2e5o2122dc","",""],
+  "10152": ["01052m9n062t0c6e0o0p0q0s0u0v3z0y101213141531181b1d396fa4bq5qc77a9lcd7dej2a2b8284592c5a1u1v2d1x6maz868o1z6o882e2122","",""],
+  "10126": ["2g2h2i012k052m9n062t0c0o0p0q0s0u0v3z0y10121314153118196z1b381d79391f6fa4bq5qc77a9lcd6g3g7d7yej2a2b3k8284592c5abzay1u1v2dca868o1z6n6o882e8921228u","",""],
+  "10256": ["4g052m4i4j4k242q9d4n4o2w0o0p770s4s0v0x1360614v1b781d6fa48ic7a59hcd3g588v3j2b595a1q8n67fh6o5e215idc","","5g01"],
+  "10008": ["9s2473750c9d9t0h0i2w5u0n0o5w0q0r7q0s0u0x101314158a1860196162371b781d1ga43b5k1l7y5lax468w7e47ay1uap8m5pf2fl1z8p8q8se321","",""],
+  "10009": ["bt9s2473750c9d9t0h0i2w5u0n0o5w0q0r7q0s0u0x101314158a1860196162371b781d1ga45k1l7y5lax468w7e47ay1uap8m5pf2fl1z8p8q8se321","",""],
+  "10010": ["4k9s2473750c9d9t0h0i2w5u0n0o5w0q0r7q0s0u0x101314158a1860196162371b781d1ga45k1l7y5lax468w7e47ay1uap8m5pf2fl1z8p8q8se321","",""],
+  "10011": ["9s2473750c9d9t0h0i2w5u0n0o5w0q0r7q0s0u0x101314158a1860196162371b781d1ga45k1l7y5laoax468w7e47ay1uap8m5pf2fl1z8p8q8se321","",""],
+  "10012": ["9s2473750c9d9t0h0i2w5u0n0o5w0q0r7q0s0u0x101314158a1860196162371b781d1ga45k1l7y5lax461o8w7e47ay1uap8m5pf2fl1z8p8q8se321","",""],
+  "10901": ["7i2l243x0a0b0c5s0f6db22w5u0n0o0p5w0q0s0w0x1012131415186019611b6f1g1hbj3a645k3d5q8j444565ao1n2b465r471u3p5p1z8x686n696q4e216r","",""],
+  "10902": ["7i2l243x0a0b0c5s0f6db22w5u0n0o0p5w0q0s0w0x1012131415186019611b6f1g1hbj3a645k3d5q8j444565ao1n2b465r471u3p5p1z8x686n696q4e216r","",""],
+  "10127": ["2m4h4i4j250c0f4o0o0p0q0s6w0x10121314153118604v4x1b53547abv9h651u5c2d1z5e4d5g","",""],
+  "10184": ["2g2h2i2k2m247374759v2w0o0p5w0q0s0t0x0y12138e60196z1b1d396fa4ec7w6g3g6h8v2b829e8w7e1r1s8l1uap9m8m5p7h86f28p9i8q6o8s2122b9","",""],
+  "1017": ["018c2m8z2q3x0o0p770s26913z0w0x0y0z138e60191b781d391f3c1j1k653g801n2b591o1q7f1y8obk2e20892122","",""],
+  "793": ["03057374750c5s0f0h0id55v0o2y0p0q7q0s0t3z0x10131415168a181ba0a11f3c1m2959co6k9e5a1q7eac1say1u1v9m1z8x4cagbl","",""],
+  "794": ["c34g2i05250c0f7p0o2y0p0q0s0v0z10131415181b79396f3ca54455cd6g3g298v2b5a965r5nbz1u2d1xca1zci9a2ecj4e","","3s01"],
+  "795": ["do4j4k240c0f2w0o0p0q0s4s0v0x0z10131415187u1b7839645k277b4465cdbd3g7c293j2bbzay1u1v5p6m1z6n6o6qcjdt","","8y1j"],
+  "796": ["03243x750c0f0h0i0o0p0q0s0x101314151860191b1ca15k8ja63g1n2b1q7e8l1u8m5p7h1z8x4c8s","",""],
+  "797": ["3w059k243x250c0fb52vd90o2y0p0q0s0x10131415dq181b9q277ba6558k80ao1n2b595a961q3n1u3p2d1z9p4c2edk9bag","","0l1y"],
+  "798": ["0c6c0f0o0p0q0s0w0x1013141518391f5q8j457dao6i2be71u1zbk9pdk","","6n19"],
+  "803": ["9c0o0p0q0s0t0x13141531186z1b5k7a6h9e1s1u1v1z","",""],
+  "804": ["3w9c9k24730f2v2w7p6v0o0p5w0q0s0t910v0x13141531186z361b5k3d3e3f7b4565bd6h5l6i2b3keu6k9e1s1u1v9m483p3r861z6n6o9p3t4d4e","",""],
+  "806": ["2h9k243x0c5s0fb5d90o0p5w0q7q0s0x101314158a8e18196z367u1b78a21f3b9l6g3g7d5l3k59ac5n3m3nay1uap1zba","",""]
+};
+const FRM_TAL = {
+  "10238": {"n":["illusion"]},
+  "10239": {"n":["illusion"]},
+  "10229": {"n":["intimidate","flash-fire"],"h":"rock-head"},
+  "10230": {"n":["intimidate","flash-fire"],"h":"rock-head"},
+  "10241": {"n":["sap-sipper","shell-armor"],"h":"gooey"},
+  "10242": {"n":["sap-sipper","shell-armor"],"h":"gooey"},
+  "10240": {"n":["keen-eye","sheer-force"],"h":"tinted-lens"},
+  "10237": {"n":["chlorophyll","hustle"],"h":"leaf-guard"},
+  "10243": {"n":["strong-jaw","ice-body"],"h":"sturdy"},
+  "10235": {"n":["inner-focus","keen-eye"],"h":"pickpocket"},
+  "10234": {"n":["poison-point","swift-swim"],"h":"intimidate"},
+  "10231": {"n":["soundproof","static"],"h":"aftermath"},
+  "10232": {"n":["soundproof","static"],"h":"aftermath"},
+  "10103": {"n":["snow-cloak"],"h":"snow-warning"},
+  "10104": {"n":["snow-cloak"],"h":"snow-warning"},
+  "10100": {"n":["surge-surfer"]},
+  "10101": {"n":["snow-cloak"],"h":"slush-rush"},
+  "10102": {"n":["snow-cloak"],"h":"slush-rush"},
+  "10115": {"n":["cursed-body","lightning-rod"],"h":"rock-head"},
+  "10110": {"n":["magnet-pull","sturdy"],"h":"galvanize"},
+  "10111": {"n":["magnet-pull","sturdy"],"h":"galvanize"},
+  "10114": {"n":["frisk"],"h":"harvest"},
+  "10112": {"n":["poison-touch","gluttony"],"h":"power-of-alchemy"},
+  "10113": {"n":["poison-touch","gluttony"],"h":"power-of-alchemy"},
+  "10107": {"n":["pickup","technician"],"h":"rattled"},
+  "10108": {"n":["fur-coat","technician"],"h":"rattled"},
+  "10162": {"n":["run-away","pastel-veil"],"h":"anticipation"},
+  "10163": {"n":["run-away","pastel-veil"],"h":"anticipation"},
+  "10176": {"n":["hustle"],"h":"inner-focus"},
+  "10177": {"n":["gorilla-tactics"],"h":"zen-mode"},
+  "10173": {"n":["weak-armor"],"h":"cursed-body"},
+  "10166": {"n":["steadfast"],"h":"scrappy"},
+  "10168": {"n":["vital-spirit","screen-cleaner"],"h":"ice-body"},
+  "10167": {"n":["levitate","neutralizing-gas"],"h":"misty-surge"},
+  "10165": {"n":["quick-draw","own-tempo"],"h":"regenerator"},
+  "10172": {"n":["curious-medicine","own-tempo"],"h":"regenerator"},
+  "10179": {"n":["wandering-spirit"]},
+  "10251": {"n":["intimidate","anger-point"],"h":"cud-chew"},
+  "10252": {"n":["intimidate","anger-point"],"h":"cud-chew"},
+  "10250": {"n":["intimidate","anger-point"],"h":"cud-chew"},
+  "10253": {"n":["poison-point","water-absorb"],"h":"unaware"},
+  "10061": {"n":["flower-veil"],"h":"symbiosis"},
+  "10272": {"n":["minds-eye"]},
+  "10152": {"n":["tough-claws"]},
+  "10126": {"n":["keen-eye","vital-spirit"],"h":"no-guard"},
+  "10256": {"n":["zero-to-hero"]},
+  "10008": {"n":["levitate"]},
+  "10009": {"n":["levitate"]},
+  "10010": {"n":["levitate"]},
+  "10011": {"n":["levitate"]},
+  "10012": {"n":["levitate"]},
+  "10901": {"n":["shield-dust","compound-eyes"],"h":"friend-guard"},
+  "10902": {"n":["shield-dust","compound-eyes"],"h":"friend-guard"},
+  "10127": {"n":["schooling"]},
+  "10184": {"n":["punk-rock","minus"],"h":"technician"},
+  "1017": {"n":["defiant"]},
+  "793": {"n":["beast-boost"]},
+  "794": {"n":["beast-boost"]},
+  "795": {"n":["beast-boost"]},
+  "796": {"n":["beast-boost"]},
+  "797": {"n":["beast-boost"]},
+  "798": {"n":["beast-boost"]},
+  "803": {"n":["beast-boost"]},
+  "804": {"n":["beast-boost"]},
+  "806": {"n":["beast-boost"]}
+};
+const FRM_NOMS = {
+  "surge-surfer": {"name":"Surf Caudal","desc":"La Vitesse du Pokémon est doublée sur un champ électrifié."},
+  "galvanize": {"name":"Peau Électrique","desc":"Les capacités de type Normal deviennent de type\\nÉlectrik. Leur puissance augmente légèrement."},
+  "power-of-alchemy": {"name":"Osmose","desc":"Le Pokémon acquiert le talent d’un allié mis K.O."},
+  "pastel-veil": {"name":"Voile Pastel","desc":"Protège le Pokémon et ses alliés contre toutes les altérations de statut liées à l’empoisonnement."},
+  "gorilla-tactics": {"name":"Entêtement","desc":"Augmente l’Attaque, mais empêche d’utiliser toute autre capacité que celle utilisée en premier par le Pokémon."},
+  "quick-draw": {"name":"Tir Vif","desc":"Permet parfois au Pokémon d’agir en premier."},
+  "curious-medicine": {"name":"Breuvage Suspect","desc":"Quand il entre au combat, le Pokémon répand une substance qui annule les changements de stats de ses alliés."},
+  "misty-surge": {"name":"Créa-Brume","desc":"Le Pokémon crée un champ brumeux au moment où il entre au combat."},
+  "minds-eye": {"name":"Œil Révélateur","desc":"Le Pokémon ignore les changements d’Esquive des cibles\\net peut toucher les Pokémon Spectre avec des capacités\\nNormal ou Combat. Sa Précision ne peut pas baisser."},
+  "beast-boost": {"name":"Boost Chimère","desc":"Augmente la stat la plus élevée du Pokémon quand il met K.O. un autre Pokémon."}
+};
+// numéro : [espèce, forme, case des petits dessins]
+const FORMES = {
+  10238: [570,"de Hisui",1026],
+  10239: [571,"de Hisui",1027],
+  10229: [58,"de Hisui",1028],
+  10230: [59,"de Hisui",1029],
+  10241: [705,"de Hisui",1030],
+  10242: [706,"de Hisui",1031],
+  10240: [628,"de Hisui",1032],
+  10237: [549,"de Hisui",1033],
+  10243: [713,"de Hisui",1034],
+  10235: [215,"de Hisui",1035],
+  10234: [211,"de Hisui",1036],
+  10231: [100,"de Hisui",1037],
+  10232: [101,"de Hisui",1038],
+  10103: [37,"d'Alola",1039],
+  10104: [38,"d'Alola",1040],
+  10100: [26,"d'Alola",1041],
+  10101: [27,"d'Alola",1042],
+  10102: [28,"d'Alola",1043],
+  10115: [105,"d'Alola",1044],
+  10110: [75,"d'Alola",1045],
+  10111: [76,"d'Alola",1046],
+  10114: [103,"d'Alola",1047],
+  10112: [88,"d'Alola",1048],
+  10113: [89,"d'Alola",1049],
+  10107: [52,"d'Alola",1050],
+  10108: [53,"d'Alola",1051],
+  10162: [77,"de Galar",1052],
+  10163: [78,"de Galar",1053],
+  10176: [554,"de Galar",1054],
+  10177: [555,"de Galar",1055],
+  10173: [222,"de Galar",1056],
+  10166: [83,"de Galar",1057],
+  10168: [122,"de Galar",1058],
+  10167: [110,"de Galar",1059],
+  10165: [80,"de Galar",1060],
+  10172: [199,"de Galar",1061],
+  10179: [562,"de Galar",1062],
+  10251: [128,"de Paldea (Feu)",1063],
+  10252: [128,"de Paldea (Eau)",1064],
+  10250: [128,"de Paldea",1065],
+  10253: [194,"de Paldea",1066],
+  10061: [670,"Fleur Éternelle",1067],
+  10272: [901,"Lune Vermeille",1068],
+  10152: [745,"Crépusculaire",1069],
+  10126: [745,"Nocturne",1070],
+  10256: [964,"Forme Super",1071],
+  10008: [479,"Chaleur",1072],
+  10009: [479,"Lavage",1073],
+  10010: [479,"Froid",1074],
+  10011: [479,"Hélice",1075],
+  10012: [479,"Tonte",1076],
+  10901: [666,"Poké Ball",1077],
+  10902: [666,"Fantaisie",1078],
+  10127: [746,"Forme Banc",1079],
+  10184: [849,"Forme Grave",1080]
+};
+
+return { FRM, FRM_APP, FRM_TAL, FRM_NOMS, FORMES }; })();
 __m['data/ajouts-arceus'] = (() => { 'use strict';
 /* Écrit par outils/generer-arceus.mjs : les espèces de la Tour Céleste et des mondes d'Arceus (jeu en pixels seulement). */
 const ARC = {
@@ -2346,8 +2629,9 @@ const ARC_NOMS = {
 const { SAF_TAL, SAF_NOMS } = __m['data/ajouts-safari'];   // ceux des exclusifs du Safari
 const { AGE_TAL, AGE_NOMS } = __m['data/ajouts-ages'];   // ceux des grottes du Plateau des Âges
 const { NUA_TAL, NUA_NOMS } = __m['data/ajouts-nuamea'];   // les talents des espèces marines de Nuaméa, lus au même endroit
+const { FRM_TAL, FRM_NOMS } = __m['data/ajouts-formes'];   // ceux des formes rares du 6e étage du Safari
 
-return { SAF_TAL, SAF_NOMS, AGE_TAL, AGE_NOMS, NUA_TAL, NUA_NOMS, ARC, ARC_APP, ARC_TAL, ARC_NOMS }; })();
+return { SAF_TAL, SAF_NOMS, AGE_TAL, AGE_NOMS, NUA_TAL, NUA_NOMS, FRM_TAL, FRM_NOMS, ARC, ARC_APP, ARC_TAL, ARC_NOMS }; })();
 __m['data/ajouts'] = (() => { 'use strict';
 /* =====================================================================
    POKÉMON AJOUTÉS À LA MAIN (absents du Pokédex généré)
@@ -2531,6 +2815,7 @@ const { ARC, ARC_APP } = __m['data/ajouts-arceus'];   // les espèces de la Tour
 const { NUA: NUA_, NUA_APP } = __m['data/ajouts-nuamea'];   // les espèces marines de Nuaméa, la Haute-Mer
 const { AGE, AGE_APP } = __m['data/ajouts-ages'];   // les Pokémon rares des deux grottes du Plateau des Âges
 const { SAF, SAF_APP } = __m['data/ajouts-safari'];   // les exclusifs du Safari : ils ne vivent nulle part ailleurs
+const { FRM, FRM_APP } = __m['data/ajouts-formes'];   // les formes rares et les Ultra-Chimères du 6e étage du Safari
    // Meloetta, Sylveroy, Pamo… (les mêmes espèces que dans le jeu 3D)
 
 /* ---------- les espèces et leurs attaques, traduites pour le moteur de combat 2D ---------- */
@@ -2587,17 +2872,17 @@ const NUA = NUA_;
 // Par Ici et Poudre Fureur (2026-12-17) : en duo, les ennemis visent celui qui les utilise. Les espèces qui les apprennent vraiment (PokéAPI).
 const ATTIRE = [[{ n: 'Poudre Fureur', type: 'Insecte', cat: 'E', pow: 0, acc: 0, pp: 20, ex: { attire: 2, moi: 1, prio: 2 } }, new Set([12, 46, 47, 48, 114, 167, 168, 187, 188, 189, 455, 590, 591, 637, 664, 666, 948, 951, 952, 986, 1012, 1013])], [{ n: 'Par Ici', type: 'Normal', cat: 'E', pow: 0, acc: 0, pp: 20, ex: { attire: 1, moi: 1, prio: 2 } }, new Set([35, 36, 122, 125, 126, 161, 162, 175, 176, 239, 240, 417, 447, 468, 925, 1017])]];
 function species2d(dex) {
-  const s = DEX[dex] || ZA[dex] || OUB[dex] || EVL[dex] || ARC[dex] || NUA[dex] || AGE[dex] || SAF[dex]; if (!s) return null;
+  const s = dex > 10000 && FRM[dex] || DEX[dex] || ZA[dex] || OUB[dex] || EVL[dex] || ARC[dex] || NUA[dex] || AGE[dex] || SAF[dex] || FRM[dex]; if (!s) return null;
   const learn = []; for (const [l, id] of s.learn || []) { const v = move2d(id); if (v) learn.push([l, v]); }
   const sig = (SIG[dex] || []).concat(SIG2[dex] || []).map(([l, id]) => [l, SIG_MOVES2[id] || SIG_MOVES[id] || move2d(id)]).filter(e => e[1]);   // ses attaques signature : Mémoria les apprend dès ce niveau
   // app : tout ce qu'il peut apprendre en plus (niveau, nom) ; mont : ce qu'il apprend en montant de niveau et que le jeu ne savait pas jouer avant
-  const A = APP[dex] || EVL_APP[dex] || ARC_APP[dex] || NUA_APP[dex] || AGE_APP[dex] || SAF_APP[dex] || ['', '', ''], app = [], mont = [], met = (L, i, l) => { const v = TOUTES[i]; if (v) L.push([l, droit(v.n)]); };
+  const A = APP[dex] || EVL_APP[dex] || ARC_APP[dex] || NUA_APP[dex] || AGE_APP[dex] || SAF_APP[dex] || FRM_APP[dex] || ['', '', ''], app = [], mont = [], met = (L, i, l) => { const v = TOUTES[i]; if (v) L.push([l, droit(v.n)]); };
   for (let k = 0; k < A[0].length; k += 2) { const i = b36(A[0], k); met(app, i, SEUIL[i]); } for (let k = 0; k < A[1].length; k += 4) met(app, b36(A[1], k), b36(A[1], k + 2)); for (let k = 0; k < A[2].length; k += 4) met(mont, b36(A[2], k), b36(A[2], k + 2));
   for (const [v, L] of ATTIRE) if (L.has(+dex)) app.push([1, v.n]);
   if (+dex === 718) sig.push([999, SIG_MOVES['nihil-light']]);   // Lux Nihilum : seulement quand il méga-évolue
   if (+dex === 251) sig.push([999, SIG_MOVES['time-rift']]);   // Faille du Temps : seulement quand Celebi méga-évolue
   if (+dex === 1026) sig.push([999, SIG_MOVES['draconic-wind']]); if (+dex === 1027) sig.push([999, SIG_MOVES['electro-cannon']]);   // Vent Draconique et Électrocanon : seulement en Méga-Ryuli et en Méga-Metali
-  return { gender: s.gender != null ? s.gender : GENRE[dex] != null ? GENRE[dex] : 4, sig, app, mont, neuf: !DEX[dex] && !ZA[dex] && !EVL[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to] || EVL[e.to] || ARC[e.to] || NUA[e.to] || AGE[e.to] || SAF[e.to]).map(e => ({ ...e })) };
+  return { gender: s.gender != null ? s.gender : GENRE[dex] != null ? GENRE[dex] : 4, sig, app, mont, neuf: !DEX[dex] && !ZA[dex] && !EVL[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to] || EVL[e.to] || ARC[e.to] || NUA[e.to] || AGE[e.to] || SAF[e.to] || FRM[e.to]).map(e => ({ ...e })) };
 }
 species2d.toutes = TOUTES.concat(ATTIRE.map(a => a[0])).filter(Boolean);   // combat.js les range une fois pour toutes au démarrage
 
