@@ -13242,19 +13242,24 @@ C.EchangeInit = () => {
   const reprend = (m, s) => {
     if (m.ar) { C.money -= m.ar; return true; } const A = team.concat(pc), q = A.find(v => meme(v, m)) || A.find(v => jumeau(v, m)); if (!q || A.length === 1 && s.ar) return false;
     const i = team.indexOf(q); if (i >= 0) team.splice(i, 1); else pc.splice(pc.indexOf(q), 1); if (C.follow === q) C.follow = null;
-    if (q.item && q.item !== m.item) K.give(q.item); else if (m.item && q.item !== m.item && !ote(m.item)) { const h = team.concat(pc).find(v => v.item === m.item); if (h) h.item = null; } return true; };
+    if (q.item && q.item !== m.item) K.give(q.item); else if (m.item && q.item !== m.item && !ote(m.item)) du(m.item); return true; };
+  // un objet de l'échange : pris au Sac, sinon à qui le tient, sinon plus tard
+  const prends = id => { if (ote(id)) return true; const h = team.concat(pc).find(v => v.item === id); if (h) h.item = null; return !!h; }, du = id => { if (id === 'pigment' || prends(id)) return; const d = D(); d.du = (Array.isArray(d.du) ? d.du : []).concat(id).slice(-60); };
+  const solde = () => { const d = D(); if (!Array.isArray(d.du) || !d.du.length) return; const pris = d.du.filter(id => prends(id)); if (!pris.length) return; for (const id of pris) d.du.splice(d.du.indexOf(id), 1); if (!d.du.length) delete d.du; maj();
+    C.sfx('crit'); C.ditJeu(['(Une main pleine de gras sort d\'un buisson. Elle fouille dans tes affaires.)', [...new Set(pris)].map(id => ITEM[id].n).join(', ') + ' : tu l\'avais déjà donné dans un échange. Je le reprends, et on est quittes !', '(La main repart. Elle laisse une miette.)'], 'La main de Gédéon'); };
   // les pigments d'un Pokémon
   const COUL = ~(1 | 1 << 13), compte1 = b => { let n = 0; for (b &= COUL; b; b &= b - 1) n++; return n; };
   const pigments = m => { if (m.ar) return 0; const A = team.concat(pc), q = A.find(v => meme(v, m)) || A.find(v => jumeau(v, m)), fin = compte1(m.tu | 0); return max(0, fin - (q ? compte1(C.teintesDe(q)) : m.pg || !fin || m.tu & 1 ? 0 : 1)); };
   const rendus = (n, joint) => { for (let i = 0; i < n; i++) if (!ote('pigment')) C.money = max(min(C.money, 0), C.money - C.prixPigment()); if (n) F.pgn = (F.pgn | 0) + n; if (joint && !ote('pigment')) C.money = max(min(C.money, 0), C.money - C.prixPigment()); };
-  const refais = r => { const d = D(); if (r.e === 0 && (d.p || !r.p)) return null; const np = pigments(r.m), A0 = team.concat(pc), la = !r.m.ar && A0.some(v => meme(v, r.m) || jumeau(v, r.m)), jp = r.m.item === 'pigment' && !C.bag.some(b => b.id === 'pigment' && b.q > 0); if (!reprend(r.m, r.s)) { if (!r.m.ar && !la) rendus(np, r.m.item === 'pigment'); d.f.push(r.t); return null; } rendus(np, jp);
+  const refais = r => { const d = D(); if (r.e === 0 && (d.p || !r.p)) return null; const np = pigments(r.m), A0 = team.concat(pc), la = !r.m.ar && A0.some(v => meme(v, r.m) || jumeau(v, r.m)), jp = r.m.item === 'pigment' && !C.bag.some(b => b.id === 'pigment' && b.q > 0); if (!reprend(r.m, r.s)) { if (!r.m.ar && !la) { rendus(np, r.m.item === 'pigment'); if (r.m.item) du(r.m.item); } d.f.push(r.t); return null; } rendus(np, jp);
     if (r.e === 0) { d.p = { ...r.p, ou: -1, suivi: 0 }; if (d.p.sac && !d.p.mien.item) { /* l'objet joint est déjà repris */ } return { n: r.n, m: r.m, enCours: 1 }; }
     d.f.push(r.t); if (r.s.ar) C.money += r.s.ar; else if (!team.concat(pc).some(v => v.idp && v.idp === r.s.id)) { const [m] = confie(r.s, -1); pc.push(m); K.shMon(m); K.dexMark(m.dex, 2); } return { n: r.n, m: r.m, s: r.s }; };
   const oublies = () => { const d = D(); return fiches().filter(r => r.e !== 2 && !d.f.includes(r.t) && !(d.p && (d.p.tx === r.t || r.e === 0))).sort((a, b) => a.q - b.q); };
   function repare() { enRetard = 0; const L = oublies(); if (!L.length) return 0; const n = aDire.length; for (const r of L) { const z = refais(r); if (z) aDire.push(z); }
     if (!team.length && pc.length) team.push(pc.shift()); if (team.length && !debout()) team[0].hp = 1; maj(); return aDire.length - n || 1; }
   // la copie en ligne : lue quand la partie vient d'un fichier ou arrive dans un navigateur qui ne la connaît pas, et à chaque visite chez Gédéon
-  const marqueV = () => { try { return JSON.parse(localStorage.getItem(CLE_V) || '{}') || {}; } catch (e) { return {}; } }, aVoir = () => !!marqueV()[C.BR.slot || 0] || (D().n | 0) > 0 && !lisC().d[D().pid];   // une partie neuve ou jamais échangée n'appelle personne
+  const marqueV = () => { try { return JSON.parse(localStorage.getItem(CLE_V) || '{}') || {}; } catch (e) { return {}; } }, copiee = () => { try { return !!(JSON.parse(localStorage.getItem('pokewixel-copies') || '{}') || {})[C.BR.slot || 0]; } catch (e) { return false; } };
+  let vuO = false; const aVoir = () => !!marqueV()[C.BR.slot || 0] || !vuO && ((D().n | 0) > 0 || copiee() || location.port === '47522');   // une partie neuve ou jamais échangée n'appelle personne
   const vuV = () => { const o = lisC(); if (!o.d[D().pid]) { o.d[D().pid] = []; ecrisC(o); } const v = marqueV(); if (v[C.BR.slot || 0]) { delete v[C.BR.slot || 0]; try { localStorage.setItem(CLE_V, JSON.stringify(v)); } catch (e) { } } };
   function enLigne() { if (!C.seul) return; if (LC) { LC.fin = 0; return; } const l = LC = { t: performance.now(), fin: 0, pret: 0, vu: false, c: null };
     charge().then(() => { if (LC !== l) return; l.c = E.ouvreCarnet(X)(D().pid, r => { if (!r || typeof r.t !== 'string' || r.t.length > 30 || ![0, 1, 2].includes(r.e)) return; const ici = fiches().find(q => q.t === r.t); if (ici && ici.e >= r.e) return; const m = verifie(r.m), s = verifie(r.s); if (!m || !s) return; noteC({ ...r, m, s }, true); enRetard = 1; }); }).catch(() => { if (LC === l) LC = null; }); }
@@ -13267,9 +13272,10 @@ C.EchangeInit = () => {
   function veille() {
     if (!C.seul || !C.BR) return; if (!X) { if (!essaiC++ || essaiC % 60 === 0) charge().catch(() => { }); return; } const t = performance.now(); if (sansCarte) memeCarte();
     { let b = null; try { b = localStorage.getItem(CLE_C); } catch (e) { } if (b !== brutC) { brutC = b; if (luC && !enRetard && oublies().length) enRetard = 1; } }
-    if (LC && LC.c) { if (!LC.pret && LC.c.prets) LC.pret = t; if (LC.pret && !LC.vu && t - LC.pret > (LC.c.prets > 2 || !aVoir() ? 2500 : 9000)) { LC.vu = true; vuV(); for (const r of fiches().slice(-30)) LC.c.note(r); if (!LIEN && !LC.fin) LC.fin = t + 1500; } if (LC.fin && t > LC.fin && !LIEN || !LIEN && !LC.vu && t - LC.t > 25000) { fermeLC(); attenteV = t + 60000; } }
+    if (LC && LC.c) { if (!LC.pret && LC.c.prets) LC.pret = t; if (LC.pret && !LC.vu && t - LC.pret > (LC.c.prets > 2 || !aVoir() ? 2500 : 9000)) { LC.vu = vuO = true; vuV(); for (const r of fiches().slice(-30)) LC.c.note(r); if (!LIEN && !LC.fin) LC.fin = t + 1500; } if (LC.fin && t > LC.fin && !LIEN || !LIEN && !LC.vu && t - LC.t > 25000) { fermeLC(); attenteV = t + 60000; } }
     else if (!LC && t > attenteV && aVoir()) enLigne();
     if (enRetard !== 2 && (enRetard || !luC) && C.libreJeu() && !(C.nua && C.nua.plein)) { luC = true; repare(); }
+    if (!aDire.length && F.ech.du && luC && !enRetard && C.libreJeu() && !(C.nua && C.nua.plein)) solde();
     if (aDire.length && C.libreJeu() && !(C.nua && C.nua.plein)) dis();
   }
   let attenteV = 0, luC = false; const chose = m => m.ar ? prix(m.ar) : K.load(m).name;
