@@ -16745,7 +16745,7 @@ C.OubliCombat = K => {
     { n: 'Facile', h: 20, tot: 60000, j: 2, lv: n => 60 + round(15 * (n - 1) / 19), paie: n => n === 20 ? 32000 : n % 5 ? 1000 : 4000, S: ['Max', 'K6', 'Toji', 'Kinku'] },
     { n: 'Moyen', h: 40, tot: 200000, j: 5, lv: n => 80 + round(15 * (n - 1) / 39), paie: n => n === 40 ? 82000 : n % 5 ? n <= 20 ? 1500 : 2500 : n <= 20 ? 6000 : 10000, S: ['Max', 'K6', 'Toji', 'Kinku', 'Merguez', 'Drake', 'MC RK9', 'Brandish'] },
     { n: 'Difficile', h: 60, tot: 500000, j: 8, lv: n => min(100, 90 + floor((n - 1) / 5)), paie: n => n === 60 ? 160000 : n % 5 ? [2000, 4000, 6000][T3(n)] : [8000, 14000, 20000][T3(n)], S: ['Max', 'K6', 'Toji', 'Kinku', 'Merguez', 'Drake', 'MC RK9', 'Brandish', 'Andoni', 'Lisa', 'Axel', WN] }], JOUR = 3;
-  let run = 0, mode = 0, sac = [];   // l'étage en cours (0 : personne sur le ring), la difficulté (3 : le défi du jour), les équipes tordues pas encore sorties
+  let run = 0, mode = 0, sac = [], tas = [], der = '', pret = 0;   // l'étage en cours (0 : personne sur le ring), la difficulté (3 : le défi du jour), les équipes tordues pas encore sorties
 
   /* ================= les adversaires ================= */
   const CL = [['Costaud Biceps', 1, 10, 'Mon échauffement, c\'est toi.'], ['Danseuse Plume', 2, 3, 'Un, deux, trois, K.O. !'], ['Docteur Éprouvette', 0, 9, 'Pour la science ! Et un peu pour rire !'], ['Rockeur Larsen', 3, 1, 'Tu entends ? Moi non plus. Trop de concerts.'], ['Mamie Uppercut', 2, 15, 'Mange, tu n\'as que la peau sur les os. Après, je te casse la figure.'], ['Surfeur Vague', 1, 6, 'Cool. Très cool. Trop cool. J\'ai froid.'], ['Ermite Écho', 0, 10, 'Bonjour ! ... jour ! ... our !'], ['Majordome Plateau', 3, 13, 'Votre défaite est servie.'], ['Gamine Tornade', 2, 14, 'J\'ai neuf ans et je suis à l\'étage le plus haut. Et TOI ?'], ['Bûcheron Copeau', 0, 6, 'Je coupe court.'], ['Plongeuse Abysse', 1, 11, 'Plus profond. ... Plus haut. Enfin, tu vois.'], ['Vieux Sabre', 2, 12, 'J\'étais à l\'étage 12 avant ta naissance. J\'y suis encore.'], ['Agent Sifflet', 3, 15, 'Vous montiez à combien, là ?'], ['Reporter Flash', 3, 14, 'Une question : ça fait quoi, de perdre ?'], ['Élégante Épine', 3, 10, 'Attention à ma robe. Elle mord.'], ['Scientifique Oups', 0, 8, 'Normalement, ça n\'explose pas.']];
@@ -16774,7 +16774,11 @@ C.OubliCombat = K => {
   const retenue = (L, t3, boss) => { const r = Math.pow(force() / 2165, REG.k); L.forEach(m => { const sup = m[3] && m[3].shiny === 2; m[3] = { ...m[3], doux: max(0.4, min(sup ? 1 : 1.2, ((sup ? REG.s : REG.n)[t3] + (boss ? REG.b[t3] : 0)) * r)) }; }); return L; };
   // les champions, retenus dès le départ : Max quitte son Arène pendant la quête de Mewtwo, et on ne le trouvait plus
   const qui = nom => npcs.find(e => e.name === nom && e.tr && e.tr.team), SV = {}; for (const nom of MODES[2].S) SV[nom] = qui(nom);
-  const AR = ent(...TA.lui, { sh: 1, ch: 10, name: 'Challenger', dir: 0, act: () => { if (run) duel(); } }); npcs.push(AR);
+  const AR = ent(...TA.lui, { sh: 1, ch: 10, name: 'Challenger', dir: 0, act: () => { if (run && pret === run) duel(); } }); npcs.push(AR);
+  // un adversaire battu quitte le ring : avant, pendant « Une pause », on pouvait le réaffronter, et il comptait pour l'étage suivant (2026-12-20). pret : l'étage qu'il garde
+  const part = () => { pret = 0; const i = npcs.indexOf(AR); if (i >= 0) npcs.splice(i, 1); }, arrive = n => { pret = n; const [x, y] = TA.lui; Object.assign(AR, { tx: x, ty: y, x: x * 16, y: y * 16, mv: 0, dir: 0 }); if (!npcs.includes(AR)) npcs.push(AR); };
+  // chacun passe une fois avant qu'on en revoie un, et jamais le même deux fois de suite
+  const bat = L => { for (let i = L.length - 1; i > 0; i--) { const j = floor(random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }, pioche = () => { if (!tas.length) { tas = bat(CL.slice()); if (tas[tas.length - 1][0] === der) tas.unshift(tas.pop()); } const c = tas.pop(); der = c[0]; return c; };
   const habit = (sh, ch, name) => { Object.defineProperty(AR, 'im', { configurable: true, writable: true, value: undefined }); AR.sh = sh; AR.ch = ch; AR.tint = undefined; AR.name = name; };
   const base = o => ({ id: 'ou_tour', sup: 0, gue: 0, potion: 0, sight: 0, sansRune: 1, music: 'dresseur:oublies', ...o });
 
@@ -16795,15 +16799,15 @@ C.OubliCombat = K => {
       AR.tr = base({ potion: 1, gue: mode ? 2 : 0, ...D, duo: true, nom: AR.name, music: 'champion:oublies', fete: 'victoire:ligue', spr: t.spr, multi: L3 ? 1 : t.multi, megaLine: t.megaLine, megaLines: t.megaLines, envoi: t.envoi, lose: 'Les souvenirs s\'effacent. Mais celui-là, garde-le.', team: L });
       AR.dit = ['(Une silhouette un peu transparente. Tu la connais.)', n === 60 ? '« Étage 60. Le dernier. Je n\'ai pas pu m\'empêcher d\'en dessiner un de plus. Juste pour te revoir. Et pour te battre. Surtout pour te battre. »' : dur ? '« Dans ton souvenir, j\'étais comment ? ... Oublie. Ici, c\'est le DIFFICILE. Même moi, je me fais peur. »' : '« On s\'est déjà battus, toi et moi. Dans ton souvenir, j\'étais comment ? ... Ici, je suis PLUS FORT. »'];
     } else if (dur) {
-      if (!sac.length) { sac = TE().slice(); for (let i = sac.length - 1; i > 0; i--) { const j = floor(random() * (i + 1)); [sac[i], sac[j]] = [sac[j], sac[i]]; } }
-      let k = sac.length - 1; if (t3 < 2 && sac[k].multi) { if (k) k--; else { sac = TE().filter(q => !q.multi); k = floor(random() * sac.length); } }   /* l'équipe tout en Méga : seulement dans les vingt derniers étages */
-      const e = sac.splice(k, 1)[0], N = [4, 5, 6][t3], L = e.t.slice(-N); habit(...e.s, e.n); AR.dit = e.l;
+      if (!sac.length) { sac = bat(TE().slice()); if (sac[sac.length - 1].n === der) sac.unshift(sac.pop()); }
+      let k = sac.length - 1; if (t3 < 2 && sac[k].multi) { if (k) k--; else { sac = bat(TE().filter(q => !q.multi && q.n !== der)); k = sac.length - 1; } }   /* l'équipe tout en Méga : seulement dans les vingt derniers étages */
+      const e = sac.splice(k, 1)[0], N = [4, 5, 6][t3], L = e.t.slice(-N); der = e.n; habit(...e.s, e.n); AR.dit = e.l;
       AR.tr = base({ ...D, duo: !e.seul && (!!e.duo || n % 3 === 0), adore: e.a, meteo: e.meteo, multi: e.multi, lose: e.p, team: L.map((q, i) => fiche(q, lv, i >= N - brille)) });
     } else {
-      const c = CL[floor(random() * CL.length)], N = mode ? n <= 20 ? 4 : 5 : 3; habit(c[1], c[2], c[0]); AR.dit = [c[3]];
+      const c = pioche(), N = mode ? n <= 20 ? 4 : 5 : 3; habit(c[1], c[2], c[0]); AR.dit = [c[3]];
       AR.tr = base({ duo: n % 3 === 0, ...(mode ? { potion: 1, gue: n > 20 ? 1 : 0 } : {}), lose: PERDU[n % 4], team: tire(N).map((d, i) => [d, lv, mode ? bons(d) : undefined, mode ? { item: OBJ[(i + n) % 6] } : undefined]) });
     }
-    if (dur) AR.tr.team = retenue(AR.tr.team, t3, boss); AR.tr.money = money; AR.tr.won = gagne; AR.tr.team.forEach(m => CB.preload(m[0], m[3] && m[3].shiny || false));
+    if (dur) AR.tr.team = retenue(AR.tr.team, t3, boss); AR.tr.money = money; AR.tr.won = gagne; arrive(n); AR.tr.team.forEach(m => CB.preload(m[0], m[3] && m[3].shiny || false));
   }
 
   /* ================= monter, gagner, redescendre ================= */
@@ -16811,7 +16815,7 @@ C.OubliCombat = K => {
   function duel() { say([mode === JOUR ? '(DÉFI DU JOUR : ' + regle().n + '.)' : '(' + MODES[mode].n + ', étage ' + run + ' sur ' + MODES[mode].h + '.)', ...AR.dit], AR.name, () => g.fight(AR)); }
   const enBas = () => { run = 0; sac = []; warp(...TI.abs(11, 8), 0); };
   function gagne() {
-    delete F.t.ou_tour; if (mode === JOUR) return gagneJour();
+    delete F.t.ou_tour; part(); if (mode === JOUR) return gagneJour();
     const n = run, M = MODES[mode], Zt = Z(), z = Zt.d[mode], boss = n % 5 === 0, neuf = n > z.paye; z.paye = max(z.paye, n); z.m = max(z.m, n); if (n === M.h) return sommet(M, Zt, z);
     run++; if (boss) { z.p = run; CB.heal(); } persist(); C.sfx(boss ? 'grand' : 'bravo');
     const L = ['Étage ' + n + ' gagné !' + (neuf ? '' : ' (Déjà payé : on ne paie qu\'une fois par montée.)')]; if (boss) L.push('Tes Pokémon sont SOIGNÉS !', 'Si tu perds, tu repartiras de l\'étage ' + run + '. Et l\'argent gagné reste à toi.');
@@ -16862,7 +16866,7 @@ C.OubliCombat = K => {
       if (s) return; const x = refus(r); if (x) { C.sfx('bump'); return say([x, 'Change ton équipe avec la Boîte PC, dans ton Menu. Ici, en bas, elle marche. Puis reviens me voir.'], CR); }
       CB.heal(); mode = JOUR; run = 1; persist(); const h = alea(numero() + 77), c = CL[floor(h() * CL.length)], lv = max(50, ...CB.team.map(m => m.lv)); habit(c[1], c[2], c[0]); AR.dit = [c[3]]; delete F.t.ou_tour;
       AR.tr = base({ sansSac: 1, potion: 1, duo: r.duo, money: PRIME, won: gagne, lose: 'Je perds contre quelqu\'un qui respecte le règlement. C\'est le pire.', team: tire(r.N, [], h).map((d, i) => [d, lv, bons(d), { item: OBJ[i % 4] }]) });
-      AR.tr.team.forEach(m => CB.preload(m[0], false)); C.sfx('door'); warp(...TA.moi, 3); puis(duel); });
+      arrive(1); AR.tr.team.forEach(m => CB.preload(m[0], false)); C.sfx('door'); warp(...TA.moi, 3); puis(duel); });
   };
   function gagneJour() { Z().dj = jourN(); CB.heal(); persist(); C.sfx('grand'); enBas(); puis(() => say(['DÉFI DU JOUR GAGNÉ ! TOUT LE MONDE A ENTENDU ? NON ? DÉFI DU JOUR GAGNÉ !!', 'Tes Pokémon sont soignés. Reviens demain : il y aura une autre règle. Et une autre prime.'], CR)); }
   const crieur = G('tourI', 8, 12, 2, 1, 12, CR, defi);
@@ -16890,7 +16894,7 @@ C.OubliCombat = K => {
     else say(['Aïe ! Tu redescends plus vite que tu ne montes.', 'Tes Pokémon sont soignés, et l\'argent gagné reste à toi. ' + reprise(k)], HP); return true;
   };
   function dessin(c, cx, cy, rm, list) { if (rm !== TA || !run) return; list.push({ by: 1e9, fn: () => { /* court, pour ne jamais toucher le panneau du nom du lieu ; la couleur dit la difficulté */ const dur = mode === 2, s = mode === JOUR ? 'Défi' : run + ' / ' + MODES[mode].h, w = s.length * 8 + 12; R(c, 5, 5, w, 17, '#27254a'); R(c, 6, 6, w - 2, 15, dur ? '#ffe8e8' : '#f4ecff'); R(c, 6, 19, w - 2, 2, ['#4cb86c', '#f0a83c', '#e0343c', '#4c8cf0'][mode]); text(c, s, 11, 9, dur ? '#7c1420' : '#3c2470'); } }); }
-  return { tick, entre, ko, dessin, test: { REG, force, prepare, MODES, JOUR, AR, Z, bons, DEFIS, regle, refus, alea, defi, monte, suite, crieur, aFaire, jourN, POOL, get run() { return run; }, set run(v) { run = v; }, get mode() { return mode; }, set mode(v) { mode = v; }, gagne, duel } };
+  return { tick, entre, ko, dessin, test: { REG, force, prepare, MODES, JOUR, AR, Z, bons, DEFIS, regle, refus, alea, defi, monte, crieur, aFaire, jourN, POOL, get run() { return run; }, set run(v) { run = v; }, get mode() { return mode; }, set mode(v) { mode = v; }, gagne, duel, get pret() { return pret; }, get der() { return der; }, suite } };
 };
 
 }).call(window); } catch (e) { console.error('tour-combat :', e); }
