@@ -27,6 +27,9 @@ Petits dessins des Pokémon (dehors, équipe, Boîte PC ; dossier iles-celestes/
   https://github.com/rh-hideout/pokeemerald-expansion — liste complète des contributeurs : https://github.com/rh-hideout/pokeemerald-expansion/blob/master/CREDITS.md
   Ajout des dessins de marche et des différences mâle / femelle : kittenchilly ; pas de côté de Krabby et Krabboss : rayrobdod. Merci aussi aux planches « DS Style Gen VI Sprites » et « Gen VII and Beyond Sprites » de PokéCommunity
   (modifié : images rangées en planches, les plus grands resserrés, couleurs étincelantes ajoutées par le code du jeu)
+Dessins des Balls et des objets (iles-celestes/objets.png) : pokeemerald-expansion, par RHH (Rom Hacking Hideout) et ses contributeurs — https://github.com/rh-hideout/pokeemerald-expansion
+  et dépôt PokeAPI/sprites (potions, CT, quelques remèdes) — https://github.com/PokeAPI/sprites ; dessins d'origine © Nintendo / Creatures Inc. / GAME FREAK inc.
+  (modifié : rangés en une planche, la Poké Ball en rouge, Méga-Gemmes des Méga du jeu recolorées)
 Bruits de pas (assets/audio/pas) : « Impact Sounds », Kenney (CC0) — www.kenney.nl
 Police : « Press Start 2P » par CodeMan38 (SIL Open Font License), via Google Fonts
 Bande-annonce : filmée dans le jeu (pokewixel/bande-annonce.mp4), textes ajoutés par la page (index.html)
