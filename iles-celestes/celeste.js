@@ -1,4 +1,4 @@
-(function () { try { if (window.parent !== window) { var t = window.parent.document.querySelector('script[src*="pokewixel.js"]'); if (t && t.getAttribute('src').indexOf('1ff72ac9f9') < 0 && !(Date.now() - sessionStorage.getItem('pokewixel-maj') < 12e4)) { sessionStorage.setItem('pokewixel-maj', Date.now()); window.parent.location.replace(window.parent.location.pathname + '?maj=1ff72ac9f9'); return; } } } catch (e) { }
+(function () { try { if (window.parent !== window) { var t = window.parent.document.querySelector('script[src*="pokewixel.js"]'); if (t && t.getAttribute('src').indexOf('7dd10d8e8a') < 0 && !(Date.now() - sessionStorage.getItem('pokewixel-maj') < 12e4)) { sessionStorage.setItem('pokewixel-maj', Date.now()); window.parent.location.replace(window.parent.location.pathname + '?maj=7dd10d8e8a'); return; } } } catch (e) { }
 var __pont = null; try { if (window.parent !== window && typeof window.parent.__celeste === 'function') __pont = window.parent.__celeste(document.currentScript); } catch (e) { }
 if (!__pont) { try { if (window.parent === window) return location.replace('../'); if (window.parent.__celeste && typeof window.parent.__celeste !== 'function') { if (!sessionStorage.getItem('pokewixel-relance')) { sessionStorage.setItem('pokewixel-relance', '1'); return window.parent.location.reload(); } document.body.innerHTML = '<p style="color:#fff;font:16px sans-serif;text-align:center;margin-top:40vh">Une mise à jour vient d’arriver. Ferme cette page et reviens dans quelques minutes.<br>Ta partie est bien gardée.</p>'; if (window.parent.__celeste.ready) window.parent.__celeste.ready(); } } catch (e) { } return; }
 try { sessionStorage.removeItem('pokewixel-relance'); } catch (e) { }
@@ -10506,14 +10506,15 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-20f', date: '20 décembre',
+  C.MAJ = { id: '2026-12-20g', date: '20 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: F => ['Les vraies Balls et les vrais objets !', 'Et une toute nouvelle capture.'],
+    bref: F => ['Cache l\'équipe et le menu : une petite croix !', 'Échange : choisis comme dans la Boîte PC.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, '- Les vraies Balls.', '- Les vrais objets.', '- Une nouvelle capture.', 'Et juste avant :', '- Une nouvelle vidéo.', '! La suite : les pages d\'après.'],
+      ['Mise à jour du ' + C.MAJ.date, '- Cacher l\'équipe, le menu.', '- L\'échange, en Boîte PC.', '- Tour : battu, il s\'en va.', 'Et juste avant :', '- Vrais objets, capture.', '! La suite : les pages d\'après.'],
+      ['Cacher l\'écran', 'Pour admirer le décor !', '- La petite croix : caché.', '- La flèche au bord : revenu.', '! Manette : ZL et ZR.'],
+      ['Choisir pour échanger', 'Le même écran que la Boîte PC !', '- 30 Pokémon d\'un coup.', '- Voir de près, ou proposer.', '! Un cadenas ? Il reste avec toi.'],
       ['Les vrais objets', 'Tout le Sac est redessiné !', '- Balls, potions, baies, CT.', '- Chaque Méga-Gemme a ses', 'propres couleurs.'],
       ['La nouvelle capture', 'La Ball s\'ouvre et aspire !', '- Elle rebondit, puis roule', 'à gauche et à droite.', '- Des étoiles : attrapé !', '! Retiens ton souffle.'],
-      ['La nouvelle vidéo', 'Filmée dans le vrai jeu !', '- La fin montre le plus neuf.', '- Le menu du titre bouge.', '! À revoir sur l\'écran titre.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
@@ -10568,6 +10569,7 @@ C.MANUEL = u => {
       ...(doigt ? [['La croix', 'Tu la veux plus grande ?', '- Va dans Menu, puis Options.', '- Touche « Taille de la croix ».', '! Normale, Grande ou Géante.'], ['Avec les doigts', '- Croix : marcher.', '- A : parler et valider.', '- B : revenir en arrière.', '- B gardé enfoncé : courir.', '- Petits boutons : Menu, Carte', '! Dans les listes, touche la ligne voulue.'], ['Ranger son équipe', '- Glisse un Pokémon à sa place.', '- Ou touche « Ranger », puis sa nouvelle place.', '- Marche aussi dans la Boîte PC.', '! « Infos » : lire une attaque.']]
         : [['Au clavier', '- Marcher : flèches ou ' + marche, '- Parler, valider : ' + k('act') + ' ou Entrée', '- Courir : garde ' + k('run') + ' enfoncé', '- Menu et retour : Échap'],
           ['Raccourcis', '- Sac : ' + k('bag'), '- Équipe : ' + k('team'), '- Carte : Tab', '- Les changer : Options', '! À la souris, tout se clique : lignes, onglets, flèches.']]),
+      ['Cacher l\'écran', 'Pour mieux voir le décor :', '- La petite croix de l\'équipe, ou celle du Menu.', '- Une flèche au bord de l\'écran les ramène.', '! Manette : ZL et ZR.'],
       ['Avec une manette', '- A : parler et valider', '- B : retour, ou courir', '- Y : Sac', '- L : Équipe', '- Start : Menu. Select : Carte.', '! Téléphone : croix cachée.'],
       ['Manette : l\'équipe', '- Y : prendre un Pokémon. Haut, bas, puis A.', '- A : sa fiche. Droite : la page Talent, puis A.', '- Pareil dans la Boîte PC.', '! L et R : pages, et boîtes du PC.'],
       ['Le cadre de combat', 'Choisis ton FOND et ton TRAIT !', '- Menu, puis Options.', '- Cinq fonds, neuf traits.', '! Ça ne change que les couleurs.'],
@@ -10665,7 +10667,7 @@ C.MANUEL = u => {
       ['Écrire', '- Touche T, ou le bouton Écrire.', '- Tout le monde lit.', '- Pas de gros mots.', '- Trois points : phrases, ou Couper.', '! Sois gentil avec le perdant.']] }, { n: 'Échanger, vendre à un ami', d: 'Avec un code, par Internet.', ic: 'pc_portable', P: [
       ['Où aller ?', pnj('Gédéon Groisdanslefrigo', 'Centre, à l\'étage'), '- L\'escalier est à gauche.', '- Ton ami y va aussi, dans son jeu.'],
       ['Se retrouver', '- L\'un : Créer un code.', '- Il envoie les six signes.', '- L\'autre : J\'ai un code.', '! Gardez le jeu ouvert tous les deux.'],
-      ['Échanger', '- Choisir : celui que tu donnes.', '- Voir : celui de ton ami.', '- Échanger : il faut deux oui.', '! Tu changes d\'avis ? Annule.'],
+      ['Échanger', '- Choisir : dans ta Boîte, celui que tu donnes.', '- Voir : celui de ton ami.', '- Échanger : il faut deux oui.', '! Tu changes d\'avis ? Annule.'],
       ['Vendre à un ami', 'Un Pokémon contre des ₽ !', '- L\'un choisit son Pokémon.', '- L\'autre : De l\'argent.', '- Vous décidez du prix.', '! On te demande deux fois.'],
       ['Le carnet de Gédéon', 'Il note chaque marché.', '- Tu remets une vieille sauvegarde ?', '- Le marché est refait tout seul.', '! Plus assez de ₽ ? Tu en dois, et tu paies en jouant.'],
       ['Les règles', '- Pas plus fort que tes badges.', '- Garde un Pokémon en forme avec toi.', '- L\'objet tenu part AVEC lui, même une Méga-Gemme !', '- Tu peux joindre un objet du Sac.'],
@@ -14093,7 +14095,7 @@ C.BoitesInit = () => {
     hiSprite(sprite(C.dv(m), false, C.vue(m)), 8, 22, 78, 56, sin(K.t * 3) > 0.6 ? 1 : 0); if (sh) star(80, 23, sk(m)); if (m.lk) { rbox(6, 21, 13, 14, '#8a5a00'); rbox(7, 22, 11, 12, '#fff3c4'); C.cadenas(8, 23, false, g); C.hi.push([g.canvas, 6, 21, 13, 14, 6, 21, 13, 14]); }
     const d = spec(m.dex); C.nomC(g, m.name, 0, 82, 94, 13, '#303850'); const n = 'N.' + m.lv, w = n.length * 8 + (m.g ? 9 : 0) + (m.hp <= 0 ? 36 : 0), x0 = (95 - w) >> 1; text(g, n, x0, 96, '#2c4a9a'); if (m.g) genreIc(x0 + n.length * 8 + 2, 97, m.g); if (m.hp <= 0) text(g, 'K.O.', x0 + w - 32, 96, '#e8483c');
     const T = m.ty || d[1]; T.slice(0, 2).forEach((t, i) => pill(t, 12, 108 + i * 16)); const it = m.item && ITEM[m.item]; if (vu !== m) { vu = m; vuT = K.t + 1.2; }
-    rbox(4, 142, 86, 19, '#f8b838'); rbox(5, 143, 84, 17, '#fff8e4'); if (it) { C.icone(g, it.ic, 7, 144, 14); const q = it.n.length > 8 ? it.n + '   ' : it.n, o = it.n.length > 8 ? floor(max(0, K.t - vuT) * 3.5) % q.length : 0; text(g, (q + q).slice(o, o + 8), 24, 146, '#7a4a00'); } else ctext('Sans objet', 4, 142, 86, 19, '#b4a480');
+    rbox(4, 142, 86, 19, '#f8b838'); rbox(5, 143, 84, 17, '#fff8e4'); if (it) { C.icone(g, it.ic, 7, 144, 14); const q = it.n.length > 8 ? it.n + '   ' : it.n, o = it.n.length > 8 ? floor(max(0, K.t - vuT) * 3.5) % q.length : 0; text(g, it.n.length > 8 ? (q + q).slice(o, o + 8) : q, 24, 146, '#7a4a00'); } else ctext('Sans objet', 4, 142, 86, 19, '#b4a480');
   }
 
   /* ---------- l'écran : la boîte au milieu, l'équipe à droite. Les cases : 0 à 29 la boîte, 30 à 35 l'équipe, 40 le titre (41 et 42 ses flèches), 50 Boîtes, 51 Équipes, 52 Fermer ---------- */
@@ -14103,7 +14105,7 @@ C.BoitesInit = () => {
   function titre(b, dx, s) { const F = FONDS[fondB(b)], n = nombre(b) + '/30'; R(g, GX + dx, 18, GW, 18, F[1]); R(g, GX + dx, 18, GW, 1, '#ffffff'); R(g, GX + dx, 27, GW, 8, F[2]); g.globalAlpha = 0.4; R(g, GX + dx, 27, GW, 8, F[1]); g.globalAlpha = 1; ctext(nomB(b), GX + dx + 14, 18, 96, 18, '#ffffff', F[2]); text(g, n, GX + dx + GW - 16 - n.length * 8, 21, '#fff6c0', F[2]); }
   function base(s) { g = K.g; const b = s.b; R(g, 0, 0, W, H, '#5b80d8'); for (let y = 0; y < H; y += 4) R(g, 0, y, W, 1, '#6488de');
     let voir = s.pris || s.mon(s.sel); donnees(voir);
-    bouton('Boîtes', 98, 1, 56, 15, s.sel === 50, 50); bouton('Mes équipes', 156, 1, 96, 15, s.sel === 51, 51, '#4cae58'); bouton('Fermer', 254, 1, 64, 15, s.sel === 52, 52, '#d8505c');
+    bouton('Boîtes', 98, 1, 56, 15, s.sel === 50, 50); bouton(s.choisit ? 'De l\'argent' : 'Mes équipes', 156, 1, 96, 15, s.sel === 51, 51, s.choisit ? '#d89a18' : '#4cae58'); bouton(s.choisit ? 'Retour' : 'Fermer', 254, 1, 64, 15, s.sel === 52, 52, '#d8505c');
     // la boîte (elle glisse quand on en change)
     R(g, GX - 1, 17, GW + 2, 146, '#27356b'); g.save(); g.beginPath(); g.rect(GX, 18, GW, 144); g.clip(); const A = s.anim, k = A ? min(1, (K.t - A.t) / 0.2) : 1; if (k < 1) { const e = 1 - (1 - k) ** 2, dx = round(A.d * (1 - e) * GW); titre(A.de, dx - A.d * GW, s); grille(A.de, dx - A.d * GW, s); titre(b, dx, s); grille(b, dx, s); } else { s.anim = null; titre(b, 0, s); grille(b, 0, s, true); } g.restore();
     const on4 = s.sel >= 40 && s.sel < 43; if (on4 && sin(K.t * 7) > -0.3) { R(g, GX, 18, GW, 1, '#f8d038'); R(g, GX, 34, GW, 1, '#f8d038'); } fleche(GX + 4, 22, -1, on4); fleche(GX + GW - 9, 22, 1, on4);
@@ -14116,7 +14118,7 @@ C.BoitesInit = () => {
     if (s.sel < 36 && !s.sans) { let [x, y] = centre(s.sel); const c = s.pris ? '#ffe040' : '#ffffff'; if (s.sel < 30) coins(GX + (s.sel % 6) * CW, GY + floor(s.sel / 6) * CH, CW, CH, c); if (s.gl && s.gl.on) { x = s.gl.x; y = s.gl.y + 4; } if (s.pris) { petit(s.pris, round(x) - 20, round(y) - 25); if (!doigt()) mainA(round(x) - 7, round(y) - 25, true); } else if (!doigt()) mainA(round(x) - 6, round(y) - 25 + (sin(K.t * 5) > 0 ? 1 : 0)); }
     // en glissant : rester sur une flèche change de boîte
     if (s.gl && s.gl.on) { const f = s.gl.x >= GX - 4 && s.gl.x < GX + GW + 4 && s.gl.y < 37 ? s.gl.x < GX + 30 ? -1 : s.gl.x > GX + GW - 30 ? 1 : 0 : 0; if (!f) s.gl.f = 0; else if (!s.gl.f) s.gl.f = K.t + 0.35; else if (K.t > s.gl.f) { s.gl.f = K.t + 0.7; s.va(f); } }
-    const i = s.sel, m = s.mon(i); barre(s.note || (s.pris ? (i === 50 || i === 40 ? 'Valide : choisir une autre boîte.' : tour([s.pris.name + ' : choisis sa place.', doigt() ? 'Touche une case, ou « Poser ».' : pad() ? 'A : le poser. B : annuler.' : 'Valide : le poser. Échap : annuler.'])) : i === 50 ? 'Voir les 30 boîtes d\'un coup.' : i === 51 ? 'Enregistre jusqu\'à 5 équipes.' : i === 52 ? 'Ranger le PC et repartir.' : i >= 40 ? tour(doigt() ? ['Les flèches : une autre boîte.', 'Touche le titre : nom et décor.'] : ['Gauche / droite : une autre boîte.', 'Valide : son nom, son décor.']) : m ? tour([doigt() ? 'Touche-le : que faire de lui ?' : 'Valide : que faire de lui ?', doigt() ? 'Ou glisse-le où tu veux.' : pad() ? 'Y : le déplacer. L et R : les boîtes.' : 'R, ou la souris : le déplacer.']) : i < 30 ? tour(['Place libre.', 'Boîte ' + (s.b + 1) + ' sur 30.']) : 'Une place libre dans ton équipe.'), !!s.note); }
+    const i = s.sel, m = s.mon(i); barre(s.note || (s.pris ? (i === 50 || i === 40 ? 'Valide : choisir une autre boîte.' : tour([s.pris.name + ' : choisis sa place.', doigt() ? 'Touche une case, ou « Poser ».' : pad() ? 'A : le poser. B : annuler.' : 'Valide : le poser. Échap : annuler.'])) : i === 50 ? 'Voir les 30 boîtes d\'un coup.' : i === 51 ? s.choisit ? 'Proposer de l\'argent : combien ?' : 'Enregistre jusqu\'à 5 équipes.' : i === 52 ? s.choisit ? 'Revenir à la table d\'échange.' : 'Ranger le PC et repartir.' : i >= 40 && s.choisit ? tour([doigt() ? 'Les flèches : une autre boîte.' : pad() ? 'L et R : une autre boîte.' : 'Gauche / droite : une autre boîte.', doigt() ? 'Touche le titre : les 30 boîtes.' : 'Valide : les 30 boîtes.']) : i >= 40 ? tour(doigt() ? ['Les flèches : une autre boîte.', 'Touche le titre : nom et décor.'] : ['Gauche / droite : une autre boîte.', 'Valide : son nom, son décor.']) : m && s.choisit ? tour(s.choisit.dit(m)) : m ? tour([doigt() ? 'Touche-le : que faire de lui ?' : 'Valide : que faire de lui ?', doigt() ? 'Ou glisse-le où tu veux.' : pad() ? 'Y : le déplacer. L et R : les boîtes.' : 'R, ou la souris : le déplacer.']) : i < 30 ? tour(['Place libre.', 'Boîte ' + (s.b + 1) + ' sur 30.']) : 'Une place libre dans ton équipe.'), !!s.note); }
 
   /* un petit menu par-dessus l'écran */
   function* choix(s, L, o = {}) { const w = o.w || 112, h = L.length * 17 + 7 + (o.t ? 15 : 0), x = o.x != null ? o.x : s.sel >= 30 && s.sel < 36 ? 152 : s.sel < 30 && s.sel % 6 > 2 ? GX + 4 : GX + GW - w - 4, y = o.y != null ? o.y : max(38, min(160 - h, s.sel < 30 ? GY + floor(s.sel / 6) * CH - 10 : 50));
@@ -14156,11 +14158,25 @@ C.BoitesInit = () => {
       else if (c === 1) { const v = yield* K.ecrire({ titre: 'LE NOM DE L\'ÉQUIPE', esp: 'Équipe ' + (i + 1), t: e.n || '', vide: 'Vide : elle reprend son premier nom.', b: 'Remettre', ic: (x, y, w, h) => { const m = membres(e).find(Boolean); if (m) hiSprite(sprite(C.dv(m), false, C.vue(m)), x, y, w, h); } }); if (v != null) { e.n = v || null; maj(); p.note = 'Elle s\'appelle ' + nomE(i) + ' !'; } }
       else { const r = c === 2; if ((yield* choix(p, [r ? 'Oui, remplacer' : 'Oui, effacer', 'Non'], { ...o, dit: r ? 'Mettre ton équipe d\'aujourd\'hui à la place ?' : 'Effacer ' + nomE(i) + ' ? Les Pokémon restent.' })) !== 0) continue; if (r) { note(i); sfx('grand'); p.note = nomE(i) + ' est à jour !'; } else { delete D().e[i]; maj(); sfx('pop'); p.note = 'Effacée. Tes Pokémon n\'ont pas bougé.'; } } } }
 
-  /* ---------- le PC ---------- */
-  C.boitesEcran = function* () { g = K.g; const debout = (sans, plus) => team.some(q => q !== sans && q.hp > 0) || !!plus && plus.hp > 0, oubli = m => { if (C.follow === m) C.follow = null; };
+  // ce que partagent l'écran du PC et le choix d'un Pokémon à échanger : la boîte montrée, l'équipe, et comment on s'y promène
+  const commun = () => {
     const s = { kind: 'boites', plein: true, back: true, sel: 0, b: D().b, L: C.rangeBoites(), pris: null, gl: null, anim: null, note: null, dessine: base, mon: i => i < 30 ? s.L[s.b * 30 + i] : i < 36 ? team[i - 30] : null, libre(b) { for (let i = 0; i < 30; i++) if (!s.L[b * 30 + i]) return i; return -1; },
       va(d) { const de = s.b; s.b = D().b = (s.b + d + 30) % 30; s.anim = { de, d, t: K.t }; s.note = null; sfx('tick'); }, lr(d) { s.va(d); },
-      move(d) { const c = s.sel, x = c % 6, y = floor(c / 6); let n = c; if (c < 30) n = d === 0 ? y < 4 ? c + 6 : 40 : d === 3 ? y ? c - 6 : 40 : d === 1 ? x ? c - 1 : 30 + y : x < 5 ? c + 1 : 30 + y; else if (c < 36) { const i = c - 30; n = d === 0 ? i < 5 ? c + 1 : 52 : d === 3 ? i ? c - 1 : 52 : min(i, 4) * 6 + (d === 1 ? 5 : 0); } else if (c < 43) { if (d === 1 || d === 2) { s.sel = 40; return s.va(d === 2 ? 1 : -1); } n = d === 0 ? 2 : 50; } else n = d === 1 ? 50 + (c - 50 + 2) % 3 : d === 2 ? 50 + (c - 49) % 3 : d === 0 ? c === 52 ? 30 : 40 : c === 52 ? 35 : 26; s.sel = n; sfx('cran'); },
+      move(d) { const c = s.sel, x = c % 6, y = floor(c / 6); let n = c; if (c < 30) n = d === 0 ? y < 4 ? c + 6 : 40 : d === 3 ? y ? c - 6 : 40 : d === 1 ? x ? c - 1 : 30 + y : x < 5 ? c + 1 : 30 + y; else if (c < 36) { const i = c - 30; n = d === 0 ? i < 5 ? c + 1 : 52 : d === 3 ? i ? c - 1 : 52 : min(i, 4) * 6 + (d === 1 ? 5 : 0); } else if (c < 43) { if (d === 1 || d === 2) { s.sel = 40; return s.va(d === 2 ? 1 : -1); } n = d === 0 ? 2 : 50; } else n = d === 1 ? 50 + (c - 50 + 2) % 3 : d === 2 ? 50 + (c - 49) % 3 : d === 0 ? c === 52 ? 30 : 40 : c === 52 ? 35 : 26; s.sel = n; sfx('cran'); } };
+    return s; };
+  /* choisir UN Pokémon, pour un échange (demandé le 2026-12-20 : avant, une longue liste à faire défiler). Le même écran que le PC, mais rien n'y bouge : on regarde, on choisit.
+     o.argent : proposer une somme (rend la somme, ou rien) · o.non(m) : pourquoi pas lui · o.dit(m) : la ligne du bas · o.voir(m) : le voir de près. Rend le Pokémon, la somme, ou null. */
+  C.boitesChoix = function* (o) { g = K.g; const s = commun(); s.choisit = o; s.sel = team.length ? 30 : 0;
+    for (;;) { K.B.screen = s; const i = yield* pick(s, 'screen'); g = K.g; s.note = null; if (i < 0 || i === 52) return null;
+      if (i === 41 || i === 42) { s.sel = 40; s.va(i === 41 ? -1 : 1); continue; }
+      if (i === 40 || i === 50) { yield* liste(s); continue; }
+      if (i === 51) { const r = yield* o.argent(s); if (r) return r; continue; }
+      const m = s.mon(i); if (!m) { sfx('bump'); continue; } const c = yield* choix(s, ['Proposer', 'Voir de près', 'Retour'], { w: 120 });
+      if (c === 1) { yield* o.voir(m); continue; } if (c !== 0) continue; const t = o.non(m); if (t) { s.note = t; sfx('bump'); continue; } return m; } };
+
+  /* ---------- le PC ---------- */
+  C.boitesEcran = function* () { g = K.g; const debout = (sans, plus) => team.some(q => q !== sans && q.hp > 0) || !!plus && plus.hp > 0, oubli = m => { if (C.follow === m) C.follow = null; };
+    const s = commun(); Object.assign(s, {
       // R au clavier, Y à la manette, le petit bouton au téléphone
       prend() { if (s.pris) { IN.click = true; return true; } const m = s.mon(s.sel); if (!m) sfx('bump'); else { s.pris = m; s.note = null; sfx('cran'); } return true; }, outilNom: () => s.pris ? 'Poser' : s.mon(s.sel) ? 'Ranger' : '',
       // la souris et le doigt : on appuie, on glisse, on lâche ; un simple appui valide au moment où on lâche
@@ -14175,7 +14191,7 @@ C.BoitesInit = () => {
         else if (dt >= 0 && vt) { if (o) { team[dt] = o; team[ou] = m; } else { team.splice(dt, 1); team.push(m); } }
         else if (vt) { const a = m.bx, j = pc.indexOf(m); if (o && !debout(o, m)) return non(SEUL); delete m.bx; m.ho = a; if (o) { pc[j] = o; o.bx = a; team[ou] = m; oubli(o); } else { pc.splice(j, 1); team.push(m); } s.note = m.name + (m.hp > 0 ? ' est avec toi !' : ' est avec toi, mais il est K.O.'); }
         else { if (!o && team.length < 2) return non('Garde au moins un Pokémon avec toi.'); if (!debout(m, o)) return non(SEUL); if (o) { pc[pc.indexOf(o)] = m; o.ho = o.bx; delete o.bx; team[dt] = o; } else { team.splice(dt, 1); pc.push(m); } m.bx = ou; oubli(m); s.note = m.name + ' est rangé dans ' + nomB(s.b) + '.'; }
-        s.pris = null; s.L = maj(); if (vt) s.sel = 30 + team.indexOf(m); sfx('pop'); return true; } };
+        s.pris = null; s.L = maj(); if (vt) s.sel = 30 + team.indexOf(m); sfx('pop'); return true; } });
     { const n = pc.filter(m => m.bx == null).length; if (n) s.note = n + ' Pokémon attendent une place libre.'; }
     const retire = m => { if (team.length < 6) return s.pose(m, 30 + team.length); s.pris = m; s.sel = 30; s.note = 'Équipe pleine : avec qui l\'échanger ?'; };
     for (;;) { const i = yield* pick(s, 'screen');
@@ -14517,10 +14533,14 @@ C.EchangeInit = () => {
     ctext(s.note || 'Six signes, donnés par ton ami.', 0, 139, W, 14, s.note ? '#fff3c4' : '#cfe6ff', '#16306e'); ['Effacer', 'Retour', 'Entrer'].forEach((t, i) => bouton(s, t, 26 + i * 92, 157, 84, 32 + i, i === 2 && s.t.length < 6, i === 2));
   }
 
-  /* choisir ce qu'on propose : l'équipe d'abord (trait vert), puis la Boîte. Gauche / droite : cinq lignes d'un coup. */
+  /* choisir ce qu'on propose : l'écran de la Boîte PC (boites.js, C.boitesChoix), avec l'équipe à droite et un bouton pour l'argent */
   function* choix(L) {
-    const A = () => team.concat(pc), s = { kind: 'ech', sel: 1, top: 0, back: true, dessine: drawChoix, A, L, move(d) { const n = A().length + 2; if (d === 3) this.sel = (this.sel + n - 1) % n; else if (d === 0) this.sel = (this.sel + 1) % n; else this.sel = max(0, min(n - 1, this.sel + (d === 2 ? 5 : -5))); } };
-    for (;;) { const j = yield* pick(s, 'screen'), i = j - 1; if (!j) { if (ami(L) && !ami(L).ar) { s.note = 'Le jeu de ton ami est trop vieux : il doit recharger la page.'; sfx('bump'); continue; } if (C.money <= 0) { s.note = 'Tu n\'as pas un sou !'; sfx('bump'); continue; } const n = yield* somme(L); if (n) return sous(n); continue; } if (j < 0 || i >= A().length) return null; const m = A()[i]; if (m.lk) { s.note = 'Il a un CADENAS ! Enlève-le sur sa fiche d\'abord.'; sfx('bump'); continue; } if (i < team.length && !debout(m)) { s.note = 'Garde un Pokémon en forme avec toi.'; sfx('bump'); continue; } return m; }
+    const cap = () => ami(L) && ami(L).cap;
+    return yield* C.boitesChoix({
+      *argent(s) { if (ami(L) && !ami(L).ar) { s.note = 'Son jeu est vieux : page à recharger.'; sfx('bump'); return null; } if (C.money <= 0) { s.note = 'Tu n\'as pas un sou !'; sfx('bump'); return null; } const n = yield* somme(L); return n ? sous(n) : null; },
+      non: m => m.lk ? 'Il a un CADENAS ! Enlève-le d\'abord.' : team.includes(m) && !debout(m) ? 'Garde un Pokémon en forme avec toi.' : null,
+      dit: m => [cap() && m.lv > cap() ? 'Trop fort : niveau ' + cap() + ' au maximum.' : m.lk ? 'Il a un cadenas : il reste avec toi.' : C.entree === 'doigt' ? 'Touche-le pour le proposer.' : 'Valide pour le proposer.', ...(m.item ? [ami(L) && !ami(L).ob ? 'Son jeu est vieux : tu gardes l\'objet.' : 'Son objet part avec lui.'] : [])],
+      voir: m => loupe(m, '', m.item, m.name) });
   }
   /* combien ? De grosses touches, le clavier, et ce que le Revendeur en donnerait, pour se faire une idée */
   const TC_ = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '000', 'Tout'], plafond = () => max(0, min(AR_MAX, C.money));
@@ -14553,16 +14573,11 @@ C.EchangeInit = () => {
     listRows(s, s.A.length + 1, (i, y, on) => { const c = on ? '#8a5a00' : '#303850'; if (!i) return text(g, 'Sans objet', 64, y + 3, c); const b = s.A[i - 1], q = 'x' + b.q; if (ITEM[b.id].ic) C.icone(g, ITEM[b.id].ic, 44, y + 1); text(g, ITEM[b.id].n, 64, y + 3, c); text(g, q, 262 - q.length * 8, y + 3, '#2c4a9a'); });
     notes(s.sel ? ['Il part avec ' + s.m.name + ',', 'et il ne revient pas !'] : [s.m.name + ' part', 'les mains vides.']);
   }
-  function drawChoix(s) {
-    const g = K.g, A = s.A(), ca = ami(s.L) && ami(s.L).cap; ciel(''); frame('Que proposer ?', null);
-    listRows(s, A.length + 2, (j, y, on) => { const i = j - 1; if (!j) { piece(54, y + 9); text(g, 'De l\'argent...', 68, y + 3, on ? '#8a5a00' : '#1f7a44'); return; } if (i === A.length) { text(g, 'Retour', 46, y + 3, on ? '#8a5a00' : '#303850'); return; } const m = A[i]; C.poseP(g, m, 44, y - 11, C.RANG); if (i < team.length) R(g, 41, y + 1, 3, 17, '#3fbf6a'); if (m.lk) C.cadenas(76, y, false, g); const lv = 'N.' + m.lv, nw = C.nom(g, m.name, 86, y + 3, 164 - lv.length * 8 - (m.shiny ? 12 : 0), on ? '#8a5a00' : '#303850'); if (m.shiny) star(88 + nw, y + 6, sk(m)); text(g, lv, 262 - lv.length * 8, y + 3, ca && m.lv > ca ? '#c8202c' : '#2c4a9a'); genreIc(262 - lv.length * 8 - 9, y + 4, m.g); });
-    const m = A[s.sel - 1]; notes(s.note ? wrap(s.note, 28) : !s.sel ? ['Tu as ' + prix(C.money) + '.', 'Valide pour choisir combien.'] : !m ? ['Revenir à la table.'] : ca && m.lv > ca ? ['Trop fort pour ton ami :', 'niveau ' + ca + ' au maximum.'] : m.item ? ami(s.L) && !ami(s.L).ob ? ['Ton ami a un vieux jeu :', 'tu gardes l\'objet.'] : ['Son objet part avec lui :', ITEM[m.item].n] : [s.sel <= team.length ? 'Il est dans ton équipe.' : 'Il est dans ta Boîte.', 'Valide pour le proposer.'], !!s.note);
-  }
 
   /* voir de près ce que l'ami propose */
-  function* loupe(m, nom, obj) { yield* pick({ kind: 'ech', sel: 0, back: true, m, nom, obj, dessine: drawLoupe, move() { } }, 'screen'); }
+  function* loupe(m, nom, obj, titre) { yield* pick({ kind: 'ech', sel: 0, back: true, m, nom, obj, titre, dessine: drawLoupe, move() { } }, 'screen'); }
   function drawLoupe(s) {
-    const g = K.g, m = s.m, l = 'N.' + m.lv, N = K.NAT[m.nat | 0], T = K.tname(m.ab || K.ab(m)) || ''; ciel('PROPOSÉ PAR ' + s.nom.toUpperCase());
+    const g = K.g, m = s.m, l = 'N.' + m.lv, N = K.NAT[m.nat | 0], T = K.tname(m.ab || K.ab(m)) || ''; ciel(s.titre ? s.titre.toUpperCase() : 'PROPOSÉ PAR ' + s.nom.toUpperCase());
     rbox(8, 22, 128, 128, '#27254a'); rbox(9, 23, 126, 126, '#f4f8ff'); hiSprite(sprite(C.dv(m), false, C.vue(m)), 16, 30, 112, 88, sin(K.t * 3) > 0.6 ? 1 : 0); C.nomC(g, m.name, 8, 121, 128, 13, '#303850'); ctext(l, 8, 134, 128, 13, '#2c4a9a'); genreIc(72 + l.length * 4 + 5, 136, m.g); if (m.shiny) star(14, 28, sk(m));
     rbox(142, 22, 170, 128, '#27254a'); rbox(143, 23, 168, 126, '#fdf9ee'); m.types.forEach((t, i) => pill(t, 148 + i * 78, 28)); text(g, 'Nature', 149, 47, '#8a94b0'); text(g, String(Array.isArray(N) ? N[0] : N), 205, 47, '#303850'); text(g, 'Talent', 149, 59, '#8a94b0'); text(g, T.slice(0, 13), 205, 59, '#6a3ab8'); if (s.obj) { R(g, 147, 72, 161, 15, '#fff3c4'); if (ITEM[s.obj].ic) C.icone(g, ITEM[s.obj].ic, 148, 72); text(g, ITEM[s.obj].n.slice(0, 17), 167, 74, '#8a5a00'); } else R(g, 148, 75, 158, 1, '#d8ccb0');
     m.moves.forEach((v, i) => text(g, v.n.slice(0, 19), 149, s.obj ? 88 + i * 12 : 79 + i * 14, '#303850')); if (m.stator) text(g, 'Statator : ' + C.statX, 149, s.obj ? 136 : 135, '#1f8a4c'); bouton(s, 'Retour', 122, 157, 76, 0);
@@ -23713,6 +23728,9 @@ C.EnsembleInit = kit => {
   const PAD = { PadRun: 'run', PadJet: 'jet', PadBag: 'bag', PadTeam: 'team', PadReset: 'reset' };   // les boutons de la manette et de l'écran tactile (manette.js) : des touches à eux, qu'on ne peut pas dérégler
   const keyOf = e => { const a = PAD[e.code] || C.keyAct(e.code); return { a, d: ARROWS[e.code] != null ? ARROWS[e.code] : DIRACT[a] != null ? DIRACT[a] : null, yes: a === 'act' || (!a && (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter')) }; };
   // pendant un film (Jirachi, la Ligue, les Terres Oubliées...), ni Menu, ni Sac, ni Équipe : ils s'ouvraient par-dessus et tout se mélangeait (2026-12-17)
+  /* cacher l'équipe à gauche et les boutons à droite (demandé le 2026-12-20) : une petite croix à côté, une flèche au bord pour les revoir, ZL et ZR à la manette. Un réglage d'écran, gardé sur cet appareil, pas dans la sauvegarde. */
+  C.cache = (() => { const CLE = 'pokewixel-cache', o = { eq: false, menu: false, va(k) { o[k] = !o[k]; try { localStorage.setItem(CLE, (o.eq ? 'e' : '') + (o.menu ? 'm' : '')); } catch (e) { } C.sfx(o[k] ? 'menuClose' : 'menu'); if (C.motEq) C.motEq(k === 'eq' ? o.eq ? 'Équipe cachée. La flèche à gauche la ramène.' : '' : o.menu ? 'Menu caché. La flèche à droite le ramène.' : ''); } }; try { const v = localStorage.getItem(CLE) || ''; o.eq = v.includes('e'); o.menu = v.includes('m'); } catch (e) { } return o; })();
+  const croixMenu = g => { const ch = C.cache.menu, x = ch ? 298 : 248; box(g, x, 6, ch ? 16 : 18, 22); if (ch) for (let j = 0; j < 9; j++) R(g, x + 5 + Math.abs(j - 4), 12 + j, 2, 1, '#2c4a9a'); else for (let j = 0; j < 7; j++) { R(g, x + 5 + j, 13 + j, 2, 1, '#2c4a9a'); R(g, x + 11 - j, 13 + j, 2, 1, '#2c4a9a'); } };
   const enFilm = () => !!(cine || seq || regard || (C.Z && C.Z.lg && C.Z.lg.film && C.Z.lg.film()));
   const quick = a => { if (scene !== 'ville' || intro !== 2 || dlg || enc || healFx || spot || menu || CB.active || hero.mv > 0 || enFilm()) return; held.length = 0; if (a === 'bag' && C.sacFerme()) { C.sfx('bump'); return say(C.sacFerme()); } CB.open(a, () => { syncFollowers(); persist(); }); };   // la touche du sac ou de l'équipe : ouverture directe
   let rep = null;   // la flèche gardée enfoncée dans une longue liste (sac, boutique...) : elle continue de défiler
@@ -23740,7 +23758,7 @@ C.EnsembleInit = kit => {
   addEventListener('blur', () => { held.length = 0; run = false; rep = null; CB.lacheR(); });
   let btns = [];
   cv.addEventListener('pointerdown', e => { if (e.button > 0) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * cv.width / r.width, y = (e.clientY - r.top) * cv.height / r.height; if (scene === 'bourg' && bd.mode === 'ask') { const b = btns.findIndex(b => x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3]); if (b >= 0) { bd.sel = b; act = true; } }
-    else if (scene === 'ville') { const bx = (x - vx) / S, by = (y - vy) / S; if (CB.active) { if (!CB.click(bx, by) && !CB.choosing) act = true; } else if (menu && menu.carte) { try { cv.setPointerCapture(e.pointerId); } catch (er) { } CV.prise(bx, by, e.pointerId); } else if (menu) { const i = menuHit(bx, by); if (i >= 0) { menu.sel = i; act = true; } else if (bx < 34 || bx > 286 || by < 6 || by > 174) menu = null; } else if (bx >= 268 && by <= 28 && intro === 2 && !dlg && !enc) toggleMenu(); else if (bx >= 268 && by > 28 && by <= 48 && intro === 2 && !dlg && !enc) carteKey(); else if (C.ensemble && libreSigne() && C.ensemble.clic(bx, by)) { /* le bouton « Signes » */ } else act = true; }
+    else if (scene === 'ville') { const bx = (x - vx) / S, by = (y - vy) / S; if (CB.active) { if (!CB.click(bx, by) && !CB.choosing) act = true; } else if (menu && menu.carte) { try { cv.setPointerCapture(e.pointerId); } catch (er) { } CV.prise(bx, by, e.pointerId); } else if (menu) { const i = menuHit(bx, by); if (i >= 0) { menu.sel = i; act = true; } else if (bx < 34 || bx > 286 || by < 6 || by > 174) menu = null; } else if (bx >= (C.cache.menu ? 292 : 244) && bx < (C.cache.menu ? 400 : 268) && by <= 30 && intro === 2 && !dlg && !enc && !enFilm()) C.cache.va('menu'); else if (!C.cache.menu && bx >= 268 && by <= 28 && intro === 2 && !dlg && !enc) toggleMenu(); else if (!C.cache.menu && bx >= 268 && by > 28 && by <= 48 && intro === 2 && !dlg && !enc) carteKey(); else if (C.ensemble && libreSigne() && C.ensemble.clic(bx, by)) { /* le bouton « Signes » */ } else act = true; }
     else act = true; });
   addEventListener('pointerup', e => { CB.lacheR(); if (scene === 'ville' && CB.active) CB.release(); if (CV) CV.lache(e.pointerId, !(menu && menu.carte)); }); addEventListener('pointercancel', e => { CB.lacheR(); if (CV) CV.lache(e.pointerId, true); const s = CB.active && CB.state && CB.state.screen; if (s) { s.tire = null; if (s.oublie) s.oublie(); } });   // fin d'un glisser dans l'écran Équipe
   const surEcran = e => { const r = cv.getBoundingClientRect(); return [((e.clientX - r.left) * cv.width / r.width - vx) / S, ((e.clientY - r.top) * cv.height / r.height - vy) / S]; };
@@ -25392,7 +25410,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     const la = sous && C.DENS > 1 ? (sol || (sol = mk(W, H)))[1] : g; if (NU()) C.nua.dessine(la); else drawWorld(la, camX, camY, false); if (la !== g) g.drawImage(sol[0], 0, 0, W, H);
     if (flash > 0) { g.globalAlpha = clamp(flash); R(g, 0, 0, W, H, '#ffffff'); g.globalAlpha = 1; }
     if (spot && spot.t < 0.7) { const sx = spot.n.x - camX, sy = spot.n.y - camY; box(g, sx + 3, sy - 24, 10, 13); R(g, sx + 7, sy - 21, 2, 5, '#e8483c'); R(g, sx + 7, sy - 15, 2, 2, '#e8483c'); }
-    if (intro === 2 && !dlg && !enc && !menu && !CB.active && !(C.Z && C.Z.lg && C.Z.lg.film()) && !(NU() && (C.nua.plein || C.nua.songe))) { box(g, 268, 6, 46, 22); text(g, 'Menu', 275, 10, '#2c4a9a', '#c8dcf8'); if (CV) { box(g, 264, 29, 50, 19); text(g, 'Carte', 269, 32, '#2c4a9a', '#c8dcf8'); } if (__prive.BEAU.horloge) __prive.BEAU.horloge(g); C.boostPlaque(g, 314, C.ensemble && C.ensemble.on ? 94 : 72); }
+    if (intro === 2 && !dlg && !enc && !menu && !CB.active && !(C.Z && C.Z.lg && C.Z.lg.film()) && !(NU() && (C.nua.plein || C.nua.songe))) { croixMenu(g); if (!C.cache.menu) { box(g, 268, 6, 46, 22); text(g, 'Menu', 275, 10, '#2c4a9a', '#c8dcf8'); if (CV) { box(g, 264, 29, 50, 19); text(g, 'Carte', 269, 32, '#2c4a9a', '#c8dcf8'); } if (__prive.BEAU.horloge) __prive.BEAU.horloge(g); } C.boostPlaque(g, 314, C.ensemble && C.ensemble.on ? 94 : 72); }
     C.oubliAnnonce(g, intro === 2 && !dlg && !enc && !menu && !CB.active);
     if (C.ensemble) C.ensemble.dessus(g, intro === 2 && !dlg && !enc && !menu && !CB.active && !enFilm() && !(NU() && (C.nua.plein || C.nua.songe)));
     if (st > 0.5 && st < 5 && !NU()) { const k = st < 1 ? easeOut((st - 0.5) / 0.5) : st > 4.5 ? 1 - (st - 4.5) / 0.5 : 1, y = Math.round(-24 + 30 * k); box(g, 6, y, 84, 22); text(g, 'Aubenuée', 16, y + 4, '#2c4a9a', '#c8dcf8'); }
@@ -25531,6 +25549,17 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
 #equipe .eq-slot.lead .eq-pl{filter:drop-shadow(0 0 calc(var(--u) * 16) rgba(255,255,255,.75))}
 #equipe .eq-slot.ko .eq-pl,#equipe .eq-slot.ko .eq-pic{filter:grayscale(1) brightness(.7)}
 #equipe .eq-star{position:absolute;left:calc(var(--eqw) * -0.25);top:calc(var(--eqw) * 0.045);transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000);pointer-events:none}
+/* la petite croix au-dessus de l'équipe (à côté, sur téléphone, où la place manque), et la flèche au bord de l'écran pour la revoir : le même dessin que les boutons du jeu */
+#equipe .eq-x,#eqVoir{position:absolute;width:26px;height:26px;box-sizing:border-box;padding:0;border:2px solid #2c4a9a;border-radius:4px;background:#f8fbff;box-shadow:inset 0 0 0 2px #8fc8ff,inset 0 -4px 0 1px #dfeafa;cursor:pointer;touch-action:none;pointer-events:auto;outline:none}
+#equipe .eq-x{right:0;bottom:calc(100% + 6px)}
+#equipe .eq-x:hover,#eqVoir:hover{background:#fff3c4}
+#equipe .eq-x svg,#eqVoir svg{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);display:block;shape-rendering:crispEdges}
+#equipe .eq-x::after,#eqVoir::after{content:'';position:absolute;inset:-8px}
+#eqVoir{position:fixed;left:0;top:50%;width:26px;height:40px;transform:translateY(-50%);z-index:5;border-left:0;border-radius:0 5px 5px 0}
+#eqVoir.cache,body.portrait #eqVoir,body.tactile.aumenu #eqVoir{display:none}
+body.tactile #equipe .eq-x{right:auto;bottom:auto;left:calc(100% + 8px);top:0;width:30px;height:30px}
+body.tactile #eqVoir{left:var(--sl);top:calc(14vh + var(--st));width:30px;height:40px;transform:none}
+body.eq-sorting #equipe .eq-x{visibility:hidden}
 body.eq-sorting,body.eq-sorting .eq-slot{cursor:grabbing!important}
 body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
 #equipe .eq-slot.eq-drag{transition:none!important;z-index:6;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) brightness(1.08)}
@@ -25540,7 +25569,9 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
 
   const box = document.createElement('div'); box.id = 'equipe'; box.className = 'cache'; document.body.appendChild(box);
   const msg = document.createElement('div'); msg.id = 'eqMsg'; document.body.appendChild(msg); let msgT = 0;
-  const say = t => { msg.textContent = t; msg.classList.add('on'); clearTimeout(msgT); msgT = setTimeout(() => msg.classList.remove('on'), 1800); };
+  const say = t => { msg.textContent = t; msg.classList.add('on'); clearTimeout(msgT); msgT = setTimeout(() => msg.classList.remove('on'), 1800); }; C.motEq = t => { if (t) say(t); else msg.classList.remove('on'); render(); };
+  const dessin = L => '<svg viewBox="0 0 7 7">' + L.map(([x, y]) => `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="#2c4a9a"/>`).join('') + '</svg>', petitB = (id, cl, t, L) => { const b = document.createElement('div'); if (id) b.id = id; b.className = cl; b.title = t; b.innerHTML = dessin(L); for (const ev of ['pointerdown', 'touchstart']) b.addEventListener(ev, e => { e.stopPropagation(); if (e.cancelable) e.preventDefault(); if (ev === 'pointerdown' && e.button === 0 && !CB.active) C.cache.va('eq'); }, { passive: false }); return b; };
+  const bX = petitB('', 'eq-x', 'Cacher l\'équipe', [0, 1, 2, 3, 4, 5, 6].flatMap(i => i === 3 ? [[3, 3]] : [[i, i], [6 - i, i]])), bVoir = petitB('eqVoir', 'cache', 'Revoir l\'équipe', [0, 1, 2, 3, 4, 5, 6].flatMap(i => [[1 + 3 - Math.abs(i - 3), i], [2 + 3 - Math.abs(i - 3), i]])); document.body.appendChild(bVoir);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // un texte trop long rétrécit pour tenir à sa place (noms longs, « 353/353 », « ÉLECTRIK »)
   const tient = (el, maxPx) => { const w = el.getBoundingClientRect().width; if (w > maxPx && w > 0) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * maxPx / w + 'px'; };
@@ -25559,9 +25590,9 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
   let key = '', drag = null, justDragged = false;
   function render() {
     const show = M.scene === 'ville' && M.intro === 2 && !CB.active && !M.dlg && !(M.menu && M.menu.carte) && !(C.Z && C.Z.lg && C.Z.lg.film()) && team.length > 0;
-    box.classList.toggle('cache', !show); if (!show || drag) return;
+    const vu = show && !C.cache.eq; bVoir.classList.toggle('cache', !show || vu); box.classList.toggle('cache', !vu); if (!vu || drag) return;
     const b0 = box.querySelector('.eq-pl'); if (b0) cote = b0.offsetWidth * 0.26 || cote; const pics = team.map(picOf), k = team.map((m, i) => [m.dex, C.vue(m), C.signe(m), m.lv, m.hp, m.max, m.name, pics[i] ? 1 : 0].join(':')).join('|') + '|' + Math.round(cote) + '|' + innerHeight + '|' + innerWidth + '|' + document.body.classList.contains('tactile') + '|' + (C.croix ? C.croix.nom() + document.body.classList.contains('aumenu') : '') + '|' + team.indexOf(C.follow);   /* la taille des cadres dépend de la fenêtre, du mode tactile et de la taille de la croix (manette.js) */
-    if (k === key) return; key = k; box.innerHTML = '';
+    if (k === key) return; key = k; box.innerHTML = ''; box.appendChild(bX);
     team.forEach((m, i) => {
       const r = Math.max(0, m.hp) / Math.max(1, m.max), cls = r > 0.5 ? '' : r > 0.2 ? 'mid' : 'low', ko = m.hp <= 0, t = m.types[0];
       const w = document.createElement('div'); w.className = 'eq-slot' + (ko ? ' ko' : '') + (i === 0 ? ' lead' : '');
@@ -25582,7 +25613,7 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
   }
   addEventListener('pointermove', e => {
     const d = drag; if (!d) return;
-    if (!d.on) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6 || team.length < 2) return; d.on = true; d.slots = [...box.children]; d.rects = d.slots.map(s => s.getBoundingClientRect()); d.step = d.rects.length > 1 ? d.rects[1].top - d.rects[0].top : d.rects[0].height; d.w.classList.add('eq-drag'); document.body.classList.add('eq-sorting'); C.sfx && C.sfx('cran'); }
+    if (!d.on) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6 || team.length < 2) return; d.on = true; d.slots = [...box.querySelectorAll('.eq-slot')]; d.rects = d.slots.map(s => s.getBoundingClientRect()); d.step = d.rects.length > 1 ? d.rects[1].top - d.rects[0].top : d.rects[0].height; d.w.classList.add('eq-drag'); document.body.classList.add('eq-sorting'); C.sfx && C.sfx('cran'); }
     e.preventDefault();
     const dy = e.clientY - d.y0, r = d.rects[d.i], cy = r.top + r.height / 2 + dy; let to = 0;
     d.rects.forEach((q, k) => { if (k !== d.i && q.top + q.height / 2 < cy) to++; });
@@ -25607,6 +25638,7 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
      B : retour dans un menu ou un combat ; tenu dans le monde : courir
      X : jetpack (dans le monde) ; en combat : relancer la rencontre (comme la touche R), sinon lire les infos
      Y : le Sac (devant un légendaire : montrer ou cacher le compteur de rencontres) ; dans l'Équipe et la Boîte : prendre un Pokémon pour le changer de place ; sur les attaques : les lire (CB.outil, combat.js)
+     ZL : cacher ou revoir l'équipe à gauche        ZR : pareil pour les boutons à droite
      L : l'Équipe        R : courir        L et R dans un menu : la page d'avant, d'après        Start : le Menu        Select : la carte
    Téléphone : le jeu se joue COUCHÉ, l'image prend tout l'écran et les boutons flottent dans les marges. Si le téléphone est tenu debout (ou si sa rotation est
    bloquée), on tourne nous-mêmes le cadre du jeu d'un quart de tour : il suffit de tourner le téléphone. Le bouton « Debout » rend la disposition verticale
@@ -25638,11 +25670,12 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
   // la croix à l'écran s'en va dès qu'on se sert d'une manette (ou des boutons d'une console rétro, qui passent parfois pour un clavier), et revient au premier doigt posé
   let cachee = false; const mains = on => { if (on === cachee || on && !document.body.classList.contains('tactile')) return; cachee = on; document.body.classList.toggle('padseul', on); if (on) dire('Croix cachée. Touche l\'écran pour la revoir.', 4000); };
   addEventListener('keydown', e => { if (e.isTrusted) mains(true); }, true); addEventListener('touchstart', () => mains(false), { capture: true, passive: true });
-  const BTN = { 0: 'A', 1: 'B', 2: 'X', 3: 'Y', 4: 'L', 5: 'R', 8: 'Select', 9: 'Start', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+  const BTN = { 0: 'A', 1: 'B', 2: 'X', 3: 'Y', 4: 'L', 5: 'R', 6: 'ZL', 7: 'ZR', 8: 'Select', 9: 'Start', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
   // le nom d'un bouton, selon la manette : Nintendo échange A et B, X et Y ; PlayStation a ses dessins
   let sorte = 0; const NOMS = [['A', 'B', 'X', 'Y', 'L', 'R', 'ZL', 'ZR', 'Select', 'Start', 'L3', 'R3'], ['B', 'A', 'Y', 'X', 'L', 'R', 'ZL', 'ZR', 'Moins', 'Plus', 'L3', 'R3'], ['Croix', 'Rond', 'Carré', 'Triangle', 'L1', 'R1', 'L2', 'R2', 'Share', 'Options', 'L3', 'R3']];
   C.padNom = i => NOMS[sorte][i] || 'Bouton ' + (i + 1); C.padVu = () => vue;
-  const FAIT = { A: [() => coup('Enter')], B: [() => bB.bas(), () => bB.haut()], X: [bX], Y: [() => coup('PadBag')], L: [() => coup('PadTeam')], R: [() => bas('PadRun'), () => haut('PadRun')], Select: [() => coup('Tab')], Start: [() => coup('Escape')] };
+  const cacher = k => { const m = M(); if (m && C.cache && m.scene === 'ville' && m.intro === 2 && !m.dlg && !enMenu()) C.cache.va(k); };   // ZL : l'équipe, à gauche ; ZR : le menu, à droite
+  const FAIT = { A: [() => coup('Enter')], B: [() => bB.bas(), () => bB.haut()], X: [bX], Y: [() => coup('PadBag')], L: [() => coup('PadTeam')], R: [() => bas('PadRun'), () => haut('PadRun')], ZL: [() => cacher('eq')], ZR: [() => cacher('menu')], Select: [() => coup('Tab')], Start: [() => coup('Escape')] };
   for (const k of DIRS) FAIT[k] = [() => bas(k), () => haut(k)];
   // certains téléphones présentent un autre appareil (le lecteur d'empreintes, par exemple) comme une manette, avec un axe bloqué à fond : on ne l'écoute pas tant qu'il n'est pas passé par le centre
   const REPOS = new Map();
@@ -25692,14 +25725,14 @@ body.eq-sorting #equipe .eq-slot{transition:transform .18s cubic-bezier(.3,1.4,.
     #tac .rond.on, #tac .pilule.on { background: #f2d368; color: #27356b; text-shadow: none; }
     #tac-m { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; right: calc(6px + var(--sr)); bottom: calc(6px + var(--sb)); }
     body.lit:not(.portrait) #tac-croix { opacity: .3; }   /* un texte à lire : la croix s'efface, elle est posée sur le coin de la boîte */
-    /* l'équipe à gauche (equipe.js) : plus petite, rangée en haut, au-dessus de la croix */
-    body.tactile #equipe { --eqw: min(140px, 37vh); top: calc(6px + var(--st)); transform: none; left: calc(var(--eqw) * 0.27 + 6px + var(--sl)); }
+    /* l'équipe à gauche (equipe.js) : rangée en haut, au-dessus de la croix ; plus petite sur un téléphone, sa taille normale sur un grand écran (demandé le 2026-12-20) */
+    body.tactile #equipe { --eqw: min(250px, 37vh, 32vw); top: calc(6px + var(--st)); transform: none; left: calc(var(--eqw) * 0.27 + 6px + var(--sl)); }
     body.portrait #equipe { display: none !important; }
     /* la taille de la croix se choisit dans Menu, Options (C.croix, plus bas). croix0 : celle de base, rien ne change. Plus grande, elle reprend sa taille de base dans les menus, pour ne pas cacher les lignes
        (sauf dans Options, où on la règle) ; en combat elle garde la taille choisie (demandé le 2026-12-13), en plus pâle. Géante : l'équipe passe sur deux colonnes au-dessus ; debout, A et B s'empilent */
     body.croix1:not(.portrait):not(.aumenu) #tac, body.croix1.auxopt:not(.portrait) #tac, body.croix1.encombat:not(.portrait) #tac { --c: min(52vh, 240px); } body.croix2:not(.portrait):not(.aumenu) #tac, body.croix2.auxopt:not(.portrait) #tac, body.croix2.encombat:not(.portrait) #tac { --c: min(71vh, 340px); }
     body.croix1.lit:not(.portrait) #tac-croix, body.croix2.lit:not(.portrait) #tac-croix { opacity: .2; } body.croix1.auxopt:not(.portrait) #tac-croix, body.croix2.auxopt:not(.portrait) #tac-croix, body.croix1.encombat:not(.portrait) #tac-croix, body.croix2.encombat:not(.portrait) #tac-croix { opacity: .45; }
-    body.tactile.croix1:not(.aumenu) #equipe, body.tactile.croix2:not(.aumenu) #equipe { --eqw: min(140px, 29vh); }
+    body.tactile.croix1:not(.aumenu) #equipe, body.tactile.croix2:not(.aumenu) #equipe { --eqw: min(250px, 29vh, 32vw); }
     body.tactile.aumenu:not(.portrait) #equipe { visibility: hidden; }   /* le Menu est ouvert : la barre ne mord plus sur son bord */
     body.tactile.croix2:not(.aumenu):not(.portrait) #equipe:not(.cache) { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: calc(var(--eqw) * .3); pointer-events: none; }   /* debout, l'image est trop petite pour la porter : l'équipe reste dans le Menu */
     body.aunom:not(.portrait) #tac-croix, body.aunom:not(.portrait) #tac-ab, body.aunom:not(.portrait) #tac-m { display: none; }   /* le surnom : on touche les lettres, la croix et les boutons en cacheraient cinq */
