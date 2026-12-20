@@ -4940,6 +4940,60 @@ __prive.CZ_PERSOS8 = ({ mk }) => {
     KKNnK
     KSSK.
     .KK..`);
+  /* les bras vus de face et de dos (sa demande du 2026-12-20 : « on dirait des robots ») : le bras gauche de l'image, l'autre est son miroir. [dessin, colonne, rang].
+     VA : la main passe devant le corps, coude plié ; VIENT : le bras part derrière, raccourci, la main cachée. De 1 (à peine) à 3 (la course). L'élan 0 est le bras qui pend (BRAS). */
+  const VA = [null, [G(`
+    KNK.
+    KNNK
+    KnSK
+    .KK.`), 6, 0], [G(`
+    .KNKK.
+    KNNSSK
+    KnnNsK
+    .KKKK.`), 5, 0], [G(`
+    .KNKSK
+    KNNNSK
+    KnnNK.
+    .KKK..`), 5, 1]], VIENT = [null, [G(`
+    KNK
+    KnK
+    KsK
+    .K.`), 6, 0], [G(`
+    .KNK
+    KNnK
+    KnK.
+    .K..`), 5, 0], [G(`
+    ..KK
+    KKNK
+    KNnK
+    .KK.`), 5, 0]];
+  /* de dos : RECULE, le coude part en arrière (vers nous) et s'écarte, la main reste à la hanche ; AVANCE, le bras passe devant le corps, on ne voit plus que l'épaule */
+  const RECULE = [null, [G(`
+    .KNK
+    .KNK
+    KNnK
+    KSK.
+    .K..`), 5, 0], [G(`
+    .KNK
+    KNNK
+    KNnK
+    KSsK
+    .KK.`), 5, 0], [G(`
+    ..KNK
+    .KNNK
+    KNNnK
+    KSKK.
+    .K...`), 4, 0]], AVANCE = [null, [G(`
+    KNK
+    KnK
+    KnK
+    .K.`), 6, 0], [G(`
+    KNK
+    KnK
+    .K.`), 6, 0], [G(`
+    KNK
+    KnK
+    .K.`), 6, -1]];
   const HEROS = {
     /* la casquette orange */
     '4-0': { sac: 1, pal: { ...COMMUN, Q: '#ffb662', O: '#fa8238', o: '#de5730', R: '#a9382f', r: '#64202e', N: '#4f6ca8', n: '#33467e', k: '#1d2346', Y: '#ffe25e', y: '#dd9a28', H: '#50506f', h: '#34334f', G: '#6c7596', g: '#474d70', j: '#25253f', F: '#ff8c46', f: '#cc5230', B: '#5c4d6e', b: '#3f334f', l: '#fffbe0' },
@@ -5340,8 +5394,9 @@ __prive.CZ_PERSOS8 = ({ mk }) => {
     const face = d === 0, av = marche ? (face ? [1, 1, 0, 0] : [1, 1, 1, 0])[q] : cours ? (q ? 0 : face ? 1 : 2) : 0, ar = marche ? (face ? [0, 1, 2, 1] : [0, 0, 1, 2])[q] : cours ? (q ? 3 : 2) : 0, bouge = marche || cours;
     const jambe = (gauche, devant) => { const h = devant ? av : ar; let im = habille(D, JAMBE[gauche ? 0 : 1]); if (bouge && h) { if (!devant && !face) im = change(im, SEMELLE); else if (devant !== face) im = change(im, { G: 'g', F: 'f', w: 'c' }); } pose(P, im, gauche ? 8 : 12, 25 - h); };
     if (bouge) { jambe(!A, false); jambe(A, true); } else { jambe(true, true); jambe(false, true); }
-    const A1 = (marche && q && q < 3) || cours ? (A ? 1 : -1) * (face ? 1 : -1) : 0, ec = cours ? 1 : 0, bras = () => { pose(P, BRAS, 6 - ec, Y - A1); pose(P, BRAS, 15 + ec, Y + A1, true); };
-    if (d === 3) { bras(); pose(P, D.torse[3], 8, Y); } else { pose(P, D.torse[0], 8, Y); bras(); } pose(P, T, 12 - (large >> 1), YT); return P; };
+    // chaque bras va à l'inverse de sa jambe. elan : 0 à 2 puis retour en marchant, 3 puis 2 en courant ; av_ : ce bras part-il vers l'avant ? De dos, c'est le bras qui recule qui est le plus près de nous.
+    const elan = marche ? [0, 1, 2, 1][q] : cours ? (q ? 2 : 3) : 0, bras = (gauche, dessus) => { const av_ = gauche !== A, pres = av_ === face, b = !elan ? [BRAS, 6, 0] : (face ? pres ? VA : VIENT : pres ? RECULE : AVANCE)[elan]; if (elan ? pres !== dessus : dessus !== face) return; pose(P, b[0], gauche ? b[1] : 24 - b[1] - b[0][0].length, Y + b[2], !gauche); };
+    bras(true, false); bras(false, false); pose(P, D.torse[d], 8, Y); bras(true, true); bras(false, true); pose(P, T, 12 - (large >> 1), YT); return P; };
   const ALLURES = ['arret', 'souffle', 'cligne', 'm0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'r0', 'r1', 'r2', 'r3'];
   /* toutes les poses d'un héros, dessinées une seule fois ; ensuite, une seule petite image posée à chaque tour, comme avant */
   const FAITS = {}, poses = cle => { if (FAITS[cle]) return FAITS[cle]; const D = HEROS[cle]; if (!D) return null; const doc = document, PO = [{}, {}, {}, {}], toile = () => { const c = doc.createElement('canvas'); c.width = L; c.height = H; return c; };
@@ -10445,13 +10500,13 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-20c', date: '20 décembre',
+  C.MAJ = { id: '2026-12-20d', date: '20 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: F => ['Les VRAIS CRIS des Pokémon !', 'Écoute bien au prochain combat.'],
+    bref: F => ['Les héros bougent mieux les bras !', 'Marche, cours, et regarde bien.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, '- Les vrais cris des Pokémon.', 'Et juste avant :', '- Un ascenseur au Safari.', '! La suite : les pages d\'après.'],
+      ['Mise à jour du ' + C.MAJ.date, '- Les héros bougent les bras.', 'Et juste avant :', '- Les vrais cris des Pokémon.', '! La suite : les pages d\'après.'],
+      ['Les bras des héros', 'Fini, la marche de robot !', '- Les coudes se plient.', '- Les bras se balancent.', '- De face comme de dos.', '! Ça se voit surtout en courant.'],
       ['Les vrais cris', 'Chaque Pokémon a sa vraie voix !', '- Quand il arrive en combat.', '- Sur sa fiche, au Pokédex.', '- Et quand il tombe K.O.', '! Trop fort ? Menu, puis Options.'],
-      ['L\'ascenseur du Safari', 'Juste à côté de l\'entrée :', '- Entre dans la cabine.', '- Choisis ton étage.', '- Il y en a un à chaque étage.', '! Un étage fermé reste fermé.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
