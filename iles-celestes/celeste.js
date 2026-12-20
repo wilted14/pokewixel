@@ -1,4 +1,4 @@
-(function () { try { if (window.parent !== window) { var t = window.parent.document.querySelector('script[src*="pokewixel.js"]'); if (t && t.getAttribute('src').indexOf('c530d6dcee') < 0 && !(Date.now() - sessionStorage.getItem('pokewixel-maj') < 12e4)) { sessionStorage.setItem('pokewixel-maj', Date.now()); window.parent.location.replace(window.parent.location.pathname + '?maj=c530d6dcee'); return; } } } catch (e) { }
+(function () { try { if (window.parent !== window) { var t = window.parent.document.querySelector('script[src*="pokewixel.js"]'); if (t && t.getAttribute('src').indexOf('b69eae1fdf') < 0 && !(Date.now() - sessionStorage.getItem('pokewixel-maj') < 12e4)) { sessionStorage.setItem('pokewixel-maj', Date.now()); window.parent.location.replace(window.parent.location.pathname + '?maj=b69eae1fdf'); return; } } } catch (e) { }
 var __pont = null; try { if (window.parent !== window && typeof window.parent.__celeste === 'function') __pont = window.parent.__celeste(document.currentScript); } catch (e) { }
 if (!__pont) { try { if (window.parent === window) return location.replace('../'); if (window.parent.__celeste && typeof window.parent.__celeste !== 'function') { if (!sessionStorage.getItem('pokewixel-relance')) { sessionStorage.setItem('pokewixel-relance', '1'); return window.parent.location.reload(); } document.body.innerHTML = '<p style="color:#fff;font:16px sans-serif;text-align:center;margin-top:40vh">Une mise à jour vient d’arriver. Ferme cette page et reviens dans quelques minutes.<br>Ta partie est bien gardée.</p>'; if (window.parent.__celeste.ready) window.parent.__celeste.ready(); } } catch (e) { } return; }
 try { sessionStorage.removeItem('pokewixel-relance'); } catch (e) { }
@@ -10500,13 +10500,13 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-20d', date: '20 décembre',
+  C.MAJ = { id: '2026-12-20e', date: '20 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: F => ['Les héros bougent mieux les bras !', 'Marche, cours, et regarde bien.'],
+    bref: F => ['Une nouvelle vidéo au lancement !', 'À revoir depuis l\'écran titre.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, '- Les héros bougent les bras.', 'Et juste avant :', '- Les vrais cris des Pokémon.', '! La suite : les pages d\'après.'],
+      ['Mise à jour du ' + C.MAJ.date, '- Une nouvelle vidéo au lancement.', 'Et juste avant :', '- Les héros bougent les bras.', '! La suite : les pages d\'après.'],
+      ['La nouvelle vidéo', 'Filmée dans le vrai jeu !', '- La fin montre le plus neuf.', '- Le menu du titre bouge.', '! À revoir sur l\'écran titre.'],
       ['Les bras des héros', 'Fini, la marche de robot !', '- Les coudes se plient.', '- Les bras se balancent.', '- De face comme de dos.', '! Ça se voit surtout en courant.'],
-      ['Les vrais cris', 'Chaque Pokémon a sa vraie voix !', '- Quand il arrive en combat.', '- Sur sa fiche, au Pokédex.', '- Et quand il tombe K.O.', '! Trop fort ? Menu, puis Options.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']

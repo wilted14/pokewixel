@@ -3215,7 +3215,7 @@ const SAVE = 'pokewixel-partie';
 const $ = id => document.getElementById(id);
 const cv = $('film'), g = cv.getContext('2d'), W = 640, H = 360;
 g.imageSmoothingEnabled = false;
-const fit = () => { const k = Math.min(innerWidth / W, innerHeight / H); for (const e of [cv, $('bande')]) { e.style.width = W * k + 'px'; e.style.height = H * k + 'px'; } };
+const fit = () => { const k = Math.min(innerWidth / W, innerHeight / H); for (const e of [cv, $('bande'), $('neuf'), $('vivant')]) { e.style.width = W * k + 'px'; e.style.height = H * k + 'px'; } };
 addEventListener('resize', fit); fit();
 // téléphone ou tablette : on le dit autrement, et la bande-annonce (15 Mo) ne se charge que si on la lance
 const TACTILE = navigator.maxTouchPoints > 0 && !!window.matchMedia && matchMedia('(pointer: coarse)').matches;
@@ -3228,7 +3228,12 @@ JEU.suite = (async () => { try {
   const page = await (await fetch('iles-celestes/index.html?h=' + Date.now())).text(), m = /src="(celeste\.js\?v=\w+)"(?: data-t="(\d+)")?/.exec(page); if (!m) return;
   const r = await fetch('iles-celestes/' + m[1]), l = r.body.getReader(), tout = +m[2] || 5e6; let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; n += value.length; JEU.p = Math.min(1, n / tout); JEU.t = performance.now(); }
 } catch (e) { /* tant pis : le jeu se chargera en l'ouvrant */ } finally { JEU.p = 1; JEU.fini = true; } })();
-const BANDE = 'pokewixel/bande-annonce.mp4', bandeLa = () => { const b = $('bande'); if (!b.getAttribute('src')) b.src = BANDE; return b; };
+// Trois vidéos tournées dans le vrai jeu (outils/tournage-pixel) : le film, qui ne change pas ; le morceau « NOUVEAU » de la fin, refait à chaque mise à jour ; et le monde qui vit derrière le menu.
+// v : à changer quand on refait une vidéo, sinon un navigateur garderait l'ancienne.
+const NOUVEAU = { id: '2026-12-20e', v: 1, textes: [[0, 2, 'L’Archipel des Mondes'], [2, 4, 'Des formes de toutes les régions'], [4, 7, 'Et tes amis avec toi']] };   // textes : début et fin en demi-mesures de la musique (1,07 s)
+const video = (id, src) => { const b = $(id); if (!b.getAttribute('src')) b.src = src; return b; }, coupeVideo = id => { const b = $(id); b.pause(); b.style.display = 'none'; if (b.getAttribute('src')) { b.removeAttribute('src'); b.load(); } };   /* coupeVideo : on arrête aussi de la télécharger */
+const bandeLa = () => video('bande', 'pokewixel/bande-annonce.mp4?v=2'), neufLa = () => { const b = video('neuf', 'pokewixel/nouveau.mp4?v=' + NOUVEAU.id + NOUVEAU.v); b.preload = 'auto'; return b; };
+const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData), vivantLa = () => { if (CALME) return; const b = video('vivant', 'pokewixel/titre.mp4?v=1'); b.preload = 'auto'; b.play().catch(() => { }); };   // si la personne a demandé moins de mouvement ou moins de données : l'image fixe reste
 JEU.suite.then(() => { if (!TACTILE && mode === 'attente' && ![1, 2, 3].some(lire)) { bandeLa().preload = 'auto'; } });   // la première fois seulement ; ensuite elle se charge si on la regarde
 const MOTS = ['La première fois, c\'est un peu plus long.', 'On réveille les Pokémon. Doucement. Sauf Ronflex.', 'On gonfle les nuages, un par un.', 'On peint les îles. Ne touche à rien, c\'est frais.', 'On cherche la tong de Castafiole.'];
 const attente = { on() { $('chargeM').textContent = MOTS[Math.random() * MOTS.length | 0]; $('charge').classList.add('on'); const u = () => { if (!$('charge').classList.contains('on')) return; $('chargeB').style.transform = 'scaleX(' + JEU.p + ')'; $('chargeT').textContent = JEU.fini ? 'Les îles se dessinent...' : 'Le jeu se charge... ' + Math.floor(JEU.p * 100) + ' %'; if (!JEU.fini) setTimeout(u, 120); }; u(); }, off() { $('charge').classList.remove('on'); } };
@@ -3326,23 +3331,27 @@ function logo() {
 
 /* ---------- la bande-annonce : de vraies images du jeu, montées comme un film ---------- */
 // la vidéo (pokewixel/bande-annonce.mp4, sans le son) est tournée dans le vrai jeu : outils/tournage-pixel. Ici : les textes et les éclairs, calés sur la musique.
-const TEXTES = [[0.7, 4.4, 'Au-dessus des nuages...'], [4.85, 8.8, '...flottent les Îles Célestes'], [9.1, 13.1, 'Pars avec tes Pokémon'], [13.4, 21.7, 'Des îles à explorer'], [22, 24.9, 'Un ciel à traverser'], [25.2, 31.4, 'Des Arènes à conquérir'], [31.6, 34.5, 'Des Pokémon chromatiques'], [34.8, 37.7, 'Des super chromatiques'], [38, 42, 'Des légendes à rencontrer'], [42.4, 47.2, 'Ton aventure commence ici']];
-const ECLAIRS = [4.69, 25.04, 31.47, 34.68];
-const FIN = 47.53, TOTAL = 53, bande = $('bande');
+const UM = 60 / 112.05 * 2, au = u => 4.69 + u * UM, T1 = 1201 / 30, FIN = 1426 / 30, TOTAL = FIN + 5.5, bande = $('bande'), neuf = $('neuf'), vivant = $('vivant');   // une demi-mesure ; le premier temps fort est à 4,69 s ; T1 : la fin du film, le début du morceau « NOUVEAU »
+const TEXTES = [[-4, 0, 'La nuit tombe sur les nuages...'], [0, 3, '...et le jour se lève'], [3, 6, 'Une ville dans le ciel'], [6, 9, 'Cours avec ton équipe'], [9, 17, 'Des mondes entiers à découvrir'], [17, 20, 'Choisis qui tu es'], [20, 24, 'Des combats plus beaux que jamais'], [24, 27, 'Des couleurs jamais vues'], [27, 30, 'Elles arrivent...'], [30, 33, '...et une seule se montre'], ...NOUVEAU.textes.map(([a, b, s]) => [33 + a, 33 + b, s])].map(([a, b, s]) => [au(a) + 0.1, au(b) - 0.1, s]);
+const ECLAIRS = [0, 9, 20, 33].map(au);
+let part = 0;   // 0 : le film ; 1 : le morceau « NOUVEAU »
 const ease = k => k * k * (3 - 2 * k);
 const ciel = () => { const s = IM.fond; if (s.complete && s.naturalWidth) g.drawImage(s, 0, 0, W, H); else { g.fillStyle = '#5aa8f0'; g.fillRect(0, 0, W, H); } };
 const etincelles = []; const brille = (n, x, y) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = 30 + Math.random() * 120; etincelles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 0.5 + Math.random() * 0.6, c: ['#ffffff', '#ffe46a', '#8fd8ff', '#ff8fc8'][i % 4] }); } };
 
 function scene(t, dt) {
-  if (t >= FIN) { bande.style.display = 'none'; titreFond(t - FIN, dt, true); const e = 1 - (t - FIN) / 0.5; if (e > 0) { g.globalAlpha = e; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; } return; }
-  bande.style.display = 'block'; g.clearRect(0, 0, W, H);
+  if (t >= FIN) { bande.style.display = neuf.style.display = 'none'; titreFond(t - FIN, dt, true); const e = 1 - (t - FIN) / 0.5; if (e > 0) { g.globalAlpha = e; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; } return; }
+  bande.style.display = 'block'; if (part) neuf.style.display = neuf.currentTime > 0 ? 'block' : 'none'; else if (t > 6) neufLa(); if (t > FIN - 5) vivantLa(); g.clearRect(0, 0, W, H);
   const noir = 1 - t / 1.1; if (noir > 0) { g.globalAlpha = noir; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
   for (const e of ECLAIRS) { const a = 0.75 * (1 - (t - e) / 0.3); if (t >= e && a > 0) { g.globalAlpha = a; g.fillStyle = '#fff'; g.fillRect(0, 44, W, 272); g.globalAlpha = 1; } }
+  if (part) { const k = Math.max(0, Math.min(1, (t - T1) * 5, (FIN - t) * 5)); ecrit('NOUVEAU', W / 2, 22 + Math.round(Math.sin(t * 5.87) * 2), 2, '#ffd23f', '#7a3c10', k); }
   const q = TEXTES.find(q => t >= q[0] && t < q[1]); if (q) ecrit(q[2], W / 2, 339, 2, '#ffffff', '#27356b', Math.max(0, Math.min(1, (t - q[0]) * 4, (q[1] - t) * 4)));
 }
-// le fond de l'écran titre : le ciel des îles, le logo qui arrive lettre par lettre, des étincelles
+// le fond de l'écran titre : le monde du jeu qui vit (titre.mp4 ; le ciel fixe en attendant qu'il arrive, puis il s'efface), le logo qui arrive lettre par lettre, des étincelles
+let voir = 0;
 function titreFond(u, dt, film) {
-  ciel(u); g.fillStyle = 'rgba(10,16,44,0.3)'; g.fillRect(0, 0, W, H);
+  const la = vivant.readyState >= 2 && vivant.currentTime > 0 && !vivant.error; vivant.style.display = la ? 'block' : 'none'; voir = la ? Math.min(1, voir + dt * 1.2) : 0;
+  g.clearRect(0, 0, W, H); if (voir < 1) { g.globalAlpha = 1 - voir; ciel(u); g.globalAlpha = 1; } g.fillStyle = 'rgba(10,16,44,0.34)'; g.fillRect(0, 0, W, H);
   const L = logo(), k = 3, lw = L.width * k, lh = L.height * k, y = film ? Math.max(60, 150 - u * 160) : 60;
   if (film && u < 1.2) { const n = Math.ceil(u / 1.2 * 9); g.save(); g.beginPath(); g.rect((W - lw) / 2, 0, lw * n / 9, H); g.clip(); g.drawImage(L, (W - lw) / 2, y, lw, lh); g.restore(); if (!titreFond.b) { titreFond.b = 1; brille(60, W / 2, y + lh / 2); } }
   else g.drawImage(L, (W - lw) / 2, y + Math.round(Math.sin(u * 2) * 2), lw, lh);
@@ -3356,7 +3365,8 @@ let mode = 'attente', t0 = 0, last = performance.now(), parti = false;
 // l'heure du film : celle de la vidéo tant qu'elle tourne (la musique est recalée dessus si besoin), puis celle de l'horloge
 function temps(now) {
   if (!parti) return 0; const t = (now - t0) / 1000;
-  if (t < FIN - 0.1 && !bande.error) { const v = bande.currentTime; if (Math.abs(v - t) > 0.04) t0 = now - v * 1000; if (!musique.paused && !musique.seeking && !bande.paused && bande.readyState >= 3 && Math.abs(musique.currentTime - v) > 0.12 && now - (temps.r || 0) > 1500) { temps.r = now; musique.currentTime = v; } return v; }
+  if (!part && t < FIN - 0.1 && (bande.ended || bande.currentTime >= T1 - 0.02)) { if (neuf.readyState >= 3 && !neuf.error) { part = 1; neuf.currentTime = 0; neuf.play().catch(() => { t0 = now - FIN * 1000; }); } else { t0 = now - FIN * 1000; return FIN; } }   // le morceau « NOUVEAU » n'est pas arrivé : on passe à l'écran titre
+  if (t < FIN - 0.1 && !bande.error) { const f = part ? neuf : bande, v = (part ? T1 : 0) + f.currentTime; if (Math.abs(v - t) > 0.04) t0 = now - v * 1000; if (!musique.paused && !musique.seeking && !f.paused && f.readyState >= 3 && Math.abs(musique.currentTime - v) > 0.12 && now - (temps.r || 0) > 1500) { temps.r = now; musique.currentTime = v; } return v; }
   return t;
 }
 function boucle(now) {
@@ -3369,12 +3379,12 @@ function boucle(now) {
   if (mode !== 'jeu') requestAnimationFrame(boucle);
 }
 const police = $('polices'); document.fonts && (police.media === 'print' ? new Promise(r => { police.addEventListener('load', r); police.addEventListener('error', r); }) : Promise.resolve()).then(() => document.fonts.load('32px "Press Start 2P"')).then(() => { LOGO = null; for (const k in glyphes) delete glyphes[k]; }).catch(() => { });
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.PW = { image: async t => { bandeLa(); mode = 'test'; if (t < FIN) { bande.currentTime = t; await new Promise(r => { bande.onseeked = r; }); } scene(t, 0); }, schling, etat: () => ({ mode, parti, film: bande.currentTime, musique: musique.currentTime, joue: !musique.paused, vol: musique.volume }) };   // sur l'ordinateur seulement : dessiner un instant précis du film (pour le vérifier)
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.PW = { image: async t => { bandeLa(); neufLa(); mode = 'test'; part = t >= T1 && t < FIN ? 1 : 0; if (t < FIN) { const f = part ? neuf : bande; await new Promise(r => { f.onseeked = r; f.currentTime = Math.max(0.01, part ? t - T1 : t); }); } scene(t, 0); }, schling, etat: () => ({ mode, parti, part, film: part ? T1 + neuf.currentTime : bande.currentTime, fond: vivant.currentTime, voir, musique: musique.currentTime, joue: !musique.paused, vol: musique.volume }) };   // sur l'ordinateur seulement : dessiner un instant précis du film (pour le vérifier)
 requestAnimationFrame(boucle);
 
 function film(voulu) {
   bandeLa(); if (!voulu) setTimeout(() => { if (mode === 'film' && !parti) versTitre(); }, 4000);   // connexion lente : pas de film, on joue
-  mode = 'film'; parti = false; t0 = performance.now(); titreFond.b = 0; $('lancer').classList.remove('on'); $('titre').classList.remove('on'); $('passer').style.display = 'block';
+  mode = 'film'; parti = false; part = 0; coupeVideo('neuf'); coupeVideo('vivant'); voir = 0; t0 = performance.now(); titreFond.b = 0; $('lancer').classList.remove('on'); $('titre').classList.remove('on'); $('passer').style.display = 'block';
   if (bande.error) return versTitre();   // la vidéo n'est pas arrivée : on va droit à l'écran titre
   bande.currentTime = 0; musique.pause(); musique.currentTime = 0; musique.volume = volTitre();
   if (bande.readyState >= 3) musique.play().catch(() => { });
@@ -3383,7 +3393,7 @@ function film(voulu) {
 }
 function versTitre() {
   if (mode === 'titre') return; mode = 'titre'; t0 = performance.now(); $('passer').style.display = 'none';
-  bande.pause(); bande.style.display = 'none'; bande.removeAttribute('src'); bande.load(); /* on arrête de la télécharger */ if (musique.paused) { musique.volume = 0; musique.play().catch(() => { }); fondu(musique, volTitre(), 1200); }   // la même musique continue
+  coupeVideo('bande'); coupeVideo('neuf'); part = 0; vivantLa(); if (musique.paused) { musique.volume = 0; musique.play().catch(() => { }); fondu(musique, volTitre(), 1200); }   // la même musique continue
   majTitre();
 }
 /* ---------- les écrans du titre : un seul à la fois ---------- */
@@ -3626,7 +3636,7 @@ addEventListener('keydown', e => {   // flèches pour passer d'un bouton à l'au
 function jouer(m, state, start, heros) {
   const HEROS = heros || (state && state.hero) || null, N = emplacement;   // N : la sauvegarde de cette partie, fixée ici une fois pour toutes
   let joue = state && state.temps || 0, averti = false; const tic = setInterval(() => { if (!document.hidden) joue++; }, 1000);   // le temps de jeu, en secondes (la page cachée ne compte pas)
-  mode = 'jeu'; montre(''); fondu(musique, 0, 600, () => musique.pause());
+  mode = 'jeu'; coupeVideo('vivant'); montre(''); fondu(musique, 0, 600, () => musique.pause());
   const f = document.createElement('iframe'); f.id = 'jeu'; f.title = 'PokeWixel'; f.allow = 'autoplay';
   const fermer = () => { clearInterval(tic); attente.off(); f.style.opacity = '0'; setTimeout(() => { f.remove(); __pont = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
   __pont = { mods: __m,
