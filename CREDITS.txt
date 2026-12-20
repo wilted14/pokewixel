@@ -17,10 +17,12 @@ Nintendo, Game Freak et The Pokémon Company.
 - Centre Pokémon, maisons, mare, fleurs : dessinés pour le jeu
 - Bâtiments extérieurs (maisons, Centre, Arène, Boutique) : redessinés par le code du jeu (iles-celestes/art.js), aucune image reprise
 - Musiques des Îles Célestes (iles-celestes/musiques/ : ville, route, Centre, Boutique, Arène, grottes, combats sauvages, dresseurs, Pflicht, champions Max et K6, Pokémon légendaires, îles à énigmes) : morceaux « Pixelaise », « Pixel Petanque », « Pixel Peace », « Grotte Pixel », « légende pixel », « Pixel Pokémon », « Pixel Battler » et « Pixel Safari », fournis par le créateur du jeu (faits avec Suno)
-- Thème du champion Toji, airs « un dresseur t'a vu », « victoire » et « capture », cris des Pokémon et bruitages : composés pour le jeu et joués par le code (iles-celestes/musique.js, combat.js)
+- Thème du champion Toji, airs « un dresseur t'a vu », « victoire » et « capture », cris de secours et bruitages : composés pour le jeu et joués par le code (iles-celestes/musique.js, combat.js)
 - Thèmes des rencontres sauvages (quatre airs qui tournent) et seconds airs de la ville, de la route, du Centre, de la Boutique, des grottes et de l'Arène : composés pour le jeu et joués par le code (iles-celestes/musique-sauvage.js, musique-lieux.js)
 
 Images des Pokémon (combats, écran de choix) : dépôt PokeAPI/sprites — https://github.com/PokeAPI/sprites
+Cris des Pokémon (iles-celestes/cris/) : dépôt PokeAPI/cries — https://github.com/PokeAPI/cries ; sons © The Pokémon Company
+  (modifié : convertis en MP3, mis au même volume, silences retirés)
 Petits dessins des Pokémon (dehors, équipe, Boîte PC ; dossier iles-celestes/petits/) : pokeemerald-expansion 1.17.2, par RHH (Rom Hacking Hideout) et tous ses contributeurs
   https://github.com/rh-hideout/pokeemerald-expansion — liste complète des contributeurs : https://github.com/rh-hideout/pokeemerald-expansion/blob/master/CREDITS.md
   Ajout des dessins de marche et des différences mâle / femelle : kittenchilly ; pas de côté de Krabby et Krabboss : rayrobdod. Merci aussi aux planches « DS Style Gen VI Sprites » et « Gen VII and Beyond Sprites » de PokéCommunity
