@@ -10510,7 +10510,7 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
     bref: F => ['Cache l\'équipe et le menu : une petite croix !', 'Échange : choisis comme dans la Boîte PC.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, '- Cacher l\'équipe, le menu.', '- L\'échange, en Boîte PC.', '- Tour : battu, il s\'en va.', 'Et juste avant :', '- Vrais objets, capture.', '! La suite : les pages d\'après.'],
+      ['Mise à jour du ' + C.MAJ.date, '- Cacher l\'équipe, le menu.', '- L\'échange, en Boîte PC.', F.ligue ? '- Paradoxes : mieux payés.' : '- Tour : battu, il s\'en va.', 'Et juste avant :', '- Vrais objets, capture.', '! La suite : les pages d\'après.'],
       ['Cacher l\'écran', 'Pour admirer le décor !', '- La petite croix : caché.', '- La flèche au bord : revenu.', '! Manette : ZL et ZR.'],
       ['Choisir pour échanger', 'Le même écran que la Boîte PC !', '- 30 Pokémon d\'un coup.', '- Voir de près, ou proposer.', '! Un cadenas ? Il reste avec toi.'],
       ['Les vrais objets', 'Tout le Sac est redessiné !', '- Balls, potions, baies, CT.', '- Chaque Méga-Gemme a ses', 'propres couleurs.'],
@@ -12510,8 +12510,8 @@ C.Combat = ui => {
   /* les légendaires et les fabuleux : interdits à Nuaméa (demande du 2026-12-17). Le train ne les prend pas, et la Boîte ne les rend pas là-haut. */
   const LEGENDES = new Set([1034, 1035, 144, 145, 146, 150, 151, 243, 244, 245, 249, 250, 251, 772, 773, 905, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1014, 1015, 1016, 1017, 1024, 1025]); for (const [a, b] of [[377, 386], [480, 494], [638, 649], [716, 721], [785, 809], [888, 898]]) for (let d = a; d <= b; d++) LEGENDES.add(d);
   C.legendaire = m => !!m && LEGENDES.has(+(m.dex || m)); C.troisOiseaux = () => { const f = C.flags && C.flags.nu && C.flags.nu.f; return !!(f && f.o_nid && f.o_crat && f.o_arti); }; C.versNimbalene = () => C.troisOiseaux() && (((C.flags || {}).nu || {}).b & 7) === 7; C.sansLegende = () => !!(C.flags && C.flags.nu && C.flags.nu.on) && !C.troisOiseaux();   // les trois oiseaux capturés : plus rien n'est interdit, et la Terre Ferme s'ouvre
-  // Terhal, Métang, Métalosse et Flotte-Mèche ont le taux de capture d'un légendaire (3), mais n'en sont pas : ils se vendent comme les autres (2026-12-18)
-  const PRIX_LEG = new Set([1028, 1029, 1030, 1031, 1032, 1033, 151, 251, 384, 489, 492, 792, 1003, 1005, 1006]), FAUX_LEG = new Set([374, 375, 376, 987]), precieux = d => !FAUX_LEG.has(+d) && (((spec(d) || [])[3] || 255) <= 3 || PRIX_LEG.has(+d) || LEGENDES.has(+d));
+  // Terhal, Métang et Métalosse ont le taux de capture d'un légendaire (3), mais n'en sont pas : ils se vendent comme les autres (2026-12-18). TOUS les Paradoxes se vendent comme des légendaires (2026-12-20 : Flotte-Mèche valait quatre fois moins que Rugit-Lune)
+  const PRIX_LEG = new Set([984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995, 1009, 1010, 1020, 1021, 1022, 1023, 1028, 1029, 1030, 1031, 1032, 1033, 151, 251, 384, 489, 492, 792, 1003, 1005, 1006]), FAUX_LEG = new Set([374, 375, 376]), precieux = d => !FAUX_LEG.has(+d) && (((spec(d) || [])[3] || 255) <= 3 || PRIX_LEG.has(+d) || LEGENDES.has(+d));
   // qui évolue en qui, à l'envers ; rempli à la première vente
   const evos = d => { const p = BR && BR.species(d); return (EVO_FIX[d] || (p && p.evo) || []).filter(e => e.to !== d); };
   let AVANT = null; const avantEvo = d => { if (!AVANT) { AVANT = {}; for (const i of Array.from({ length: 1035 }, (_, k) => k + 1).concat(Object.keys(C.FRM || {}).map(Number))) for (const e of evos(i)) if (!AVANT[e.to]) AVANT[e.to] = i; } return AVANT[d]; };
