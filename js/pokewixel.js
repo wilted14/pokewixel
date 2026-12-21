@@ -3230,7 +3230,7 @@ JEU.suite = (async () => { try {
 } catch (e) { /* tant pis : le jeu se chargera en l'ouvrant */ } finally { JEU.p = 1; JEU.fini = true; } })();
 // Trois vidéos tournées dans le vrai jeu (outils/tournage-pixel) : le film, qui ne change pas ; le morceau « NOUVEAU » de la fin, refait à chaque mise à jour ; et le monde qui vit derrière le menu.
 // v : à changer quand on refait une vidéo, sinon un navigateur garderait l'ancienne.
-const NOUVEAU = { id: '2026-12-21a', v: 1, textes: [[0, 2, 'Un escalier dans les nuages'], [2, 4, 'Une île rien qu\'à toi'], [4, 7, 'Et ta vitrine d\'objets !'] ] };   // textes : début et fin en demi-mesures de la musique (1,07 s)
+const NOUVEAU = { id: '2026-12-21b', v: 1, textes: [[0, 2, 'Rosine ouvre sa boutique !'], [2, 4, 'Un moulin, une cascade...'], [4, 7, 'Des tapis et des poupées !'] ] };   // textes : début et fin en demi-mesures de la musique (1,07 s)
 const video = (id, src) => { const b = $(id); if (!b.getAttribute('src')) b.src = src; return b; }, coupeVideo = id => { const b = $(id); b.pause(); b.style.display = 'none'; if (b.getAttribute('src')) { b.removeAttribute('src'); b.load(); } };   /* coupeVideo : on arrête aussi de la télécharger */
 const bandeLa = () => video('bande', 'pokewixel/bande-annonce.mp4?v=2'), neufLa = () => { const b = video('neuf', 'pokewixel/nouveau.mp4?v=' + NOUVEAU.id + NOUVEAU.v); b.preload = 'auto'; return b; };
 const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData), vivantLa = () => { if (CALME) return; const b = video('vivant', 'pokewixel/titre.mp4?v=1'); b.preload = 'auto'; b.play().catch(() => { }); };   // si la personne a demandé moins de mouvement ou moins de données : l'image fixe reste
