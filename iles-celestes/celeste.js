@@ -10721,12 +10721,12 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-21g', date: '21 décembre',
+  C.MAJ = { id: '2026-12-21h', date: '21 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: F => ['Ton Pokémon creuse ? Tourne-toi, fais deux pas : il CONTINUE !'],
+    bref: F => [F.lg && F.lg.d && F.lg.d.fini3 ? 'Safari, étage 7 : de NOUVEAUX Pokémon. Des beaux. Des forts. Des chers !' : 'De nouveaux Pokémon dans les herbes de ton île !'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, saf7 = F.lg && F.lg.d && F.lg.d.fini3, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, ...(saf7 ? ['- Safari : le 7e étage.'] : []), '- Ton île : des herbes pleines.', '- La chaîne fait briller.', '! La suite : les pages d\'après.'],
-      ...(saf7 ? [['MINUIT PILE', 'Le 7e étage du Safari !', '- L\'escalier : nord de l\'étage 6.', '- Cinq quartiers. Que des RARES.', '! Et un ours. Quelque part.']] : []),
+      ['Mise à jour du ' + C.MAJ.date, ...(saf7 ? ['- Safari 7 : plus beaux, plus forts.'] : []), '- Ton île : des herbes pleines.', '- La chaîne fait briller.', '! La suite : les pages d\'après.'],
+      ...(saf7 ? [['MINUIT PILE a changé', 'Le 7e étage du Safari.', '- Ectoplasma, Léviator, Nymphali...', '- Très rares : Lucario, Carchacrok.', '! Ils se vendent plus cher !']] : []),
       ['Ton île se remplit', 'Tes hautes herbes sont pleines !', '- Trois RARES par jour.', '- Rien que pour toi.', '! Rosine te dit lesquels.'],
       ['La chaîne fait briller', 'Bats le même Pokémon, à la suite.', '- Il vient et BRILLE plus !', '- À 10 : x3. À 20 : x5. À 50 : x11.', '! Un AUTRE qui brille ne la casse pas.'],
       ['Le compteur de chaîne', 'Tout petit, en bas à droite.', '- La croix le cache.', '- Le maillon le ramène.', '- Manette : ZR.', '! Fuir brise la chaîne.'],
@@ -17732,11 +17732,13 @@ C.OubliSafari = K => {
   const T6 = I6.map((L, k) => { const R6 = [...TR6, ...UC6.map(([d, q, p]) => [d, k === 4 ? q * 3 : q, p]), ...ME6], reste = 100 - R6.reduce((a, q) => a + q[1], 0), s = L.reduce((a, q) => a + q[1], 0); return [...L.map(([d, q, p]) => [d, q / s * reste, p]), ...R6]; });
   ET.push({ lv: [87, 90], nom: 'Archipel des Mondes', T: [...new Map(T6.flat().map(q => [q[0], q])).values()] });
   /* le 7e étage, Minuit Pile (ses demandes du 2026-12-21) : le même droit d'entrée que le 6e. Pas de Roi, pas de légendaire. Cinq quartiers (dans l'ordre de r.ile : marais, verger, ruelle, falaise, récif), chacun ses RARES (R7) et ses TRÈS RARES à l'étoile d'or (O7).
-     Les parts sont des pourcentages vrais (vois vide). Ses demandes, le même jour : les très rares « vraiment très rares » (1,3 % ; Trioxhydre 1 %), mais Laggron, Aligatueur, Séviper et Mangriff « un petit peu quand même » (2,5 %) ; et Tranchodon à 0,8 %, étoile rouge, à la falaise.
+     Les parts sont des pourcentages vrais (vois vide). Ses demandes, le même jour : les très rares « vraiment très rares » (1,3 % ; Trioxhydre, Lanssorien et Carchacrok 1 %), mais Laggron, Aligatueur, Séviper et Mangriff « un petit peu quand même » (2,5 %) ; et Tranchodon à 0,8 %, étoile rouge, à la falaise.
      22 % (34 % dans les deux quartiers qui n'ont que deux rares) sont des visiteurs, les rares des autres quartiers ; le reste va aux rares du quartier.
      Ursaking, étoile rouge : 0,5 %, dans UN SEUL quartier, qui change chaque jour (quartierUrs). On ne dit jamais lequel. */
-  const R7 = [[[709, 10, 3.4], [902, 9, 3]], [[414, 9, 3.6], [416, 8, 3.2], [428, 9, 3.6]], [[510, 10, 3.6], [828, 9, 3.4], [945, 8, 3.2]], [[346, 9, 3.4], [409, 9, 3.4], [213, 9, 3.6]], [[550, 10, 3.6], [847, 8, 3]]];
-  const O7 = [[[336, 2.5, 2], [260, 2.5, 1.6], [160, 2.5, 1.6], [1013, 1.3, 1.6]], [[335, 2.5, 2], [842, 1.3, 1.8], [1011, 1.3, 1.6]], [[966, 1.3, 1.6], [855, 1.3, 1.6]], [[900, 1.3, 1.6], [934, 1.3, 1.6], [635, 1, 1.2], [612, 0.8, 1.1]], [[976, 1.3, 1.8], [350, 1.3, 1.6]]], URS = 901, URSP = 0.5;
+  /* Refait le 2026-12-21 (sa demande : enlever « ceux qui sont nuls, genre Papilord ou Caratroc », et mettre des puissants, très beaux, que tout le monde aime, un peu plus chers à la revente). Les parts n'ont pas bougé. Pas de commun des étages 1 à 5 dans O7 : il y prendrait l'étoile d'or.
+     Ceux qui n'existaient qu'ici (Caratroc, Bargantua, Délestin, Embrochet) vivent maintenant dans les herbes de l'île (outils/chezmoi/conv.js) ; les autres s'obtiennent en faisant évoluer. */
+  const R7 = [[[94, 10, 3.2], [609, 9, 3], [902, 8, 3]], [[282, 10, 3.2], [700, 10, 3.2], [671, 8, 3]], [[197, 10, 3.2], [229, 9, 3.4], [571, 9, 3.2]], [[697, 10, 3], [699, 10, 3], [567, 8, 2.8]], [[130, 10, 3], [131, 10, 3.2], [693, 8, 3.4]]];
+  const O7 = [[[336, 2.5, 2], [260, 2.5, 1.6], [160, 2.5, 1.6], [887, 1, 1.2]], [[335, 2.5, 2], [212, 1.3, 1.6], [1019, 1.3, 1.6]], [[448, 1.3, 1.6], [983, 1.3, 1.4]], [[900, 1.3, 1.6], [445, 1, 1.2], [635, 1, 1.2], [612, 0.8, 1.1]], [[230, 1.3, 1.6], [350, 1.3, 1.6]]], URS = 901, URSP = 0.5;
   const T7 = R7.map((L, k) => { const S = A => A.reduce((a, q) => a + q[1], 0), V = R7.flatMap((q, j) => j === k ? [] : q), vis = L.length > 2 ? 22 : 34, reste = 100 - vis - S(O7[k]); return [...L.map(([d, q, p]) => [d, q / S(L) * reste, p]), ...V.map(([d, q, p]) => [d, q / S(V) * vis, p]), ...O7[k], [URS, 0, 1]]; });
   ET.push({ lv: [89, 92], nom: 'Minuit Pile', T: [...new Map(T7.flat().map(q => [q[0], q])).values()] });
   const quartierUrs = () => { const d = new Date(); return floor(C.hash(d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(), 901, 77) * 5); };
@@ -25314,11 +25316,11 @@ const JOURS = [
   { b: 1, n: 'Plein soleil', m: 'soleil', c: [328, 449, 551, 27, 556, 343], r: [443, 562], t: [246] },
   { b: 48, n: 'Automne', m: 'automne', c: [161, 163, 204, 708, 710, 165], r: [198, 359], t: [570] },
   { b: 5, n: 'Cerisiers en fleur', m: 'sakura', c: [420, 669, 35, 187, 280, 300], r: [175, 700], t: [764] },
-  { b: 20, n: 'Pluie sur le lagon', m: 'pluie', c: [54, 60, 194, 183, 270, 422], r: [147, 131], t: [349] },
+  { b: 20, n: 'Pluie sur le lagon', m: 'pluie', c: [54, 60, 194, 183, 270, 422, 846, 976], r: [147, 131], t: [349] },
   { b: 37, n: 'Forêt des lucioles', m: 'foret', c: [10, 43, 191, 287, 406, 167], r: [123, 214], t: [133] },
   { b: 41, n: 'Nuit lavande', m: 'nuit', c: [92, 200, 355, 425, 177, 307], r: [137, 63], t: [374] },
 ];
-const BIO_P = { 0: { c: [77, 83, 241, 234, 203, 417], r: [128, 587], t: [113] }, 10: { c: [285, 214, 415, 412, 590, 702], r: [123, 127], t: [701] }, 47: { c: [548, 191, 315, 273, 546, 556], r: [357, 470], t: [455] }, 6: { c: [222, 120, 366, 690, 341, 72], r: [771, 746], t: [369] } };
+const BIO_P = { 0: { c: [77, 83, 241, 234, 203, 417], r: [128, 587], t: [113] }, 10: { c: [285, 214, 415, 412, 590, 702, 213], r: [123, 127], t: [701] }, 47: { c: [548, 191, 315, 273, 546, 556], r: [357, 470], t: [455] }, 6: { c: [222, 120, 366, 690, 341, 72, 550], r: [771, 746], t: [369] } };
 for (const J of JOURS) BIO_P[J.b] = J;
 /* les rares À SOI (sa demande du 2026-12-21 : « qu'il y ait des Pokémon rares, mais que ça soit différent pour chacun ») : trois rares et un très rare tirés pour CE joueur et CE jour. Ni starter, ni légendaire, ni Paradoxe, ni Pokémon réservé au Safari ; tous à leur premier stade, ou sans évolution : ils ont l'air normaux à tous les niveaux. */
 const PERSO_R = [106, 107, 115, 132, 227, 241, 302, 303, 337, 338, 345, 347, 351, 357, 358, 359, 369, 408, 410, 433, 441, 455, 531, 561, 564, 587, 607, 621, 626, 631, 679, 696, 698, 701, 702, 714, 744, 746, 764, 771, 774, 776, 777, 780, 821, 845, 859, 870, 874, 876, 877, 921, 926, 935, 940, 967, 973, 978], PERSO_T = [113, 131, 143, 147, 246, 371, 374, 442, 443, 446, 447, 479, 570, 633, 636, 704, 782, 884, 885, 996];
