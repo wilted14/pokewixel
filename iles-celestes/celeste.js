@@ -24635,10 +24635,10 @@ C.ChezMoiInit = kit => {
     const tx = Math.floor((hero.x + 8) / 16), ty = Math.floor((hero.y + 8) / 16); if (ty < ESC.y0 || ty > ESC.y1 || tx < ESC.porte - 1) return;
     ENTREE = true; kit.held && (kit.held.length = 0);
     const v = document.createElement('div'); v.style.cssText = 'position:fixed;inset:0;background:#e8f4ff;opacity:0;z-index:1001;transition:opacity .8s;pointer-events:none'; document.body.appendChild(v); requestAnimationFrame(() => v.style.opacity = 1);
-    setTimeout(() => { monter(); API.ouvrirIle(); ENTREE = false; requestAnimationFrame(() => { v.style.transition = 'opacity 1.1s'; v.style.opacity = 0; setTimeout(() => v.remove(), 1200); }); }, 850);
+    setTimeout(() => { try { monter(); API.ouvrirIle(); } catch (e) { console.warn('île', e); if (API) API.secours(); else kit.warp(47, 14, 1); } ENTREE = false; requestAnimationFrame(() => { v.style.transition = 'opacity 1.1s'; v.style.opacity = 0; setTimeout(() => v.remove(), 1200); }); }, 850);
   }
   // la vitrine seule, depuis le Menu du jeu (où qu'on soit)
-  function vitrine(fin) { monter(); finVitrine = fin; API.ouvrirSeule(); }
+  function vitrine(fin) { try { monter(); finVitrine = fin; API.ouvrirSeule(); } catch (e) { console.warn('vitrine', e); if (API) API.secours(); else fin(); } }
   setInterval(() => { if (API) API.sauve(); }, 20000);   // l'île se sauve toute seule, de temps en temps
 
   function ile() {
@@ -24818,6 +24818,11 @@ async function pokemon(dex) {
   const NUM = [0, 4, 6, 2]; return POKE[dex] = { vue: (dir, pas) => F[NUM[dir] + pas] };
 }
 
+// l'image d'un Pokémon dehors, dessinée par le jeu lui-même : sa vraie couleur (chromatique, super, secrète...), ses formes, et les Pokémon qui n'ont pas de petit dessin. null : elle arrive (2026-12-21)
+const MIROIR = new WeakMap(), retourne = im => { let c = MIROIR.get(im); if (!c) { c = document.createElement('canvas'); c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height; const x = c.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(im, 0, 0); MIROIR.set(im, c); } return c; };
+const prete = im => im && (im.complete === undefined || im.complete) && (im.naturalWidth || im.width) ? im : null;
+function imPok(d, sh, dir, pas) { const D = C.dessinee(d, sh); if (D === 0) return null; if (D) return prete(D.vue(dir, pas)); const im = prete(C.dehors(d, sh, dir)); return im && dir === 2 ? retourne(im) : im; }
+
 /* ================= ce qui est posé, et ce qui bloque ================= */
 const dans = (x, y, r) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
 // la barrière du pré : le tour, sauf deux entrées (à gauche, en face du chemin, et en bas)
@@ -24911,8 +24916,8 @@ function scene(t) {
   for (const d of etat.decos) { const im = imDeco(d.k); if (!im) continue; const w = largeur(im); L.push({ y: (d.y + 1) * T - 1, f: () => { ombre((d.x + w / 2) * T, (d.y + 1) * T - 2, Math.min(11, im.width / 3)); g.drawImage(im, Math.round((d.x + w / 2) * T - im.width / 2), (d.y + 1) * T - im.height); } }); }
   GENS.forEach(p => L.push({ y: (p.y + 1) * T - 2, f: () => { ombre((p.x + 0.5) * T, (p.y + 1) * T - 3, 6); pnj((p.x + 0.5) * T, (p.y + 1) * T - 2, p.perso, p.parle ? p.dir : 0); if (p.chapeau) chapeau((p.x + 0.5) * T, (p.y + 1) * T - 2, t); } }));
   if (CLOT) for (const k of BARRIERE) { const [i, j] = k.split(',').map(Number); if (!barriere(i, j)) continue; L.push({ y: (j + 1) * T - 3, f: () => g.drawImage(CLOT, i * T, (j + 1) * T - CLOT.height - 1) }); }
-  for (const o of SAUV_L) { const P = POKE[o.d]; if (!P) continue; const bouge = Math.hypot(o.tx - o.x, o.ty - o.y) > 1, im = P.vue(o.dir, bouge ? Math.floor(t / 200) & 1 : Math.floor(t / 650 + o.x) & 1); L.push({ y: o.y, f: () => { if (o.ob && o.a > 0.5) lueur(o.x, o.y - im.height / 2, im.width, t); g.globalAlpha = o.a; g.drawImage(im, Math.round(o.x - im.width / 2), Math.round(o.y - im.height + 4)); g.globalAlpha = 1; touffe(o.x, o.y + 4, im.width + 2); if (o.ob && o.a > 0.5) brille(o.x, o.y - im.height / 2, im.width, t); } }); }
-  for (const b of BETES) { const P = POKE[b.d]; if (!P) continue; const bouge = Math.hypot(b.tx - b.x, b.ty - b.y) > 1, im = P.vue(b.dir, bouge ? Math.floor(t / 230) & 1 : (b.sieste > 0 ? 0 : Math.floor(t / 800 + b.x) & 1)); L.push({ y: b.y, f: () => { ombre(b.x, b.y - 1, Math.max(5, im.width * 0.3)); g.drawImage(im, Math.round(b.x - im.width / 2), Math.round(b.y - im.height + 1)); if (b.sieste > 0) { g.fillStyle = '#fff'; g.font = 'bold 7px sans-serif'; g.fillText('z', Math.round(b.x + im.width / 2 - 2), Math.round(b.y - im.height - 2 - (t / 300 % 4))); } } }); }
+  for (const o of SAUV_L) { const bouge = Math.hypot(o.tx - o.x, o.ty - o.y) > 1, im = imPok(o.d, 0, o.dir, bouge ? Math.floor(t / 200) & 1 : Math.floor(t / 650 + o.x) & 1); if (!im) continue; L.push({ y: o.y, f: () => { if (o.ob && o.a > 0.5) lueur(o.x, o.y - im.height / 2, im.width, t); g.globalAlpha = o.a; g.drawImage(im, Math.round(o.x - im.width / 2), Math.round(o.y - im.height + 4)); g.globalAlpha = 1; touffe(o.x, o.y + 4, im.width + 2); if (o.ob && o.a > 0.5) brille(o.x, o.y - im.height / 2, im.width, t); } }); }
+  for (const b of BETES) { const bouge = Math.hypot(b.tx - b.x, b.ty - b.y) > 1, im = imPok(b.d, b.v || 0, b.dir, bouge ? Math.floor(t / 230) & 1 : (b.sieste > 0 ? 0 : Math.floor(t / 800 + b.x) & 1)); if (!im) continue; L.push({ y: b.y, f: () => { ombre(b.x, b.y - 1, Math.max(5, im.width * 0.3)); g.drawImage(im, Math.round(b.x - im.width / 2), Math.round(b.y - im.height + 1)); if (b.sieste > 0) { g.fillStyle = '#fff'; g.font = 'bold 7px sans-serif'; g.fillText('z', Math.round(b.x + im.width / 2 - 2), Math.round(b.y - im.height - 2 - (t / 300 % 4))); } } }); }
   for (const o of etat.dehors) L.push({ y: (o.y + 1) * T - 1, f: () => socle(o, t, true) });
   if (visite) for (const a of AMIS) if (!a.dedans) heros(L, a.h, a.x, a.y, a.dir, a.va, t, a.nom, a.ob);
   if (moi.lieu === 'ile') heros(L, HEROS(), moi.x, moi.y, moi.dir, moi.va, t, null, VTV.porte.moi); suiveur(L, t);
@@ -25285,7 +25290,7 @@ function suivre(dt) {
   if (L > 0.5) { const k = Math.min(1, dt * 9); SUIT.x += dx * k; SUIT.y += dy * k; if (L > 1.5) SUIT.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 2) : (dy > 0 ? 0 : 3); }
 }
 function suiveur(L, t) {
-  const P = POKE[etat.compagnon]; if (!P) return; const im = P.vue(SUIT.dir, SUIT.va ? Math.floor(t / 200) & 1 : Math.floor(t / 700) & 1), ob = VTV.porte.pok;
+  if (!etat.compagnon) return; const im = imPok(SUIT.d || etat.compagnon, SUIT.v || 0, SUIT.dir, SUIT.va ? Math.floor(t / 200) & 1 : Math.floor(t / 700) & 1); if (!im) return; const ob = VTV.porte.pok;
   L.push({ y: SUIT.y, f: () => { const cr = SUIT.creuse > 0, x0 = Math.round(SUIT.x - im.width / 2), y0 = Math.round(SUIT.y - im.height + 1) - (cr && Math.floor(t / 120) % 2 ? 2 : 0);
     if (cr) for (let k = 0; k < 5; k++) { const q = ((t / 500) + k / 5) % 1, dx = (k % 2 ? 1 : -1) * (4 + q * 9), dy = -Math.sin(q * Math.PI) * 9; g.fillStyle = k % 2 ? '#8a6038' : '#b08050'; g.fillRect(Math.round(SUIT.x + dx), Math.round(SUIT.y - 2 + dy), 2, 2); } ombre(SUIT.x, SUIT.y - 1, Math.max(5, im.width * 0.3)); if (ob) V.porte(g, ob[0], ob[1], im, x0, y0, SUIT.dir, t, 0); g.drawImage(im, x0, y0); if (ob) V.porte(g, ob[0], ob[1], im, x0, y0, SUIT.dir, t, 1); if (herbe(SUIT.x, SUIT.y)) touffe(SUIT.x, SUIT.y + 1, im.width + 2); } });
 }
@@ -25308,7 +25313,7 @@ function ouEst(k, r) { return porteQui(k, r) || (etat.int.objets.some(o => o.k =
 function rentrer(k, r) { const a = porteQui(k, r); if (a) VTV.porte[a] = null; etat.int.objets = etat.int.objets.filter(o => !(o.k === k && o.r === r)); etat.dehors = etat.dehors.filter(o => !(o.k === k && o.r === r)); }
 function socle(o, t, dehors) { const cx = (o.x + 1) * T, by = (o.y + 1) * T - 2; if (dehors) { ombre(cx, by + 1, 12); g.fillStyle = '#5a5068'; g.fillRect(cx - 10, by - 7, 20, 7); g.fillStyle = '#8a82a0'; g.fillRect(cx - 10, by - 7, 20, 2); } g.fillStyle = '#3a3048'; g.beginPath(); g.ellipse(cx, by - (dehors ? 7 : 0), 11, 4, 0, 0, 7); g.fill(); g.fillStyle = o.r ? '#e0b030' : '#9aa6cc'; g.beginPath(); g.ellipse(cx, by - 2 - (dehors ? 7 : 0), 10, 3.5, 0, 0, 7); g.fill(); g.fillStyle = o.r ? '#fff0a8' : '#e4ecff'; g.fillRect(cx - 6, by - 4 - (dehors ? 7 : 0), 12, 1); g.drawImage(V.image(o.k, !!o.r, t), cx - 24, by - 4 - (dehors ? 7 : 0) - V.pied(o.k)); }
 function ouvrirVitrine(onglet) { if (dialogue) { $('bulle').classList.remove('vue'); dialogue = null; } zoomOuvert = true; $('zoom').classList.remove('cache'); touches.clear(); dirPad = -1; if (!zItem()) { const i = SLOTS.findIndex(q => aObjet(q.k, q.r)); if (i >= 0) zSel = i; } zChoix(onglet || 'obj'); $('z-fermer').focus(); }
-function fermerVitrine() { zoomOuvert = false; $('zoom').classList.add('cache'); }
+function fermerVitrine() { zoomOuvert = false; $('zoom').classList.add('cache'); if (SEULE) fermerIle(); }
 function zChoix(o) { zOnglet = o; $('z-panneau').classList.toggle('cache', o === 'obj'); $('z-titre').textContent = o === 'tuto' ? 'Comment trouver des objets' : 'Les récompenses'; ROOT.querySelectorAll('[data-zt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.zt === o)); ROOT.querySelectorAll('[data-zp]').forEach(s => s.classList.toggle('cache', s.dataset.zp !== o)); zFiche(); zPaliers(); }
 ROOT.querySelectorAll('[data-zt]').forEach(b => b.onclick = () => zChoix(b.dataset.zt)); $('z-retour').onclick = () => zChoix('obj'); $('z-gros').onclick = () => zChoix('rec');
 
@@ -25332,7 +25337,7 @@ function zPorter(qui) { const it = zItem(); if (!it) return; const [k, r] = it, 
   if (a === qui) VTV.porte[qui] = null; else { rentrer(k, r); VTV.porte[qui] = [k, r]; }
   garde(); zFiche(); listes(); }
 $('z-moi').onclick = () => zPorter('moi'); $('z-pok').onclick = () => zPorter('pok');
-function zPlacer(ou) { const it = zItem(); if (!it) return; const [k, r] = it; if (ouEst(k, r) === ou) { rentrer(k, r); garde(); zFiche(); listes(); return; }
+function zPlacer(ou) { const it = zItem(); if (!it || SEULE) return; const [k, r] = it; if (ouEst(k, r) === ou) { rentrer(k, r); garde(); zFiche(); listes(); return; }
   rentrer(k, r); garde(); fermerVitrine(); changeMode('con'); if (ou === 'dehors') { if (moi.lieu !== 'ile') sortir(); choixOnglet('ile'); } else choixOnglet('int'); outil = { t: 'objet', k, r }; listes(); }
 $('z-poser').onclick = () => zPlacer('maison'); $('z-dehors').onclick = () => zPlacer('dehors');
 $('z-fermer').onclick = fermerVitrine; $('z-panneau').onclick = e => { if (e.target.id === 'z-panneau') zChoix('obj'); };
@@ -25432,19 +25437,21 @@ function zoomDessin(t) {
 }
 
 /* ================= la manette : marcher, parler ; en construction, un curseur case par case (A pose, et peint tant qu'on appuie) ================= */
-let padAv = [], padRep = 0, padPremier = true, padD = -1;
+let padAv = new Array(20).fill(true), padRep = 0, padPremier = true, padD = -1;
 function manette(dt) {
   const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(q => q && q.connected) : null; if (!gp) { padD = -1; return; }
   const b = i => !!(gp.buttons[i] && gp.buttons[i].pressed), appui = i => b(i) && !padAv[i], ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
   let d = b(12) ? 3 : b(13) ? 0 : b(14) ? 1 : b(15) ? 2 : -1; if (d < 0 && Math.hypot(ax, ay) > 0.45) d = Math.abs(ax) > Math.abs(ay) ? (ax < 0 ? 1 : 2) : (ay < 0 ? 3 : 0);
   const repete = () => { if (d < 0) { padRep = 0; padPremier = true; return false; } padRep -= dt; if (padRep > 0) return false; padRep = padPremier ? 0.25 : 0.07; padPremier = false; return true; };
   if (zoomOuvert) { if (appui(1)) fermerVitrine(); if (repete()) { zSel = zVoisin(zSel, d); zFiche(); } if (appui(0)) zPorter('moi'); if (appui(2)) zPorter('pok'); }
-  else if (mode === 'pro') { padD = d; if (appui(0)) parler(); }
+  else if (CHOIX) { padD = -1; const n = CHOIX.opts.length; if (repete() && (d === 0 || d === 3)) { CHOIX.i = (CHOIX.i + (d === 3 ? n - 1 : 1)) % n; majChoix(); } if (appui(0)) suite(); else if (appui(1)) fermerChoix(); }   // le menu de Rosine, à la manette
+  else if (!$('menu').classList.contains('cache')) { padD = -1; const L = [...$('menu').querySelectorAll('button')].filter(q => q.offsetParent), k = L.indexOf(document.activeElement); if (repete() && (d === 0 || d === 3) && L.length) L[(k + (d === 3 ? L.length - 1 : 1)) % L.length].focus(); if (appui(0) && k >= 0) L[k].click(); else if (appui(1) || appui(9)) menuBasc(false); }
+  else if (mode === 'pro') { padD = d; if (appui(0)) parler(); else if (appui(9) && !dialogue) menuBasc(true); }
   else {
     if (!survol) survol = [Math.floor(moi.x / T), Math.floor((moi.y - 2) / T)];
     const peindre = outil && (outil.t === 'sol' || outil.t === 'bio');
     if (repete()) { const [dx, dy] = DIRS[d]; survol = [Math.max(0, Math.min(IW - 1, survol[0] + dx)), Math.max(0, Math.min(IH - 1, survol[1] + dy))]; if (b(0) && peindre) trace(...survol); }
-    if (appui(0)) { der = null; if (peindre) trace(...survol); else poser(...survol); } if (!b(0)) der = null;
+    if (appui(1) || appui(9)) { $('fini').click(); padAv = gp.buttons.map(q => q.pressed); return; } if (appui(0)) { der = null; if (peindre) trace(...survol); else poser(...survol); } if (!b(0)) der = null;
   }
   padAv = gp.buttons.map(q => q.pressed);
 }
@@ -25452,7 +25459,7 @@ function manette(dt) {
 /* ================= la boucle ================= */
 enclosMaj(); titre(); choixOnglet('ile'); changeMode('pro'); jourMaj(); suivreReset(-14, 0);
 let avant = performance.now();
-function boucle(t) {
+function image(t) {
   const dt = Math.min(0.05, (t - avant) / 1000); avant = t; if (!OUVERT) return; if (CACHE) { requestAnimationFrame(boucle); return; }
   avance(dt); suivre(dt); promenade(dt);
   manette(dt);
@@ -25465,8 +25472,10 @@ function boucle(t) {
   else if (mode === 'con' && outil && outil.t === 'gomme' && survol) { const q = aEnlever(...survol); if (q) { g.strokeStyle = 'rgba(255,110,110,.95)'; g.lineWidth = 1; g.strokeRect(q.x + 0.5, q.y + 0.5, q.w - 1, q.h - 1); } }
   else if (mode === 'con' && outil && survol) { const [x, y] = survol, ok = possible(x, y); let w = 1, p = 1; if (outil.t === 'objet') w = 2; else if (outil.t === 'meuble') { w = largeur(imMeuble(outil.k)); p = pied(outil.k); } else if (outil.t === 'deco') w = largeur(imDeco(outil.k)); else if (outil.t === 'kio') { w = 1; p = 2; } g.strokeStyle = ok ? 'rgba(140,255,170,.95)' : 'rgba(255,110,110,.9)'; g.lineWidth = 1; g.strokeRect(x * T + 0.5, (outil.t === 'kio' ? y : y - p + 1) * T + 0.5, w * T - 1, p * T - 1); }
   g.setTransform(1, 0, 0, 1, 0, 0);
-  if (OUVERT) requestAnimationFrame(boucle);
 }
+// jamais bloqué : une image ratée n'arrête plus l'île, et si elle rate sans arrêt (ou si la vitrine du Menu se cache sans se fermer), on rend le jeu (2026-12-21)
+let rates = 0;
+function boucle(t) { if (!OUVERT) return; try { image(t); rates = 0; } catch (e) { avant = t; if (++rates === 1) console.warn('île', e); if (rates > 90) { rates = 0; secours(); return; } } if (SEULE && !zoomOuvert && !CACHE) { fermerIle(); return; } if (OUVERT) requestAnimationFrame(boucle); }
 // arrivée par le nuage-relais (depuis la démo de la carte) : un fondu, et un mot de bienvenue
 if (!etat.maison) { etat.maison = 'bleue'; placer(etat.spot); }
 const DEV = { ranger, prixDoublon, vendreDoublons, menuRosine, choisir, CHOIX: () => CHOIX,  kioRange, bloqueIle: (x, y) => bloqueIle(x, y), bloqueMaison: (x, y) => bloqueMaison(x, y), devant: () => devant(), tirage, BIO_P, SPOTS,  GENS, kioEn, possible: (x, y) => possible(x, y), poser: (x, y) => poser(x, y), bioJour,  zoomVue: () => ({ z: VUE.z, VX, VY, VW, VH }), setZoom: (z, x, y) => zoomer(z, x, y), aEnlever: (x, y) => aEnlever(x, y),  combat, fouille,   tireObjet, POSSEDE, SAUV_L, PONT, get dialogue() { return dialogue; }, suite,  ouEst, recevoir, PALIERS, zChoix, solImg, PEINT, SAUV_L, placer, ouvrirVitrine, SUIT, aFaire, trace, majCases, get outil() { return outil; }, set outil(o) { outil = o; }, get JOUR() { return JOUR; }, suivant: () => $('j-suiv').click(), etat, J, moi, entrer, sortir, changeMode, choixOnglet, solMaj, AMIS, BETES, GENS, piece, VIT, set visite(v) { if (v !== visite) $('m-vis').click(); } };
@@ -25475,8 +25484,9 @@ const DEV = { ranger, prixDoublon, vendreDoublons, menuRosine, choisir, CHOIX: (
     const DEPART = { x: moi.x, y: moi.y };
     function sauve() { if (!sale) return; sale = false; C.flags.ile = etat; kit.persist && kit.persist(); }
     function cacheIle(c) { CACHE = c; ROOT.classList.toggle('cache-jeu', c); touches.clear(); dirPad = -1; if (!c) avant = performance.now(); }
+    function compagnonCouleur() { const m = C.follow || C.team[0]; return m ? +C.vue(m) || 0 : 0; }
     function compagnonJeu() { const m = C.follow || C.team[0]; return m && C.DEX[m.dex] ? m.dex : 0; }
-    function preparer() { mesPokemon(); etat.compagnon = compagnonJeu(); if (etat.compagnon) pokemon(etat.compagnon); enclosMaj(); listes(); hudMaj(); }
+    function preparer() { mesPokemon(); etat.compagnon = compagnonJeu(); SUIT.v = compagnonCouleur(); { const m = C.follow || C.team[0]; SUIT.d = m ? C.dv(m) : 0; } padAv = new Array(20).fill(true);   /* une touche de manette encore enfoncée ne compte pas */ enclosMaj(); listes(); hudMaj(); }
     function ouvrirIle() {
       preparer(); SEULE = false; OUVERT = true; CACHE = false; ROOT.classList.remove('seule', 'cache-jeu'); ROOT.classList.add('ouvert');
       moi.lieu = 'ile'; moi.x = DEPART.x; moi.y = DEPART.y; moi.dir = 1; moi.va = false; suivreReset(18, -2); changeMode('pro');   // ton Pokémon arrive derrière toi (côté escalier) : un grand ne te cache pas touches.clear(); dirPad = -1;
@@ -25485,14 +25495,18 @@ const DEV = { ranger, prixDoublon, vendreDoublons, menuRosine, choisir, CHOIX: (
     }
     function ouvrirSeule() {
       preparer(); SEULE = true; OUVERT = true; CACHE = false; ROOT.classList.remove('cache-jeu'); ROOT.classList.add('ouvert', 'seule'); touches.clear(); dirPad = -1;
-      ouvrirVitrine('obj'); avant = performance.now(); requestAnimationFrame(boucle);
+      ouvrirVitrine('obj'); avant = performance.now(); requestAnimationFrame(boucle); repriseMoitie();
     }
+    // un choix de Pigments commencé et pas fini (jeu fermé pendant le choix) : on le reprend, rien n'est perdu
+    function repriseMoitie() { if (!(VTV.moitie > 0)) return; cacheIle(true); if (!VI.reprendre(() => { cacheIle(false); zPaliers(); zFiche(); })) cacheIle(false); }
     function fermerIle() {
       if (zoomOuvert) { zoomOuvert = false; $('zoom').classList.add('cache'); } if (dialogue) { $('bulle').classList.remove('vue'); dialogue = null; } $('choix').classList.add('cache'); CHOIX = null; $('menu').classList.add('cache');
       const s = SEULE; OUVERT = false; CACHE = false; SEULE = false; ROOT.classList.remove('ouvert', 'seule', 'cache-jeu'); touches.clear(); dirPad = -1; sale = true; sauve();
       if (s && finVitrine) { const f = finVitrine; finVitrine = null; f(); }
     }
-    return { ouvrirIle, ouvrirSeule, fermerIle, sauve, DEV };
+    // l'île ne répond plus : on la ferme quoi qu'il arrive, et on rend le jeu (sur la place d'Aubenuée si on y était monté)
+    function secours() { const s = SEULE; try { fermerIle(); } catch (e) { OUVERT = CACHE = SEULE = false; ROOT.classList.remove('ouvert', 'seule', 'cache-jeu'); if (s && finVitrine) { const f = finVitrine; finVitrine = null; f(); } } if (!s) kit.warp(47, 14, 1); }
+    return { ouvrirIle, ouvrirSeule, fermerIle, secours, sauve, DEV };
   }
   return { monter, tick, vitrine, ESC, get on() { return OUVERT; }, get api() { return API; }, ROOT };
 };
