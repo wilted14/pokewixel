@@ -10722,13 +10722,12 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-21m', date: '21 décembre',
+  C.MAJ = { id: '2026-12-21n', date: '21 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: () => ['Ton île : fini les MURS INVISIBLES !', 'Tous tes objets se tournent, même les arches.', 'Vitrine finie ? Plus aucun doublon.'],
+    bref: () => ['Rien trouvé en creusant ? 7 NOUVELLES phrases !', 'Ta chaîne brille pour rien ? Pareil !'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, '- Ton île : tout se TOURNE !', '- Plus de MURS INVISIBLES.', '- Vitrine finie : plus de doublon.', '- Combats : paysages NETS !', '! La suite : les pages d\'après.'],
-      ['Tourne tes objets !', 'Arches, train, trône...', '- Touche-le, puis les flèches.', '- Clavier : R. Manette : L et R.', '! On passe sous les arches !'],
-      ['Vitrine finie ?', 'Les 12 objets sont à toi ?', '- Plus JAMAIS de doublon.', '- Ce qui brille donne des Balls.', '! Et parfois, une chaussette.'],
+      ['Mise à jour du ' + C.MAJ.date, '- Rien trouvé ? Du NOUVEAU !', '- Ton île : plus de MURS', '  INVISIBLES.', '! La suite : la page d\'après.'],
+      ['Rien trouvé ?', 'Il creuse, ou ça brille...', '- ... et il n\'y a rien ?', '- 7 NOUVELLES phrases !', '! Owen, lâche ça.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
@@ -12132,7 +12131,8 @@ C.STATATOR = {
     const reprendre = fini => { const v = VT(); if (v.moitie > 0 && v.recomp.moitie) { const un = () => { if (!(v.moitie > 0)) { persist(); return fini && fini(); } C.M.combat.pur(r => { if (r) v.moitie--; persist(); un(); }); }; un(); return true; } return false; };
     // un sauvage qui apparaît : un sur 300 brille. Ce qu'il porte vraiment se décide quand on le bat : un quart un objet de vitrine, la moitié un truc drôle, le reste rien
     const DROLES = ['Une vieille chaussette. Sans l\'autre.', 'Une canette vide. Le Pokémon a l\'air soulagé.', 'Un ticket de caisse. 14 Potions, et un seul bonbon.', 'Une cuillère tordue. Quelqu\'un cherche encore l\'autre moitié.', 'Un emballage de bonbon. Ça brillait, c\'est vrai.', 'Un bouton de manteau. Le manteau est loin.', 'Une boule à facettes cassée. Voilà pourquoi il brillait !', 'Un sifflet qui ne siffle plus.', 'Une dent en or ! Non, en chocolat.', 'Une fausse moustache. Elle te va très bien.', 'Une carte de fidélité du Centre Pokémon. Il manque un tampon.', 'Un canard en plastique. Il fait coin.', 'Un sandwich. On ne sait pas de quel jour.', 'Une clé. Mais de quoi ?'];
-    const RIENS = ['Il brillait... parce qu\'il venait de prendre son bain.', 'Rien du tout. Il brillait juste pour le style.', 'Il n\'avait rien. Tu as quand même regardé deux fois.', 'Rien ! Et il a l\'air de trouver ça drôle.'];
+    // quand on ne trouve RIEN (chaîne ou trou) : ses sept phrases (demandées le 2026-12-21)
+    const RIENS = C.RIENS = ['J\'ai pas eu l\'œuf blanc.', 'J\'ai trouvé qu\'un Pulco.', 'J\'ai une énigme. Mais toujours rien.', 'Lâche ça, Owen.', 'C\'est la détermination. Vous pouvez pas comprendre.', 'Je trouve que tu fais très camionneur aujourd\'hui. Mais il y a toujours rien.', 'Il y a rien, mais tu fais très efféminé. Force à toi.'];
     // PAS au Safari (demandé le 2026-12-21) : ni porteur, ni objet après un combat, et la chaîne n'y bouge pas
     const safari = w => !!(w && w.zone && /^sf\d/.test(w.zone));
     // le Pokémon de la chaîne brille de plus en plus souvent, un cran par combat, jusqu'à 50 : x3 à 10, x5 à 20, x11 à 50 (demandé le 2026-12-21). d : son numéro ; les autres espèces gardent 1 sur 300
@@ -12165,7 +12165,7 @@ C.STATATOR = {
       const L = [], n = nom || (C.DEX[dex] ? C.DEX[dex][0] : 'Pokémon');
       if (garde) L.push('Il brillait : ta chaîne ' + (/^[aeiouyhàâéèêëîïôûœ]/i.test(C.DEX[c.d] ? C.DEX[c.d][0] : '') ? 'd\'' : 'de ') + (C.DEX[c.d] ? C.DEX[c.d][0] : 'Pokémon') + ' continue, à ' + c.n + ' !');
       else if (c.n === 2 || c.n === 10 || c.n === 20 || c.n === 50 || (c.n > 50 && c.n % 50 === 0)) L.push('Chaîne ' + (/^[aeiouyhàâéèêëîïôûœ]/i.test(n) ? 'd\'' : 'de ') + n + ' : ' + c.n + ' ! ' + (finie() ? 'Il brille de plus en plus souvent !' : c.n >= 50 ? 'Cinq fois plus de chances de trouver un objet. Et il brille très souvent !' : c.n >= 20 ? 'Deux fois plus de chances de trouver un objet. Et il brille plus souvent !' : 'Plus elle monte, plus il apparaît en brillant !'));
-      const tir = Math.random(), hors = L => L[Math.random() * L.length | 0]; if (ob && finie()) { L.push(...(tir < 0.85 ? ['Le ' + n + ' a laissé tomber ce qui brillait...', tir < 0.5 ? cadeau() : hors(DROLES)] : [hors(RIENS)])); ob = null; } else if (ob && tir >= CHANCES.vrai) { L.push(...(tir < 0.75 ? ['Le ' + n + ' a laissé tomber ce qui brillait...', hors(DROLES)] : [hors(RIENS)])); ob = null; }
+      const tir = Math.random(), hors = L => L[Math.random() * L.length | 0]; if (ob && finie()) { L.push(...(tir < 0.85 ? ['Le ' + n + ' a laissé tomber ce qui brillait...', tir < 0.5 ? cadeau() : hors(DROLES)] : ['Le ' + n + ' brillait... mais il n\'avait rien.', hors(RIENS)])); ob = null; } else if (ob && tir >= CHANCES.vrai) { L.push(...(tir < 0.75 ? ['Le ' + n + ' a laissé tomber ce qui brillait...', hors(DROLES)] : ['Le ' + n + ' brillait... mais il n\'avait rien.', hors(RIENS)])); ob = null; }
       const o = ob || (Math.random() < CHANCES.chaine * (garde ? 1 : MULT(c.n)) ? tireObjet() : null);
       if (o) { sfx('grand'); L.push((ob ? 'Le ' + n + ' a laissé tomber ce qu\'il portait : ' : 'Il dormait un objet sur ce ' + n + ' : ') + nomObj(o) + (o[1] ? '' : ' !'), ...ranger(o)); }
       return L.length ? L : null;
@@ -12173,14 +12173,14 @@ C.STATATOR = {
     /* IL CREUSE ! (sur l'île depuis le début, PARTOUT depuis le 2026-12-21 : dehors, dans les grottes, dans les herbes, en Nuaméa et à Nimbalène ; jamais au Safari)
        Le compte tourne aussi en marchant : 15 à 45 secondes. Dès qu'on s'arrête une seconde, il gratte la terre, douze secondes. On lui parle (n'importe où devant, il est juste là) : 3 % de chances d'un vrai objet.
        Se tourner ou faire deux pas autour de lui ne l'arrête pas (demandé le 2026-12-21) : il reste sur son trou. Partir pour de bon (loin) l'arrête ; il rejoint, et recommence vite à l'arrêt suivant. maj : à chaque image où l'on joue vraiment (libre), jamais pendant un dialogue ou un combat. */
-    const TROUVE = ['Une vieille chaussette. Il en est très fier quand même.', 'Un caillou. Un très joli caillou, d\'après lui.', 'Rien. Mais il a l\'air content d\'avoir creusé.', 'Un os en plastique. Il le garde.', 'Un autre trou, plus petit. Mystère.', 'Un ver de terre. Il était en pleine sieste. On s\'excuse.', 'Une vieille botte. Il ne manque que l\'autre. Et le pied.', 'Rien du tout. Il rebouche, l\'air de rien.'];
+    const TROUVE = ['Une vieille chaussette. Il en est très fier quand même.', 'Un caillou. Un très joli caillou, d\'après lui.', 'Un os en plastique. Il le garde.', 'Un autre trou, plus petit. Mystère.', 'Un ver de terre. Il était en pleine sieste. On s\'excuse.', 'Une vieille botte. Il ne manque que l\'autre. Et le pied.'];
     const CREUSE = { on: 0, att: 12 + Math.random() * 14, im: 0, son: 0, mon: null,
       maj(dt, mon, bouge, libre, loin = bouge) { if (CREUSE.on > 0 && C.M && C.M.dlg) return; if (!libre || !mon || C.auSafari && C.auSafari()) { CREUSE.on = 0; CREUSE.im = 0; return; } CREUSE.mon = mon; CREUSE.im = bouge ? 0 : CREUSE.im + dt;
         if (CREUSE.on > 0) { if (loin) { CREUSE.on = 0; CREUSE.att = 5; return; } CREUSE.on -= dt; if ((CREUSE.son -= dt) <= 0 && CREUSE.on > 8) { CREUSE.son = 0.75; sfx('grass'); } if (CREUSE.on <= 0) { CREUSE.on = 0; CREUSE.att = 15 + Math.random() * 30; }
           else if (CREUSE.on < 10.6 && !C.flags.creu) { C.flags.creu = 1; persist(); C.ditJeu(['Regarde ! ' + nomM(mon) + ' creuse !', 'Parle-lui pendant qu\'il gratte : il te montrera sa trouvaille.', 'Souvent, c\'est n\'importe quoi. Mais parfois...']); } return; }
         if ((CREUSE.att -= dt) <= 0 && CREUSE.im > 1) { CREUSE.on = 12; CREUSE.son = 0; } },
       parle() { if (!(CREUSE.on > 0)) return false; const n = nomM(CREUSE.mon); CREUSE.on = 0; CREUSE.att = 15 + Math.random() * 30; const o = Math.random() < CHANCES.fouille ? tireObjet() : null; if (o) sfx('grand');
-        C.ditJeu(o ? [n + ' a creusé un trou... et il a trouvé : ' + nomObj(o) + (o[1] ? '' : ' !'), 'Il te le donne.', ...ranger(o)] : [n + ' a creusé un trou...', finie() && Math.random() < 0.2 ? cadeau() : TROUVE[Math.random() * TROUVE.length | 0]]); return true; },
+        C.ditJeu(o ? [n + ' a creusé un trou... et il a trouvé : ' + nomObj(o) + (o[1] ? '' : ' !'), 'Il te le donne.', ...ranger(o)] : [n + ' a creusé un trou...', finie() && Math.random() < 0.2 ? cadeau() : Math.random() < 0.6 ? RIENS[Math.random() * RIENS.length | 0] : TROUVE[Math.random() * TROUVE.length | 0]]); return true; },
       saute: () => CREUSE.on > 0 && Math.floor(performance.now() / 120) % 2 ? 2 : 0,   // de combien il se soulève en grattant
       // le trou, le petit tas et la terre qui vole : (x, y) = le sol sous ses pattes
       // vole : la terre en l'air, dessinée APRÈS les herbes (sinon les brins la cachent) ; herbe : le tas se pose devant les feuilles
@@ -26118,10 +26118,10 @@ function partir() { if (parti) return; parti = true; moi.va = false; touches.cle
 /* ================= trouver des objets : la chaîne, les Pokémon qui portent, le fouineur ================= */
 // un objet qu'on n'a pas encore, et qu'aucun sauvage ne porte déjà : jamais deux fois le même
 // RARETÉ : pas de limite, seulement des chances basses. Avec de la chance, on peut en trouver plusieurs le même jour.
-const BRIC = ['Une vieille chaussette. ' + 'Il en est très fier quand même.', 'Un caillou. Un très joli caillou, d\'après lui.', 'Rien. Mais il a l\'air content d\'avoir creusé.', 'Un os en plastique. Il le garde.'];
+const BRIC = ['Une vieille chaussette. ' + 'Il en est très fier quand même.', 'Un caillou. Un très joli caillou, d\'après lui.', 'Un os en plastique. Il le garde.'];
 function fouille() { const n = nomP(etat.compagnon); SUIT.creuse = 0; SUIT.attente = 15 + Math.random() * 30; const o = Math.random() < chance('fouille') ? tireObjet() : null;
   if (o) return dire(n, [n + ' a creusé un trou… et il a trouvé : ' + nomObj(o) + (o[1] ? '' : ' !'), 'Il te le donne.', ...ranger(o)]);
-  dire(n, [n + ' a creusé un trou…', VI.finie() && Math.random() < 0.2 ? VI.cadeau() : BRIC[Math.random() * BRIC.length | 0]]); }
+  dire(n, [n + ' a creusé un trou…', VI.finie() && Math.random() < 0.2 ? VI.cadeau() : ((L => L[Math.random() * L.length | 0])(Math.random() < 0.6 && C.RIENS ? C.RIENS : BRIC))]); }
 
 /* ================= la maison : 4 emplacements, et une allée jusqu'au chemin ================= */
 function allee() {
