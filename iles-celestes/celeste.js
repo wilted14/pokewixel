@@ -10722,14 +10722,13 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-21k', date: '21 décembre',
+  C.MAJ = { id: '2026-12-21l', date: '21 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: () => ['Les 132 paysages de combat sont enfin NETS ! Fini le flou.', 'Et la marche ne saccade plus.'],
-    pages: F => { const temple = F.ligue && F.mai && F.mai.d, saf7 = F.lg && F.lg.d && F.lg.d.fini3, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, ...(saf7 ? ['- Safari 7 : plus beaux, plus forts.'] : []), '- Ton île : un NID plein d\'œufs !', '- Combats : paysages NETS !', '- La marche ne saccade plus.', '! La suite : les pages d\'après.'],
-      ['Le Nid est ouvert !', 'Mamie Coquille est sur TON ÎLE.', '- Aubenuée : l\'escalier, à l\'est.', '- Prends six œufs, et marche.', '- Casse-les un par un.', '! Son nid se déplace aussi.'],
-      ['Des bébés qui brillent', 'Reprends le même Pokémon :', '- Ils brillent PLUS souvent.', '- Jusqu\'à x6, au 6e panier.', '! Une secrète ? Change de bébé.'],
-      ...(saf7 ? [['MINUIT PILE a changé', 'Le 7e étage du Safari.', '- Ectoplasma, Léviator, Nymphali...', '- Très rares : Lucario, Carchacrok.', '! Ils se vendent plus cher !']] : []),
+    bref: () => ['Sur ton île, TOUS les objets se tournent. Même les arches !', 'Vitrine finie ? Plus aucun doublon.'],
+    pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
+      ['Mise à jour du ' + C.MAJ.date, '- Ton île : tout se TOURNE !', '- Vitrine finie : plus de doublon.', '- Combats : paysages NETS !', '- La marche ne saccade plus.', '! La suite : les pages d\'après.'],
+      ['Tourne tes objets !', 'Arches, train, trône...', '- Touche-le, puis les flèches.', '- Clavier : R. Manette : L et R.', '! On passe sous les arches !'],
+      ['Vitrine finie ?', 'Les 12 objets sont à toi ?', '- Plus JAMAIS de doublon.', '- Ce qui brille donne des Balls.', '! Et parfois, une chaussette.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
@@ -10852,7 +10851,7 @@ C.MANUEL = u => {
       ['Il brille !', 'Bats-le, et regarde...', '- Rarement : un vrai objet.', '- Souvent : une chaussette.', '! Ou rien du tout.'],
       ['Il creuse !', 'Le Pokémon qui te suit, partout.', '- Une minute au plus, puis arrête-toi.', '- Il gratte ? Parle-lui vite !', '! Très rarement : un vrai objet.'],
       ['Les récompenses', '- 3 objets : 20 Pigments.', '- 6 objets : 3 pigments purs.', '- 12 objets : le Pigment secret.', '! Vitrine, puis Récompenses.'],
-      ['Les doublons', 'Un objet que tu as déjà ?', '- Il va dans ton Sac.', '- Rosine le rachète 500 000 ₽.', '- Un collector : 1 à 1,5 million.', '! Ils ne servent qu\'à ça.']] }] : []),
+      ['Les doublons', 'Un objet que tu as déjà ?', '- Il va dans ton Sac.', '- Rosine le rachète 500 000 ₽.', '- Un collector : 1 à 1,5 million.', '! Vitrine finie : plus aucun doublon.']] }] : []),
     ...(C.MasudaInit ? [{ n: 'Le Nid et les œufs', d: 'Mamie Coquille t\'attend.', ic: 'oeuf_chance', P: [
       ['Le Nid', pnj({ sh: 3, ch: 6 }, 'Ton île, à l\'entrée', 'Mamie Coquille'), '- Aubenuée : l\'Escalier des Nuages.', '- Choisis un bébé.', '- Prends un panier de six œufs.', '! Un seul panier à la fois.'],
       ['Déplacer le nid', 'Il te gêne ? Parle à Mamie Coquille.', '- Déplace ton nid.', '- Puis montre l\'endroit.', '! Dans Paysages : glisse-la à la main. Rosine aussi !'],
@@ -12049,6 +12048,7 @@ C.STATATOR = {
    On les trouve PARTOUT où il y a des Pokémon sauvages : la chaîne (même espèce, combat après combat ; x2 à 20, x5 à 50), les sauvages qui brillent (1 sur 300 ; battus, un quart seulement a un vrai objet, les autres un truc drôle ou rien : demandé le 2026-12-21),
    et le Pokémon qui suit, qui creuse partout (sauf au Safari) quand tu t'arrêtes. Pas de limite par jour : c'est la chance qui décide.
    Un objet qu'on a déjà = un doublon : il va dans le Sac (en pile) et seule Mamie Rosine le rachète (500 000 ₽ un normal, 1 à 1,5 million une édition collector).
+   Vitrine FINIE (les douze objets) : plus jamais de doublon. Ce qui brille et ce qu'on creuse ne donne plus que des Balls et des bêtises (demandé le 2026-12-21).
    Les récompenses : 3 objets = 20 Pigments étincelants, 6 objets = 3 pigments purs (Éclat ou Ombre, au choix), 12 objets = le Pigment secret.
    Tout est dans C.flags.vit (la sauvegarde chiffrée) : un palier reçu ne se reçoit plus, le compte ne baisse jamais, le Pigment secret est tiré par la partie et un compteur. */
 'use strict';
@@ -12097,17 +12097,23 @@ C.STATATOR = {
     const ecoute = [];   // l'île redessine ses listes quand un objet arrive
     const change = () => ecoute.forEach(f => { try { f(); } catch (e) { } });
     // un objet : un qu'on n'a pas encore (et qu'aucun sauvage ne porte), sauf une fois sur six (un doublon) ; une édition collector une fois sur seize
-    function tireObjet(portes = []) {
+    const finie = () => CLES.every(k => possede([k, 0]) && possede([k, 1]));
+    // vitrine finie : des Balls, à la place d'un objet
+    const BALLES = [['pokeball', 5, 'Cinq Poké Balls'], ['superball', 3, 'Trois Super Balls'], ['hyperball', 2, 'Deux Hyper Balls']], cadeau = () => { const [id, n, t] = BALLES[Math.random() * BALLES.length | 0]; give(id, n); persist(); return t + ' ! Hop, dans ton Sac.'; };
+    // etoile : pour un sauvage qui brille. Vitrine finie, il brille encore (il aura des Balls), mais rien d'autre ne donne d'objet
+    function tireObjet(portes = [], etoile) {
+      if (finie()) return etoile ? [CLES[Math.random() * CLES.length | 0], 0] : null;
       const P = VT().possede, libres = r => CLES.filter(k => !P.some(p => p[0] === k && p[1] === r) && !portes.some(o => o && o[0] === k && o[1] === r)).map(k => [k, r]), rare = libres(1), norm = libres(0);
       if ((!rare.length && !norm.length) || (P.length && Math.random() < DOUBLON)) { const dr = P.filter(p => p[1]), dn = P.filter(p => !p[1]); if (!dr.length && !dn.length) return null; const L = (Math.random() < 1 / 16 && dr.length) || !dn.length ? dr : dn, o = L[Math.random() * L.length | 0]; return [o[0], o[1]]; }
       const L = (Math.random() < 1 / 16 && rare.length) || !norm.length ? rare : norm; return L[Math.random() * L.length | 0];
     }
     // un objet neuf va dans la vitrine ; un objet qu'on a déjà va dans le Sac (un doublon)
     function ranger(o) {
+      if (finie()) return [cadeau()];
       if (possede(o)) { give('dbl' + o[0] + o[1], 1); persist(); return ['Tu l\'as déjà ! C\'est un doublon. Il va dans ton Sac.', 'Mamie Rosine te le rachète ' + sous(prixDoublon(o)) + '. Elle t\'attend sur ton île, en haut de l\'Escalier des Nuages.']; }
       const v = VT(), avant = PALIERS.filter(p => nb() >= p.n).length; v.possede.push([o[0], o[1]]); if (!v.vus.includes(o[0] + o[1])) v.vus.push(o[0] + o[1]); persist(); change();
-      const prete = PALIERS.filter(p => nb() >= p.n).length > avant;
-      return ['Il file dans ta vitrine (Menu, puis Vitrine).', ...(prete ? ['Une récompense t\'attend dans ta vitrine !'] : [])];
+      const prete = PALIERS.filter(p => nb() >= p.n).length > avant, fin = finie() ? ['Ta vitrine est FINIE ! Bravo !', 'Plus aucun doublon, promis. Ce qui brille te donnera des Balls... et des bêtises.'] : [];
+      return ['Il file dans ta vitrine (Menu, puis Vitrine).', ...fin, ...(prete ? ['Une récompense t\'attend dans ta vitrine !'] : [])];
     }
     const doublons = () => C.bag.filter(b => b.dbl && b.q > 0);
     function vendre(b, n = 1) { n = Math.min(n, b.q); if (n <= 0) return 0; const p = prixDoublon(b.dbl) * n; b.q -= n; if (b.q <= 0) C.bag.splice(C.bag.indexOf(b), 1); C.money += p; sfx('buy'); persist(); return p; }
@@ -12134,7 +12140,7 @@ C.STATATOR = {
     /* Et il VIENT plus souvent (demandé le 2026-12-21 : le jeu évitait de refaire apparaître une espèce déjà là, la chaîne se vidait) : sa part habituelle, comptée jusqu'à 4 fois à partir de 30.
        L : [[numéro, poids]] du lieu. Rend son numéro s'il sort, 0 si c'est au tour des autres, null si la chaîne ne joue pas ici. */
     const vientChaine = L => { const c = VT().chaine; if (!(c.n > 1)) return null; let k = 0, s = 0; for (const [d, p] of L) { s += p; if (d === c.d) k += p; } if (!k) return null; const m = 1 + Math.min(c.n, 30) / 10; return k === s || Math.random() < k * m / (s + k * (m - 1)) ? c.d : 0; };
-    const porteur = (portes, w, d) => !safari(w) && Math.random() < chancePorte(d || w && w.dex) ? tireObjet(portes) : null;
+    const porteur = (portes, w, d) => !safari(w) && Math.random() < chancePorte(d || w && w.dex) ? tireObjet(portes, 1) : null;
     /* LE COMPTEUR DE LA CHAÎNE, en bas à droite, tout petit (demandé le 2026-12-21) : une croix pour le cacher, le nom, le nombre ; le trait du bas se remplit vers le prochain palier (20, puis 50).
        Caché, il reste un petit maillon pour le ramener. Pas au Safari : la chaîne n'y bouge pas. L'image est gardée : on ne la refait que quand le nombre change.
        C.basPris : l'heure du dernier bandeau écrit en bas au milieu (les énigmes) ; le compteur monte alors d'un cran. zone : où il est à l'écran, pour le clic. */
@@ -12158,8 +12164,8 @@ C.STATATOR = {
       if (garde) { /* elle attend */ } else if (c.d === dex) c.n++; else { c.d = dex; c.n = 1; }
       const L = [], n = nom || (C.DEX[dex] ? C.DEX[dex][0] : 'Pokémon');
       if (garde) L.push('Il brillait : ta chaîne ' + (/^[aeiouyhàâéèêëîïôûœ]/i.test(C.DEX[c.d] ? C.DEX[c.d][0] : '') ? 'd\'' : 'de ') + (C.DEX[c.d] ? C.DEX[c.d][0] : 'Pokémon') + ' continue, à ' + c.n + ' !');
-      else if (c.n === 2 || c.n === 10 || c.n === 20 || c.n === 50 || (c.n > 50 && c.n % 50 === 0)) L.push('Chaîne ' + (/^[aeiouyhàâéèêëîïôûœ]/i.test(n) ? 'd\'' : 'de ') + n + ' : ' + c.n + ' ! ' + (c.n >= 50 ? 'Cinq fois plus de chances de trouver un objet. Et il brille très souvent !' : c.n >= 20 ? 'Deux fois plus de chances de trouver un objet. Et il brille plus souvent !' : 'Plus elle monte, plus il apparaît en brillant !'));
-      const tir = Math.random(), hors = L => L[Math.random() * L.length | 0]; if (ob && tir >= CHANCES.vrai) { L.push(...(tir < 0.75 ? ['Le ' + n + ' a laissé tomber ce qui brillait...', hors(DROLES)] : [hors(RIENS)])); ob = null; }
+      else if (c.n === 2 || c.n === 10 || c.n === 20 || c.n === 50 || (c.n > 50 && c.n % 50 === 0)) L.push('Chaîne ' + (/^[aeiouyhàâéèêëîïôûœ]/i.test(n) ? 'd\'' : 'de ') + n + ' : ' + c.n + ' ! ' + (finie() ? 'Il brille de plus en plus souvent !' : c.n >= 50 ? 'Cinq fois plus de chances de trouver un objet. Et il brille très souvent !' : c.n >= 20 ? 'Deux fois plus de chances de trouver un objet. Et il brille plus souvent !' : 'Plus elle monte, plus il apparaît en brillant !'));
+      const tir = Math.random(), hors = L => L[Math.random() * L.length | 0]; if (ob && finie()) { L.push(...(tir < 0.85 ? ['Le ' + n + ' a laissé tomber ce qui brillait...', tir < 0.5 ? cadeau() : hors(DROLES)] : [hors(RIENS)])); ob = null; } else if (ob && tir >= CHANCES.vrai) { L.push(...(tir < 0.75 ? ['Le ' + n + ' a laissé tomber ce qui brillait...', hors(DROLES)] : [hors(RIENS)])); ob = null; }
       const o = ob || (Math.random() < CHANCES.chaine * (garde ? 1 : MULT(c.n)) ? tireObjet() : null);
       if (o) { sfx('grand'); L.push((ob ? 'Le ' + n + ' a laissé tomber ce qu\'il portait : ' : 'Il dormait un objet sur ce ' + n + ' : ') + nomObj(o) + (o[1] ? '' : ' !'), ...ranger(o)); }
       return L.length ? L : null;
@@ -12174,7 +12180,7 @@ C.STATATOR = {
           else if (CREUSE.on < 10.6 && !C.flags.creu) { C.flags.creu = 1; persist(); C.ditJeu(['Regarde ! ' + nomM(mon) + ' creuse !', 'Parle-lui pendant qu\'il gratte : il te montrera sa trouvaille.', 'Souvent, c\'est n\'importe quoi. Mais parfois...']); } return; }
         if ((CREUSE.att -= dt) <= 0 && CREUSE.im > 1) { CREUSE.on = 12; CREUSE.son = 0; } },
       parle() { if (!(CREUSE.on > 0)) return false; const n = nomM(CREUSE.mon); CREUSE.on = 0; CREUSE.att = 15 + Math.random() * 30; const o = Math.random() < CHANCES.fouille ? tireObjet() : null; if (o) sfx('grand');
-        C.ditJeu(o ? [n + ' a creusé un trou... et il a trouvé : ' + nomObj(o) + (o[1] ? '' : ' !'), 'Il te le donne.', ...ranger(o)] : [n + ' a creusé un trou...', TROUVE[Math.random() * TROUVE.length | 0]]); return true; },
+        C.ditJeu(o ? [n + ' a creusé un trou... et il a trouvé : ' + nomObj(o) + (o[1] ? '' : ' !'), 'Il te le donne.', ...ranger(o)] : [n + ' a creusé un trou...', finie() && Math.random() < 0.2 ? cadeau() : TROUVE[Math.random() * TROUVE.length | 0]]); return true; },
       saute: () => CREUSE.on > 0 && Math.floor(performance.now() / 120) % 2 ? 2 : 0,   // de combien il se soulève en grattant
       // le trou, le petit tas et la terre qui vole : (x, y) = le sol sous ses pattes
       // vole : la terre en l'air, dessinée APRÈS les herbes (sinon les brins la cachent) ; herbe : le tas se pose devant les feuilles
@@ -12196,7 +12202,7 @@ C.STATATOR = {
     function brille(g, x, y, t) { for (let i = 0; i < 4; i++) { const a = t * 1.6 + i * Math.PI / 2, r = 9 + Math.sin(t * 3 + i) * 1.5, X = Math.round(x + Math.cos(a) * r), Y = Math.round(y + Math.sin(a) * r * 0.55), s = (Math.sin(t * 5 + i * 2) > 0) ? 2 : 1;
       g.fillStyle = '#5a3a00'; g.fillRect(X - s - 1, Y - 1, 2 * s + 3, 3); g.fillRect(X - 1, Y - s - 1, 3, 2 * s + 3); g.fillStyle = '#ffd94a'; g.fillRect(X - s, Y, 2 * s + 1, 1); g.fillRect(X, Y - s, 1, 2 * s + 1); g.fillStyle = '#ffffff'; g.fillRect(X, Y, 1, 1); }
       const q = (t * 0.9) % 1; g.globalAlpha = 1 - q; g.fillStyle = '#fff6c0'; g.fillRect(Math.round(x + Math.sin(t * 2) * 3), Math.round(y - 10 - q * 10), 1, 1); g.globalAlpha = 1; }
-    return { OBJ, CLES, TOTAL, PALIERS, CHANCES, MULT, nomObj, sous, prixDoublon, pigmentPx, hash, VT, nb, possede, tireObjet, ranger, doublons, vendre, recevoir, reprendre, tirageSecret, porteur, chancePorte, vientChaine, apresSauvage, creuse: CREUSE, plaque, croix, safari, porte, avec, lisObjet, lueur, brille, ecoute };
+    return { OBJ, CLES, TOTAL, PALIERS, CHANCES, MULT, nomObj, sous, prixDoublon, pigmentPx, hash, VT, nb, possede, finie, cadeau, tireObjet, ranger, doublons, vendre, recevoir, reprendre, tirageSecret, porteur, chancePorte, vientChaine, apresSauvage, creuse: CREUSE, plaque, croix, safari, porte, avec, lisObjet, lueur, brille, ecoute };
   };
 })();
 
@@ -24915,7 +24921,7 @@ body.ilepris #tac { display: none !important; }   /* un panneau, la boutique ou 
 const $ = s => document.getElementById('cm-' + s), V = __prive.VITRINE, HA = __prive.CZ.HerosAnim, CH = __prive.CHEZ, T = 16;
 // ce qui vient de vitrine.js : les objets, les chances, les doublons, les récompenses
 const VI = C.vitrine, VTV = VI.VT(), POSSEDE = VTV.possede, { OBJ, CLES, TOTAL, PALIERS, CHANCES, MULT, nomObj, sous, prixDoublon, pigmentPx, tirageSecret } = VI, nb = VI.nb, chance = k => CHANCES[k];
-const tireObjet = () => VI.tireObjet(SAUV_L.map(o => o.ob)), ranger = o => VI.ranger(o);
+const tireObjet = m => VI.tireObjet(SAUV_L.map(o => o.ob), m), ranger = o => VI.ranger(o);
 const hash = (x, y, s = 0) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1442695041); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 // les objets rares s'appellent « édition collector » (demande du 2026-12-21)
 
@@ -24947,6 +24953,31 @@ const MEUBLES = {
   nounours: ['Nounours', { h: ['La Caverne du Cauchemar', 363, 703] }], bonsai: ['Bonsaï', { h: ['Le Dojo du Poulpe', 90, 143] }], balls: ['Étagère à Balls', { h: ['Le Dojo du Poulpe', 95, 399] }],
   vase: ['Vase', { h: ['Le Berceau de Mew', 91, 463] }], chevalet: ['Chevalet', { h: ['Le Jardin Qui Attend', 282, 431] }], lampe: ['Lampadaire', { d: 'lampion' }],
 };
+/* ================= tourner les grands objets (2026-12-21 : « si je veux qu'elles soient horizontales, il faut qu'elles puissent l'être ») =================
+   Vue par la tranche, une arche devient un poteau : on ne reconnaît plus rien. L'objet pivote donc aux trois quarts, façade vers la gauche : le bout droit du dessin vient devant (plus bas), le bout gauche s'éloigne (plus haut),
+   et on voit son épaisseur. L'ouverture d'une arche reste ouverte. e : épaisseur · a : combien il pivote, en degrés · p : combien il s'éloigne (plus grand : plus de place pour passer dessous) */
+const profilB = (im, { e = 8, a = 60, p: k = 0.62 } = {}) => {
+  const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, D0 = document.createElement('canvas'); D0.width = w; D0.height = h; const x0 = D0.getContext('2d', { willReadFrequently: true }); x0.drawImage(im, 0, 0); const s = x0.getImageData(0, 0, w, h).data;
+  const op = (i, j) => i >= 0 && j >= 0 && i < w && j < h && s[(j * w + i) * 4 + 3] > 90, cs = Math.cos(a * Math.PI / 180), sn = Math.sin(a * Math.PI / 180); let i0 = w, i1 = 0; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) if (op(i, j)) { i0 = Math.min(i0, i); i1 = Math.max(i1, i); }
+  const lo = i1 - i0 + 1, n = Math.max(4, Math.round(lo * cs)), hh = Math.round((lo - 1) * sn * k), ex = Math.round(e * sn), ey = Math.round(e * cs * k), W = n + ex + 2, H = h + hh + ey + 2, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }), I = x.createImageData(W, H), o = I.data;
+  const lu = i => s[i] + s[i + 1] + s[i + 2], som = q => lu(q) < 200;
+  // une colonne du dessin tourné prend, dans le paquet de colonnes d'origine, celle du milieu ; un trait foncé n'y gagne que s'il est là presque partout
+  const src = (u, j) => { const p = i0 + u * lo / n, q = i0 + (u + 1) * lo / n; let m = -1, cl = -1, nb = 0, ns = 0; for (let i = Math.floor(p); i < q; i++) if (op(i, j)) { const t = (j * w + i) * 4; nb++; if (som(t)) { ns++; m = t; } else cl = t; } if (!nb) return -1; return cl >= 0 && ns < nb ? cl : m; };
+  const pt = (X, Y, t, f) => { if (X < 0 || Y < 0 || X >= W || Y >= H) return; const q = (Y * W + X) * 4; o[q] = Math.min(255, s[t] * f); o[q + 1] = Math.min(255, s[t + 1] * f); o[q + 2] = Math.min(255, s[t + 2] * f); o[q + 3] = 255; };
+  const M = []; for (let u = 0; u < n; u++) { const C = []; for (let j = 0; j < h; j++) C.push(src(u, j)); M.push(C); }
+  // l'intérieur le plus proche d'un point du contour : la tranche prend cette couleur, pas celle du trait
+  const dedans = (u, j) => { let t = M[u][j]; for (let d = 1; d < 4 && som(t); d++) for (const [b, v] of [[-d, 0], [0, d], [0, -d], [d, 0]]) { const r = M[u + b] && M[u + b][j + v]; if (r >= 0 && r !== undefined && !som(r)) { t = r; d = 9; break; } } return t; };
+  for (let z = ex; z > 0; z--) for (let u = 0; u < n; u++) for (let j = 0; j < h; j++) if (M[u][j] >= 0) { const bd = !(M[u][j - 1] >= 0); pt(1 + u + z, 1 + ey + j + Math.round(u * hh / Math.max(1, n - 1)) - Math.round(z * ey / ex), dedans(u, j), bd ? 1.02 : 0.62); }
+  for (let u = 0; u < n; u++) for (let j = 0; j < h; j++) if (M[u][j] >= 0) pt(1 + u, 1 + ey + j + Math.round(u * hh / Math.max(1, n - 1)), M[u][j], 1);
+  x.putImageData(I, 0, 0); const z = o, pl = (p, q) => p >= 0 && q >= 0 && p < W && q < H && z[(q * W + p) * 4 + 3] > 0; x.fillStyle = '#1c1430'; for (let q = 0; q < H; q++) for (let p = 0; p < W; p++) if (!pl(p, q) && (pl(p - 1, q) || pl(p + 1, q) || pl(p, q - 1) || pl(p, q + 1))) x.fillRect(p, q, 1, 1);
+  c.va = (i, j) => [1 + Math.round((i - i0) * cs), 1 + ey + j + Math.round((i - i0) / Math.max(1, lo - 1) * hh)];   // où est parti ce point du dessin (la fumée d'une cheminée)
+  // l'empreinte au sol, colonne par colonne : de combien de pixels l'objet s'éloigne du bord bas (début, fin), une fois par pilier, ou rien si on peut passer là
+  { let bas = 0; const f = M.map(C => { let b = -1; C.forEach((t, j) => { if (t >= 0) b = j; }); bas = Math.max(bas, b); return b; }), q = f.map(b => b >= bas - 7); for (let u = 0, v = -99; u < n; u++) if (q[u]) { if (u - v > 1 && u - v < 5) for (let r = v + 1; r < u; r++) q[r] = true; v = u; }
+    c.sol = Array.from({ length: W }, (_, X) => { const P = []; for (let z = 0; z <= ex; z++) { const u = X - 1 - z; if (u >= 0 && u < n && q[u]) { const y = (n - 1 - u) * hh / Math.max(1, n - 1) + z * ey / Math.max(1, ex); P.push(y); } } if (!P.length) return null; P.sort((a, b) => a - b); const L = [[P[0], P[0]]]; for (const y of P) { const d = L[L.length - 1]; if (y - d[1] > 5) L.push([y, y]); else d[1] = y; } return L; }); }
+  c.pente = X => (n - 1 - Math.min(n - 1, Math.max(0, X - 1))) * hh / Math.max(1, n - 1);   // à quelle profondeur est la façade, à cette colonne
+  return c;
+};
+
 /* ================= tourner les meubles : les vues de côté et de dos (2026-12-21) =================
    Le jeu n'a que des meubles vus de face. Ici, les autres côtés, dessinés à la main avec les mêmes couleurs : 0 face, 1 tourné vers la gauche, 2 de dos, 3 vers la droite (le 1 retourné).
    VUES[k] = { d1 : la place prise de côté [largeur, profondeur], c() : de côté, b(im) : de dos }. Un meuble sans VUES se retourne simplement (gauche / droite). Un tapis tourne vraiment. */
@@ -25032,7 +25063,38 @@ const VUES = (() => {
   };
 })();
 // ce qu'on ne peut pas tourner : c'est pareil des deux côtés, ou il y a un chiffre dessus
-const SANS_TOUR = new Set(['b_podium', 'b_trone', 'b_cupcake', 'balls']);
+const SANS_TOUR = new Set();
+/* les grands objets et la boutique : quatre côtés eux aussi. d1 : cases prises une fois tourné ; e, a : épaisseur et angle (profil.js) ; b : ce qu'il y a de différent dans le dos */
+const TQ = (() => {
+  const refait = (im, f) => { const c = retourne0(im), x = c.getContext('2d'); f((a, b, w, h, k) => { x.fillStyle = k; x.fillRect(a, b, w, h); }, x, c.width); return c; }, retourne0 = im => { const c = document.createElement('canvas'); c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(im, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0); return c; };
+  // reboucher un détail (un chiffre, un visage, une porte) avec les couleurs de chaque côté
+  const bouche = (x, a, b, w, h) => { for (let j = b; j < b + h; j++) { x.drawImage(x.canvas, a - 1, j, 1, 1, a, j, w >> 1, 1); x.drawImage(x.canvas, a + w, j, 1, 1, a + (w >> 1), j, w - (w >> 1), 1); } };
+  return {
+    b_arche: { d1: [3, 4], e: 11, a: 65, p: 0.88 }, b_ruine: { d1: [3, 4], e: 11, a: 65, p: 0.9 }, b_loco: { d1: [5, 4], e: 24, a: 58, fume: [87, 2] }, b_cascade: { d1: [5, 4], e: 26, a: 50, anim: 1 }, b_coquille: { d1: [4, 3], e: 16 },
+    b_tambour: { d1: [2, 2], e: 12 }, b_marmite: { d1: [2, 2], e: 8 }, b_barque: { d1: [2, 2], e: 6, a: 55 }, b_corail: { d1: [2, 2], e: 5, a: 50 }, b_glace: { d1: [2, 1], e: 8, a: 45 }, b_gramo: { d1: [2, 1], e: 6, a: 50 },
+    b_chateau: { d1: [2, 1], e: 10, a: 50 }, b_sucette: { d1: [1, 1], e: 5 }, b_canne: { d1: [1, 1], e: 4, a: 50 }, b_boite: { d1: [1, 1], e: 5, a: 50 }, b_lunette: { d1: [1, 1], e: 4 }, b_lune: { d1: [1, 1], e: 3 }, b_chat: { d1: [1, 1], e: 7, a: 50 }, b_ange: { d1: [1, 1], e: 5, a: 50 },
+    tente: { d1: [2, 2], e: 16, a: 50 }, table: { d1: [2, 2], e: 10 }, lampion: { d1: [1, 1], e: 4 }, lampe: { d1: [1, 1], e: 4 }, balls: { d1: [2, 2], e: 8 }, jouets: { d1: [2, 1], e: 9 },
+    b_garg: { d1: [1, 1], e: 7, a: 45, b: im => refait(im, (R, x) => bouche(x, 8, 8, 9, 7)) },
+    b_podium: { d1: [3, 3], e: 12, b: im => refait(im, (R, x) => { bouche(x, 29, 13, 9, 15); bouche(x, 7, 25, 8, 8); bouche(x, 49, 25, 8, 8); }) },
+    b_trone: { d1: [3, 2], e: 12, a: 50, b: im => refait(im, R => { R(19, 19, 16, 32, '#2c50b8'); R(20, 20, 14, 30, '#3c68d4'); R(21, 20, 3, 30, '#6c98f4'); R(31, 20, 3, 30, '#2c50b8'); }) },
+    b_ecran: { d1: [1, 1], e: 5, b: im => refait(im, (R, x, w) => { R(w - 28, 5, 24, 18, '#2c2844'); R(w - 28, 5, 24, 2, '#443e68'); for (let j = 0; j < 3; j++) R(w - 22, 11 + j * 3, 12, 1, '#14101f'); }) },
+    b_enceinte: { d1: [1, 1], e: 9, a: 50, b: im => refait(im, R => { R(3, 4, 10, 21, '#2c2350'); R(5, 18, 6, 4, '#14101f'); R(6, 19, 1, 1, '#e8483c'); R(9, 19, 1, 1, '#f2f2f8'); }) },
+    chevalet: { d1: [1, 1], e: 4, b: im => refait(im, (R, x, w) => { R(w - 24, 6, 21, 17, '#c49070'); R(w - 24, 6, 21, 1, '#e0b494'); R(w - 24, 13, 21, 2, '#8c5c48'); R(w - 14, 6, 2, 17, '#8c5c48'); }) },
+    robot: { d1: [1, 1], e: 7, a: 45, b: im => refait(im, (R, x) => { bouche(x, 8, 8, 10, 6); bouche(x, 7, 19, 12, 7); R(10, 20, 6, 4, '#a42840'); R(11, 21, 4, 2, '#701c30'); }) },
+    nounours: { d1: [1, 1], e: 6, a: 45, b: im => refait(im, R => { R(6, 5, 14, 9, '#a06c3c'); R(8, 5, 6, 2, '#b88450'); R(7, 17, 12, 8, '#a06c3c'); R(11, 20, 4, 4, '#dcb070'); R(12, 20, 2, 1, '#f0cc90'); }) },
+  };
+})();
+for (const k in TQ) { const q = TQ[k]; VUES[k] = { neuf: 1, d1: q.d1, tq: q, sens: true, c: im => profilB(im, q), b: q.b, miroir: !q.b }; }
+// le phare : sa porte passe sur le côté, puis disparaît derrière. Le moulin : ses ailes se voient par la tranche, puis derrière lui
+{ const porte = (im, f) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); for (let j = 135; j < 164; j++) { x.drawImage(im, 24, j, 1, 1, 26, j, 10, 1); x.drawImage(im, 47, j, 1, 1, 36, j, 10, 1); } if (f) x.drawImage(im, 26, 135, 20, 29, 16, 135, 8, 29); return c; }; VUES.b_phare = { neuf: 1, d1: [4, 2], c: im => porte(im, 1), b: im => porte(im, 0) };
+  const porteM = (im, f) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); for (let j = 91; j < 115; j++) { x.drawImage(im, 31, j, 1, 1, 33, j, 7, 1); x.drawImage(im, 47, j, 1, 1, 40, j, 7, 1); } if (f) x.drawImage(im, 33, 91, 14, 24, 22, 91, 8, 24); return c; };
+  VUES.b_moulin = { neuf: 1, d1: [3, 2], c: im => porteM(im, 1), b: im => porteM(im, 0) }; }
+// le dirigeable : le ballon tourne, la corde reste une corde. dirigT : le ballon seul, tourné, et la colonne où la corde s'accroche
+const dirigT = f => { const k = 'dirT' + f; if (MEM[k]) return MEM[k]; let im = J.dess('dirigeable'); if (!im) return null; if (f === 3) im = retourne(im); let s = profilB(im, { e: 9, a: 48 }), [x, y] = s.va(im.width >> 1, 57); if (f === 3) { x = s.width - x; s = retourne(s); } return MEM[k] = { im: s, x, y }; };
+const cordeT = (x, s, X, Y, h) => { const a = X + s.x, b = Y + s.im.height + 26; x.fillStyle = '#6c4424'; x.fillRect(a - 3, b - 12, 6, 12); x.fillStyle = '#a06a3c'; x.fillRect(a - 2, b - 12, 4, 11); x.fillStyle = '#e8b878'; x.fillRect(a - 2, b - 12, 4, 1); x.fillStyle = '#f4e4b8'; for (let y = Y + s.y + h - 2; y < b - 9; y++) x.fillRect(a + Math.round(Math.sin((y - Y) / 9) * 1.4), y, 1, 1); x.fillRect(a - 3, b - 9, 6, 1); x.drawImage(s.im, X, Y + h); };
+VUES.b_dirigeable = { neuf: 1, miroir: 1, d1: [2, 1], f: (im, f) => { const s = dirigT(f); if (!s) return im; const c = document.createElement('canvas'); c.width = s.im.width; c.height = s.im.height + 26; cordeT(c.getContext('2d'), s, 0, 0, 2); return c; } };
+// les poupées : de vrais dessins de chaque côté
+const VUES_POUPEE = (k, d, d1) => { VUES[k] = { neuf: 1, d1, c: im => poupeeB(d, 1) || im, b: im => poupeeB(d, 3) || im }; };
 const VUEC = {}, tourneTapis = (im, f) => { const c = document.createElement('canvas'), q = f & 1; c.width = q ? im.height : im.width; c.height = q ? im.width : im.height; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(f * Math.PI / 2); x.drawImage(im, -im.width / 2, -im.height / 2); return c; };
 const toursB = k => SANS_TOUR.has(k) ? 1 : VUES[k] || platB(k) ? 4 : 2;   // combien de façons de le poser
 const placeB = (k, D, f) => { f = f || 0; if (!(f & 1) || toursB(k) < 4) return D; return VUES[k] ? VUES[k].d1 : [D[1], D[0]]; };
@@ -25040,12 +25102,22 @@ const placeB = (k, D, f) => { f = f || 0; if (!(f & 1) || toursB(k) < 4) return 
 function vueB(k, im, f) {
   f = f || 0; if (!f || !im) return im; const c = k + f; if (VUEC[c]) return VUEC[c];
   if (platB(k)) return VUEC[c] = tourneTapis(im, f);
-  const v = VUES[k]; if (!v) return retourne(im);
-  if (f === 2) return VUEC[c] = v.b ? v.b(im) : im;
-  const a = v.c(im); return VUEC[c] = f === 1 ? a : retourne(a);
+  const v = VUES[k]; if (!v) return retourne(im); let r;
+  if (f === 2) r = v.b ? v.b(im) : im; else if (v.f) r = v.f(im, f); else if (f === 3 && v.sens) { r = retourne(v.c(retourne(im))); r.tourne = 1; } else { const a = v.c(im); r = f === 1 ? a : retourne(a); }
+  return r === im ? im : VUEC[c] = r;   // une poupée pas encore chargée rend son image de face : on réessaie à l'image d'après
 }
 // l'image à dessiner pour un objet tourné. Celui qui n'a que deux façons d'être posé garde son image : peintB le retourne en le dessinant, animations comprises
-const imV = (k, im, f) => im && f && (VUES[k] || platB(k)) ? vueB(k, im, f) : im;
+const mirB = (k, f) => !!f && !platB(k) && (!VUES[k] || (f === 2 && !!VUES[k].miroir));   // dessiné à l'envers, animations comprises
+const imV = (k, im, f) => im && f && (VUES[k] || platB(k)) && !mirB(k, f) ? vueB(k, im, f) : im;
+const tqB = (k, f) => !!(f & 1) && !!TQ[k];   // tourné aux trois quarts
+// les images d'un objet animé, une fois tourné (la cascade)
+const animTQ = (k, L, n, f) => { const c = k + 'a' + n + f; return VUEC[c] || (VUEC[c] = f === 1 ? profilB(L[n], TQ[k]) : retourne(profilB(retourne(L[n]), TQ[k]))); };
+/* les cases vraiment prises par un objet tourné : le reste de son carré est libre (on passe sous l'arche, on longe le train). fx : l'endroit exact, en cases */
+function passeTQ(o, x, fx, y, fy) { const im0 = BOUT[o.k] ? icoB(o.k) : DECOS[o.k] ? imDeco(o.k) : imMeuble(o.k); if (!im0 || y == null) return false; const im = vueB(o.k, im0, 1), w = VUES[o.k].d1[0]; if (!im || !im.sol) return false; const dx = (w * 16 - im.width) / 2, mg = opB(o.k).passe ? 5 : 0;   // les pieds d'une arche sont un peu plus fins qu'ils n'en ont l'air : on passe dessous sans viser
+  const pris = (u, v) => { let X = (u - o.x) * 16 - dx; if (o.f === 3) X = im.width - X; const z = (o.y + 1 - v) * 16; for (let q = -2; q <= 2; q++) { const s = im.sol[Math.round(X + q)]; if (s && s.some(([a, b]) => a - 2 + mg < z && b + 1 - mg > z)) return true; } return false; };
+  if (fx != null && fy != null) return !pris(fx, fy); for (const a of [0.2, 0.5, 0.8]) for (const b of [0.35, 0.65]) if (pris(x + a, y + b)) return false; return true; }
+/* un objet tourné se dessine par bandes, chacune à sa profondeur : on passe devant le fond de l'arche, et derrière son pilier */
+function bandesTQ(L, k, im0, im, X, Y, base, f, dess, alpha) { const s = vueB(k, im0, 1), n = Math.max(2, Math.round(im.width / 12)); if (!s.pente) { L.push({ y: base - 1, f: dess }); return; } for (let i = 0; i < n; i++) { const a = Math.round(i * im.width / n), b = Math.round((i + 1) * im.width / n), m = f === 3 ? im.width - (a + b) / 2 : (a + b) / 2, z = s.pente(m); L.push({ y: base - 1 - z + i * 0.001, f: () => { g.save(); g.beginPath(); g.rect(X + a, Y - 40, b - a, im.height + 60); g.clip(); if (alpha && alpha(base - z)) g.globalAlpha = 0.45; dess(i === n - 1); g.restore(); } }); } }
 
 /* ================= la boutique de Rosine (demande du 2026-12-21) : des décors et des meubles payés en vrais ₽ ================= */
 // etat.achats[k] = combien on en a acheté. Ce qui n'est pas posé reste dans la réserve : gommer un achat ne le perd jamais.
@@ -25095,7 +25167,7 @@ const tArc = () => tapisB('tArc', 48, 34, (u, v) => { const r = Math.hypot(u, v)
 const tNuage = () => tapisB('tNuage', 50, 34, (u, v, i, j) => { let m = 9, q = null; for (const [a, b, r] of [[12, 20, 10], [22, 13, 11], [34, 14, 10], [40, 21, 9], [26, 23, 10], [18, 24, 8], [34, 24, 8]]) { const d = Math.hypot(i - a, (j - b) * 1.05) / r; if (d < m) { m = d; q = [a, b, r]; } } if (m > 1) return null; return m > 0.9 ? '#8cb0e0' : m > 0.78 && j > q[1] ? '#c4d8f4' : j > 26 ? '#dce8fa' : '#ffffff'; });
 /* ---- les poupées : le petit Pokémon du jeu, posé sur son coussin ---- */
 const COUSSINS = ['#f07ca0', '#6cb4f0', '#8cd070', '#f0b448', '#b48cf0', '#f08c5c'];
-function poupeeB(d) { const k = 'pou' + d; if (MEM[k]) return MEM[k]; const im = imPok(d, 0, 0, 0); if (!im) return null; const q = rogne(im); if (!q) return null; const [c, a, b, w, h] = q, r = Math.max(12, Math.min(21, Math.round(w / 2) + 2)), W = r * 2 + 4, H = h + 8, m = W >> 1, col = COUSSINS[d % 6];
+function poupeeB(d, dir = 0) { const k = 'pou' + d + (dir || ''); if (MEM[k]) return MEM[k]; const im = imPok(d, 0, dir, 0); if (!im) return null; const q = rogne(im); if (!q) return null; const [c, a, b, w, h] = q, r = Math.max(12, Math.min(21, Math.round(w / 2) + 2)), W = r * 2 + 4, H = h + 8, m = W >> 1, col = COUSSINS[d % 6];
   return MEM[k] = toileB(W, H, (R, x) => { for (let j = -5; j <= 5; j++) for (let i = -r; i <= r; i++) { const u = Math.pow(Math.abs(i / r), 2.6) + Math.pow(Math.abs(j / 5.4), 2.6); if (u <= 1) R(m + i, H - 7 + j, 1, 1, col); } x.fillStyle = 'rgba(255,255,255,.45)'; x.fillRect(m - r + 3, H - 11, r * 2 - 6, 1); x.fillStyle = 'rgba(40,16,60,.3)'; x.fillRect(m - r + 2, H - 5, r * 2 - 4, 1); x.fillRect(m - r + 3, H - 4, r * 2 - 6, 2); R(m - r, H - 9, 2, 2, '#ffe49a'); R(m + r - 2, H - 9, 2, 2, '#ffe49a'); x.fillStyle = 'rgba(40,16,60,.3)'; x.fillRect(m - Math.round(w * 0.36), H - 8, Math.round(w * 0.72), 2); x.drawImage(c, a, b, w, h, m - (w >> 1), H - 7 - h, w, h); }); }
 
 /* ---- la fumée (locomotive, volcan), la lumière du phare, le dirigeable amarré ---- */
@@ -25146,16 +25218,24 @@ const BOUT = {
   b_podium: ['M', 'Podium', 30000, { h: ['La Grotte de la Victoire', 200, 79] }, { t: [3, 1], o: 'dm', m: 'Tu montes sur la première marche. La foule est en délire. La foule, c\'est ton Pokémon.' }],
   b_trone: ['M', 'Trône royal', 120000, { h: ['La Salle du Trône', 189, 111] }, { t: [3, 1], o: 'dm', m: 'Un trône. Tu t\'y assois et tu décides une loi : goûter obligatoire.' }],
 };
-for (const [d, n, p, m] of [[25, 'Pikachu', 10000, 'Elle ne lance pas d\'éclairs. Enfin, une fois.'], [133, 'Évoli', 10000, 'Elle hésite encore entre neuf façons de grandir.'], [132, 'Métamorphe', 12000, 'C\'est une poupée. Ou un Métamorphe. Bonne chance.'], [1, 'Bulbizarre', 8000, 'Il ne faut pas l\'arroser. Ça, elle le dit avec les yeux.'], [4, 'Salamèche', 8000, 'La flamme est en tissu. Ouf.'], [7, 'Carapuce', 8000, 'Elle va dans le bain. Elle ne sèche plus jamais.'], [39, 'Rondoudou', 8000, 'Elle ne chante pas. C\'est pour ça que tu es encore debout.'], [175, 'Togepi', 10000, 'Elle porte bonheur. C\'est écrit sur l\'étiquette.'], [54, 'Psykokwak', 8000, 'Elle a mal à la tête. Même en peluche.'], [79, 'Ramoloss', 8000, 'Elle te dira bonjour. Demain. Peut-être.'], [104, 'Osselait', 8000, 'Un câlin, et tout va mieux. Pour vous deux.'], [446, 'Goinfrex', 12000, 'Elle a mangé son étiquette.'], [94, 'Ectoplasma', 14000, 'La nuit, elle change de place. Tu fais semblant de ne pas voir.'], [778, 'Mimiqui', 18000, 'Une poupée d\'un Pokémon déguisé en poupée. Ça donne le tournis.'], [143, 'Ronflex', 20000, 'Elle bloque le passage. C\'est plus fort qu\'elle.'], [448, 'Lucario', 20000, 'Elle sent ton aura. Ton aura sent la pizza.'], [6, 'Dracaufeu', 30000, 'Elle prend toute la place dans le lit.']]) BOUT['b_p' + d] = ['P', 'Poupée ' + n, p, { b: () => poupeeB(d) }, { o: 'dm', m }];
+for (const [d, n, p, m] of [[25, 'Pikachu', 10000, 'Elle ne lance pas d\'éclairs. Enfin, une fois.'], [133, 'Évoli', 10000, 'Elle hésite encore entre neuf façons de grandir.'], [132, 'Métamorphe', 12000, 'C\'est une poupée. Ou un Métamorphe. Bonne chance.'], [1, 'Bulbizarre', 8000, 'Il ne faut pas l\'arroser. Ça, elle le dit avec les yeux.'], [4, 'Salamèche', 8000, 'La flamme est en tissu. Ouf.'], [7, 'Carapuce', 8000, 'Elle va dans le bain. Elle ne sèche plus jamais.'], [39, 'Rondoudou', 8000, 'Elle ne chante pas. C\'est pour ça que tu es encore debout.'], [175, 'Togepi', 10000, 'Elle porte bonheur. C\'est écrit sur l\'étiquette.'], [54, 'Psykokwak', 8000, 'Elle a mal à la tête. Même en peluche.'], [79, 'Ramoloss', 8000, 'Elle te dira bonjour. Demain. Peut-être.'], [104, 'Osselait', 8000, 'Un câlin, et tout va mieux. Pour vous deux.'], [446, 'Goinfrex', 12000, 'Elle a mangé son étiquette.'], [94, 'Ectoplasma', 14000, 'La nuit, elle change de place. Tu fais semblant de ne pas voir.'], [778, 'Mimiqui', 18000, 'Une poupée d\'un Pokémon déguisé en poupée. Ça donne le tournis.'], [143, 'Ronflex', 20000, 'Elle bloque le passage. C\'est plus fort qu\'elle.'], [448, 'Lucario', 20000, 'Elle sent ton aura. Ton aura sent la pizza.'], [6, 'Dracaufeu', 30000, 'Elle prend toute la place dans le lit.']]) { BOUT['b_p' + d] = ['P', 'Poupée ' + n, p, { b: () => poupeeB(d) }, { o: 'dm', m }]; VUES_POUPEE('b_p' + d, d, [1, 1]); }
 for (const k in BOUT) { const [, n, , s, q] = BOUT[k]; if (q.o.includes('d')) DECOS[k] = [n, s]; if (q.o.includes('m')) MEUBLES[k] = [n, s, q.t ? q.t[1] : 1]; }
 const opB = k => (BOUT[k] || [0, 0, 0, 0, {}])[4], platB = k => !!opB(k).plat;
 const aB = k => (etat.achats && etat.achats[k]) || 0, poseB = k => { let n = 0; for (const d of etat.decos) if (d.k === k) n++; for (const m of etat.int.meubles) if (m.k === k) n++; for (const m of autreP().meubles) if (m.k === k) n++; return n; }, resteB = k => Math.max(0, aB(k) - poseB(k));
 // la place prise : [largeur, profondeur] en cases, et la liste des cases (x, y : la case en bas à gauche)
 const dimD = (k, f) => placeB(k, opB(k).t || [largeur(imDeco(k)), 1], f), dimM = (k, f) => placeB(k, opB(k).t || [largeur(imMeuble(k)), MEUBLES[k][2] || 1], f);   // f : comment il est tourné (vues.js)
 const casesB = (x, y, [w, p]) => { const L = [], a = Math.floor(x), b = Math.ceil(x + w); for (let j = 0; j < p; j++) for (let i = a; i < b; i++) L.push([i, y - j]); return L; };   // toutes les cases touchées, même à moitié
-const passeB = (o, x, fx) => { if (!opB(o.k).passe) return false; const w = dimD(o.k, o.f)[0]; return fx == null ? x > o.x && x < o.x + w - 1 : fx >= o.x + 1 && fx < o.x + w - 1; };   // une arche : on passe au milieu
+const passeB = (o, x, fx, y, fy) => { if (tqB(o.k, o.f)) return passeTQ(o, x, fx, y, fy); if (!opB(o.k).passe) return false; const w = dimD(o.k, o.f)[0]; return fx == null ? x > o.x && x < o.x + w - 1 : fx >= o.x + 1 && fx < o.x + w - 1; };   // une arche : on passe au milieu
 // dessiner un achat : fixe, animé, ou avec un petit plus par-dessus (ailes, fumée, lumière)
-function peintB(k, im, X, Y, t, f) { const q = opB(k), mir = !!f && !VUES[k] && !q.plat; if (mir) { g.save(); g.translate(2 * X + im.width, 0); g.scale(-1, 1); } if (q.peint) q.peint(X, Y, t); else g.drawImage(q.anim ? q.anim(t) : im, X, Y); if (q.vie) q.vie(X, Y, t); if (mir) g.restore(); }
+// un objet vu d'un autre côté : son dessin tourné, et ce qui bouge dessus
+function peintT(k, im, X, Y, t, f, q) {
+  if (k === 'b_moulin') { const c = X + AX, y = Y + AY, a = t / 95 / 20 * Math.PI / 2, l = Math.round(AR * Math.max(Math.abs(Math.sin(a)), Math.abs(Math.cos(a)))); if (f === 2) { const L = ailesB(); g.drawImage(L[Math.floor(t / 95) % 20], c - (L[0].width >> 1), y - (L[0].width >> 1)); g.drawImage(im, X, Y); return; } g.drawImage(im, X, Y); const s = f === 1 ? -1 : 1, x = c + s * 17; g.fillStyle = '#2c1c14'; g.fillRect(Math.min(c, x), y - 2, 17, 5); g.fillStyle = '#a06a3c'; g.fillRect(Math.min(c, x), y - 1, 17, 3); g.fillStyle = '#2c1c14'; g.fillRect(x - 3, y - l - 1, 6, l * 2 + 3); g.fillStyle = '#f4e4c4'; g.fillRect(x - 2, y - l, 4, l * 2 + 1); g.fillStyle = '#c8a878'; g.fillRect(x + (s < 0 ? 1 : -2), y - l, 1, l * 2 + 1); g.fillStyle = '#7c4c28'; g.fillRect(x - 3, y - 3, 6, 7); return; }
+  if (k === 'b_dirigeable') { const s = dirigT(f); if (s) { cordeT(g, s, X, Y, Math.round(2 + Math.sin(t / 900) * 2)); return; } }
+  if (TQ[k] && TQ[k].anim && f !== 2) im = animTQ(k, cascadeB(), Math.floor(t / 90) % 8, f);
+  g.drawImage(im, X, Y); if (k === 'b_phare' && q.vie) q.vie(X, Y, t);
+  if (TQ[k] && TQ[k].fume && f !== 2) { const s = vueB(k, icoB(k), 1), [i, j] = TQ[k].fume; if (f === 1) { const p = s.va(i, j); fumeeB(X + p[0] + 8, Y + p[1] - 3, t, 0); } else { const w = icoB(k).width, p = s.va(w - i, j); fumeeB(X + im.width - p[0] - 8, Y + p[1] - 3, t, 0); } }
+}
+function peintB(k, im, X, Y, t, f) { const q = opB(k), mir = mirB(k, f); if (f && !mir && !q.plat && VUES[k]) return peintT(k, im, X, Y, t, f, q); if (mir) { g.save(); g.translate(2 * X + im.width, 0); g.scale(-1, 1); } if (q.peint) q.peint(X, Y, t); else g.drawImage(q.anim ? q.anim(t) : im, X, Y); if (q.vie) q.vie(X, Y, t); if (mir) g.restore(); }
 const icoB = k => { if (k === 'b_moulin') return memo('icoM', () => { const c = document.createElement('canvas'), m = moulinB(), a = ailesB()[7]; c.width = m.width; c.height = m.height; const x = c.getContext('2d'); x.drawImage(m, 0, 0); x.drawImage(a, AX - (a.width >> 1), AY - (a.width >> 1)); return c; }); return img(BOUT[k][3], 'b' + k); };
 
 /* ---- l'écran de la boutique ---- */
@@ -25464,12 +25544,12 @@ const decoEn = (x, y, plat, fx) => etat.decos.find(d => { if (d === SAUF || !DEC
 // la place vraiment prise par la maison : ses murs, son toit, et la case devant la porte. Tout le reste est libre : on peut coller un objet contre elle (demande du 2026-12-21 ; avant, un « jardin » de 14 cases sur 9 était interdit)
 const surMaison = (x, y) => { const m = maisonInfo(); return !!m && ((x >= m.x0 && x <= m.x1 && y <= MAISON.bas && y > MAISON.bas - Math.max(m.haut, Math.ceil(m.im.height / 16))) || (x === m.porte && y === MAISON.bas + 1)); };
 const reserve = (x, y) => ((y === PONT.j || y === PONT.j + 1) && x >= PONT.fin[y] - 2) || surMaison(x, y) || barriere(x, y) || (x === RELAIS[0] && y === RELAIS[1]) || (x === PANNEAU[0] && y === PANNEAU[1]) || GENS.some(g => kioZone(g, x, y));
-function bloqueIle(x, y, fx) {
+function bloqueIle(x, y, fx, fy) {
   if (surPont(x, y)) return false;
   const t = etat.sol[y] && etat.sol[y][x]; if (!t || t === 'w') return true;
   const m = maisonInfo(); if (m && x >= m.x0 && x <= m.x1 && y <= MAISON.bas && y > MAISON.bas - m.haut && !(x === m.porte && y === MAISON.bas)) return true;
   if (barriere(x, y)) return true; if (x === PANNEAU[0] && y === PANNEAU[1]) return true;
-  if (kioEn(x, y)) return true; const d = decoEn(x, y, 0, fx); return (!!d && !passeB(d, x, fx)) || !!dehorsEn(x, y, fx);
+  if (kioEn(x, y)) return true; const d = decoEn(x, y, 0, fx); return (!!d && !passeB(d, x, fx, y, fy)) || !!dehorsEn(x, y, fx);
 }
 function etage(k) { const I = etat.int, A = autreP(); if (I.piece === k) return; for (const q of ['piece', 'meubles', 'objets']) { const t = I[q]; I[q] = A[q]; A[q] = t; } PIECE = null; }
 // l'escalier : [milieu, haut de la flèche, sens] ; en bas, contre le mur du fond ; en haut, le trou dans le plancher
@@ -25483,8 +25563,10 @@ const sortie = () => { const r = piece(), G = r.G, H1 = G.length, W1 = G[0].leng
 const solPiece = (i, j) => { const r = piece(), ch = r.G[j] && r.G[j][i]; return !!ch && !'#vwld'.includes(ch); };
 let VITC = null; const VIT = () => { if (etat.int.piece === 'chambre') return { x0: -9, x1: -9, y0: -9, y1: -9, non: 1 };   /* la vitrine est en bas, dans le salon */ if (VITC && VITC.p === etat.int.piece) return VITC; const r = piece(), G = r.G, L = []; for (let j = 1; j < G.length; j++) for (let i = 1; i < G[0].length - 3; i++) if (solPiece(i, j) && solPiece(i + 1, j) && solPiece(i + 2, j) && G[j - 1][i] === '#' && G[j - 1][i + 2] === '#') L.push([i, j]); const voulu = etat.int.piece === 'salon' ? 10 : G[0].length - 5, [i, j] = L.length ? L.reduce((m, q) => Math.abs(q[0] - voulu) < Math.abs(m[0] - voulu) ? q : m) : [2, 3]; return VITC = { p: etat.int.piece, x0: i, x1: i + 2, y0: j, y1: j }; };
 const pied = k => MEUBLES[k][2] || 1;
+// 2026-12-21 : ces objets n'avaient que deux façons d'être posés. Celui qui était « retourné » garde la même allure et la même place : rien de déjà posé ne bouge
+if (!etat.tours4) { for (const o of [...etat.decos, ...etat.int.meubles, ...autreP().meubles]) if (o.f && VUES[o.k] && VUES[o.k].neuf) o.f = VUES[o.k].miroir ? 2 : 0; etat.tours4 = 1; }
 function chose(x, y, plat, fx) { for (const m of etat.int.meubles) { if (m === SAUF || !MEUBLES[m.k] || platB(m.k) !== !!plat) continue; const [w, p] = dimM(m.k, m.f); if (y <= m.y && y > m.y - p && sur(m.x, w, x, fx)) return m; } if (!plat) for (const o of etat.int.objets) if (o !== SAUF && y === o.y && sur(o.x, 2, x, fx)) return o; return null; }
-function bloqueMaison(x, y, fx) { const [sx, sy] = sortie(); if (x === sx && (y === sy || y === sy + 1)) return false; if (!solPiece(x, y)) return true; if (dans(x, y, VIT())) return true; return !!chose(x, y, 0, fx); }
+function bloqueMaison(x, y, fx, fy) { const [sx, sy] = sortie(); if (x === sx && (y === sy || y === sy + 1)) return false; if (!solPiece(x, y)) return true; if (dans(x, y, VIT())) return true; const q = chose(x, y, 0, fx); return !!q && !(MEUBLES[q.k] && tqB(q.k, q.f) && passeB(q, x, fx, y, fy)); }
 
 /* ================= les Pokémon du pré : libres, chacun sa place, ils flânent ================= */
 const BETES = [];
@@ -25536,7 +25618,7 @@ const libreH = (x, y) => { const i = Math.floor(x / T), j = Math.floor((y - 2) /
 function tirage(b) { const B = bioJour(b), q = Math.random(), M = persoJour(); if (q < 0.04) return [B.t && q < 0.015 ? B.t : M.t, 2]; if (q < 0.2) return [M.r[Math.random() * 3 | 0], 1]; if (q < 0.38) return [B.r, 1]; return [B.c[Math.random() * B.c.length | 0], 0]; }
 function sauvages(dt) {
   if ((pop -= dt) <= 0) { const H = []; for (let j = 0; j < IH; j++) for (let i = 0; i < IW; i++) if (etat.sol[j][i] === 'h') H.push([i, j]); /* un pour 7 cases de hautes herbes, comme au Safari, 24 au plus */ const MAXS = Math.min(24, 4 + (H.length / 7 | 0)); pop = SAUV_L.length < MAXS / 2 ? 0.25 : 1 + Math.random(); if (SAUV_L.length < MAXS) {
-    for (let k = 0; k < 30 && H.length; k++) { const [i, j] = H[Math.random() * H.length | 0], x = (i + 0.5) * T, y = (j + 1) * T - 3; if (!libreH(x, y) || (moi.lieu === 'ile' && Math.hypot(x - moi.x, y - moi.y) < 40) || SAUV_L.some(o => Math.hypot(o.x - x, o.y - y) < 26)) continue; const [d, rare] = tirage(bioC(i, j)); pokemon(d); SAUV_L.push({ sauvage: 1, d, rare, x, y, tx: x, ty: y, dir: 0, pause: 1 + Math.random() * 2, vie: 45 + Math.random() * 40 /* ils restent plus longtemps : deux fois plus de monde à l'écran, sans que les objets brillants deviennent faciles */, a: 0, ob: Math.random() < VI.chancePorte(d) ? tireObjet() : null }); break; } } }
+    for (let k = 0; k < 30 && H.length; k++) { const [i, j] = H[Math.random() * H.length | 0], x = (i + 0.5) * T, y = (j + 1) * T - 3; if (!libreH(x, y) || (moi.lieu === 'ile' && Math.hypot(x - moi.x, y - moi.y) < 40) || SAUV_L.some(o => Math.hypot(o.x - x, o.y - y) < 26)) continue; const [d, rare] = tirage(bioC(i, j)); pokemon(d); SAUV_L.push({ sauvage: 1, d, rare, x, y, tx: x, ty: y, dir: 0, pause: 1 + Math.random() * 2, vie: 45 + Math.random() * 40 /* ils restent plus longtemps : deux fois plus de monde à l'écran, sans que les objets brillants deviennent faciles */, a: 0, ob: Math.random() < VI.chancePorte(d) ? tireObjet(1) : null }); break; } } }
   for (const o of SAUV_L) { o.vie -= dt; o.a = o.vie < 0 ? Math.max(0, o.a - dt * 2) : Math.min(1, o.a + dt * 2); if (o.pause > 0) { o.pause -= dt; continue; }
     const dx = o.tx - o.x, dy = o.ty - o.y, L = Math.hypot(dx, dy);
     if (L < 1) { o.pause = 1.5 + Math.random() * 3; for (let k = 0; k < 12; k++) { const a = Math.random() * 7, rr = 16 + Math.random() * 30, x = o.x + Math.cos(a) * rr, y = o.y + Math.sin(a) * rr; if (libreH(x, y) && !SAUV_L.some(q => q !== o && Math.hypot(q.x - x, q.y - y) < 22)) { o.tx = x; o.ty = y; break; } } continue; }
@@ -25552,7 +25634,7 @@ const HEROS = () => C.heroSkin && C.heroSkin.id || '4-0';   // ton héros, celui
 const moi = { lieu: 'ile', x: (PONT.fin[PONT.j + 1] + 3.5) * T, y: (PONT.j + 2) * T - 2, dir: 1, va: false };
 const AMIS = [{ nom: 'Léo', h: '4-2', ob: ['couronne', 0] }, { nom: 'Maya', h: '4-5', ob: ['fleurs', 1] }].map(a => Object.assign(a, { x: 0, y: 0, dir: 0, va: false, tx: 0, ty: 0, pause: 1 }));
 let visite = false;
-const bloque = (px, py) => { const x = Math.floor(px / T), y = Math.floor(py / T); return moi.lieu === 'ile' ? bloqueIle(x, y, px / T) : bloqueMaison(x, y, px / T); };
+const bloque = (px, py) => { const x = Math.floor(px / T), y = Math.floor(py / T); return moi.lieu === 'ile' ? bloqueIle(x, y, px / T, py / T) : bloqueMaison(x, y, px / T, py / T); };
 
 /* ================= dessiner ================= */
 const cv = $('jeu'), g = cv.getContext('2d');
@@ -25595,6 +25677,7 @@ function scene(t) {
     if (plat) { L.push({ y: -1, f: () => vieB(d, X + im.width / 2, Y + im.height / 2, () => g.drawImage(im, X, Y)) }); continue; }
     // derrière un grand décor (phare, moulin…), on se voit au travers
     const cache = im.height > 72 && moi.lieu === 'ile' && moi.y < (d.y + 1) * T - 2 && moi.y > Y + 12 && Math.abs(moi.x - X - im.width / 2) < im.width / 2 - 2;
+    if (tqB(d.k, d.f)) { bandesTQ(L, d.k, imDeco(d.k), im, X, Y, (d.y + 1) * T, d.f, () => vieB(d, X + im.width / 2, Y + im.height, () => peintB(d.k, im, X, Y, t, d.f)), by => im.height > 72 && moi.lieu === 'ile' && moi.y < by - 2 && moi.y > Y + 12 && Math.abs(moi.x - X - im.width / 2) < im.width / 2 - 2); continue; }
     L.push({ y: (d.y + 1) * T - 1, f: () => { ombre((d.x + w / 2) * T, (d.y + 1) * T - 2, Math.min(p > 1 ? im.width / 2.4 : 11, im.width / (p > 1 ? 2.4 : 3))); if (cache) g.globalAlpha = 0.45; vieB(d, X + im.width / 2, Y + im.height, () => peintB(d.k, im, X, Y, t, d.f)); g.globalAlpha = 1; } }); }
   GENS.forEach(p => L.push({ y: (p.y + 1) * T - 2, f: () => { if (p.nid) C.mas.nidDehors(g, (p.x + 2) * T, (p.y + 1) * T); ombre((p.x + 0.5) * T, (p.y + 1) * T - 3, 6); pnj((p.x + 0.5) * T, (p.y + 1) * T - 2, p.perso, p.parle ? p.dir : 0, p.feuille); if (p.chapeau) chapeau((p.x + 0.5) * T, (p.y + 1) * T - 2, t); } }));
   if (CLOT) for (const k of BARRIERE) { const [i, j] = k.split(',').map(Number); if (!barriere(i, j)) continue; L.push({ y: (j + 1) * T - 3, f: () => g.drawImage(CLOT, i * T, (j + 1) * T - CLOT.height - 1) }); }
@@ -25622,7 +25705,7 @@ function dedans(t) {
   const r = piece(), bg = r.img, L = [], vit = VIT();
   g.fillStyle = '#0c0a18'; g.fillRect(VX - 2, VY - 2, VW + 4, VH + 4); g.drawImage(bg, 0, 0);
   if (!vit.non) L.push({ y: (vit.y1 + 1) * T, f: () => { const im = CH.vitrineMeuble(), x = vit.x0 * T, y = (vit.y1 + 1) * T - im.height; g.drawImage(im, x, y); const reste = POSSEDE.filter(([k, rr]) => !ouEst(k, rr)); reste.slice(0, 6).forEach(([k, rr], i) => { const mi = V.mini(k, rr), cx = x + 9 + (i % 3) * 15, by = y + (i < 3 ? 20 : 39); if (rr) { g.fillStyle = 'rgba(255,200,90,.25)'; g.fillRect(cx - 6, by - 12, 12, 12); } g.drawImage(mi, Math.round(cx - mi.width / 2), by - mi.height); }); } });
-  for (const m of etat.int.meubles) { if (m === SAUF) continue; const im = MEUBLES[m.k] && imV(m.k, imMeuble(m.k), m.f); if (!im) continue; const [w, p] = dimM(m.k, m.f), X = Math.round((m.x + w / 2) * T - im.width / 2), plat = platB(m.k), Y = plat ? Math.round((m.y + 1 - p / 2) * T - im.height / 2) : (m.y + 1) * T - im.height; L.push({ y: plat ? -1 : (m.y + 1) * T - 1, f: () => vieB(m, X + im.width / 2, plat ? Y + im.height / 2 : Y + im.height, () => peintB(m.k, im, X, Y, t, m.f)) }); }
+  for (const m of etat.int.meubles) { if (m === SAUF) continue; const im = MEUBLES[m.k] && imV(m.k, imMeuble(m.k), m.f); if (!im) continue; const [w, p] = dimM(m.k, m.f), X = Math.round((m.x + w / 2) * T - im.width / 2), plat = platB(m.k), Y = plat ? Math.round((m.y + 1 - p / 2) * T - im.height / 2) : (m.y + 1) * T - im.height; if (tqB(m.k, m.f)) { bandesTQ(L, m.k, imMeuble(m.k), im, X, Y, (m.y + 1) * T, m.f, () => vieB(m, X + im.width / 2, Y + im.height, () => peintB(m.k, im, X, Y, t, m.f))); continue; } L.push({ y: plat ? -1 : (m.y + 1) * T - 1, f: () => vieB(m, X + im.width / 2, plat ? Y + im.height / 2 : Y + im.height, () => peintB(m.k, im, X, Y, t, m.f)) }); }
   for (const o of etat.int.objets) if (o !== SAUF) L.push({ y: (o.y + 1) * T, f: () => vieB(o, (o.x + 1) * T, (o.y + 1) * T, () => socle(o, t, false)) });
   heros(L, HEROS(), moi.x, moi.y, moi.dir, moi.va, t, null, VTV.porte.moi); suiveur(L, t);
   L.sort((a, b) => a.y - b.y); for (const o of L) o.f();
@@ -25724,7 +25807,7 @@ function menuCoquille() { choisir(NOMQ, C.mas.accueil(), [
   ['Déplace ton nid', () => bougeG(1)],
   ['Rien, merci', null]]); }
 let CHOIX = null;
-function vendreDoublons() { const L = VI.doublons(); if (!L.length) return dire('Rosine', ['Tu n\'as aucun doublon. Reviens quand ton Sac déborde !', 'Un doublon, c\'est un objet que tu as déjà dans ta vitrine. Ça tombe rarement. Très rarement. Mais ça paie bien.'], menuRosine);
+function vendreDoublons() { const L = VI.doublons(); if (!L.length && VI.finie()) return dire('Rosine', ['Ta vitrine est finie ! Tu ne trouveras plus jamais de doublon.', 'Moi, ça m\'arrange : tu allais me ruiner.'], menuRosine); if (!L.length) return dire('Rosine', ['Tu n\'as aucun doublon. Reviens quand ton Sac déborde !', 'Un doublon, c\'est un objet que tu as déjà dans ta vitrine. Ça tombe rarement. Très rarement. Mais ça paie bien.'], menuRosine);
   const tout = L.reduce((t, b) => t + prixDoublon(b.dbl) * b.q, 0);
   choisir('Rosine', 'Je t\'en donne un bon prix. Tu as ' + sous(C.money) + '.', [...L.map(b => [nomObj(b.dbl) + ' ×' + b.q + ' : ' + sous(prixDoublon(b.dbl)), () => { const p = VI.vendre(b, 1); dire('Rosine', ['Marché conclu ! Voilà ' + sous(p) + '.', 'Tu as maintenant ' + sous(C.money) + '.'], vendreDoublons); }]),
     ...(L.length > 1 || L[0].q > 1 ? [['Tout vendre : ' + sous(tout), () => { let p = 0; for (const b of [...L]) p += VI.vendre(b, b.q); dire('Rosine', ['Tout ?! D\'accord, d\'accord. Voilà ' + sous(p) + '.', 'Tu as maintenant ' + sous(C.money) + '. Ne dépense pas tout en Super Bonbons.'], menuRosine); }]] : []),
@@ -25776,7 +25859,7 @@ function changeMode(m) {
 }
 $('z-plus').onclick = () => mode === 'con' ? zoomer(VUE.z * 1.5) : recule(-1); $('z-moins').onclick = () => mode === 'con' ? zoomer(VUE.z / 1.5) : recule(1); $('z-un').onclick = () => { if (mode === 'con') zoomer(1); else LOIN.but = LOIN.but === 960 ? 320 : 960; };
 for (const b of $('zoomer').children) b.onpointerup = () => setTimeout(() => b.blur(), 0);   // sinon Entrée (parler) rappuyait sur le bouton
-$('m-sac').onclick = () => { menuBasc(false); const L = VI.doublons(); dire('Sac', L.length ? ['Tes doublons : ' + L.map(b => nomObj(b.dbl) + ' ×' + b.q).join(', ') + '.', 'Rosine te les rachète : ' + sous(500000) + ' un objet normal, entre ' + sous(1000000) + ' et ' + sous(1500000) + ' une édition collector. Ils ne servent qu\'à ça. Tu as ' + sous(C.money) + '.'] : ['Pas de doublon dans ton Sac.', 'Quand tu trouves un objet que tu as déjà, il arrive dans ton Sac. Rosine te le rachète un bon prix. Tu as ' + sous(C.money) + '.']); };
+$('m-sac').onclick = () => { menuBasc(false); const L = VI.doublons(); dire('Sac', L.length ? ['Tes doublons : ' + L.map(b => nomObj(b.dbl) + ' ×' + b.q).join(', ') + '.', 'Rosine te les rachète : ' + sous(500000) + ' un objet normal, entre ' + sous(1000000) + ' et ' + sous(1500000) + ' une édition collector. Ils ne servent qu\'à ça. Tu as ' + sous(C.money) + '.'] : ['Pas de doublon dans ton Sac.', VI.finie() ? 'Ta vitrine est finie : tu n\'en trouveras plus. Tu as ' + sous(C.money) + '.' : 'Quand tu trouves un objet que tu as déjà, il arrive dans ton Sac. Rosine te le rachète un bon prix. Tu as ' + sous(C.money) + '.']); };
 $('m-vit-aide').onclick = () => { menuBasc(false); ouvrirVitrine('tuto'); };
 $('m-pro').onclick = () => changeMode('pro'); $('m-con').onclick = () => changeMode('con');
 // on modifie en parlant à un PNJ : son panneau s'ouvre dans l'écran du jeu, avec son nom
@@ -25883,7 +25966,7 @@ function coince(L, but, sauf) {   // but : ces cases-là doivent rester atteigna
   const N = IW * IH, M = new Uint8Array(N), m = maisonInfo(), bou = (x, y) => { if (x >= 0 && y >= 0 && x < IW && y < IH) M[y * IW + x] = 1; };
   for (let y = 0; y < IH; y++) for (let x = 0; x < IW; x++) { const s = etat.sol[y][x]; if (!s || s === 'w' || barriere(x, y)) bou(x, y); }
   if (m) for (let y = MAISON.bas - m.haut + 1; y <= MAISON.bas; y++) for (let x = m.x0; x <= m.x1; x++) bou(x, y);
-  bou(PANNEAU[0], PANNEAU[1]); GENS.forEach(q => { if (q !== sauf) casesG(q).forEach(c => bou(...c)); }); for (const d of etat.decos) if (d !== SAUF && DECOS[d.k] && !platB(d.k)) for (const [i, j] of casesB(d.x, d.y, dimD(d.k, d.f))) if (!passeB(d, i)) bou(i, j); for (const o of etat.dehors) if (o !== SAUF) for (const [i, j] of casesB(o.x, o.y, [2, 1])) bou(i, j);
+  bou(PANNEAU[0], PANNEAU[1]); GENS.forEach(q => { if (q !== sauf) casesG(q).forEach(c => bou(...c)); }); for (const d of etat.decos) if (d !== SAUF && DECOS[d.k] && !platB(d.k)) for (const [i, j] of casesB(d.x, d.y, dimD(d.k, d.f))) if (!passeB(d, i, null, j)) bou(i, j); for (const o of etat.dehors) if (o !== SAUF) for (const [i, j] of casesB(o.x, o.y, [2, 1])) bou(i, j);
   const va = () => { const V = new Uint8Array(N), P = []; for (const j of [PONT.j, PONT.j + 1]) { const k = j * IW + PONT.fin[j]; if (!M[k] && !V[k]) { V[k] = 1; P.push(k); } } while (P.length) { const k = P.pop(), x = k % IW; for (const n of [x ? k - 1 : -1, x < IW - 1 ? k + 1 : -1, k - IW, k + IW]) if (n >= 0 && n < N && !M[n] && !V[n]) { V[n] = 1; P.push(n); } } return V; };
   const buts = [[[Math.floor(moi.x / T), Math.floor((moi.y - 2) / T)]], ...GENS.filter(q => q !== sauf).map(q => casesG(q).flatMap(([a, b]) => [[a - 1, b], [a + 1, b], [a, b - 1], [a, b + 1]]))]; if (m) buts.push([[m.porte, MAISON.bas + 1]]);
   const sur1 = (V, b) => b.some(([x, y]) => x >= 0 && x < IW && y >= 0 && y < IH && V[y * IW + x]), touche = V => buts.map(b => sur1(V, b)), avant = touche(va()); L.forEach(([x, y]) => bou(x, y)); const V1 = va(), apres = touche(V1); if (but && !sur1(V1, but)) return true; return avant.some((b, i) => b && !apres[i]);
@@ -25897,7 +25980,7 @@ function possible(x, y) {
     if (outil.t === 'objet') { const K = casesB(x, y, [2, 1]); if (surHeros(x, 2, y, 1)) return false; for (const [X] of K) { const s = etat.sol[y] && etat.sol[y][X]; if (!s || s === 'w' || s === 'h' || reserve(X, y) || decoEn(X, y) || dehorsEn(X, y) || surMaison(X, y) || estBase(X, y)) return false; } return !coince(K); }
     if (outil.t === 'bio') return !!(etat.sol[y] && etat.sol[y][x]);
     if (outil.t === 'sol') { if (!etat.sol[y] || x < 0 || x >= IW) return false; if (!etat.sol[y][x] && (outil.k === 'x' || !voisinIle(x, y))) return false; if (outil.k === 'x' || outil.k === 'w') return !reserve(x, y) && !decoEn(x, y) && !decoEn(x, y, 1) && !surMaison(x, y) && !GENS.some(g2 => casesG(g2).some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) < 2)) && !coince([[x, y]]); return !barriere(x, y) || outil.k !== 'w'; }
-    if (outil.t === 'deco') { if (BOUT[outil.k] && !outil.bouge && !resteB(outil.k)) return false; const D = dimD(outil.k, outil.f), plat = platB(outil.k), K = casesB(x, y, D), moi0 = { k: outil.k, f: outil.f, x }; if (!plat && (opB(outil.k).passe ? surHeros(x, 1, y, D[1]) || surHeros(x + D[0] - 1, 1, y, D[1]) : surHeros(x, D[0], y, D[1]))) return false; for (const [X, Y] of K) { const s = etat.sol[Y] && etat.sol[Y][X]; if (!s || s === 'w' || (s === 'h' && BOUT[outil.k]) || reserve(X, Y) || surMaison(X, Y) || decoEn(X, Y, plat) || (!plat && dehorsEn(X, Y))) return false; } return plat || !coince(K.filter(([X]) => !passeB(moi0, X))); }
+    if (outil.t === 'deco') { if (BOUT[outil.k] && !outil.bouge && !resteB(outil.k)) return false; const D = dimD(outil.k, outil.f), plat = platB(outil.k), K = casesB(x, y, D), moi0 = { k: outil.k, f: outil.f, x, y }; if (!plat && (opB(outil.k).passe && !tqB(outil.k, outil.f) ? surHeros(x, 1, y, D[1]) || surHeros(x + D[0] - 1, 1, y, D[1]) : surHeros(x, D[0], y, D[1]))) return false; for (const [X, Y] of K) { const s = etat.sol[Y] && etat.sol[Y][X]; if (!s || s === 'w' || (s === 'h' && BOUT[outil.k]) || reserve(X, Y) || surMaison(X, Y) || decoEn(X, Y, plat) || (!plat && dehorsEn(X, Y))) return false; } return plat || !coince(K.filter(([X, Y]) => !passeB(moi0, X, null, Y))); }
     if (outil.t === 'gomme') return !!aEnlever(x, y) || !!quoiG(x, y);
     if (outil.t === 'kio') return kioLibre(outil.i, x, y);
     return false;
@@ -25912,9 +25995,9 @@ function possible(x, y) {
 // ce qu'on enlève quand on touche un point : le dessin le plus devant qui contient ce point
 let ptG = null;
 function boites() { const B = [];
-  if (moi.lieu === 'ile') { for (const d of etat.decos) { const im = d !== SAUF && DECOS[d.k] && imV(d.k, imDeco(d.k), d.f); if (!im) continue; const [w, p] = dimD(d.k, d.f), x = Math.round((d.x + w / 2) * T - im.width / 2), pl = platB(d.k); B.push({ im, mir: !!d.f && !VUES[d.k] && !pl, o: d, L: etat.decos, x, y: pl ? Math.round((d.y + 1 - p / 2) * T - im.height / 2) : (d.y + 1) * T - im.height, w: im.width, h: im.height, b: pl ? d.y - 99 : d.y }); }
+  if (moi.lieu === 'ile') { for (const d of etat.decos) { const im = d !== SAUF && DECOS[d.k] && imV(d.k, imDeco(d.k), d.f); if (!im) continue; const [w, p] = dimD(d.k, d.f), x = Math.round((d.x + w / 2) * T - im.width / 2), pl = platB(d.k); B.push({ im, mir: mirB(d.k, d.f), o: d, L: etat.decos, x, y: pl ? Math.round((d.y + 1 - p / 2) * T - im.height / 2) : (d.y + 1) * T - im.height, w: im.width, h: im.height, b: pl ? d.y - 99 : d.y }); }
     for (const o of etat.dehors) if (o !== SAUF) B.push({ o, L: etat.dehors, obj: true, x: o.x * T + 2, y: (o.y + 1) * T - 58, w: 28, h: 58, b: o.y }); }
-  else { for (const m of etat.int.meubles) { const im = m !== SAUF && MEUBLES[m.k] && imV(m.k, imMeuble(m.k), m.f); if (!im) continue; const [w, p] = dimM(m.k, m.f), pl = platB(m.k); B.push({ im, mir: !!m.f && !VUES[m.k] && !pl, o: m, L: etat.int.meubles, x: Math.round((m.x + w / 2) * T - im.width / 2), y: pl ? Math.round((m.y + 1 - p / 2) * T - im.height / 2) : (m.y + 1) * T - im.height, w: im.width, h: im.height, b: pl ? m.y - 99 : m.y }); }
+  else { for (const m of etat.int.meubles) { const im = m !== SAUF && MEUBLES[m.k] && imV(m.k, imMeuble(m.k), m.f); if (!im) continue; const [w, p] = dimM(m.k, m.f), pl = platB(m.k); B.push({ im, mir: mirB(m.k, m.f), o: m, L: etat.int.meubles, x: Math.round((m.x + w / 2) * T - im.width / 2), y: pl ? Math.round((m.y + 1 - p / 2) * T - im.height / 2) : (m.y + 1) * T - im.height, w: im.width, h: im.height, b: pl ? m.y - 99 : m.y }); }
     for (const o of etat.int.objets) if (o !== SAUF) B.push({ o, L: etat.int.objets, obj: true, x: o.x * T + 2, y: (o.y + 1) * T - 50, w: 28, h: 50, b: o.y }); }
   return B; }
 /* la gomme (refaite le 2026-12-21) : elle enlève l'objet vraiment dessiné sous le doigt (avant, un grand arbre à côté le cachait), et sinon ce qu'on a peint : fleurs, chemin, eau, sol nu, biome.
@@ -26030,7 +26113,7 @@ function partir() { if (parti) return; parti = true; moi.va = false; touches.cle
 const BRIC = ['Une vieille chaussette. ' + 'Il en est très fier quand même.', 'Un caillou. Un très joli caillou, d\'après lui.', 'Rien. Mais il a l\'air content d\'avoir creusé.', 'Un os en plastique. Il le garde.'];
 function fouille() { const n = nomP(etat.compagnon); SUIT.creuse = 0; SUIT.attente = 15 + Math.random() * 30; const o = Math.random() < chance('fouille') ? tireObjet() : null;
   if (o) return dire(n, [n + ' a creusé un trou… et il a trouvé : ' + nomObj(o) + (o[1] ? '' : ' !'), 'Il te le donne.', ...ranger(o)]);
-  dire(n, [n + ' a creusé un trou…', BRIC[Math.random() * BRIC.length | 0]]); }
+  dire(n, [n + ' a creusé un trou…', VI.finie() && Math.random() < 0.2 ? VI.cadeau() : BRIC[Math.random() * BRIC.length | 0]]); }
 
 /* ================= la maison : 4 emplacements, et une allée jusqu'au chemin ================= */
 function allee() {
@@ -26287,7 +26370,7 @@ let rates = 0;
 function boucle(t) { if (!OUVERT) return; try { voirJeu(); image(t); rates = 0; } catch (e) { avant = t; if (++rates === 1) console.warn('île', e); if (rates > 90) { rates = 0; secours(); return; } } if (SEULE && !zoomOuvert && !CACHE) { fermerIle(); return; } if (OUVERT) requestAnimationFrame(boucle); }
 // arrivée par le nuage-relais (depuis la démo de la carte) : un fondu, et un mot de bienvenue
 if (!etat.maison) { etat.maison = 'bleue'; placer(etat.spot); }
-const DEV = { get SEL() { return SEL; }, get PRIS() { return PRIS; }, get mode() { return mode; }, get CHOIX() { return CHOIX; }, tourneB, rangeB, sousB, peutB, toursB, VUES, vueB, imV, seuil, retourRosine, libreP, menuJeu, BOUT, MEUBLES, DECOS, imMeuble, imDeco, sortie, maisonInfo, icoB, aB, resteB, acheter, poserB, ouvrirBoutique, fermerBoutique, boutMaj, dimD, dimM, coince, decoEn, chose, moulinB, LOIN, get boutOn() { return boutOn; }, set boutSel(k) { bRayon = BOUT[k][0]; bSel = k; boutMaj(); }, ranger, prixDoublon, vendreDoublons, menuRosine, choisir, kioRange, bloqueIle: (x, y) => bloqueIle(x, y), bloqueMaison: (x, y) => bloqueMaison(x, y), devant: () => devant(), tirage, BIO_P, SPOTS,  GENS, kioEn, possible: (x, y) => possible(x, y), poser: (x, y) => poser(x, y), bioJour,  zoomVue: () => ({ z: VUE.z, VX, VY, VW, VH }), setZoom: (z, x, y) => zoomer(z, x, y), aEnlever: (x, y) => aEnlever(x, y),  combat, fouille,   tireObjet, POSSEDE, SAUV_L, PONT, get dialogue() { return dialogue; }, suite,  ouEst, recevoir, PALIERS, zChoix, solImg, PEINT, SAUV_L, placer, ouvrirVitrine, SUIT, aFaire, trace, majCases, get outil() { return outil; }, set outil(o) { outil = o; }, get JOUR() { return JOUR; }, suivant: () => $('j-suiv').click(), etat, J, moi, entrer, sortir, changeMode, choixOnglet, solMaj, AMIS, BETES, GENS, piece, VIT, escalier, escalierVa, etage, autreP, gommer: (x, y) => { GOM = null; ptG = null; gommer(x, y); return GOM; }, set visite(v) { if (v !== visite) $('m-vis').click(); } };
+const DEV = { get SEL() { return SEL; }, SELmet: (o, L) => { SEL = { o, L, t: genreB(L), k: o.k, r: o.r }; }, get PRIS() { return PRIS; }, get mode() { return mode; }, get CHOIX() { return CHOIX; }, tourneB, rangeB, sousB, peutB, toursB, VUES, vueB, imV, seuil, retourRosine, libreP, menuJeu, BOUT, MEUBLES, DECOS, imMeuble, imDeco, sortie, maisonInfo, icoB, aB, resteB, acheter, poserB, ouvrirBoutique, fermerBoutique, boutMaj, dimD, dimM, coince, decoEn, chose, moulinB, LOIN, get boutOn() { return boutOn; }, set boutSel(k) { bRayon = BOUT[k][0]; bSel = k; boutMaj(); }, ranger, prixDoublon, vendreDoublons, menuRosine, choisir, kioRange, bloqueIle: (x, y) => bloqueIle(x, y), pixBloque: (x, y) => bloque(x, y), bloqueMaison: (x, y) => bloqueMaison(x, y), devant: () => devant(), tirage, BIO_P, SPOTS,  GENS, kioEn, possible: (x, y) => possible(x, y), poser: (x, y) => poser(x, y), bioJour,  zoomVue: () => ({ z: VUE.z, VX, VY, VW, VH }), setZoom: (z, x, y) => zoomer(z, x, y), aEnlever: (x, y) => aEnlever(x, y),  combat, fouille,   tireObjet, POSSEDE, SAUV_L, PONT, get dialogue() { return dialogue; }, suite,  ouEst, recevoir, PALIERS, zChoix, solImg, PEINT, SAUV_L, placer, ouvrirVitrine, SUIT, aFaire, trace, majCases, get outil() { return outil; }, set outil(o) { outil = o; }, get JOUR() { return JOUR; }, suivant: () => $('j-suiv').click(), etat, J, moi, entrer, sortir, changeMode, choixOnglet, solMaj, AMIS, BETES, GENS, piece, VIT, escalier, escalierVa, etage, autreP, gommer: (x, y) => { GOM = null; ptG = null; gommer(x, y); return GOM; }, set visite(v) { if (v !== visite) $('m-vis').click(); } };
 
     // ---------- l'ouverture et la fermeture, dans le vrai jeu ----------
     const DEPART = { x: moi.x, y: moi.y }; let auJeu = false, clCorps = '';
