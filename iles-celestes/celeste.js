@@ -10721,15 +10721,14 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-21i', date: '21 décembre',
+  C.MAJ = { id: '2026-12-21j', date: '21 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: () => ['Mamie Coquille ouvre son NID, sur TON ÎLE ! Des œufs, des pas, et des bébés qui BRILLENT.'],
+    bref: () => ['La marche ne SACCADE plus ! Surtout sur ton île. Ton Pokémon suit enfin sans trembler.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, saf7 = F.lg && F.lg.d && F.lg.d.fini3, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, ...(saf7 ? ['- Safari 7 : plus beaux, plus forts.'] : []), '- Ton île : un NID plein d\'œufs !', '- Des herbes bien remplies.', '! La suite : les pages d\'après.'],
+      ['Mise à jour du ' + C.MAJ.date, ...(saf7 ? ['- Safari 7 : plus beaux, plus forts.'] : []), '- Ton île : un NID plein d\'œufs !', '- La marche ne saccade plus.', '! La suite : les pages d\'après.'],
       ['Le Nid est ouvert !', 'Mamie Coquille est sur TON ÎLE.', '- Aubenuée : l\'escalier, à l\'est.', '- Prends six œufs, et marche.', '- Casse-les un par un.', '! Son nid se déplace aussi.'],
       ['Des bébés qui brillent', 'Reprends le même Pokémon :', '- Ils brillent PLUS souvent.', '- Jusqu\'à x6, au 6e panier.', '! Une secrète ? Change de bébé.'],
       ...(saf7 ? [['MINUIT PILE a changé', 'Le 7e étage du Safari.', '- Ectoplasma, Léviator, Nymphali...', '- Très rares : Lucario, Carchacrok.', '! Ils se vendent plus cher !']] : []),
-      ['Ton île se remplit', 'Tes hautes herbes sont pleines !', '- Trois RARES par jour.', '- Rien que pour toi.', '! Rosine te dit lesquels.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
@@ -22505,8 +22504,8 @@ __prive.C.NuameaMonde = (kit, ET) => {   // ET : ce qui est gardé dans la sauve
   const suiveurs = net => { const m = C.follow || CB.team[0]; if (!M.suiv || net) M.suiv = { x: M.x, y: M.y + 1, tr: [], v: 1 }; M.suiv.d = m ? m.dex : 0; M.suiv.s = m ? m.shiny === 2 ? 20 + (m.teinte | 0) : m.shiny : 0; return M.suiv; };
   const suivi = (s, cx, cy) => { const i = C.dehors(s.d, s.s); if (!ok(i)) return; const w = i.naturalWidth || i.width, h = i.naturalHeight || i.height, X = round(s.x - cx), Y = round(s.y - cy) - (M.pas && sin(M.pas * PI) > 0 ? 1 : 0); g.globalAlpha = 0.25; ell(g, X, round(s.y - cy), 8, 2, '#0c3a30'); g.globalAlpha = 1; const cr = C.vitrine && C.vitrine.creuse; if (cr) cr.terre(g, X, s.y - cy); g.save(); g.translate(X, Y - (cr ? cr.saute() : 0)); if (s.v > 0) g.scale(-1, 1); C.avecObjet(g, 'pok', i, -(w >> 1), -h + 3, 1); g.restore(); };
   // il va là où on était ; pendant qu'il creuse il ne bouge pas, puis il rattrape en courant
-  const rejoint = dt => { const s = M.suiv, q = s && s.tr[0]; if (!q || C.vitrine && C.vitrine.creuse.on > 0) return; const X = q[0] - s.x, Y = q[1] - s.y, D = hypot(X, Y); if (D < 0.01) return; if (abs(X) > 0.1) s.v = X > 0 ? 1 : -1; const k = min(1, 240 * dt / D); s.x += X * k; s.y += Y * k; };
-  function marche(dt, x, y, b) { if (!b) { M.pas = 0; rejoint(dt); return; } M.pas += dt * 8; const v = C.cours && C.cours() ? 104 : 72, x0_ = M.x, y0_ = M.y, nx = M.x + x * v * dt, ny = M.y + y * v * dt, pass = (a, c) => [[-4, 0], [4, 0], [0, -3], [0, 1]].every(([i, j]) => solM(a + i, c + j) === 1), suit = () => { const s = suiveurs(); s.tr.push([x0_, y0_]); let L = 0; for (let i = s.tr.length - 1; i > 0; i--) { L += hypot(s.tr[i][0] - s.tr[i - 1][0], s.tr[i][1] - s.tr[i - 1][1]); if (L > 20) { s.tr.splice(0, i); break; } } rejoint(dt); }; if (pass(nx, ny) || !pass(x0_, y0_) && solM(nx, ny) !== 0 /* pris dans quelqu'un : on peut toujours se dégager */) { M.x = nx; M.y = ny; return suit(); } if (x && pass(nx, M.y)) { M.x = nx; return suit(); } if (y && pass(M.x, ny)) { M.y = ny; return suit(); } if (lieu !== 'mer') return;
+  /* il marche exactement dans les pas du héros, 20 pixels derrière : avant, il courait après un point qui sautait et tremblait à l'écran (2026-12-21) */ const rejoint = dt => { const s = M.suiv; if (!s || !s.tr.length || C.vitrine && C.vitrine.creuse.on > 0) return; let r = -20, X = s.x, Y = s.y; for (const [a, b] of s.tr) { r += hypot(a - X, b - Y); X = a; Y = b; } r = min(r, 240 * dt); while (r > 0 && s.tr.length) { const [a, b] = s.tr[0], dx = a - s.x, dy = b - s.y, D = hypot(dx, dy); if (abs(dx) > 0.1 || D > r && abs(dx) > D * 0.3) s.v = dx > 0 ? 1 : -1; if (D <= r) { s.x = a; s.y = b; r -= D; s.tr.shift(); } else { s.x += dx / D * r; s.y += dy / D * r; r = 0; } } };
+  function marche(dt, x, y, b) { if (!b) { M.pas = 0; rejoint(dt); return; } M.pas += dt * 8; const v = C.cours && C.cours() ? 104 : 72, x0_ = M.x, y0_ = M.y, nx = M.x + x * v * dt, ny = M.y + y * v * dt, pass = (a, c) => [[-4, 0], [4, 0], [0, -3], [0, 1]].every(([i, j]) => solM(a + i, c + j) === 1), suit = () => { const s = suiveurs(); s.tr.push([M.x, M.y + 1]); if (s.tr.length > 300) s.tr.shift(); rejoint(dt); }; if (pass(nx, ny) || !pass(x0_, y0_) && solM(nx, ny) !== 0 /* pris dans quelqu'un : on peut toujours se dégager */) { M.x = nx; M.y = ny; return suit(); } if (x && pass(nx, M.y)) { M.x = nx; return suit(); } if (y && pass(M.x, ny)) { M.y = ny; return suit(); } if (lieu !== 'mer') return;
     if (sol(M.x + x * 10, M.y + y * 8) === 0 && sol(M.x + x * 30, M.y + y * 26) === 0) { S.ouvre(); M.hop = { x0: M.x, y0: M.y, x1: M.x + x * 30, y1: M.y + y * 26, dx: x, dy: y, t: 0, vers: 'mer' }; } }
   function navigue(dt, x, y, b) { const air = M.z > 0.5, vm = 86; M.u += x * 170 * dt; M.v += y * 160 * dt; const f = exp(-dt * (b ? 1.7 : 2.6)); M.u *= f; M.v *= f; let s = hypot(M.u, M.v); if (air && s > vm) { M.u *= vm / s; M.v *= vm / s; s = vm; } if (s > vm) { const q = lerp(s, vm, 1 - exp(-dt * 5)) / s; M.u *= q; M.v *= q; }
     M.rot = lerp(M.rot, (0.6 + s * 0.02) * (M.u < -5 ? -1 : 1), 1 - exp(-dt * 5)); M.ang += M.rot * dt; M.pch = lerp(M.pch, clamp(M.u / 110, -1, 1), 1 - exp(-dt * 4)); M.vz -= 200 * dt; M.z += M.vz * dt; if (M.z <= 0) { if (M.vz < -50) { eclabousse(M.x, M.y, 10, 0.8); S.vague(); } M.z = 0; M.vz = 0; }
@@ -22530,7 +22529,8 @@ __prive.C.NuameaMonde = (kit, ET) => {   // ET : ce qui est gardé dans la sauve
     if (dansAlgues(M.x, M.y)) { const v = hypot(M.u, M.v) * dt; M.alg = (M.alg || 0) + v; if (v > 0.6 && random() < dt * 5) { souffle(1400, 700, 0.12, 0.03); bulles(M.x, M.y - 6, 1, 14); } }   // plus de combat surprise dans les algues : celui qui y vit nage au-dessus, bien visible
     if (calme <= 0) for (const f of FAUNE) { if (f.abs > T || f.t === 'R' || f.t === 'T' && f.o < 0.8) continue; if (hypot(f.X - M.x, f.Y - 6 - M.y) < (f.gros ? 26 : 12)) return touche(f); }
     for (const B of BANCS) { B.an += dt * 0.35; const cx = B.x + cos(B.an) * 70, cy = B.y + sin(B.an * 1.3) * 34; for (const [i, p] of B.p.entries()) { const tx = cx + cos(i * 2.4 + B.an) * (8 + i), ty = cy + sin(i * 2.4) * (6 + i * 0.6), d = hypot(p.x - M.x, p.y - M.y); p.u += (tx - p.x) * 2.2 * dt; p.v += (ty - p.y) * 2.2 * dt; if (d < 44) { p.u += (p.x - M.x) / d * 520 * dt; p.v += (p.y - M.y) / d * 420 * dt; } p.u *= 1 - 1.4 * dt; p.v *= 1 - 1.4 * dt; p.x += p.u * dt; p.y += p.v * dt; } } }
-  function camera(dt) { const L = lieu === 'fond' ? [LF, HF, 0] : lieu === 'salle' ? [SA.cur.w, SA.cur.h, 0] : lieu === 'terre' ? [TE.LT, TE.HT, 0] : [LM, HM, 40], cine = lieu === 'terre' && TE.CAM.on ? TE.CAM : lieu === 'salle' && SA.cam ? SA.cam : GU.cam ? { x: GU.cam[0], y: GU.cam[1] } : null, vx = cine ? cine.x - W / 2 : M.x + clamp(M.u * 0.28, -36, 36) - W / 2, vy = cine ? cine.y - H / 2 : M.y - 12 - min(M.z, 60) * 0.5 + clamp(M.v * 0.22, -22, 22) - H / 2, k = dt >= 1 || cine ? 1 : 1 - exp(-dt * 4.2); camX = L[0] <= W ? (L[0] - W) / 2 : clamp(lerp(camX, vx, k), 0, L[0] - W); camY = L[1] <= H ? (L[1] - H) / 2 : clamp(lerp(camY, vy, k), 0, L[1] - H); }
+  let vueX = 0, vueY = 0;   // la vue exacte ; camX et camY s'arrondissent AVEC le héros, sinon il tremblait d'un pixel sur place en marchant (2026-12-21)
+  function camera(dt) { const L = lieu === 'fond' ? [LF, HF, 0] : lieu === 'salle' ? [SA.cur.w, SA.cur.h, 0] : lieu === 'terre' ? [TE.LT, TE.HT, 0] : [LM, HM, 40], cine = lieu === 'terre' && TE.CAM.on ? TE.CAM : lieu === 'salle' && SA.cam ? SA.cam : GU.cam ? { x: GU.cam[0], y: GU.cam[1] } : null, vx = cine ? cine.x - W / 2 : M.x + clamp(M.u * 0.28, -36, 36) - W / 2, vy = cine ? cine.y - H / 2 : M.y - 12 - min(M.z, 60) * 0.5 + clamp(M.v * 0.22, -22, 22) - H / 2, k = dt >= 1 || cine ? 1 : 1 - exp(-dt * 4.2); vueX = L[0] <= W ? (L[0] - W) / 2 : clamp(lerp(vueX, vx, k), 0, L[0] - W); vueY = L[1] <= H ? (L[1] - H) / 2 : clamp(lerp(vueY, vy, k), 0, L[1] - H); camX = L[0] <= W ? vueX : round(M.x) - round(M.x - vueX); camY = L[1] <= H ? vueY : round(M.y) - round(M.y - vueY); }
 
   /* ================= LE DESSIN ================= */
   function typhon(c, cx, cy) { const X = TY.x - cx, Y = TY.y - cy; if (X < -150 || X > W + 150 || Y < -100 || Y > H + 190) return; c.globalAlpha = 0.3; ell(c, X, Y, 78, 36, '#0c2c6c'); c.globalAlpha = 1;
@@ -25559,9 +25559,11 @@ const ombre = (x, y, rx) => { g.fillStyle = 'rgba(12,30,40,.26)'; g.beginPath();
 function pnj(x, y, perso, dir, f) { const I = f ? PNJ2 : PNJ; if (!I.naturalWidth) return; g.drawImage(I, (perso % 4) * 54 + 18, (perso >> 2) * 104 + dir * 26, 18, 26, Math.round(x - 9), Math.round(y - 25), 18, 26); }
 const herbe = (x, y) => moi.lieu === 'ile' && (etat.sol[Math.floor((y - 2) / T)] || [])[Math.floor(x / T)] === 'h';
 const touffe = (x, by, w) => { const x0 = Math.round(x - w / 2), y0 = Math.round(by) - 5; g.drawImage(solImg, x0, y0, w, 5, x0, y0, w, 5); };
+// les personnages avancent d'un pixel d'ÉCRAN à la fois, plus d'un gros pixel (l'île saccadait en marchant, 2026-12-21) : tout leur dessin glisse d'un bloc
+const auPixel = (x, y, f) => { const X = Math.round(x), Y = Math.round(y); g.save(); g.translate(Math.round(x * FIN) / FIN - X, Math.round(y * FIN) / FIN - Y); f(X, Y); g.restore(); };
 let VIEUX = null;
 function posesDe(h) { const PO = HA.poses(h); if (PO) return PO; const F0 = C.heroF; if (h === HEROS() && F0 && F0[0] && F0[0][0]) { if (VIEUX && VIEUX.h === h && VIEUX.f === F0[0][0]) return VIEUX.PO; const P = [0, 1, 2, 3].map(d => { const F = F0[d] || F0[0], cas = q => { const c = document.createElement('canvas'); c.width = 24; c.height = 32; if (q) c.getContext('2d').drawImage(q, 3, 5); return c; }, o = { arret: cas(F[0]) }; for (let k = 0; k < 8; k++) o['m' + k] = cas(F[Math.floor(k / 2)] || F[0]); return o; }); VIEUX = { h, f: F0[0][0], PO: P }; return P; } return HA.poses('4-0'); }
-function heros(L, h, x, y, dir, va, t, nom, ob) { const PO = posesDe(h), im = va ? PO[dir]['m' + (Math.floor(t / (!nom && court() ? 60 : 95)) % 8)] : PO[dir][HA.repos(t / 1000 + (nom ? 3 : 0))] || PO[dir].arret; L.push({ y, f: () => { ombre(x, y - 1, 6); const q = im || PO[dir].arret, x0 = Math.round(x - 12), y0 = Math.round(y - 30); if (ob) V.porte(g, ob[0], ob[1], q, x0, y0, dir, t, 0); g.drawImage(q, x0, y0); if (ob) V.porte(g, ob[0], ob[1], q, x0, y0, dir, t, 1); if (herbe(x, y)) touffe(x, y + 1, 16); if (nom) { g.font = 'bold 7px sans-serif'; const w = Math.ceil(g.measureText(nom).width) + 6; g.fillStyle = '#1c1838cc'; g.fillRect(Math.round(x - w / 2), Math.round(y - 41), w, 9); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(nom, Math.round(x), Math.round(y - 34)); g.textAlign = 'left'; } } }); }
+function heros(L, h, rx, ry, dir, va, t, nom, ob) { const PO = posesDe(h), im = va ? PO[dir]['m' + (Math.floor(t / (!nom && court() ? 60 : 95)) % 8)] : PO[dir][HA.repos(t / 1000 + (nom ? 3 : 0))] || PO[dir].arret; L.push({ y: ry, f: () => auPixel(rx, ry, (x, y) => { ombre(x, y - 1, 6); const q = im || PO[dir].arret, x0 = Math.round(x - 12), y0 = Math.round(y - 30); if (ob) V.porte(g, ob[0], ob[1], q, x0, y0, dir, t, 0); g.drawImage(q, x0, y0); if (ob) V.porte(g, ob[0], ob[1], q, x0, y0, dir, t, 1); if (herbe(x, y)) touffe(x, y + 1, 16); if (nom) { g.font = 'bold 7px sans-serif'; const w = Math.ceil(g.measureText(nom).width) + 6; g.fillStyle = '#1c1838cc'; g.fillRect(Math.round(x - w / 2), Math.round(y - 41), w, 9); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(nom, Math.round(x), Math.round(y - 34)); g.textAlign = 'left'; } }) }); }
 // le chapeau de Rosine : grand chapeau de paille, ruban rose, une fleur qui brille un peu
 function chapeau(x, y, t) { const X = Math.round(x), Y = Math.round(y) - 18, R = (a, b, w, h, k) => { g.fillStyle = k; g.fillRect(X + a, Y + b, w, h); };
   R(-11, 1, 22, 4, '#7a4a18'); R(-10, 1, 20, 3, '#f0c870'); R(-10, 1, 20, 1, '#ffe6a0'); R(-6, -6, 12, 8, '#7a4a18'); R(-5, -5, 10, 7, '#f6d488'); R(-5, -5, 10, 1, '#fff0c0'); R(-3, -5, 1, 6, '#e0b860'); R(2, -5, 1, 6, '#e0b860');
@@ -25595,8 +25597,8 @@ function scene(t) {
     L.push({ y: (d.y + 1) * T - 1, f: () => { ombre((d.x + w / 2) * T, (d.y + 1) * T - 2, Math.min(p > 1 ? im.width / 2.4 : 11, im.width / (p > 1 ? 2.4 : 3))); if (cache) g.globalAlpha = 0.45; vieB(d, X + im.width / 2, Y + im.height, () => peintB(d.k, im, X, Y, t, d.f)); g.globalAlpha = 1; } }); }
   GENS.forEach(p => L.push({ y: (p.y + 1) * T - 2, f: () => { if (p.nid) C.mas.nidDehors(g, (p.x + 2) * T, (p.y + 1) * T); ombre((p.x + 0.5) * T, (p.y + 1) * T - 3, 6); pnj((p.x + 0.5) * T, (p.y + 1) * T - 2, p.perso, p.parle ? p.dir : 0, p.feuille); if (p.chapeau) chapeau((p.x + 0.5) * T, (p.y + 1) * T - 2, t); } }));
   if (CLOT) for (const k of BARRIERE) { const [i, j] = k.split(',').map(Number); if (!barriere(i, j)) continue; L.push({ y: (j + 1) * T - 3, f: () => g.drawImage(CLOT, i * T, (j + 1) * T - CLOT.height - 1) }); }
-  for (const o of SAUV_L) { const bouge = Math.hypot(o.tx - o.x, o.ty - o.y) > 1, im = imPok(o.d, 0, o.dir, bouge ? Math.floor(t / 200) & 1 : Math.floor(t / 650 + o.x) & 1); if (!im) continue; L.push({ y: o.y, f: () => { if (o.ob && o.a > 0.5) lueur(o.x, o.y - im.height / 2, im.width, t); g.globalAlpha = o.a; g.drawImage(im, Math.round(o.x - im.width / 2), Math.round(o.y - im.height + 4)); g.globalAlpha = 1; touffe(o.x, o.y + 4, im.width + 2); if (o.ob && o.a > 0.5) brille(o.x, o.y - im.height / 2, im.width, t); } }); }
-  for (const b of BETES) { const bouge = Math.hypot(b.tx - b.x, b.ty - b.y) > 1, im = imPok(b.d, b.v || 0, b.dir, bouge ? Math.floor(t / 230) & 1 : (b.sieste > 0 ? 0 : Math.floor(t / 800 + b.x) & 1)); if (!im) continue; L.push({ y: b.y, f: () => { ombre(b.x, b.y - 1, Math.max(5, im.width * 0.3)); g.drawImage(im, Math.round(b.x - im.width / 2), Math.round(b.y - im.height + 1)); if (b.sieste > 0) { g.fillStyle = '#fff'; g.font = 'bold 7px sans-serif'; g.fillText('z', Math.round(b.x + im.width / 2 - 2), Math.round(b.y - im.height - 2 - (t / 300 % 4))); } } }); }
+  for (const o of SAUV_L) { const bouge = Math.hypot(o.tx - o.x, o.ty - o.y) > 1, im = imPok(o.d, 0, o.dir, bouge ? Math.floor(t / 200) & 1 : Math.floor(t / 650 + o.x) & 1); if (!im) continue; L.push({ y: o.y, f: () => auPixel(o.x, o.y, (x, y) => { if (o.ob && o.a > 0.5) lueur(x, y - im.height / 2, im.width, t); g.globalAlpha = o.a; g.drawImage(im, Math.round(x - im.width / 2), Math.round(y - im.height + 4)); g.globalAlpha = 1; touffe(x, y + 4, im.width + 2); if (o.ob && o.a > 0.5) brille(x, y - im.height / 2, im.width, t); }) }); }
+  for (const b of BETES) { const bouge = Math.hypot(b.tx - b.x, b.ty - b.y) > 1, im = imPok(b.d, b.v || 0, b.dir, bouge ? Math.floor(t / 230) & 1 : (b.sieste > 0 ? 0 : Math.floor(t / 800 + b.x) & 1)); if (!im) continue; L.push({ y: b.y, f: () => auPixel(b.x, b.y, (x, y) => { ombre(x, y - 1, Math.max(5, im.width * 0.3)); g.drawImage(im, Math.round(x - im.width / 2), Math.round(y - im.height + 1)); if (b.sieste > 0) { g.fillStyle = '#fff'; g.font = 'bold 7px sans-serif'; g.fillText('z', Math.round(x + im.width / 2 - 2), Math.round(y - im.height - 2 - (t / 300 % 4))); } }) }); }
   for (const o of etat.dehors) if (o !== SAUF) L.push({ y: (o.y + 1) * T - 1, f: () => vieB(o, (o.x + 1) * T, (o.y + 1) * T, () => socle(o, t, true)) });
   if (visite) for (const a of AMIS) if (!a.dedans) heros(L, a.h, a.x, a.y, a.dir, a.va, t, a.nom, a.ob);
   if (moi.lieu === 'ile') heros(L, HEROS(), moi.x, moi.y, moi.dir, moi.va, t, null, VTV.porte.moi); suiveur(L, t);
@@ -25847,11 +25849,16 @@ function listes() {
 }
 // la vue : en construction, toute l'île (ou toute la pièce) ; en promenade, l'écran du jeu (320 × 180) qui suit le héros
 let VX = 0, VY = 0, VW = 320, VH = 180;
+// FIN : combien de pixels d'écran dans un pixel du jeu. La vue glisse au pixel d'écran près. Si l'ordinateur ou le téléphone peine, on redescend tout seul
+let FIN = 1, finMax = 5, finLent = 0, finVu = 0;
+function finesse() { let n = Math.max(1, Math.floor((cv.clientWidth || 0) * (window.devicePixelRatio || 1) / VW + 0.02)); while (n > 5) n = n % 2 ? 4 : n / 2; return Math.min(n, finMax); }
+function finPeine(dt) { if (FIN < 2) { finLent = finVu = 0; return; } finVu++; if (dt > 0.024) finLent++; if (finVu < 90) return; if (finLent > 45) finMax = FIN - 1; finLent = finVu = 0; }
 const CRANS = [240, 320, 427, 640, 960], LOIN = { w: 320, but: 320, t: 0 };   // la largeur vue en se promenant : de tout près à l'île entière
 function recule(k) { const i = CRANS.indexOf(LOIN.but), n = Math.min(CRANS.length - 1, Math.max(0, i + k)); if (n === i) return; LOIN.but = CRANS[n]; C.sfx && C.sfx('cran'); }
 // un phare posé tout en haut dépasse de l'île : la vue monte assez pour voir sa tête
 const depasse = () => { let m = 0; for (const d of etat.decos) { const im = d !== SAUF && DECOS[d.k] && imV(d.k, imDeco(d.k), d.f); if (im) m = Math.max(m, im.height - (d.y + 1) * T + 6); } return m; };
 function cadrage() {
+  FIN = 1;
   // en modification : toujours 16:9 comme l'écran, l'île (ou la pièce) à gauche, la place du panneau à droite
   if (mode === 'con') { const r = moi.lieu === 'maison' ? piece() : null, w = r ? r.img.width : PW, H0 = r ? 0 : depasse(), h = (r ? r.img.height : PH) + H0; VW = Math.ceil((w + 32) / 0.67); VH = Math.ceil(VW * 9 / 16); if (VH < h + 40) { VH = h + 40; VW = Math.ceil(VH * 16 / 9); } VX = -Math.round((VW * 0.67 - w) / 2); VY = -H0 - Math.round((VH - h) / 2); Object.assign(VUE, { X0: VX, Y0: VY, W0: VW, H0: VH });
     if (VUE.z > 1) { const W = Math.round(VUE.W0 / VUE.z), H = Math.round(W * 9 / 16); if (VUE.cx == null) { VUE.cx = w / 2; VUE.cy = h / 2; } VW = W; VH = H; VX = Math.round(Math.min(Math.max(VUE.cx - W * 0.335, VUE.X0 - 40), VUE.X0 + VUE.W0 * 0.67 - W * 0.67 + 40)); VY = Math.round(Math.min(Math.max(VUE.cy - H / 2, VUE.Y0), VUE.Y0 + VUE.H0 - H)); VUE.cx = VX + W * 0.335; VUE.cy = VY + H / 2; }
@@ -25861,9 +25868,10 @@ function cadrage() {
     const r = moi.lieu === 'maison' ? piece() : null, w = r ? r.img.width : (PONT.loin + 2) * T, H0 = r ? 0 : depasse(), h = r ? r.img.height : PH, but = r ? Math.min(LOIN.but, Math.max(320, Math.ceil((h + 24) * 16 / 9))) : LOIN.but;
     LOIN.w += (but - LOIN.w) * 0.2; if (Math.abs(but - LOIN.w) < 2) LOIN.w = but; VW = Math.round(LOIN.w); VH = Math.round(VW * 9 / 16);
     const [ox, oy] = LOIN.film || [moi.x, moi.y];   // film : la caméra de la bande-annonce
-    VX = Math.round(w <= VW ? (w - VW) / 2 : Math.min(Math.max(ox - VW / 2, 0), w - VW)); VY = Math.round(h + H0 <= VH ? (h - H0 - VH) / 2 : Math.min(Math.max(oy - VH * 0.555, -H0), h - VH));
+    if (LOIN.w === but) FIN = finesse(); const net = v => Math.round(v * FIN) / FIN;   // pendant un zoom, la taille change à chaque image : pas de vue fine
+    VX = net(w <= VW ? Math.round((w - VW) / 2) : Math.min(Math.max(ox - Math.round(VW / 2), 0), w - VW)); VY = net(h + H0 <= VH ? Math.round((h - H0 - VH) / 2) : Math.min(Math.max(oy - Math.round(VH * 0.555), -H0), h - VH));
   }
-  if (cv.width !== VW || cv.height !== VH) { cv.width = VW; cv.height = VH; }
+  if (cv.width !== VW * FIN || cv.height !== VH * FIN) { cv.width = VW * FIN; cv.height = VH * FIN; }
 }
 let VUE = { z: 1, cx: null, cy: null, X0: 0, Y0: 0, W0: 0, H0: 0 };
 const ptSous = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * VW + VX, (e.clientY - r.top) / r.height * VH + VY]; };
@@ -26060,7 +26068,7 @@ function kioLibre1(i, x, y) { const s = etat.sol[y] && etat.sol[y][x]; if (!s ||
 function kioRange() { GENS.forEach((g2, i) => { const neuve = g2.nid && !etat.kio2[i], [cx, cy] = etat.kio2[i] || GENS0[i]; g2.x = cx; g2.y = cy; if (!neuve && !casesG(g2, cx, cy).some(([a, b]) => surMaison(a, b))) return; const L = [], n = g2.nid ? 45 : 9; for (let dy = -n; dy <= n; dy++) for (let dx = -n; dx <= n; dx++) L.push([dx * dx + dy * dy * (g2.nid ? 2 : 1), cx + dx, cy + dy]); L.sort((a, b) => a[0] - b[0]); const p = L.find(([, x, y]) => kioLibre(i, x, y)); if (p) { g2.x = p[1]; g2.y = p[2]; if (neuve) { etat.kio2[i] = [p[1], p[2]]; garde(); } } }); }
 
 /* ================= le Pokémon qui te suit ================= */
-const SUIT = { x: 0, y: 0, dir: 0, va: false, piste: [], creuse: 0, attente: 20, immobile: 0 };
+const SUITD = 24, SUIT = { x: 0, y: 0, dir: 0, va: false, piste: [], creuse: 0, attente: 20, immobile: 0 };
 // un Pokémon qui porte un objet brille un peu : quatre petites étincelles qui tournent
 function lueur(x, y, w, t) { const pu = (Math.sin(t / 260) + 1) / 2; g.fillStyle = `rgba(255,214,90,${0.18 + pu * 0.18})`; g.beginPath(); g.ellipse(x, y, w * 0.55 + 5, w * 0.5 + 4, 0, 0, 7); g.fill(); }
 function brille(x, y, w, t) {
@@ -26068,19 +26076,19 @@ function brille(x, y, w, t) {
   const h = (t / 900) % 1, Y0 = Math.round(y - w * 0.5 - 6 - h * 6); g.fillStyle = `rgba(255,240,160,${1 - h})`; g.fillRect(Math.round(x), Y0 - 2, 1, 5); g.fillRect(Math.round(x) - 2, Y0, 5, 1); }
 function suivreReset(dx, dy) { SUIT.x = moi.x + dx; SUIT.y = moi.y + dy; SUIT.piste = []; }
 function suivre(dt) {
-  const P = SUIT.piste, l = P[P.length - 1]; if (!l || Math.hypot(moi.x - l[0], moi.y - l[1]) > 2) { P.push([moi.x, moi.y]); if (P.length > 30) P.shift(); }
+  const P = SUIT.piste, l = P[P.length - 1]; if (l && Math.hypot(moi.x - l[0], moi.y - l[1]) > 48) { suivreReset(0, -4); return; }
+  if (!l || moi.x !== l[0] || moi.y !== l[1]) { const k = P[P.length - 2]; if (k && (k[0] === l[0] && l[0] === moi.x && (l[1] - k[1]) * (moi.y - l[1]) > 0 || k[1] === l[1] && l[1] === moi.y && (l[0] - k[0]) * (moi.x - l[0]) > 0)) { l[0] = moi.x; l[1] = moi.y; } else P.push([moi.x, moi.y]); if (P.length > 200) P.shift(); }
   // le fouineur : quand tu restes un moment sans bouger, il se met à creuser
   if (moi.va || dialogue || mode !== 'pro') SUIT.immobile = 0; else SUIT.immobile += dt;
   if (SUIT.creuse > 0) { SUIT.creuse -= dt; if (moi.va && SUIT.creuse > 0 && Math.hypot(moi.x - SUIT.x, moi.y - SUIT.y) > 40) SUIT.creuse = 0; if (SUIT.creuse > 0) { SUIT.va = false; return; } }
   else if (moi.lieu === 'ile' && mode === 'pro' && !dialogue && (SUIT.attente -= dt) <= 0 && SUIT.immobile > 1) { SUIT.creuse = 12; SUIT.attente = 15 + Math.random() * 30; }   // le compte tourne aussi en marchant (2026-12-21) : une minute au plus
-  const c = P.length > 9 ? P[P.length - 9] : null; if (!c) { SUIT.va = false; return; }
-  const dx = c[0] - SUIT.x, dy = c[1] - SUIT.y, L = Math.hypot(dx, dy); SUIT.va = L > 1.5;
-  if (L > 0.5) { const k = Math.min(1, dt * 9); SUIT.x += dx * k; SUIT.y += dy * k; if (L > 1.5) SUIT.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 2) : (dy > 0 ? 0 : 3); }
+  let r = -SUITD, X = SUIT.x, Y = SUIT.y; for (const [a, b] of P) { r += Math.hypot(a - X, b - Y); X = a; Y = b; } r = Math.min(r, 230 * dt); SUIT.va = r > 0.001;   // 230 : s'il est loin, il rattrape en courant
+  while (r > 0 && P.length) { const [a, b] = P[0], dx = a - SUIT.x, dy = b - SUIT.y, L = Math.hypot(dx, dy); if (L > 0.01) SUIT.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 2) : (dy > 0 ? 0 : 3); if (L <= r) { SUIT.x = a; SUIT.y = b; r -= L; P.shift(); } else { SUIT.x += dx / L * r; SUIT.y += dy / L * r; r = 0; } }
 }
 function suiveur(L, t) {
   if (!etat.compagnon || SUIT.off) return; const im = imPok(SUIT.d || etat.compagnon, SUIT.v || 0, SUIT.dir, SUIT.va ? Math.floor(t / 200) & 1 : Math.floor(t / 700) & 1); if (!im) return; const ob = VTV.porte.pok;
-  L.push({ y: SUIT.y, f: () => { const cr = SUIT.creuse > 0, x0 = Math.round(SUIT.x - im.width / 2), y0 = Math.round(SUIT.y - im.height + 1) - (cr && Math.floor(t / 120) % 2 ? 2 : 0);
-    const cz = C.vitrine && C.vitrine.creuse, terre = v => { if (cr && cz) { const o = cz.on; cz.on = Math.min(12, SUIT.creuse); cz.terre(g, SUIT.x, SUIT.y - 1, v); cz.on = o; } }; if (cr) terre(false); ombre(SUIT.x, SUIT.y - 1, Math.max(5, im.width * 0.3)); if (ob) V.porte(g, ob[0], ob[1], im, x0, y0, SUIT.dir, t, 0); g.drawImage(im, x0, y0); if (ob) V.porte(g, ob[0], ob[1], im, x0, y0, SUIT.dir, t, 1); if (herbe(SUIT.x, SUIT.y)) touffe(SUIT.x, SUIT.y + 1, im.width + 2); terre(true); } });
+  L.push({ y: SUIT.y, f: () => auPixel(SUIT.x, SUIT.y, (sx, sy) => { const cr = SUIT.creuse > 0, x0 = Math.round(sx - im.width / 2), y0 = Math.round(sy - im.height + 1) - (cr && Math.floor(t / 120) % 2 ? 2 : 0);
+    const cz = C.vitrine && C.vitrine.creuse, terre = v => { if (cr && cz) { const o = cz.on; cz.on = Math.min(12, SUIT.creuse); cz.terre(g, sx, sy - 1, v); cz.on = o; } }; if (cr) terre(false); ombre(sx, sy - 1, Math.max(5, im.width * 0.3)); if (ob) V.porte(g, ob[0], ob[1], im, x0, y0, SUIT.dir, t, 0); g.drawImage(im, x0, y0); if (ob) V.porte(g, ob[0], ob[1], im, x0, y0, SUIT.dir, t, 1); if (herbe(SUIT.x, SUIT.y)) touffe(sx, sy + 1, im.width + 2); terre(true); }) });
 }
 
 /* ================= la vitrine : voir ce qu'on a, porter (un sur soi, un sur son Pokémon), exposer, apprendre à trouver, paliers ================= */
@@ -26260,13 +26268,13 @@ enclosMaj(); titre(); choixOnglet('ile'); changeMode('pro'); jourMaj(); suivreRe
 $('bo-fermer').onclick = fermerBoutique; $('bo-achat').onclick = () => { if (acheter(bSel)) { boutMaj(); const p = $('bo-poser'); p.focus(); } }; $('bo-poser').onclick = () => poserB(bSel); $('bout').onpointerdown = () => { padB = false; }; for (const q of ['ach-bD', 'ach-bM']) $(q).onclick = () => ouvrirBoutique(); for (const k in BOUT) if (k.startsWith('b_p')) icoB(k);   // les poupées se préparent tout de suite
 let avant = performance.now();
 function image(t) {
-  const dt = Math.min(0.05, (t - avant) / 1000); avant = t; if (!OUVERT || CACHE) return;   /* c'est boucle() qui demande l'image suivante, et elle seule : la demander ici aussi doublait les demandes à chaque image et figeait le jeu (2026-12-21) */
+  const dt = Math.max(0, Math.min(0.05, (t - avant) / 1000)); avant = t; if (!OUVERT || CACHE) return;   /* c'est boucle() qui demande l'image suivante, et elle seule : la demander ici aussi doublait les demandes à chaque image et figeait le jeu (2026-12-21) */
   suitMaj(); avance(dt); suivre(dt); promenade(dt);
   manette(dt);
   // ce qui a été peint depuis la dernière image : on le refait tout de suite, juste ce coin-là
   if (aFaire.sol.length) { majCases(aFaire.sol, true); aFaire.sol.length = 0; } if (aFaire.bio.length) { majCases(aFaire.bio, false); aFaire.bio.length = 0; }
   if (zoomOuvert) zoomDessin(t);
-  cadrage(); g.imageSmoothingEnabled = false; g.setTransform(1, 0, 0, 1, -VX, -VY);
+  finPeine(dt); cadrage(); g.imageSmoothingEnabled = false; g.setTransform(FIN, 0, 0, FIN, -Math.round(VX * FIN), -Math.round(VY * FIN));
   if (moi.lieu === 'ile') scene(t); else dedans(t);
   if (mode === 'con' && outil && survol && gros && (outil.t === 'sol' || outil.t === 'bio')) { const [x, y] = survol; g.strokeStyle = 'rgba(140,255,170,.95)'; g.lineWidth = 1; g.strokeRect((x - 1) * T + 0.5, (y - 1) * T + 0.5, 3 * T - 1, 3 * T - 1); }
   else if (mode === 'con' && outil && outil.t === 'gomme' && survol) { const q = aEnlever(...survol); if (q) { g.strokeStyle = 'rgba(255,110,110,.95)'; g.lineWidth = 1; g.strokeRect(q.x + 0.5, q.y + 0.5, q.w - 1, q.h - 1); } else { const n = largeG(), [x, y] = survol; let ok = false; for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) ok = ok || !!quoiG(x + i, y + j); if (ok) { g.fillStyle = 'rgba(255,110,110,.25)'; g.fillRect((x - n) * T, (y - n) * T, (2 * n + 1) * T, (2 * n + 1) * T); g.strokeStyle = 'rgba(255,110,110,.95)'; g.lineWidth = 1; g.strokeRect((x - n) * T + 0.5, (y - n) * T + 0.5, (2 * n + 1) * T - 1, (2 * n + 1) * T - 1); } } }
@@ -26298,7 +26306,7 @@ const DEV = { get SEL() { return SEL; }, get PRIS() { return PRIS; }, get mode()
       if (q.d != null) { if (!serre.includes(q.d)) serre.push(q.d); } else if (q.yes) parler();
     }
     // le décor derrière le Menu et la Carte du jeu : l'île, telle qu'on la voyait
-    function fond(c) { c.save(); c.imageSmoothingEnabled = cv.width !== 320; c.drawImage(cv, 0, 0, cv.width, cv.height, 0, 0, 320, 180); c.restore(); }
+    function fond(c) { c.save(); c.imageSmoothingEnabled = VW !== 320; c.drawImage(cv, 0, 0, cv.width, cv.height, 0, 0, 320, 180); c.restore(); }
     // on s'en va de l'île sans prendre l'escalier (la carte, un voyage)
     function quitte() { auJeu = false; fermerIle(); kit.warp(47, 14, 1); }
     function vitrineIci(f) { if (auJeu) { auJeu = false; cacheIle(false); } finV = f; ouvrirVitrine('obj'); corps(); }
@@ -28382,8 +28390,10 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   let shown = false;
   // une image qui plante ne doit jamais figer le jeu ni laisser le pinceau coincé (écran blanc, textes invisibles) : on note l'erreur et on remet les toiles à neuf (2026-12-17)
   let casse = false, nErr = 0; const note = (q, e) => { if (nErr++ < 12) console.error('PokeWixel, ' + q + ' :', e && e.stack || e); };
-  function loop(now) { requestAnimationFrame(loop); if (M.pause) { last = now; return; } acc += Math.min(0.1, (now - last) / 1000); last = now;
-    try { while (acc >= 1 / 60) { update(1 / 60); acc -= 1 / 60; } } catch (e) { acc = 0; note('calcul', e); }
+  // un écran à 60 images par seconde ne tombe jamais pile (16,5 puis 16,8 ms) : par moments, zéro pas puis deux d'un coup, et la marche saccadait. Tout près d'un rythme connu (60, 120, 180, 240, 300 ou 360 images), on prend le rythme exact (2026-12-21)
+  const pasNet = ms => { for (let k = 1; k < 7; k++) { const p = 1000 / 60 / k; if (Math.abs(ms - p) < p * 0.06) return p / 1000; } return ms / 1000; };
+  function loop(now) { requestAnimationFrame(loop); if (M.pause) { last = now; return; } acc += Math.min(0.1, pasNet(now - last)); last = now;
+    try { while (acc >= 1 / 60 - 1e-6) { update(1 / 60); acc -= 1 / 60; } } catch (e) { acc = 0; note('calcul', e); }
     try { if (casse) { casse = false; buf.width = W; buf.height = H; ovl.width = W; ovl.height = H; resize(); } draw(); } catch (e) { casse = true; note('dessin', e); }
     if (BR && !shown) { shown = true; BR.ready(); } }
   // dans le jeu : on arrive par le voyage, ou directement en ville quand on reprend une partie sauvegardée là-haut
