@@ -1753,6 +1753,7 @@ return { EVL, EVL_APP, EVL_TAL }; })();
 __m['data/ajouts-safari'] = (() => { 'use strict';
 /* Écrit par outils/generer-safari.mjs : les Pokémon exclusifs du Safari (jeu en pixels seulement). */
 const SAF = {
+  "934": {"name":"Gigansel","types":["Roche"],"stats":{"pv":100,"atk":100,"def":130,"spa":45,"spd":90,"spe":35},"exp":250,"catch":45,"gender":4,"learn":[[0,"hammer-arm"],[1,"tackle"],[1,"harden"],[1,"block"],[1,"rock-blast"],[1,"wide-guard"],[5,"rock-throw"],[7,"mud-shot"],[10,"rock-tomb"],[13,"rock-polish"],[16,"headbutt"],[30,"recover"],[34,"rock-slide"],[40,"stealth-rock"],[44,"heavy-slam"],[49,"earthquake"],[54,"stone-edge"],[60,"explosion"]],"evo":[]},
   "509": {"name":"Chacripan","types":["Ténèbres"],"stats":{"pv":41,"atk":50,"def":37,"spa":50,"spd":37,"spe":66},"exp":56,"catch":255,"gender":4,"learn":[[1,"scratch"],[1,"growl"],[4,"sand-attack"],[5,"fake-out"],[12,"fury-swipes"],[16,"torment"],[21,"assurance"],[24,"hone-claws"],[28,"sucker-punch"],[32,"nasty-plot"],[36,"night-slash"],[40,"play-rough"]],"evo":[{"to":510,"level":20}]},
   "510": {"name":"Léopardus","types":["Ténèbres"],"stats":{"pv":64,"atk":88,"def":50,"spa":88,"spd":50,"spe":106},"exp":156,"catch":90,"gender":4,"learn":[[1,"scratch"],[1,"sand-attack"],[1,"growl"],[1,"fake-out"],[12,"fury-swipes"],[16,"torment"],[23,"assurance"],[28,"hone-claws"],[34,"sucker-punch"],[40,"nasty-plot"],[46,"night-slash"],[52,"play-rough"]],"evo":[]},
   "511": {"name":"Feuillajou","types":["Plante"],"stats":{"pv":50,"atk":53,"def":48,"spa":53,"spd":48,"spe":64},"exp":63,"catch":190,"gender":1,"learn":[[1,"scratch"],[1,"play-nice"],[4,"leer"],[7,"lick"],[10,"vine-whip"],[13,"fury-swipes"],[16,"leech-seed"],[19,"bite"],[22,"seed-bomb"],[25,"torment"],[28,"fling"],[31,"acrobatics"],[37,"recycle"],[43,"crunch"]],"evo":[{"to":512,"item":"p_plante"}]},
@@ -1815,6 +1816,7 @@ const SAF = {
   "1012": {"name":"Poltchageist","types":["Plante","Spectre"],"stats":{"pv":40,"atk":45,"def":45,"spa":74,"spd":54,"spe":50},"exp":62,"catch":120,"gender":-1,"learn":[[1,"stun-spore"],[1,"withdraw"],[1,"astonish"],[6,"absorb"],[12,"life-dew"],[18,"foul-play"],[24,"mega-drain"],[30,"hex"],[36,"rage-powder"],[42,"giga-drain"],[48,"shadow-ball"],[54,"memento"],[60,"leaf-storm"]],"evo":[{"to":1013,"level":40}]}
 };
 const SAF_APP = {
+  "934": ["2h4g2i052m06243y2t0l0o0p0r0s3z0x13306019341b381d395qa63gbs2a2b5m59e65a5n2d2e5oag21dc","",""],
   "509": ["8b022o740c9d7j0e6c0fdp2w5u0oeb0p5w0q7q0s6w0x0y10121314155y8e6y3118601961621b789za0bp4y1f1ga48h3d7a656gab5l803k9e1p1q6lay1u1v86fl1zdn89","",""],
   "510": ["8b01022o24740c9d7j0e6c0fdp2w5u0oeb0p5w0q7q0s0x0y10121314155y8e6y311860193361621a1b789za0bp4y1f1ga48h3d7a656gab5l806i2b3k828384e79e1q6lay1u1v86fl1zdn6n6o886qb08922","",""],
   "511": ["02042l8z3x2t0c0f2w0n0o2y0p5w0q0s0w0x101213141531bf18191a6z1b381c781da0391f6f1g7m3c1i8i1j547a1k6g7x1m3j1nax3k1o9e3lbz1u1w1x8n1zfr3s22","","1l141q0y"],
@@ -1877,6 +1879,7 @@ const SAF_APP = {
   "1012": ["3x9t0i0o0p0r7q0s0x138a616za35q1k8j1naxco5ce41ye321","",""]
 };
 const SAF_TAL = {
+  "934": {"n":["purifying-salt","sturdy"],"h":"clear-body"},
   "509": {"n":["limber","unburden"],"h":"prankster"},
   "510": {"n":["limber","unburden"],"h":"prankster"},
   "511": {"n":["gluttony"],"h":"overgrow"},
