@@ -10722,11 +10722,11 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-21l', date: '21 décembre',
+  C.MAJ = { id: '2026-12-21m', date: '21 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: () => ['Sur ton île, TOUS les objets se tournent. Même les arches !', 'Vitrine finie ? Plus aucun doublon.'],
+    bref: () => ['Ton île : fini les MURS INVISIBLES !', 'Tous tes objets se tournent, même les arches.', 'Vitrine finie ? Plus aucun doublon.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ['Mise à jour du ' + C.MAJ.date, '- Ton île : tout se TOURNE !', '- Vitrine finie : plus de doublon.', '- Combats : paysages NETS !', '- La marche ne saccade plus.', '! La suite : les pages d\'après.'],
+      ['Mise à jour du ' + C.MAJ.date, '- Ton île : tout se TOURNE !', '- Plus de MURS INVISIBLES.', '- Vitrine finie : plus de doublon.', '- Combats : paysages NETS !', '! La suite : les pages d\'après.'],
       ['Tourne tes objets !', 'Arches, train, trône...', '- Touche-le, puis les flèches.', '- Clavier : R. Manette : L et R.', '! On passe sous les arches !'],
       ['Vitrine finie ?', 'Les 12 objets sont à toi ?', '- Plus JAMAIS de doublon.', '- Ce qui brille donne des Balls.', '! Et parfois, une chaussette.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
@@ -25225,7 +25225,14 @@ const aB = k => (etat.achats && etat.achats[k]) || 0, poseB = k => { let n = 0; 
 // la place prise : [largeur, profondeur] en cases, et la liste des cases (x, y : la case en bas à gauche)
 const dimD = (k, f) => placeB(k, opB(k).t || [largeur(imDeco(k)), 1], f), dimM = (k, f) => placeB(k, opB(k).t || [largeur(imMeuble(k)), MEUBLES[k][2] || 1], f);   // f : comment il est tourné (vues.js)
 const casesB = (x, y, [w, p]) => { const L = [], a = Math.floor(x), b = Math.ceil(x + w); for (let j = 0; j < p; j++) for (let i = a; i < b; i++) L.push([i, y - j]); return L; };   // toutes les cases touchées, même à moitié
-const passeB = (o, x, fx, y, fy) => { if (tqB(o.k, o.f)) return passeTQ(o, x, fx, y, fy); if (!opB(o.k).passe) return false; const w = dimD(o.k, o.f)[0]; return fx == null ? x > o.x && x < o.x + w - 1 : fx >= o.x + 1 && fx < o.x + w - 1; };   // une arche : on passe au milieu
+/* le PIED d'une image : ce qui touche vraiment le sol (ses derniers rangs de pixels). On ne bloque que ça (2026-12-21 : « il y a des murs invisibles sur l'île ») :
+   un arbre ne barre plus trois cases pour un petit tronc. Rend [première colonne, dernière colonne, colonne pleine ?, largeur de chaque rang]. */
+const PIEDS = new WeakMap(), piedIm = (im, n = 9) => { let r = PIEDS.get(im); if (r) return r; const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height; if (!w || !h) return null; const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, w, h).data; let bas = h - 1; const op = (i, j) => d[(j * w + i) * 4 + 3] > 90, rang = j => { for (let i = 0; i < w; i++) if (op(i, j)) return true; return false; }; while (bas > 0 && !rang(bas)) bas--;
+  const P = Array.from({ length: w }, (_, i) => { for (let j = Math.max(0, bas - n + 1); j <= bas; j++) if (op(i, j)) return true; return false; }), a = P.indexOf(true), b = P.lastIndexOf(true); r = a < 0 ? null : [a, b, P, Array.from({ length: h }, (_, j) => { let u = 0, v = w - 1; while (u < w && !op(u, j)) u++; while (v > u && !op(v, j)) v--; return [u, v]; })]; if (r) PIEDS.set(im, r); return r; };
+// libre à cet endroit précis (fx, fy, en cases), même si la case est prise
+const horsPied = (o, fx, fy) => { const m = !DECOS[o.k] || !etat.decos.includes(o), im0 = BOUT[o.k] ? icoB(o.k) : m && MEUBLES[o.k] ? imMeuble(o.k) : imDeco(o.k), im = imV(o.k, im0, o.f); if (!im) return false; const [w, p] = m && MEUBLES[o.k] ? dimM(o.k, o.f) : dimD(o.k, o.f), q = piedIm(im, p > 1 ? 14 : 9); if (!q) return false; let X = (fx - o.x) * 16 - (w * 16 - im.width) / 2; if (mirB(o.k, o.f)) X = im.width - X;
+  if ((o.y + 1 - fy) * 16 > p * 16 - 3) return true; if (opB(o.k).passe) { for (let i = -4; i < 5; i++) if (!q[2][Math.round(X) + i]) return true; return false; } return X < q[0] - 1 || X > q[1] + 1; };
+const passeB = (o, x, fx, y, fy) => { if (tqB(o.k, o.f)) return passeTQ(o, x, fx, y, fy); if (fx != null && fy != null) return horsPied(o, fx, fy); if (!opB(o.k).passe) return false; const w = dimD(o.k, o.f)[0]; return fx == null ? x > o.x && x < o.x + w - 1 : fx >= o.x + 1 && fx < o.x + w - 1; };   // une arche : on passe au milieu
 // dessiner un achat : fixe, animé, ou avec un petit plus par-dessus (ailes, fumée, lumière)
 // un objet vu d'un autre côté : son dessin tourné, et ce qui bouge dessus
 function peintT(k, im, X, Y, t, f, q) {
@@ -25544,12 +25551,13 @@ const decoEn = (x, y, plat, fx) => etat.decos.find(d => { if (d === SAUF || !DEC
 // la place vraiment prise par la maison : ses murs, son toit, et la case devant la porte. Tout le reste est libre : on peut coller un objet contre elle (demande du 2026-12-21 ; avant, un « jardin » de 14 cases sur 9 était interdit)
 const surMaison = (x, y) => { const m = maisonInfo(); return !!m && ((x >= m.x0 && x <= m.x1 && y <= MAISON.bas && y > MAISON.bas - Math.max(m.haut, Math.ceil(m.im.height / 16))) || (x === m.porte && y === MAISON.bas + 1)); };
 const reserve = (x, y) => ((y === PONT.j || y === PONT.j + 1) && x >= PONT.fin[y] - 2) || surMaison(x, y) || barriere(x, y) || (x === RELAIS[0] && y === RELAIS[1]) || (x === PANNEAU[0] && y === PANNEAU[1]) || GENS.some(g => kioZone(g, x, y));
+const surSocle = (o, fx) => !!o && (fx == null || Math.abs((fx - o.x - 1) * T) < 12);   // le socle d'un objet de la vitrine : plus étroit que ses deux cases
 function bloqueIle(x, y, fx, fy) {
   if (surPont(x, y)) return false;
   const t = etat.sol[y] && etat.sol[y][x]; if (!t || t === 'w') return true;
-  const m = maisonInfo(); if (m && x >= m.x0 && x <= m.x1 && y <= MAISON.bas && y > MAISON.bas - m.haut && !(x === m.porte && y === MAISON.bas)) return true;
+  const m = maisonInfo(); if (m && y <= MAISON.bas && y > MAISON.bas - m.haut && !(x === m.porte && y === MAISON.bas)) { const q = fx != null && fy != null && piedIm(m.im, 14); if (q) { const X = fx * T - Math.round(MAISON.cx * T - m.im.width / 2); const r = q[3][Math.floor(fy * T) - ((MAISON.bas + 1) * T - q[3].length)]; if (r && X >= r[0] && X <= r[1]) return true; } else if (x >= m.x0 && x <= m.x1) return true; }
   if (barriere(x, y)) return true; if (x === PANNEAU[0] && y === PANNEAU[1]) return true;
-  if (kioEn(x, y)) return true; const d = decoEn(x, y, 0, fx); return (!!d && !passeB(d, x, fx, y, fy)) || !!dehorsEn(x, y, fx);
+  if (kioEn(x, y)) return true; const d = decoEn(x, y, 0, fx); return (!!d && !passeB(d, x, fx, y, fy)) || surSocle(dehorsEn(x, y, fx), fx);
 }
 function etage(k) { const I = etat.int, A = autreP(); if (I.piece === k) return; for (const q of ['piece', 'meubles', 'objets']) { const t = I[q]; I[q] = A[q]; A[q] = t; } PIECE = null; }
 // l'escalier : [milieu, haut de la flèche, sens] ; en bas, contre le mur du fond ; en haut, le trou dans le plancher
@@ -25566,7 +25574,7 @@ const pied = k => MEUBLES[k][2] || 1;
 // 2026-12-21 : ces objets n'avaient que deux façons d'être posés. Celui qui était « retourné » garde la même allure et la même place : rien de déjà posé ne bouge
 if (!etat.tours4) { for (const o of [...etat.decos, ...etat.int.meubles, ...autreP().meubles]) if (o.f && VUES[o.k] && VUES[o.k].neuf) o.f = VUES[o.k].miroir ? 2 : 0; etat.tours4 = 1; }
 function chose(x, y, plat, fx) { for (const m of etat.int.meubles) { if (m === SAUF || !MEUBLES[m.k] || platB(m.k) !== !!plat) continue; const [w, p] = dimM(m.k, m.f); if (y <= m.y && y > m.y - p && sur(m.x, w, x, fx)) return m; } if (!plat) for (const o of etat.int.objets) if (o !== SAUF && y === o.y && sur(o.x, 2, x, fx)) return o; return null; }
-function bloqueMaison(x, y, fx, fy) { const [sx, sy] = sortie(); if (x === sx && (y === sy || y === sy + 1)) return false; if (!solPiece(x, y)) return true; if (dans(x, y, VIT())) return true; const q = chose(x, y, 0, fx); return !!q && !(MEUBLES[q.k] && tqB(q.k, q.f) && passeB(q, x, fx, y, fy)); }
+function bloqueMaison(x, y, fx, fy) { const [sx, sy] = sortie(); if (x === sx && (y === sy || y === sy + 1)) return false; if (!solPiece(x, y)) return true; if (dans(x, y, VIT())) return true; const q = chose(x, y, 0, fx); return !!q && (etat.int.objets.includes(q) ? surSocle(q, fx) : !passeB(q, x, fx, y, fy)); }
 
 /* ================= les Pokémon du pré : libres, chacun sa place, ils flânent ================= */
 const BETES = [];
@@ -25672,7 +25680,7 @@ function scene(t) {
   if (m) L.push({ y: (MAISON.bas + 1) * T - 1, f: () => { ombre(MAISON.cx * T, (MAISON.bas + 1) * T - 2, m.w * 8); g.drawImage(m.im, Math.round(MAISON.cx * T - m.im.width / 2), (MAISON.bas + 1) * T - m.im.height); } });
   // les emplacements : pointillés quand on choisit sa maison (ou quand il n'y en a pas encore)
   SPOTS.forEach((S, k) => { if (!(k === etat.spot ? !m : mode === 'con' && onglet === 'maison')) return; L.push({ y: 0, f: () => { const ici = k === etat.spot; g.strokeStyle = ici ? 'rgba(255,255,255,.8)' : 'rgba(255,240,170,.85)'; g.setLineDash([3, 3]); g.strokeRect((S.cx - 4) * T + 0.5, (S.bas - 4) * T + 0.5, 8 * T - 1, 5 * T - 1); g.setLineDash([]); g.font = 'bold 8px sans-serif'; g.textAlign = 'center'; const txt = ici ? 'Terrain à bâtir' : S.n, w = Math.ceil(g.measureText(txt).width) + 8; g.fillStyle = 'rgba(20,18,40,.7)'; g.fillRect(Math.round(S.cx * T - w / 2), Math.round((S.bas - 1.5) * T) - 8, w, 11); g.fillStyle = '#fff'; g.fillText(txt, S.cx * T, (S.bas - 1.5) * T); g.textAlign = 'left'; } }); });
-  L.push({ y: (PANNEAU[1] + 1) * T - 2, f: () => { const S = C.SIGN; if (S && S.width) g.drawImage(S, PANNEAU[0] * T + ((16 - S.width) >> 1), PANNEAU[1] * T + 16 - S.height); } });
+  L.push({ y: (PANNEAU[1] + 1) * T - 2, f: () => { const S = C.batiBase && C.batiBase.panneau; if (S && S.width) g.drawImage(S, PANNEAU[0] * T + ((16 - S.width) >> 1), PANNEAU[1] * T + 16 - S.height); } });
   for (const d of etat.decos) { if (d === SAUF) continue; const im = DECOS[d.k] && imV(d.k, imDeco(d.k), d.f); if (!im) continue; const [w, p] = dimD(d.k, d.f), X = Math.round((d.x + w / 2) * T - im.width / 2), plat = platB(d.k), Y = plat ? Math.round((d.y + 1 - p / 2) * T - im.height / 2) : (d.y + 1) * T - im.height; if (X > VX + VW + 100 || X + im.width < VX - 100 || Y > VY + VH + 10 || Y + im.height < VY - 30) continue;
     if (plat) { L.push({ y: -1, f: () => vieB(d, X + im.width / 2, Y + im.height / 2, () => g.drawImage(im, X, Y)) }); continue; }
     // derrière un grand décor (phare, moulin…), on se voit au travers
