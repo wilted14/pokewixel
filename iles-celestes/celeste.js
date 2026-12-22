@@ -7007,7 +7007,7 @@ const C = __prive.C = { W: 320, H: 180, TS: 16, MW: 5284, MH: 118, OW: 504, OH: 
   /* la force : pv = combien de fois sa vie, f = la force de ses coups, fort = ses statistiques (les Pokémon du groupe sont souvent super chromatiques, x1,5) */
   E.FORCE = { 4: { pv: 9, f: 0.6, fort: 1, temps: 20 }, 5: { pv: 12, f: 0.66, fort: 1.25, temps: 24 }, 6: { pv: 14, f: 0.72, fort: 1.5, temps: 28 } };
   /* chaque boss réglé à part, sur des milliers de combats (outils/regle-boss.js) : [vie, force des coups] */
-  E.REGLE = { '184-4': [31.8,0.56], '405-4': [27.6,1], '94-4': [53.9,0.64], '59-4': [42.3,0.79], '473-4': [26.6,0.89], '212-4': [73.7,0.47], '121-4': [38.1,0.87], '350-4': [28.4,0.54], '36-4': [23.6,1.07], '214-4': [55.6,0.49], '330-4': [61.2,0.33], '65-4': [56.4,0.87], '445-5': [41.2,0.25], '149-5': [42.6,0.33], '248-5': [39.1,0.37], '376-5': [19.2,0.67], '373-5': [49.9,0.28], '635-5': [52.8,0.25], '143-5': [23.1,0.56], '130-5': [31.4,0.41], '637-5': [30.5,0.31], '468-5': [24.9,0.43], '462-5': [62.4,0.35], '248-6': [26.3,0.7], '445-6': [26.6,0.36], '94-6': [34.4,0.67], '282-6': [31.9,0.59], '130-6': [20.6,0.97], '373-6': [37.5,0.77], '306-6': [21.7,0.83], '448-6': [31.5,1], '149-6': [29.8,0.74], '308-6': [31,1.18], '500-6': [22.6,1.04], '609-6': [25,0.91] };
+  E.REGLE = { '184-4': [31.8,0.56], '405-4': [27.6,1], '94-4': [53.9,0.64], '59-4': [42.3,0.79], '473-4': [26.6,0.89], '212-4': [73.7,0.47], '121-4': [38.1,0.87], '350-4': [28.4,0.54], '36-4': [23.6,1.07], '214-4': [55.6,0.49], '330-4': [61.2,0.33], '65-4': [56.4,0.87], '445-5': [41.2,0.25], '149-5': [42.6,0.33], '248-5': [39.1,0.37], '376-5': [19.2,0.67], '373-5': [49.9,0.28], '635-5': [52.8,0.25], '143-5': [23.1,0.56], '130-5': [31.4,0.41], '637-5': [30.5,0.31], '468-5': [24.9,0.43], '462-5': [62.4,0.35], '248-6': [26.3,0.92], '445-6': [26.6,0.6], '94-6': [34.4,0.93], '282-6': [31.9,0.97], '130-6': [20.6,1.07], '373-6': [37.5,1.08], '306-6': [21.7,0.79], '448-6': [31.5,1.33], '149-6': [29.8,1.18], '308-6': [31,1.44], '500-6': [22.6,1.54], '609-6': [25,1.17] };
   /* le plan d'un boss : b = [part de vie, barres] ses boucliers ; v = quand il efface les bonus et ses soucis ; r = quand il enrage ; m = la danse qu'il fait hors de son tour, mt = à quels tours */
   const P4 = { b: [[0.6, 6]], v: [], r: 0, mt: [4, 9] }, P5 = { b: [[0.75, 8]], v: [0.45], r: 0.18, mt: [3, 8] }, P6 = { b: [[0.85, 8], [0.35, 5]], v: [0.55], r: 0.22, mt: [2, 6, 11] }, PLAN = { 4: P4, 5: P5, 6: P6 };
   const N = { rig: 3, mod: 15, tim: 10, jov: 13, ass: 5, cal: 20, pru: 23, mal: 8 }, B = (dex, et, moves, ab, na, m, mot, o = {}) => ({ dex, etoiles: et, moves, ab, nat: N[na], m, mot, ...o });
@@ -11106,18 +11106,18 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   /* l'animation de Noël (cache-fetes.js, annonce-fetes.js) : commence dès la publication, se termine toute seule le 29 décembre au soir (sa demande du 2026-12-22). */
   C.FETES = { an: 2026, debut: new Date(2026, 11, 22).getTime(), fin: new Date(2026, 11, 30).getTime(), mot: '29 décembre' }; C.fetesOuvert = () => Date.now() >= C.FETES.debut && Date.now() < C.FETES.fin;
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-22h', date: '22 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g'] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
+  C.MAJ = { id: '2026-12-22i', date: '22 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h'] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: F => ['Expéditions : plus de cristaux !', 'Boss 6 étoiles : un peu moins forts.', F && F.nu && F.nu.f && F.nu.f.terre1 ? 'Les 5 Teddiursa : réparés !' : 'Les récompenses ne rament plus.'],
+    bref: F => ['Expéditions : plus de cristaux !', 'Boss 6 étoiles : un chouïa moins forts.', F && F.nu && F.nu.f && F.nu.f.terre1 ? 'Les 5 Teddiursa : réparés !' : 'Les récompenses ne rament plus.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(), haut = !!(F.nu && F.nu.v), terre = !!(F.nu && F.nu.f && F.nu.f.terre1); return [
       ...(C.fetesOuvert() ? [['L\'animation de Noël', 'Un Pokémon rare, de couleur SECRÈTE, se cache !', '- Parle à Grelot, à Aubenuée.', '- Trouve-le 4 fois.', '- Échange-le avec un ami !', '! Fin le ' + C.FETES.mot + ', à minuit.']] : []),
       ['Les Expéditions Wixel', 'Des CRISTAUX ont poussé partout !', '- Dedans : un boss.', '- À 2 ou à 4, par Internet.', '- Nouveaux toutes les 3 heures.', F.ligue ? '! Tout est dans le Manuel.' : '! Il faut d\'abord gagner la LIGUE.'],
       ['Ce qu\'on y gagne', 'Chacun ses récompenses !', '- Le boss, à coup sûr.', '- Des Pigments, des Super Bonbons.', '- Des pierres d\'évolution.', '! 6 étoiles : une Méga-Gemme.'],
-      ['Plus de cristaux', '15 à 20, au lieu de 10 à 15 !', haut ? '- Plus aucun là-haut.' : '- Dans les îles, et après la Ligue.', '- Boss 6 étoiles : moins forts.', '! Rechargez tous la page.'],
+      ['Plus de cristaux', '15 à 20, au lieu de 10 à 15 !', haut ? '- Plus aucun là-haut.' : '- Dans les îles, et après la Ligue.', '- Boss 6 étoiles : un chouïa moins forts.', '! Rechargez tous la page.'],
       ['Plus fluide', 'Les récompenses ne rament plus !', '- La salle d\'attente non plus.', '- L\'aura du Pokémon d\'un ami se voit enfin chez toi.'],
       ['Du neuf dans la salle', 'Un bouton « Mon PC » !', '- Change de Pokémon sans partir.', '- Le boss a la même couleur pour toute l\'équipe.', '! Chromatique chez un ? Chez tous !'],
       ['Un cadeau très rare', 'Une Méga-Gemme d\'Évoli !', '- Jamais une que tu as déjà.', '- Un peu moins de pierres.', '! Croise les doigts.'],
-      ['Réparé', '- Le départ du combat.', '- L\'ami viré au lancement.', '- L\'ouvreur part ? La salle reste.', '- Touche le cristal pour revenir.', ...(terre ? ['- Nimbalène : les 5 Teddiursa.'] : [])],
+      ['Réparé', '- Le départ du combat.', '- L\'ami viré au lancement.', '- L\'ouvreur part ? La salle reste.', '- Touche le cristal pour revenir.', ...(terre ? ['- Nimbalène : les 5 Teddiursa.'] : []), ...(F.ile ? ['- Ton île : fonce sur un sauvage !'] : [])],
       // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
@@ -26401,7 +26401,7 @@ function sauvages(dt) {
     const dx = o.tx - o.x, dy = o.ty - o.y, L = Math.hypot(dx, dy);
     if (L < 1) { o.pause = 1.5 + Math.random() * 3; for (let k = 0; k < 12; k++) { const a = Math.random() * 7, rr = 16 + Math.random() * 30, x = o.x + Math.cos(a) * rr, y = o.y + Math.sin(a) * rr; if (libreH(x, y) && !SAUV_L.some(q => q !== o && Math.hypot(q.x - x, q.y - y) < 22)) { o.tx = x; o.ty = y; break; } } continue; }
     const v = Math.min(L, 18 * dt), nx = o.x + dx / L * v, ny = o.y + dy / L * v;
-    if (!libreH(nx, ny) || (moi.lieu === 'ile' && Math.hypot(nx - moi.x, ny - moi.y) < 10)) { o.tx = o.x; o.ty = o.y; continue; }
+    if (!libreH(nx, ny) || (moi.lieu === 'ile' && Math.hypot(nx - moi.x, ny - moi.y) < 14 /* plus loin que le contact (11) : c'est toi qui fonces, pas lui */)) { o.tx = o.x; o.ty = o.y; continue; }
     o.x = nx; o.y = ny; o.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 2) : (dy > 0 ? 0 : 3); }
   for (let i = SAUV_L.length - 1; i >= 0; i--) if (SAUV_L[i].vie < 0 && SAUV_L[i].a <= 0) SAUV_L.splice(i, 1);
 }
@@ -26508,6 +26508,8 @@ function avance(dt) {
   if (moi.lieu === 'maison' && T0.includes(3) && etat.int.piece !== 'chambre') { const [x, , , , j] = escalier(); if (Math.abs(moi.x - x) <= 13 && moi.y <= (j + 1) * T + 8) return escalierVa(); }
   const v = (court() ? 144 : 72) * dt;
   for (const q of T0) { const nx = moi.x + DIRS[q][0] * v, ny = moi.y + DIRS[q][1] * v; if (libreP(nx, ny)) { moi.x = nx; moi.y = ny; moi.dir = q; break; } }   // si c'est bouché par là, l'autre touche tenue continue
+  /* foncer sur un sauvage lance le combat, comme dans le reste du jeu (sa demande du 2026-12-22) : plus besoin du bouton d'action. Après une fuite, il nous laisse quelques secondes. */
+  if (moi.lieu === 'ile' && !CACHE) { const tps = performance.now(), sv = SAUV_L.find(o => o.a > 0.5 && !o.pris && o.vie > 0 && !(o.calme > tps) && Math.hypot(o.x - moi.x, o.y - moi.y) < 11); if (sv) return combat(sv); }
   if (moi.lieu === 'ile' && moi.x > (PONT.loin - 0.5) * T) return partir();
 }
 function entrer() { etage('salon'); const [sx, sy] = sortie(); moi.lieu = 'maison'; moi.x = (sx + 0.5) * T; moi.y = (sy + 1) * T - 4; moi.dir = 3; touches.clear(); suivreReset(0, 12); }
@@ -26596,7 +26598,7 @@ function combat(q) {
   if (CACHE || q.vie <= 0) return; const n = nomP(q.d), sh = C.chroma(), lv = niveau(q); moi.va = false; touches.clear(); dirPad = -1; q.pris = 1;
   const avant = q.rare === 2 ? 'Un ' + n + ' sauvage ! Un TRÈS rare. Préviens tes amis !' : q.rare ? 'Un ' + n + ' sauvage ! Celui-là, on ne le voit pas tous les jours.' : null;
   const go = () => { cacheIle(true); kit.CB.start(q.d, res => {
-    const vl = VI.apresSauvage(q.d, q.ob, res, n); q.ob = null; q.pris = 0; if (res === 'victoire' || res === 'capture') q.vie = 0;
+    const vl = VI.apresSauvage(q.d, q.ob, res, n); q.ob = null; q.pris = 0; if (res === 'victoire' || res === 'capture') q.vie = 0; else q.calme = performance.now() + 4000;
     kit.suivants && kit.suivants(); kit.persist && kit.persist();
     if (res === 'ko') { fermerIle(); kit.warp(C.room.spot[0], C.room.spot[1], 3); kit.say(['Tes Pokémon étaient à bout de forces... Je les ai remis sur pied !', 'La prochaine fois, pense aux Potions. Ou à courir très vite.'], 'Infirmière Iluna'); return; }
     cacheIle(false); garde(); hudMaj(); if (vl) dire(n + ' sauvage', vl);
