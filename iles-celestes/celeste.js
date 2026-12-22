@@ -10721,15 +10721,17 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   /* l'événement du week-end (jeu.js, Corvette devant l'Arène de Max) : trois Pokémon au choix (L), leur Méga-Gemme (G), leur niveau (lv). Il s'ouvre et se ferme tout seul. Pour en refaire un : nouvel id, nouvelle fin, nouveaux Pokémon. */
   C.WEEK = { id: 'we-2026-12-19', fin: new Date(2026, 11, 21).getTime(), mot: 'dimanche soir', lv: 10, L: [996, 246, 848], G: { 996: 998, 246: 248, 848: 849 } };
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
+  /* l'animation de Noël (cache-fetes.js, annonce-fetes.js) : commence dès la publication, se termine toute seule le 29 décembre au soir (sa demande du 2026-12-22). */
+  C.FETES = { an: 2026, debut: new Date(2026, 11, 22).getTime(), fin: new Date(2026, 11, 30).getTime(), mot: '29 décembre' }; C.fetesOuvert = () => Date.now() >= C.FETES.debut && Date.now() < C.FETES.fin;
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-22a', date: '22 décembre',
+  C.MAJ = { id: '2026-12-22b', date: '22 décembre',
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: () => ['Dehors, il fait de la MÉTÉO : pluie, orage, neige !', '36 attaques toutes NEUVES à regarder !', 'Max et K6 : un peu moins durs.'],
+    bref: () => ['L\'ANIMATION DE NOËL commence !', 'Un Pokémon de couleur SECRÈTE joue à cache-cache.', 'Parle à Grelot, à Aubenuée. Fin le ' + C.FETES.mot + ' !'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
+      ...(C.fetesOuvert() ? [['L\'animation de Noël', 'Un Pokémon rare, de couleur SECRÈTE, se cache !', '- Parle à Grelot, à Aubenuée.', '- Trouve-le 4 fois.', '- Échange-le avec un ami !', '! Fin le ' + C.FETES.mot + ', à minuit.']] : []),
       ['Mise à jour du ' + C.MAJ.date, '- Dehors : de la MÉTÉO !', '- 36 attaques redessinées !', '- Max et K6 : moins durs.', '! La suite : la page d\'après.'],
       ['La météo', 'Pluie, orage, brume, vent...', '- Et de la NEIGE, au froid !', '- D\'autres Pokémon sortent selon le temps.', '- Les combats ne changent pas.', '! Prends un parapluie.'],
       ['Les attaques', 'Lance-Flammes, Surf, Tonnerre, Séisme...', '- 36 attaques plus belles !', '! Ronflex a tout testé. Il dort encore.'],
-      ['Le 21 décembre', '- Méga-Mangriff : NOUVEAU', '  dessin, de face et de dos !', '- Rien trouvé en creusant ?', '  7 NOUVELLES phrases !', '! Owen, lâche ça.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
       ...(C.weekPour(F) ? [['Le cadeau du week-end', 'FRIGODO, EMBRYLEX, TOXIZAP : choisis !', '- Devant l\'Arène de Max.', '- Chacun tient sa Méga-Gemme.', '- {R} pour relancer. Un chromatique ? STOP !', '! Jusqu\'à ' + C.WEEK.mot + '.']] : []),
       ...(retour ? [temple ? ['Mewtwo est de retour', 'Jusqu\'au ' + C.RETOUR.mot + ' !', '- Au même endroit : au fond du Temple du Grand W.', '- Tu l\'as déjà ? Tu peux en capturer un deuxième.', '- Il porte sa Méga-Gemme.', '! Un seul de plus par partie.']
@@ -12528,6 +12530,7 @@ C.Combat = ui => {
     statDown: (A, o, t, v) => { for (let i = 0; i < 4; i++) tone(A, o, 'square', 1300 - i * 230, 1050 - i * 230, t + i * 0.07, 0.07, 0.035 * v); },
     statUp: (A, o, t, v) => { for (let i = 0; i < 4; i++) tone(A, o, 'square', 610 + i * 230, 860 + i * 230, t + i * 0.07, 0.07, 0.035 * v); },
     potion: (A, o, t, v) => seqT(A, o, t, [1319, 1568, 2093, 2637], 0.06, 0.07, 0.07 * v, 'sine'),   // soin : petites étincelles
+    noel: (A, o, t, v) => { let k = t; for (const [f, d] of [[659, 1], [659, 1], [659, 2], [659, 1], [659, 1], [659, 2], [659, 1], [784, 1], [523, 1.5], [587, 0.5], [659, 3]]) { seqT(A, o, k, [f], 0.1, 0.1, 0.045 * v, 'triangle'); seqT(A, o, k, [f * 2], 0.1, 0.16, 0.022 * v, 'sine'); seqT(A, o, k, [f * 4], 0.1, 0.05, 0.007 * v, 'sine'); k += d * 0.17; } },   // l'annonce de Noël : l'air des grelots (1857, libre de droits)
     bravo: (A, o, t, v) => { seqT(A, o, t, [523, 659, 784, 1047], 0.085, 0.09, 0.05 * v, 'triangle'); seqT(A, o, t, [262, 330, 392, 523], 0.085, 0.09, 0.028 * v); },   // réussite (énigme, gemme, objet) : un petit air rond et grave, SANS étincelles, pour ne pas le confondre avec un chromatique
     grand: (A, o, t, v) => { tone(A, o, 'triangle', 98, 98, t, 1.1, 0.09 * v); tone(A, o, 'triangle', 147, 147, t, 1.1, 0.07 * v); tone(A, o, 'sine', 196, 392, t + 0.05, 0.9, 0.045 * v); hiss(A, o, 300, 1400, 0.8, t, 0.9, 0.5 * v, 0.3); },   // grand moment (badge, réveil, nuages qui s'ouvrent) : un coup de gong grave
     buy: (A, o, t, v) => seqT(A, o, t, [1976, 2637], 0.07, 0.07, 0.04 * v) };   // ka-ching
@@ -12981,7 +12984,7 @@ C.Combat = ui => {
   const canMega = m => !!(!m.mega && megaKey(m));
   // un boss : un seul Pokémon, déjà méga-évolué, avec plus de PV ; on ne peut pas le capturer
   C.mkMon = mkMon; C.chargeMon = s => load(s); C.lesObjets = () => ({ ITEM, SHOPS, wrap }); C.abTxt = a => AB[a];
-  const wildMon = (dex, shiny, X) => { X = X || {}; const m = mkMon(dex, X.lv || wildLv(dex) + (X.giant ? 3 : 0), shiny, X.nick || null); if (!X.moves) { const n = sigLibre(m); if (n && MOVES[n][1] !== 'E') { if (m.moves.length > 3) m.moves.shift(); m.moves.push({ n, pp: MOVES[n][4] }); } } if (X.giant) m.giant = 1; if (X.moves) { const L = X.moves.filter(n => MOVES[n]); if (L.length) m.moves = L.map(n => ({ n, pp: MOVES[n][4] })); } return m; };   // X : un sauvage pas comme les autres (niveau choisi, surnom, géant de la prairie : 5 niveaux de plus)
+  const wildMon = (dex, shiny, X) => { X = X || {}; const m = mkMon(dex, X.lv || wildLv(dex) + (X.giant ? 3 : 0), shiny, X.nick || null); if (!X.moves) { const n = sigLibre(m); if (n && MOVES[n][1] !== 'E') { if (m.moves.length > 3) m.moves.shift(); m.moves.push({ n, pp: MOVES[n][4] }); } } if (X.giant) m.giant = 1; if (X.moves) { const L = X.moves.filter(n => MOVES[n]); if (L.length) m.moves = L.map(n => ({ n, pp: MOVES[n][4] })); } if (X.pose) X.pose(m); return m; };   // X : un sauvage pas comme les autres (niveau choisi, surnom, géant de la prairie : 5 niveaux de plus)
   const bossMon = b => { const m = mkMon(b.dex, b.lv, b.shiny || false); if (b.moves) m.moves = b.moves.map(n => ({ n, pp: MOVES[n][4] })); if (b.mk) m.mk = b.mk; if (b.fo) C.formeDe(m, b.fo);   /* Deoxys arrive déjà dans la forme choisie (oublies-vents.js) */ if (b.mega) megaOn(m); if (b.name) m.name = b.name; m.max = Math.round(m.max * (b.hp || 1)); m.hp = m.max; if (b.capt) { m.rate = b.capt; m.prise = b.item || null; } if (b.mk) m.mk = b.mk;   /* quelle Méga, quand l'espèce en a plusieurs (Mewtwo V ou W) */ return m; };
 
   /* ---------- petites images dessinées ici ---------- */
@@ -13185,7 +13188,7 @@ C.Combat = ui => {
   // toutes les attaques du Pokédex sont connues avant de relire la partie : un Pokémon qui a évolué garde celles de sa forme d'avant
   if (BR) for (const d of Array.from({ length: 1035 }, (_, i) => i + 1).concat(Object.keys(C.FRM || {}).map(Number))) { const s = BR.species(d); if (s) for (const [, v] of s.learn.concat(s.sig || [])) if (TC[v.type]) addMove(v); } if (BR) for (const v of BR.species.toutes || []) if (TC[v.type]) addMove(v); for (const d in APP) delete LEARN[d]; TMS.forEach(faireCT);
   const numeroMon = () => Array.from({ length: 9 }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.random() * 36 | 0]).join('');
-  const load = s => { const m = mkMon(s.dex, s.lv, s.shiny === 2 ? 2 : !!s.shiny, s.nick || null); if (m.shiny === 2 && s.tu) { m.teintes = C.uneSecrete(s.tu | 0); m.teinte = s.te && m.teintes & 1 << s.te ? s.te | 0 : m.teintes & 1 ? 0 : Math.max(1, Math.log2(m.teintes & -m.teintes)); if (s.pg) m.pig = s.pg | 0; else { const u = s.ne || (m.teintes === 1 << 11 ? 11 : m.teintes === 1 << 12 ? 12 : 0); if (u) m.ne = u | 0; } } m.exp = Math.max(m.exp, s.exp | 0); if (s.oe) m.oe = 1; if (s.sx && !m.shiny) { m.stator = 1; calc(m); } m.nat = s.na != null ? clamp(s.na | 0, 0, 24) : NEUTRES[(Math.random() * 5) | 0]; /* un Pokémon d'avant les natures en reçoit une neutre : il ne perd rien */ if (s.gn !== undefined) m.g = s.gn === 'M' || s.gn === 'F' ? s.gn : 0; if (s.fo && m.dex === 386) C.formeDe(m, s.fo | 0); calc(m); m.hp = clamp(s.hp | 0, 0, m.max); const seen = {}, mv = (s.moves || []).map(v => [String(v[0]).replace(/’/g, "'"), v[1], clamp(v[2] | 0, 0, 3)]).filter(v => MOVES[v[0]] && !seen[v[0]] && (seen[v[0]] = 1)).map(v => { const q = { n: v[0], pp: v[1], ...(v[2] ? { up: v[2] } : {}) }; q.pp = Math.min(q.pp, ppMax(q)); return q; }); if (mv.length) m.moves = mv; megaMv(m, 1, 0); if (s.ab) m.ab = s.ab; if (s.item && ITEM[s.item] && ITEM[s.item].hold) m.item = s.item; if (STA[s.st] && m.hp > 0) { m.status = s.st; m.tox = !!s.tox; m.sleep = s.zz | 0; } for (const k of ['bx', 'ho', 'u']) if (Number.isInteger(s[k])) m[k] = s[k]; if (s.lk) m.lk = 1; if (typeof s.id === 'string' && /^[a-z0-9]{9}$/.test(s.id)) m.idp = s.id; else m.sansId = 1;   /* son numéro à lui (echange.js : le carnet des marchés) */ if (Array.isArray(s.hn) && s.hn[0] >= 1 && s.hn[0] <= 100) { m.hn = [s.hn[0] | 0, s.hn[1] | 0]; if (s.hn[2] >= 1) m.hn.push(Math.min(100, s.hn[2] | 0)); m.hp0 = s.hp | 0; } return m; };
+  const load = s => { const m = mkMon(s.dex, s.lv, s.shiny === 2 ? 2 : !!s.shiny, s.nick || null); if (m.shiny === 2 && s.tu) { m.teintes = C.uneSecrete(s.tu | 0); m.teinte = s.te && m.teintes & 1 << s.te ? s.te | 0 : m.teintes & 1 ? 0 : Math.max(1, Math.log2(m.teintes & -m.teintes)); if (s.pg) m.pig = s.pg | 0; else { const u = s.ne || (m.teintes === 1 << 11 ? 11 : m.teintes === 1 << 12 ? 12 : 0); if (u) m.ne = u | 0; } } m.exp = Math.max(m.exp, s.exp | 0); if (s.oe) m.oe = 1; if (s.sx && !m.shiny) { m.stator = 1; calc(m); } m.nat = s.na != null ? clamp(s.na | 0, 0, 24) : NEUTRES[(Math.random() * 5) | 0]; /* un Pokémon d'avant les natures en reçoit une neutre : il ne perd rien */ if (s.gn !== undefined) m.g = s.gn === 'M' || s.gn === 'F' ? s.gn : 0; if (s.fo && m.dex === 386) C.formeDe(m, s.fo | 0); calc(m); m.hp = clamp(s.hp | 0, 0, m.max); const seen = {}, mv = (s.moves || []).map(v => [String(v[0]).replace(/’/g, "'"), v[1], clamp(v[2] | 0, 0, 3)]).filter(v => MOVES[v[0]] && !seen[v[0]] && (seen[v[0]] = 1)).map(v => { const q = { n: v[0], pp: v[1], ...(v[2] ? { up: v[2] } : {}) }; q.pp = Math.min(q.pp, ppMax(q)); return q; }); if (mv.length) m.moves = mv; megaMv(m, 1, 0); if (s.ab) m.ab = s.ab; if (s.item && ITEM[s.item] && ITEM[s.item].hold) m.item = s.item; if (STA[s.st] && m.hp > 0) { m.status = s.st; m.tox = !!s.tox; m.sleep = s.zz | 0; } for (const k of ['bx', 'ho', 'u']) if (Number.isInteger(s[k])) m[k] = s[k]; if (s.lk) m.lk = 1; if (s.fe) { m.fe = s.fe | 0; m.lk = 1; } if (typeof s.id === 'string' && /^[a-z0-9]{9}$/.test(s.id)) m.idp = s.id; else m.sansId = 1;   /* son numéro à lui (echange.js : le carnet des marchés) */ if (Array.isArray(s.hn) && s.hn[0] >= 1 && s.hn[0] <= 100) { m.hn = [s.hn[0] | 0, s.hn[1] | 0]; if (s.hn[2] >= 1) m.hn.push(Math.min(100, s.hn[2] | 0)); m.hp0 = s.hp | 0; } return m; };
   const DEMO = !BR && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // la maquette ouverte seule, sur l'ordinateur : pour essayer vite
   const team = C.team = SAVE ? SAVE.team.map(load) : DEMO ? [mkMon(150, 100), mkMon(25, 10)].concat(/[?&](k6|toji|flots)\b/.test(location.search) ? [Object.assign(mkMon(448, 36), { item: 'mega:448' })] : []) : [ST ? mkMon(ST.dex, 10, !!ST.shiny, ST.nick) : mkMon(25, 10)];   // en démo : un Mewtwo niveau 100 en tête d'équipe
   const pc = C.pc = SAVE && SAVE.box ? SAVE.box.map(load) : [];   // les Pokémon attrapés quand l'équipe est pleine
@@ -13202,7 +13205,7 @@ C.Combat = ui => {
   const bag = C.bag = (SAVE && SAVE.bag || [['potion', 3], ['pokeball', 5]]).filter(e => ITEM[e[0]]).map(([id, q]) => ({ ...ITEM[id], id, q }));
   if (!bag.some(b => b.id === 'pc_portable')) bag.push({ ...ITEM.pc_portable, id: 'pc_portable', q: 1 });   // tout le monde l'a, même les anciennes parties
   C.follow = SAVE && SAVE.follow != null ? team[SAVE.follow] || null : team[0];   // le Pokémon sorti de sa Ball, qui suit le héros (aucun : null)
-  C.snapshot = () => { rangeBoites(); const ser = C.snapshot1 = m => ({ id: m.idp || (m.idp = numeroMon()), dex: m.dex, shiny: m.shiny, nick: m.nick, lv: m.bas ? m.bas.lv : m.lv, exp: m.bas ? m.bas.exp : m.exp, ...(m.bas ? { hn: [m.lv, m.exp, m.bas.c] } : m.hn ? { hn: m.hn } : {}) /* le niveau de Nuaméa (nuamea.js) ; le vrai niveau reste le vrai */, hp: m.hp, moves: (m.morph ? m.morph.moves : m.moves).map(v => m.mega && m.mega.sig && m.mega.sig.v === v ? [m.mega.sig.n, sigPP(m.mega.sig), ...(v.up ? [v.up] : [])] : [v.n, v.pp, ...(v.up ? [v.up] : [])]), ab: (m.mega ? m.mega.ab : m.morph ? m.morph.ab : m.tr0 || m.gz || m.ab) || null, item: m.item || null, st: m.status || null, tox: m.tox ? 1 : 0, zz: m.sleep | 0, na: m.nat | 0, gn: m.g || 0, ...(m.stator ? { sx: 1 } : {}), ...(m.oe ? { oe: 1 } : {}) /* né chez Mamie Coquille (masuda.js) */, ...(m.fo ? { fo: m.fo } : {}), ...(m.bx != null ? { bx: m.bx } : {}), ...(m.ho != null && m.bx == null ? { ho: m.ho } : {}), ...(m.u ? { u: m.u } : {}), ...(m.lk ? { lk: 1 } : {}), ...(m.teintes ? { te: m.teinte | 0, tu: m.teintes, ...(m.pig ? { pg: m.pig } : {}), ...(m.ne ? { ne: m.ne } : {}) } : {}) }); return { v: 1, team: team.map(ser), box: pc.map(ser), bag: bag.filter(it => it.q > 0).map(it => [it.id, it.q]), follow: team.indexOf(C.follow), money: C.money, flags: C.flags }; };
+  C.snapshot = () => { rangeBoites(); const ser = C.snapshot1 = m => ({ id: m.idp || (m.idp = numeroMon()), dex: m.dex, shiny: m.shiny, nick: m.nick, lv: m.bas ? m.bas.lv : m.lv, exp: m.bas ? m.bas.exp : m.exp, ...(m.bas ? { hn: [m.lv, m.exp, m.bas.c] } : m.hn ? { hn: m.hn } : {}) /* le niveau de Nuaméa (nuamea.js) ; le vrai niveau reste le vrai */, hp: m.hp, moves: (m.morph ? m.morph.moves : m.moves).map(v => m.mega && m.mega.sig && m.mega.sig.v === v ? [m.mega.sig.n, sigPP(m.mega.sig), ...(v.up ? [v.up] : [])] : [v.n, v.pp, ...(v.up ? [v.up] : [])]), ab: (m.mega ? m.mega.ab : m.morph ? m.morph.ab : m.tr0 || m.gz || m.ab) || null, item: m.item || null, st: m.status || null, tox: m.tox ? 1 : 0, zz: m.sleep | 0, na: m.nat | 0, gn: m.g || 0, ...(m.stator ? { sx: 1 } : {}), ...(m.oe ? { oe: 1 } : {}) /* né chez Mamie Coquille (masuda.js) */, ...(m.fo ? { fo: m.fo } : {}), ...(m.bx != null ? { bx: m.bx } : {}), ...(m.ho != null && m.bx == null ? { ho: m.ho } : {}), ...(m.u ? { u: m.u } : {}), ...(m.lk ? { lk: 1 } : {}), ...(m.fe ? { fe: m.fe } : {}), ...(m.teintes ? { te: m.teinte | 0, tu: m.teintes, ...(m.pig ? { pg: m.pig } : {}), ...(m.ne ? { ne: m.ne } : {}) } : {}) }); return { v: 1, team: team.map(ser), box: pc.map(ser), bag: bag.filter(it => it.q > 0).map(it => [it.id, it.q]), follow: team.indexOf(C.follow), money: C.money, flags: C.flags }; };
   C.money = SAVE && SAVE.money != null ? SAVE.money | 0 : 3000; C.flags = Object.assign({ t: {} }, SAVE && SAVE.flags); if (!C.flags.cadeau4000) { C.flags.cadeau4000 = 1; C.money += 4000; }   // un cadeau de 4000 ₽, une seule fois par partie   // l'argent, et ce qui est déjà arrivé (histoire, dresseurs battus, badge)
   const give = (id, q = 1) => { const it = bag.find(b => b.id === id); if (it) it.q += q; else if (ITEM[id]) bag.push({ ...ITEM[id], id, q }); };
   const applyItem = (it, m) => { it.q--; if (it.pp && it.un) { const v = m.moves.slice().sort((a, b) => (ppMax(b) - b.pp) - (ppMax(a) - a.pp))[0]; v.pp = Math.min(ppMax(v), v.pp + it.pp); return v.n + ' de ' + m.name + ' retrouve ' + (v.pp >= ppMax(v) ? 'tous ses PP !' : 'des PP !'); }   /* Huile, Huile Max : une seule attaque, la plus vidée */ if (it.pp) { for (const v of m.moves) v.pp = Math.min(ppMax(v), v.pp + it.pp); return m.name + ' retrouve des PP !'; } if (it.revive) { m.hp = it.revive === 2 ? m.max : Math.max(1, m.max >> 1); m.status = null; m.tox = false; m.sleep = 0;   /* ranimé : plus aucun statut (signalé le 2026-12-16) */ return m.name + ' est ranimé !'; } if (it.cure) { m.status = null; m.tox = false; m.sleep = 0; if (B && B.me && B.me.mon === m) B.me.cnf = 0; } if (!it.heal) return m.name + ' est guéri !'; const to = Math.min(m.max, m.hp + it.heal), gain = to - m.hp; m.hp = to; return gain ? m.name + ' récupère ' + gain + ' PV' + (it.cure ? ' et il est guéri !' : '.') : m.name + ' est guéri !'; };
@@ -13602,7 +13605,7 @@ C.Combat = ui => {
      On le met et on l'enlève sur sa fiche (le petit bouton en haut à gauche de son image) ou dans le menu de la Boîte PC. 9 x 10, coin en haut à gauche. */
   const CAD = ['..kkkkk..', '.kwwwwwk.', '.kwkkkwk.', '.kwk.kwk.', 'kkkkkkkkk', 'kyyyyyyyk', 'kyyykyyyk', 'kyyykyyyk', 'koooooook', 'kkkkkkkkk'], CADO = ['...kkkkk.', '..kwwwwwk', '..kwkkkwk', '..kwk.kkk', ...CAD.slice(4)];
   const verrouIc = C.cadenas = (x, y, ouvert, c = g) => (ouvert ? CADO : CAD).forEach((l, j) => { for (let i = 0; i < 9; i++) if (l[i] !== '.') R(c, x + i, y + j, 1, 1, l[i] === 'k' ? '#27254a' : l[i] === 'w' ? '#f4f8ff' : ouvert ? l[i] === 'y' ? '#b4bfd4' : '#8e9ab4' : l[i] === 'y' ? '#ffc830' : '#d88a10'); });
-  C.verrou = m => { if (m.lk) delete m.lk; else m.lk = 1; sfx(m.lk ? 'click' : 'pop'); if (C.onOrder) C.onOrder(); return !!m.lk; };
+  C.verrou = m => { if (m.fe) { m.lk = 1; sfx('bump'); return true; } /* le Pokémon des fêtes : jamais vendu, échangé seulement contre un autre */ if (m.lk) delete m.lk; else m.lk = 1; sfx(m.lk ? 'click' : 'pop'); if (C.onOrder) C.onOrder(); return !!m.lk; };
   const auPad = () => C.entree === 'pad', auDoigt = () => C.entree === 'doigt', toucheR = () => auPad() ? 'Y' : 'R', tourneMots = L => L[Math.floor(time / 2.6) % L.length];
 
   const mesM = () => B && B.pvp && B.pvp.miens || team;   // l'équipe que montre l'écran Équipe
@@ -14545,7 +14548,7 @@ C.Combat = ui => {
     for (;;) { const i = yield* pick(s, 'screen'); if (i < 0 && s.pris != null) { s.pris = null; sfx('tick'); continue; } if (i < 0 || i === 3) { B.screen = null; return null; } if (i >= 100) continue;
       if (i === 8) { s.pris = null; const v = yield* nomScreen(m); if (v != null) { s.note = v; if (C.onOrder) C.onOrder(); } continue; }
       if (i === 10) { s.pris = null; s.page = 3; const v = yield* natureScreen(m); if (v) s.note = v; continue; }
-      if (i === 11) { s.pris = null; s.note = C.verrou(m) ? 'Cadenas mis ! On ne peut plus le vendre, ni l\'échanger.' : 'Cadenas enlevé ! On peut le vendre ou l\'échanger.'; continue; }
+      if (i === 11) { s.pris = null; s.note = C.verrou(m) ? m.fe ? 'Un ami des fêtes ! Il ne s\'échange que contre un autre.' : 'Cadenas mis ! On ne peut plus le vendre, ni l\'échanger.' : 'Cadenas enlevé ! On peut le vendre ou l\'échanger.'; continue; }
       if (i === 9) { s.pris = null; yield* couleurScreen(m); if (!aCouleurs(m)) s._s = 0; continue; }
       if (i === 1 && s.page === 4) { s.pris = null; if (!relearnable(m).length) { s.note = "Il n'a aucune autre attaque à apprendre."; continue; } const v = yield* rappelle(m); if (v) { s.note = v; if (C.onOrder) C.onOrder(); } continue; }
       if (i >= 4) { const k = i - 4; if (n4() < 2) continue; if (s.pris == null) s.pris = k; else { if (s.pris !== k) s.range(s.pris, k); s.pris = null; sfx('pop'); } continue; } s.pris = null;
@@ -15585,7 +15588,7 @@ C.BoitesInit = () => {
       if (c === 0) { s.pris = m; sfx('cran'); }
       else if (c === 1 && !eq) retire(m);
       else if (c === 1) { if (team.length < 2) { sfx('bump'); s.note = 'Garde au moins un Pokémon avec toi.'; continue; } if (!debout(m)) { sfx('bump'); s.note = SEUL; continue; } const b = yield* depot(s, m); if (b >= 0) { s.b = D().b = b; s.pose(m, s.libre(b)); s.sel = min(s.sel, 29 + team.length); } }
-      else if (c === 3) s.note = C.verrou(m) ? 'Cadenas mis : ni vente, ni échange.' : 'Cadenas enlevé.';
+      else if (c === 3) s.note = C.verrou(m) ? m.fe ? 'Un ami des fêtes : jamais vendu !' : 'Cadenas mis : ni vente, ni échange.' : 'Cadenas enlevé.';
       else if (c === 2) { const r = yield* K.fiche(m, eq ? 'team' : 'pc'); s.L = C.rangeBoites(); if (r === 'take') retire(m); } } };
 };
 
@@ -15748,6 +15751,8 @@ C.EchangeInit = () => {
   /* ---------- un Pokémon venu d'ailleurs : on ne garde que ce qu'on connaît, et on le refait entièrement ---------- */
   const ent = (v, a, b, d) => Number.isFinite(+v) ? max(a, min(b, Math.trunc(+v))) : d;
   const donnable = id => { const it = Object.prototype.hasOwnProperty.call(ITEM, id) && ITEM[id]; return !!it && !it.key && !it.tm; };   // tout, sauf les objets d'histoire et les CT (infinies)
+  /* les amis des fêtes et leurs évolutions. Ils ne s'échangent que l'un contre l'autre (sa demande du 2026-12-22) : chaque partie en a un, jamais deux. Vérifié à la table (refus) ET au moment de noter (engage) */
+  const FETES = new Set([570, 571, 935, 936, 937, 443, 444, 445]);
   function verifie(s) {
     try {
       if (!s || typeof s !== 'object') return null; if (s.ar != null) { const n = ent(s.ar, 0, AR_MAX, 0); return n > 0 && n === s.ar ? { ar: n } : null; } const dex = C.FRM && C.FRM[s.dex] ? +s.dex : ent(s.dex, 0, 1035, 0), lv = ent(s.lv, 1, 100, 0); if (!dex || !lv || dex !== s.dex || !C.BR || !C.BR.species(dex)) return null; K.spec(dex);
@@ -15758,6 +15763,7 @@ C.EchangeInit = () => {
       const T = K.talents(dex), o = { dex, shiny: sh, nick: propre(s.nick, 10) || null, lv, exp: ent(s.exp, lv ** 3, (lv + 1) ** 3 - 1, lv ** 3), hp: ent(s.hp, 0, 9999, 1), moves: mv, ab: T.includes(s.ab) ? s.ab : null, item: obj, st: K.STA[s.st] ? s.st : null, tox: s.tox ? 1 : 0, zz: ent(s.zz, 0, 5, 0), na: ent(s.na, 0, 24, 0), gn: s.gn === 'M' || s.gn === 'F' ? s.gn : 0 };
       if (/^[a-z0-9]{9}$/.test(s.id)) o.id = s.id; if (s.sx && !sh) o.sx = 1; if (s.oe) o.oe = 1;
       if (sh === 2 && s.tu) { o.tu = C.uneSecrete(ent(s.tu, 1, (1 << 23) - 1, 1)); o.te = ent(s.te, 0, 22, 0); if (s.pg) o.pg = ent(s.pg, 1, 2, 1); if (s.ne === 11 || s.ne === 12 || C.SECRETES.includes(s.ne) || C.OUBLIEES.includes(s.ne)) o.ne = s.ne; }
+      if (s.fe) { if (sh !== 2 || !FETES.has(dex)) return null; o.fe = ent(s.fe, 2026, 2099, 2026); }   // un ami des fêtes (cache-fetes.js) : il le reste chez l'autre
       return o;
     } catch (e) { return null; }
   }
@@ -15775,6 +15781,7 @@ C.EchangeInit = () => {
   const crochets = L => ({
     verifie,
     engage(tx, s, A, vers) {
+      if (!!(L.mien && L.mien.fe) !== !!s.fe) { L.note = 'Un ami des fêtes contre un autre !'; return false; }
       if (L.mien && L.mien.ar) { const n = L.mien.ar, d = D(); if (d.p || C.money < n || !A.ar) return false; C.money -= n; d.p = { tx, s, vers, pid: A.pid, nom: propre(A.nom, 10) || 'Ami', code: L.code, mien: { ar: n }, ou: -1 };
         if (noteC(fiche(d.p, { ar: n })) && C.persist()) return true; raye(tx); d.p = null; C.money += n; L.note = 'Sauvegarde pleine : échange annulé.'; return false; }
       const m = L.mien, d = D(), i = team.indexOf(m), j = i < 0 ? pc.indexOf(m) : -1; if (d.p || (i < 0 && j < 0) || (i >= 0 && !debout(m))) return false;
@@ -15837,6 +15844,8 @@ C.EchangeInit = () => {
     d.f.push(r.t); if (r.s.ar) C.money += r.s.ar; else if (!team.concat(pc).some(v => v.idp && v.idp === r.s.id)) { const [m] = confie(r.s, -1); pc.push(m); K.shMon(m); K.dexMark(m.dex, 2); } return { n: r.n, m: r.m, s: r.s }; };
   /* un bébé qui éclôt (masuda.js) a toujours le même numéro, même si la partie est revenue en arrière. Il est déjà là : pas deux fois (faux). Il avait été donné : le marché est refait tout de suite, le bébé repart et ce qu'on avait reçu revient */
   const eclos = m => { if (team.concat(pc).some(q => q.idp === m.idp)) return false; const d = D(), L = fiches().filter(r => r.e !== 2 && r.m && r.m.id === m.idp).map(r => r.t); if (L.length) { d.f = d.f.filter(t => !L.includes(t)); enRetard = 1; } return true; };
+  /* un ami des fêtes repris (cache-fetes.js) dans une partie revenue en arrière, alors qu'il avait déjà été échangé : ses échanges sont refaits tout de suite, dans l'ordre */
+  const refaitFetes = () => { const d = D(), L = fiches().filter(r => r.e !== 2 && r.m && r.m.fe), A = team.concat(pc); if (!L.some(r => A.some(q => meme(q, r.m)))) return; const T = L.map(r => r.t), k = d.f.length; d.f = d.f.filter(t => !T.includes(t)); if (d.f.length !== k) enRetard = 1; };
   const oublies = () => { const d = D(); return fiches().filter(r => r.e !== 2 && !d.f.includes(r.t) && !(d.p && (d.p.tx === r.t || r.e === 0))).sort((a, b) => a.q - b.q); };
   function repare() { enRetard = 0; const L = oublies(); if (!L.length) return 0; const n = aDire.length; for (const r of L) { const z = refais(r); if (z) aDire.push(z); }
     if (!team.length && pc.length) team.push(pc.shift()); if (team.length && !debout()) team[0].hp = 1; maj(); return aDire.length - n || 1; }
@@ -15869,7 +15878,7 @@ C.EchangeInit = () => {
   /* ---------- l'échange coupé : il se finit tout seul pendant qu'on se promène (jeu.js, à chaque image libre) ---------- */
   let attente = 0;
   C.echange = {
-    D, eclos, get lien() { return LIEN; }, ouvre, ferme, verifie, carnet: { fiches, oublies, get ligne() { return LC; }, get dire() { return aDire; } },
+    D, eclos, refaitFetes, get coffre() { return X; }, get lien() { return LIEN; }, ouvre, ferme, verifie, carnet: { fiches, oublies, get ligne() { return LC; }, get dire() { return aDire; } },
     fond() {
       const d = F.ech; if (!C.seul) return false;
       if (LIEN && LIEN.ev.length) {
@@ -15918,8 +15927,8 @@ C.EchangeInit = () => {
     const cap = () => ami(L) && ami(L).cap;
     return yield* C.boitesChoix({
       *argent(s) { if (ami(L) && !ami(L).ar) { s.note = 'Son jeu est vieux : page à recharger.'; sfx('bump'); return null; } if (C.money <= 0) { s.note = 'Tu n\'as pas un sou !'; sfx('bump'); return null; } const n = yield* somme(L); return n ? sous(n) : null; },
-      non: m => m.lk ? 'Il a un CADENAS ! Enlève-le d\'abord.' : team.includes(m) && !debout(m) ? 'Garde un Pokémon en forme avec toi.' : null,
-      dit: m => [cap() && m.lv > cap() ? 'Trop fort : niveau ' + cap() + ' au maximum.' : m.lk ? 'Il a un cadenas : il reste avec toi.' : C.entree === 'doigt' ? 'Touche-le pour le proposer.' : 'Valide pour le proposer.', ...(m.item ? [ami(L) && !ami(L).ob ? 'Son jeu est vieux : tu gardes l\'objet.' : 'Son objet part avec lui.'] : [])],
+      non: m => m.lk && !m.fe ? 'Il a un CADENAS ! Enlève-le d\'abord.' : team.includes(m) && !debout(m) ? 'Garde un Pokémon en forme avec toi.' : null,
+      dit: m => [cap() && m.lv > cap() ? 'Trop fort : niveau ' + cap() + ' au maximum.' : m.fe ? 'Contre un autre ami des fêtes !' : m.lk ? 'Il a un cadenas : il reste avec toi.' : C.entree === 'doigt' ? 'Touche-le pour le proposer.' : 'Valide pour le proposer.', ...(m.item ? [ami(L) && !ami(L).ob ? 'Son jeu est vieux : tu gardes l\'objet.' : 'Son objet part avec lui.'] : [])],
       voir: m => loupe(m, '', m.item, m.name) });
   }
   /* combien ? De grosses touches, le clavier, et ce que le Revendeur en donnerait, pour se faire une idée */
@@ -15965,7 +15974,7 @@ C.EchangeInit = () => {
 
   /* la table d'échange */
   const phase = L => { if (!L || L.etat === 'panne') return 'panne'; if (!L.s) return 'charge'; const S = L.s.S; return S.M.engage ? 'engage' : !S.L.ami ? 'attente' : 'table'; };
-  const refus = L => { const S = L.s.S, A = S.L.ami, o = S.M.offre, q = A && A.offre; if (!o || !q) return 'pas encore'; if (o.s.ar && q.s.ar) return 'Des sous contre des sous ? Non !'; if (o.s.ar && !A.ar) return 'Son jeu est vieux : qu\'il recharge !'; if (o.s.ar && o.s.ar > C.money) return 'Tu n\'as plus assez d\'argent.'; if (q.s.id && team.concat(pc).some(m => m !== L.mien && m.idp === q.s.id)) return 'Tu as déjà CE Pokémon-là. Le même !'; if (!carnetPret() || S.retard) return 'Gédéon relit son carnet...'; if (q.s.lv > C.capLv()) return 'Trop fort pour tes badges : N.' + C.capLv() + ' max.'; if (A.cap && o.s.lv > A.cap) return 'Trop fort pour ses badges : N.' + A.cap + ' max.'; return null; };
+  const refus = L => { const S = L.s.S, A = S.L.ami, o = S.M.offre, q = A && A.offre; if (!o || !q) return 'pas encore'; if (o.s.ar && q.s.ar) return 'Des sous contre des sous ? Non !'; if (!!o.s.fe !== !!q.s.fe) return 'Un ami des fêtes contre un autre !'; if (o.s.ar && !A.ar) return 'Son jeu est vieux : qu\'il recharge !'; if (o.s.ar && o.s.ar > C.money) return 'Tu n\'as plus assez d\'argent.'; if (q.s.id && team.concat(pc).some(m => m !== L.mien && m.idp === q.s.id)) return 'Tu as déjà CE Pokémon-là. Le même !'; if (!carnetPret() || S.retard) return 'Gédéon relit son carnet...'; if (q.s.lv > C.capLv()) return 'Trop fort pour tes badges : N.' + C.capLv() + ' max.'; if (A.cap && o.s.lv > A.cap) return 'Trop fort pour ses badges : N.' + A.cap + ' max.'; return null; };
   const peutReprendre = L => L.s && L.s.relais > 0 && performance.now() - L.t0 > 12000 && absent(ami(L));
   const actions = (L, ph) => {
     const FIN = { t: 'Partir', k: 'fin' }; if (ph === 'panne') return [{ t: 'Réessayer', k: 're' }, FIN]; if (ph === 'charge') return [FIN]; if (ph === 'attente') return L.direct ? [FIN] : [{ t: 'Copier le code', k: 'copie', vert: 1 }, FIN]; const S = L.s.S, A = S.L.ami;
@@ -26754,6 +26763,175 @@ C.MasudaInit = () => {
 };
 
 }).call(window); } catch (e) { console.error('masuda :', e); }
+/* annonce-fetes */ try { (function () {
+// L'annonce de Noël (demandée le 2026-12-22) : une petite scène en pixels, à la connexion, tant que l'animation dure (C.FETES, cache-fetes.js) et que la chasse n'est pas commencée.
+// Une nuit de neige, des guirlandes, un traîneau devant la lune, et les trois Pokémon qui changent de couleur. cache-fetes.js la lance par C.annonceFetes(fini).
+'use strict';
+C.annonceFetes = (grelot, fini) => {
+  const K = C.outilsCB, { R, text, rbox, sprite, ok, hiSprite, sfx, pick } = K, W = C.W, H = C.H, { sin, floor, round, max, min, PI } = Math; let g = K.g, t0 = K.t;
+  const h1 = n => { let h = Math.imul(n + 7, 0x9E3779B1); h = Math.imul(h ^ h >>> 15, 0x85EBCA6B); return ((h ^ h >>> 13) >>> 0) / 4294967296; };
+  const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
+  const TROIS = [[570, [38, 36], 'Zorua'], [935, [34, 35], 'Charbambin'], [443, [37, 39], 'Griknot']]; for (const [d, L] of TROIS) for (const q of L) sprite(d, false, q);
+  const LAMPES = ['#ff5a4c', '#ffd84a', '#58e07c', '#5cb8ff', '#ff8ad8'];
+  // un sapin sous la neige, h de haut ; ses ampoules sont rendues à part, pour clignoter
+  const sapin = (h, ombre) => { const w = floor(h * 0.7) | 1, B = [], im = toile(w, h + 4, x => { const m = w >> 1, V = ombre ? ['#16324a', '#1c4058', '#5c88a8'] : ['#0f4a34', '#1c6e48', '#ffffff']; R(x, m - 1, h - 4, 3, 8, '#4a2c1c'); for (let e = 0; e < 4; e++) { const y0 = floor(h * e * 0.21), hh = floor(h * 0.37), lg = (e + 1.7) / 4.7 * w / 2; for (let j = 0; j < hh; j++) { const l = max(0, round(lg * j / hh)); R(x, m - l, y0 + j, l * 2 + 1, 1, V[0]); R(x, m - l, y0 + j, max(1, l), 1, V[1]); if (j < hh * 0.3 || j === hh - 1) for (let i = -l; i <= l; i++) if (h1(i * 7 + j * 31 + e * 99) < (j === hh - 1 ? 0.55 : 0.7)) R(x, m + i, y0 + j, 1, 1, i > l * 0.4 && !ombre ? '#cfe4f8' : V[2]); if (j === floor(hh * 0.72)) for (let i = -l + 2; i < l; i += 5) B.push([m + i, y0 + j + (i & 1)]); } } }); return { im, B, w, h: h + 4 }; };
+  const GRAND = [sapin(58), sapin(44), sapin(50), sapin(36)], LOIN = [sapin(18, 1), sapin(13, 1), sapin(22, 1)];
+  const bosse = (x, a, b, c, d) => round(a + sin(x / b + c) * d + sin(x / (b * 0.37) + c * 2) * d * 0.35);
+  const fond = toile(W, H, x => { const C_ = ['#0a1038', '#0e1846', '#142256', '#1b2f68', '#243e7a', '#30508c', '#40669c']; for (let j = 0; j < H; j++) { const u = j / 118 * 6, k = min(5, floor(u)), f = u - k; for (let i = 0; i < W; i++) { R(x, i, j, 1, 1, C_[(i + j & 1 ? f > 0.5 : f > 0.75) ? k + 1 : k]); } }
+    for (let j = -15; j < 16; j++) for (let i = -15; i < 16; i++) if (i * i + j * j < 226) R(x, 266 + i, 62 + j, 1, 1, i + j > 12 ? '#e8d8a0' : (i + 5) ** 2 + (j + 4) ** 2 < 9 || (i - 4) ** 2 + (j - 5) ** 2 < 6 ? '#ecdca8' : '#fff6cc');
+    for (let i = 0; i < W; i++) { const y = bosse(i, 84, 46, 1, 6); R(x, i, y, 1, H - y, '#6c94bc'); R(x, i, y, 1, 2, '#a8cce8'); } for (let n = 0; n < 24; n++) { const s = LOIN[n % 3], X = floor(h1(n + 50) * W); x.drawImage(s.im, X, bosse(X + 5, 84, 46, 1, 6) - s.h + 5); }
+    for (let i = 0; i < W; i++) { const y = bosse(i, 101, 70, 3, 4); R(x, i, y, 1, H - y, '#dcecfa'); R(x, i, y, 1, 2, '#ffffff'); for (let j = y + 4; j < H; j++) if (h1(i * 13 + j * 977) < 0.05) R(x, i, j, 1, 1, '#b8d4ee'); } });
+  const PLACES = [[4, 0, 104], [46, 3, 98], [284, 2, 104], [240, 1, 99]];
+  // le traîneau : deux rennes et leur chargement, en ombre devant la lune
+  const TRAINEAU = ['..#.#.....#.#..............', '...##......##........##....', '...###.....###......####...', '######..######...#..#####..', '.#####...#####--.##.######.', '..#..#....#..#...########..', '.#....#..#....#...######...', '.................########..'];
+  const traineau = (X, Y) => TRAINEAU.forEach((l, j) => { for (let i = 0; i < l.length; i++) if (l[i] !== '.') R(g, X + i, Y + j, 1, 1, l[i] === '-' ? '#8a6a3c' : j < 4 && i > 18 && j > 0 ? '#7a2030' : '#1a1430'); });
+  const flocon = (x, y, c) => { R(g, x, y - 1, 1, 3, c); R(g, x - 1, y, 3, 1, c); };
+  const grand = (T, y, col, sh) => { const s = T.replace('Ë', 'E'); g.save(); g.translate(round((W - s.length * 16) / 2), y); g.scale(2, 2); for (const [a, b] of [[-0.5, 0], [0.5, 0], [0, -0.5], [0, 1]]) text(g, s, a, b, sh); text(g, s, 0, 0, col); /* le tréma : la police rapetisse le Ë, on pose deux points sur un E */ for (let i = 0; i < s.length; i++) if (T[i] === 'Ë') for (const q of [1, 4]) { R(g, i * 8 + q - 0.5, -1.5, 2, 2, sh); R(g, i * 8 + q, -1, 1.5, 1.5, col); } g.restore(); };
+  const milieu = (s, y, col, sh) => text(g, s, round((W - s.length * 8) / 2), y, col, sh);
+  // l'image d'un Pokémon toute en ombre, avant qu'il se montre
+  const OMB = new Map(), ombre = im => { if (OMB.has(im)) return OMB.get(im); const c = toile(im.naturalWidth || im.width, im.naturalHeight || im.height, x => { x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#101a3c'; x.fillRect(0, 0, 9999, 9999); }); OMB.set(im, c); return c; };
+  function dessine(s) { g = K.g; const t = K.t - t0, vite = C.opt && C.opt.calme; g.drawImage(fond, 0, 0);
+    for (let i = 0; i < 46; i++) { const x = floor(h1(i) * W), y = floor(h1(i + 99) * 74), k = sin(t * (1 + h1(i + 7) * 2) + i); if (k > -0.3) R(g, x, y, 1, 1, k > 0.6 ? '#ffffff' : '#9cb4e4'); if (k > 0.93 && i % 5 === 0) flocon(x, y, '#e8f0ff'); }
+    { const u = (t * 0.075 + 0.05) % 1, X = round(-40 + u * 400), Y = round(66 - sin(u * PI) * 14); traineau(X, Y + round(sin(t * 5))); for (let i = 0; i < 9; i++) { const k = (t * 1.6 + i / 9) % 1; if (sin(t * 20 + i * 3) > -0.3) R(g, X - 2 - round(k * 34), Y + 5 + round(sin(i * 5 + k * 6) * 3), 1, 1, i & 1 ? '#ffe48a' : '#ffffff'); } }
+    for (const [x, q, y] of PLACES) { const a = GRAND[q]; g.drawImage(a.im, x, y - a.h + 12); a.B.forEach(([i, j], n) => { const on = sin(t * 3 + n * 2.1 + x) > -0.2, c = LAMPES[(n + (x & 3)) % 5]; if (on) { g.globalAlpha = 0.3; R(g, x + i - 1, y - a.h + 11 + j, 3, 3, c); g.globalAlpha = 1; } R(g, x + i, y - a.h + 12 + j, 1, 1, on ? c : '#2c4438'); }); const X = x + (a.w >> 1), Y = y - a.h + 10; flocon(X, Y, '#ffd84a'); R(g, X, Y, 1, 1, '#ffffff'); }
+    // les trois : d'abord une ombre, puis pouf, leur couleur ; ensuite elle change de temps en temps
+    TROIS.forEach(([d, L], i) => { const cx = 100 + i * 60, a = t - 1.1 - i * 0.55, nu = a > 0, n = max(0, floor(a / 2.7)), im = sprite(d, false, L[n % 2]), k = a - n * 2.7, saut = nu ? max(0, sin(min(1, k / 0.45) * PI)) * 9 : 0, b = 110; g.globalAlpha = 0.28; for (let j = -2; j < 3; j++) { const l = round((17 - saut * 0.6) * Math.sqrt(1 - j * j / 7)); R(g, cx - l, b + j, l * 2, 1, '#3c5c90'); } g.globalAlpha = 1;
+      if (ok(im)) hiSprite(nu ? im : ombre(im), cx - 26, b - 48, 52, 49, saut); if (nu && k < 0.55) for (let q = 0; q < 14; q++) { const A = q / 14 * PI * 2, r = 12 + k * 46; flocon(round(cx + Math.cos(A) * r), round(b - 22 + sin(A) * r * 0.8), q & 1 ? '#ffffff' : '#ffe48a'); } if (nu && !s['p' + i]) { s['p' + i] = 1; sfx('pop'); } if (!nu && sin(t * 5 + i) > -0.4) text(g, '?', cx - 4, b - 62 + round(sin(t * 4 + i)), '#ffd84a', '#1a1440'); });
+    C.figPnj(g, grelot, 72 - 9, 87 + (sin(t * 7) > 0.2 ? -2 : 0)); C.figPnj && R(g, 71, 86 + (sin(t * 7) > 0.2 ? -2 : 0), 2, 2, '#ffffff');
+    // la neige, sur trois profondeurs
+    for (let i = 0; i < 80; i++) { const p = 1 + i % 3, x = ((h1(i + 300) * 360 + sin(t * 0.7 + i) * 6 * p - t * 5 * p) % 330 + 330) % 330 - 5, y = (h1(i + 500) * 200 + t * (9 + 11 * p)) % 190 - 5; if (p === 3 && i % 2) flocon(round(x), round(y), '#ffffff'); else R(g, round(x), round(y), p > 1 ? 2 : 1, p > 1 ? 2 : 1, p === 1 ? '#b8ccf0' : '#ffffff'); }
+    // la guirlande, tout en haut
+    for (let i = 0; i < W; i++) R(g, i, round(1 + Math.abs(sin(i / 40 * PI)) * 4), 1, 1, '#1c5c38'); for (let i = 5; i < W; i += 10) { const on = (floor(t * 2.4) + i / 10 & 1) === 0 || vite, c = LAMPES[(i / 10 | 0) % 5], y = round(2 + Math.abs(sin(i / 40 * PI)) * 4); if (on) { g.globalAlpha = 0.35; R(g, i - 2, y - 1, 5, 5, c); g.globalAlpha = 1; } R(g, i - 1, y, 3, 3, on ? c : '#5a4a60'); R(g, i - 1, y, 1, 1, '#ffffff'); }
+    const e = t < 0.5 ? round((1 - t / 0.5) ** 2 * -44) : 0; grand('L\'ANIMATION DE NOËL', 12 + e, '#ffffff', '#b01c2c'); grand('COMMENCE !', 30 + e, '#ffd84a', '#8a1420');
+    // le panneau
+    const p = max(0, min(1, (t - 0.5) / 0.3)), Y = 114 + round((1 - p) * 67); rbox(5, Y, 310, 48, '#7a1420'); rbox(6, Y + 1, 308, 46, '#ffd84a'); rbox(7, Y + 2, 306, 44, '#fffaf0'); for (const x of [7, 305]) for (let j = 0; j < 44; j++) if ((j >> 2) & 1) R(g, x, Y + 2 + j, 8, 1, '#e04a50'); else R(g, x, Y + 2 + j, 8, 1, '#ffffff');
+    const MULT = ['#c02c3c', '#b06a00', '#1c8a48', '#2468c8', '#9a34b0']; milieu('3 Pokémon rares. Un seul pour toi !', Y + 5, '#303850'); milieu('Parle à GRELOT, à Aubenuée.', Y + 25, '#303850'); milieu('Une COULEUR SECRÈTE t\'attend !', Y + 15, MULT[floor(t * 1.6) % 5]); milieu('Fin : le ' + C.FETES.mot + ', à minuit', Y + 35, '#c02c3c');
+    if (t > 1) { const on = sin(t * 5) > -0.5; rbox(44, 164, 232, 14, '#5c0f1a'); rbox(45, 165, 230, 12, on ? '#f0505a' : '#d83c48'); R(g, 47, 165, 226, 1, '#ffb0b0'); milieu('Attrape-le... si tu peux !', 166, '#ffffff', '#7a1420'); K.hits.push([44, 162, 232, 18, 0]); } }
+  function* ecran() { const s = { kind: 'noel', plein: true, back: true, sel: 0, note: null, dessine: () => dessine(s), move() { } }; sfx('noel'); for (;;) { K.B.screen = s; yield* pick(s, 'screen'); if (K.t - t0 > 1) return null; } }
+  K.lance(ecran(), fini);
+};
+
+}).call(window); } catch (e) { console.error('annonce-fetes :', e); }
+/* cache-fetes */ try { (function () {
+// La chasse des fêtes (demandée le 2026-12-22) : un Pokémon rare, d'une couleur secrète, joue à cache-cache dans les premières Îles Célestes. On le trouve quatre fois (FOIS) ; la quatrième, on peut l'attraper. Seul le premier indice nomme l'endroit : ensuite, juste un petit mot vague (il faut chercher, sa demande).
+// jeu.js appelle C.FetesInit une fois tout le monde placé, puis C.fetes.maj à chaque pas.
+// Un seul par joueur : « pokewixel-fetes », hors des sauvegardes, garde la partie qui chasse. Le tirage (Pokémon, couleur, cachettes, caractère, numéro) vient de la carte d'échangeur (F.ech.pid) : la même partie, rechargée dix fois, retrouve toujours le même.
+// Ne JAMAIS l'expliquer dans le jeu, le Manuel ou un message de publication.
+'use strict';
+C.FetesInit = g => {
+  const { npcs, ent, pk, say, ask, burst, leaves, persist, warp, startTo, hero, held, solid, I, DIRS, CB, F } = g, K = C.outilsCB, W0 = C.FETES, W = C.MW, H = C.map.length / C.MW;
+  // la page de démo (jamais publiée) a ses propres sauvegardes et sa propre date
+  const DEMO = location.port === '8777' && C.BR && C.BR.fetes || null, CLE = DEMO ? DEMO.cle : 'pokewixel-fetes', date = () => DEMO && DEMO.date ? DEMO.date() : Date.now();
+  const LES = [570, 935, 443], TEINTES = [14, 15, 16, 17, 18, 19], ouvert = () => { const t = date(); return t >= W0.debut && t < W0.fin; };
+  /* les cachettes, toutes sur la première carte (Îles Célestes, jusqu'à la Ligue) : [case, coin]. Jamais dans un passage. */
+  const COINS = {
+    ouest: 'la toute petite île, à l\'ouest d\'Aubenuée', aube: 'l\'île d\'Aubenuée', cristal: 'l\'Île de Cristal', antre: 'l\'Antre de Cristal. Il fait noir. Il adore', foudres: 'l\'Île des Foudres', brumes: 'l\'Île des Brumes', grotte: 'la Grotte des Brumes. Apporte un pull', cascade: 'l\'Île-Cascade',
+    pres: 'la Prairie des Alizés', bois: 'le Bois Murmure', dojo: 'les hauteurs du Dojo des Cieux', marmite: 'l\'Île-Marmite', givre: 'les Cimes de Givre' };
+  /* les petits mots des fois suivantes : jamais un nom, et chacun vaut pour plusieurs coins */
+  const FOIS = 4, MOTS = {
+    herbe: ['Il y a de l\'herbe, ici. J\'ai goûté. Bof.', 'Une fleur m\'a fait éternuer. J\'ai failli me trahir.', 'C\'est tout vert. Moi, non. C\'est bien le problème.'],
+    brille: ['Ça brille, autour de moi. Personne ne me verra.', 'Je vois mon reflet partout. Je suis magnifique.', 'Tout scintille. J\'ai mis mes lunettes. Je n\'ai pas de lunettes.'],
+    noir: ['On n\'y voit pas grand-chose. Je me suis cogné. Deux fois.', 'J\'ai dit bonjour à quelqu\'un. C\'était un caillou.', 'Où sont mes pattes ? Je ne les vois plus.'],
+    bruit: ['C\'est bruyant, ici. Impossible de faire la sieste.', 'QUOI ? PARLE PLUS FORT ! IL Y A DU BRUIT !', 'J\'ai voulu chanter. Personne ne m\'a entendu. Tant mieux.'],
+    froid: ['J\'ai froid aux pattes. J\'aurais dû garder le carton.', 'J\'ai éternué un glaçon.', 'Je grelotte. Comme l\'autre, là, le lutin.'],
+    monte: ['Ça grimpe, ici. J\'ai mal aux mollets. J\'ai des mollets ?', 'J\'ai fait une pause. Puis une autre. Ça monte.', 'Que d\'escaliers. Qui a inventé les escaliers ?'] },
+    DE = { ouest: ['herbe'], aube: ['herbe'], pres: ['herbe'], bois: ['herbe'], cristal: ['brille'], antre: ['noir', 'brille'], brumes: ['noir'], grotte: ['noir', 'froid'], foudres: ['bruit'], cascade: ['bruit'], givre: ['froid', 'monte'], dojo: ['monte'], marmite: ['monte'] };
+  const CACHES = [[3, 27, 'ouest'], [13, 34, 'ouest'], [6, 35, 'ouest'], [30, 18, 'aube'], [51, 23, 'aube'], [29, 41, 'aube'], [48, 40, 'aube'], [44, 51, 'aube'], [39, 53, 'aube'], [71, 14, 'cristal'], [60, 25, 'cristal'], [74, 32, 'cristal'], [65, 38, 'cristal'],
+    [5, 91, 'antre'], [32, 91, 'antre'], [9, 96, 'antre'], [32, 96, 'antre'], [105, 5, 'foudres'], [84, 7, 'foudres'], [98, 17, 'foudres'], [87, 25, 'brumes'], [98, 32, 'brumes'], [85, 88, 'grotte'], [66, 97, 'grotte'], [85, 97, 'grotte'], [85, 39, 'cascade'], [81, 46, 'cascade'], [105, 46, 'cascade'], [96, 54, 'cascade'],
+    [119, 20, 'pres'], [113, 24, 'pres'], [165, 35, 'pres'], [145, 50, 'pres'], [225, 35, 'bois'], [199, 53, 'bois'], [224, 45, 'bois'], [206, 2, 'dojo'], [186, 18, 'dojo'], [195, 6, 'dojo'], [241, 36, 'marmite'], [270, 44, 'marmite'], [254, 55, 'marmite'], [297, 3, 'givre'], [285, 8, 'givre'], [308, 25, 'givre']];
+  const id = c => c[0] + ',' + c[1];
+
+  /* ---------- le tirage : toujours le même pour la même partie ---------- */
+  const pid = () => C.echange.D().pid;
+  const graine = () => { let h = 0x1F6E2B1; for (const q of 'fetes' + W0.an + pid()) h = Math.imul(h ^ q.charCodeAt(0), 0x01000193) ^ h >>> 13; return h >>> 0; };
+  const alea = b => { let h = graine() ^ Math.imul(b + 1, 0x9E3779B1); h = Math.imul(h ^ h >>> 16, 0x85EBCA6B); h = Math.imul(h ^ h >>> 13, 0xC2B2AE35); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+  const espece = () => LES[Math.floor(alea(0) * 3)], teinte = () => TEINTES[Math.floor(alea(1) * 6)], nomE = () => C.spec(espece())[0];
+  const numero = () => Array.from({ length: 9 }, (_, i) => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(alea(20 + i) * 36)]).join('');
+  const pose = m => { const T = K.talents(m.dex); m.nat = Math.floor(alea(2) * 25); m.g = C.sexe(m.dex, alea(3)) || 0; if (T.length) m.ab = T[Math.floor(alea(4) * T.length)]; m.idp = numero(); m.fe = W0.an; m.lk = 1; C.recalc(m); m.hp = m.max; };
+
+  /* ---------- où peut-on aller à pied, là, maintenant ? depuis le Centre d'Aubenuée, par les ponts ouverts et les portes des deux grottes ---------- */
+  const GROTTES = () => [C.cave, C.cave2];
+  function joignables() { const vu = new Set(), Q = [], pnj = new Set(npcs.filter(n => !n.wander && n !== MOI && n !== LUI).map(n => n.ty * W + n.tx)), add = (x, y) => { if (x < 0 || y < 0 || x >= 360 || y >= H) return; const c = y * W + x; if (vu.has(c) || solid[I(x, y)] || pnj.has(c)) return; vu.add(c); Q.push(x, y); };
+    add(...C.room.out); for (let i = 0; i < Q.length; i += 2) { const x = Q[i], y = Q[i + 1]; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) add(x + a, y + b); for (const r of GROTTES()) if (r.out[0] === x && r.out[1] === y) for (const [a, b] of [[0, 0], [0, -1], [1, 0], [-1, 0]]) add(r.mat[0] + a, r.mat[1] + b); }
+    return vu; }
+  // la prochaine cachette : dans l'ordre tiré pour cette partie, la première joignable, dans un coin où il n'est pas encore allé
+  function choisis(S) { const J = joignables(), L = CACHES.map((c, i) => [alea(100 + i), c]).sort((a, b) => a[0] - b[0]).map(q => q[1]).filter(c => J.has(c[1] * W + c[0]) && !S.u.includes(id(c)) && Math.abs(c[0] - hero.tx) + Math.abs(c[1] - hero.ty) > 9), dit = S.u.map(q => (CACHES.find(c => id(c) === q) || [])[2]);
+    const c = L.find(q => !dit.includes(q[2])) || L[0] || CACHES.find(q => J.has(q[1] * W + q[0]) && id(q) !== S.p); if (!c) return false; S.p = id(c); S.u.push(S.p); return true; }
+  const place = () => { const S = F.fetes; return S && S.p && CACHES.find(c => id(c) === S.p) || null; }, coin = () => { const c = place(); return c ? COINS[c[2]] : 'quelque part'; };
+
+  const petit = () => { const c = place(), L = c && DE[c[2]]; return L ? MOTS[L[Math.floor(alea(70 + F.fetes.n) * L.length)]][F.fetes.n % 3] : 'Je ne dis rien.'; };
+
+  /* ---------- qui chasse ? ---------- */
+  const X = () => DEMO ? { ferme: t => t, ouvre: t => t } : C.echange.coffre, moi = () => C.BR && C.BR.slot || 0;
+  const NOMS = ['', '-2', '-3'].map(k => 'pokewixel-partie' + k + '-p2');
+  const partie = n => { try { const t = localStorage.getItem((DEMO ? DEMO.parties : NOMS)[n - 1]), s = t && JSON.parse(X().ouvre(t)); return s && s.flags ? s.flags : null; } catch (e) { return null; } };
+  const lis = () => { try { const o = JSON.parse(X().ouvre(localStorage.getItem(CLE))); return o && o.a === W0.an && o.pid ? o : null; } catch (e) { return null; } };
+  const ecris = o => { try { localStorage.setItem(CLE, X().ferme(JSON.stringify(o))); return !!lis(); } catch (e) { return false; } };
+  // le nom de la partie qui chasse ; s'il a disparu, on le retrouve dans les trois sauvegardes (la première à avoir commencé)
+  function chasseur() { const c = lis(); if (c) return c; const L = []; for (let n = 1; n < 4; n++) { const f = n === moi() ? F : partie(n), S = f && f.fetes; if (S && S.a === W0.an && S.q && f.ech && f.ech.pid) L.push({ a: W0.an, pid: f.ech.pid, slot: n, q: S.q, e: S.e ? 1 : 0 }); }
+    if (!L.length) return null; const o = L.sort((a, b) => a.q - b.q)[0]; ecris(o); return o; }
+  // cette partie a-t-elle le droit ? Une copie de la même partie, rangée ailleurs, ne compte pas tant que l'autre est là
+  function droit() { const c = chasseur(); if (!c || c.pid !== pid()) return false; if (c.slot === moi()) return true; const f = partie(c.slot); if (f && f.ech && f.ech.pid === c.pid) return false; c.slot = moi(); ecris(c); return true; }
+
+  /* ---------- les deux personnages ---------- */
+  let LUI = null, OK = false, brut = '', t0 = 0, fuite = null;
+  const LUTIN = 'Grelot, lutin stagiaire', MOI = ent(43, 29, { sh: 0, ch: 6, tint: 'lutin', name: LUTIN, dir: 0, act: n => parle(n) });
+  const met = (n, on) => { const i = npcs.indexOf(n); if (on && i < 0) { if (!(hero.tx === n.tx && hero.ty === n.ty)) npcs.push(n); } else if (!on && i >= 0) npcs.splice(i, 1); };
+  const mien = () => C.team.concat(C.pc).filter(m => m.fe === W0.an);
+  const fois = n => n === 1 ? 'Encore UNE fois' : 'Encore ' + n + ' fois';
+  function parle(n) {
+    const S = F.fetes; n.k = (n.k | 0) + 1;
+    if (S && S.e) { const L = [['Tu l\'as attrapé ! Moi, je n\'arrive même pas à attraper le bus.', 'Garde-le bien. C\'est mon cadeau. Enfin... c\'était celui de quelqu\'un. Chut.'], ['Un ami a l\'un des deux autres, et tu le préfères ? ÉCHANGEZ-LES, chez Gédéon, à l\'étage du Centre.', 'Mais un cadeau contre un cadeau ! Pas contre un Magicarpe. J\'ai essayé.'], ['Le patron a compté les cadeaux. Il en manque un. J\'ai montré le renne du doigt.'], ['Joyeuses fêtes ! Il me reste 4 000 paquets. Et un seul rouleau de scotch.']]; return say(L[(n.k - 1) % L.length], LUTIN); }
+    if (!X()) return say(['Une seconde ! Je cherche mon carnet. Il est sous les biscuits.'], LUTIN);
+    if (!F.badge) return say(['Bonjour ! J\'aurais bien besoin d\'aide. Mais il me faut quelqu\'un avec un BADGE.', 'C\'est le règlement des lutins. Gagne celui de Max, à l\'Arène, et reviens me voir !'], LUTIN);
+    const c = chasseur(); if (c && !droit()) return say(['Attends... je te connais ! Tu chasses déjà dans une AUTRE partie !', 'Une seule partie par joueur. C\'est écrit dans mon carnet. Au feutre. Ça ne part pas.'], LUTIN);
+    if (S && c) return say([S.n ? 'Tu l\'as trouvé ' + S.n + ' fois ! ' + fois(FOIS - S.n) + ' !' : 'Alors, tu l\'as trouvé ? Non ? Moi non plus.', S.n ? 'Son dernier mot disait : « ' + petit() + ' » Et c\'est tout. Quel bavard.' : 'La dernière fois qu\'on l\'a vu, il filait vers ' + coin() + '.', 'Regarde bien sa COULEUR. Il n\'y en a pas deux comme lui.'], LUTIN);
+    if (c) return lance(c);   // la même partie, revenue avant le début de la chasse
+    say(['AU SECOURS ! Je suis Grelot, lutin stagiaire. J\'ai fait une ÉNORME bêtise.', 'J\'ai emballé un Pokémon par erreur. Il a mangé le ruban, il a mangé le carton, et il est PARTI.', 'Il a une COULEUR SECRÈTE. Et il croit qu\'on joue à CACHE-CACHE !', 'Il se cache dans les Îles Célestes. Trouve-le QUATRE fois, et il se laissera attraper. Il est à toi !'], LUTIN, () =>
+      ask(['Attention : UNE SEULE de tes parties peut le chercher. On ne change plus après !', 'C\'est bien avec celle-ci que tu veux jouer ?'], LUTIN, ['Oui, celle-ci !', 'Pas encore'], i => {
+        if (i) return say(['Réfléchis bien ! Je reste ici jusqu\'au ' + W0.mot + '. Après, je dors jusqu\'en mars.'], LUTIN);
+        const o = { a: W0.an, pid: pid(), slot: moi(), q: date(), e: 0 }; if (chasseur() || !ecris(o)) return say(['Mon carnet refuse d\'écrire. Recharge le jeu et reviens me voir !'], LUTIN); lance(o); }));
+  }
+  function lance(c) { const S = { a: W0.an, q: c.q, n: 0, u: [], p: null, e: 0 }; if (!choisis(S)) return say(['Je ne vois plus ses traces. Reviens dans un moment !'], LUTIN); F.fetes = S; OK = droit(); persist(); pousse(); C.sfx('bravo');
+    say(['Merci ! Tu me sauves la vie. Et mon stage.', 'Premier indice : il filait vers ' + coin() + '.', 'Il ne brille pas, il ne fait pas de bruit. Ouvre l\'œil : c\'est sa COULEUR qui le trahit !'], LUTIN); }
+  // le Pokémon caché
+  function pousse() { const c = OK && !(F.fetes && F.fetes.e) && place(); if (LUI && !fuite && (!c || LUI.tx !== c[0] || LUI.ty !== c[1])) { met(LUI, false); LUI = null; } if (!c || LUI || fuite) return; if (solid[I(c[0], c[1])]) { const S = F.fetes; if (choisis(S)) persist(); return; } if (hero.tx === c[0] && hero.ty === c[1]) return;
+    LUI = pk(c[0], c[1], espece(), nomE(), n => trouve(n), { shiny: 20 + teinte(), dir: Math.floor(alea(50 + F.fetes.n) * 3) }); CB.preload(espece(), 20 + teinte()); npcs.push(LUI); }
+  const DIT = [['HEIN ?! ... Tu m\'as vu ?', 'Pfff. J\'étais pourtant très bien caché. J\'avais même fermé les yeux !', 'D\'accord, tu m\'as trouvé ! Mais ça ne compte que si tu me trouves ENCORE 3 FOIS. Na !'], ['ENCORE TOI ?!', 'Tu as triché. Tu as REGARDÉ. C\'est interdit, de regarder.', 'Allez, ENCORE 2 FOIS. Et là, promis, je me cache pour de vrai !'],
+    ['Mais... COMMENT tu fais ?!', 'C\'est mon odeur, c\'est ça ? J\'ai mangé des choux de Bruxelles.', 'ENCORE UNE FOIS ! Cette fois, je retiens ma respiration.']];
+  function trouve(n) { const S = F.fetes; if (!S || fuite || !droit()) return; const nom = nomE(); n.dir = [3, 2, 1, 0][hero.dir]; n.ex = 1; C.sfx('pop'); K.cry(n.pk);
+    if (S.n < FOIS - 1) { const avant = S.p; S.n++; choisis(S); if (S.p === avant) S.p = null; persist();   /* noté tout de suite : recharger la page ne le fait pas revenir ici */ fuite = { n, k: -1 };
+      return say(DIT[S.n - 1], nom, () => { n.ex = 0; file(n); }); }
+    say(['... Bon. QUATRE fois. Tu es très fort à ce jeu. Ou alors c\'est moi qui suis très voyant.', 'J\'ai faim, j\'ai froid aux pattes, et il me reste du ruban entre les dents.', 'Tu veux que je vienne avec toi ? ATTRAPE-MOI, alors !'], nom, () => { n.ex = 0; combat(); }); }
+  // il détale : jusqu'à sept cases, le plus loin possible du héros, puis pouf
+  function file(n) { const V = new Map([[n.ty * W + n.tx, null]]), Q = [[n.tx, n.ty, 0]]; let but = Q[0], loin = -1; for (let i = 0; i < Q.length; i++) { const [x, y, p] = Q[i], d = Math.hypot(x - hero.tx, y - hero.ty) + p * 0.1; if (d > loin) { loin = d; but = Q[i]; } if (p > 6) continue; for (const [a, b] of DIRS) { const X = x + a, Y = y + b, c = Y * W + X; if (V.has(c) || g.pushOK(X, Y, n)) continue; V.set(c, y * W + x); Q.push([X, Y, p + 1]); } }
+    const L = []; for (let c = but[1] * W + but[0]; V.get(c) != null; c = V.get(c)) L.unshift([c % W, Math.floor(c / W)]); C.sfx('flee'); fuite = { n, k: 0, L, t: performance.now() }; }
+  function court() { const f = fuite, n = f.n; if (f.k < 0) return; if (n.mv > 0 && performance.now() - f.t < 5000) return; if (f.k < f.L.length && performance.now() - f.t < 5000) { const [x, y] = f.L[f.k++]; if (!(x === hero.tx && y === hero.ty)) return startTo(n, x, y, 2.6); }
+    leaves(n.x, n.y); burst(n.tx, n.ty, '#ffffff', '#ffe48a'); C.sfx('pop'); met(n, false); LUI = null; fuite = null; const S = F.fetes; if (S && !S.p) { choisis(S); persist(); }
+    attend = () => say(['(Pouf ! Il est parti. Il reste un bout de ruban, et un petit mot plein de miettes.)', '« ' + petit() + ' »', '(Trouvé : ' + S.n + ' fois sur ' + FOIS + '.)'], null); }
+  let attend = null;
+  function combat() { const lv = Math.max(10, Math.min(50, C.capLv() - 6)); g.enc('sauvage', () => { g.fade(1); CB.start(espece(), res => { g.fade(1); held.length = 0; g.suivants(); reprends(); persist();
+    if (res === 'ko') { warp(C.room.spot[0], C.room.spot[1], 3); return say(['Tes Pokémon étaient à bout de forces... Je les ai remis sur pied !', 'Un petit Pokémon bizarre t\'a porté jusqu\'ici. Enfin, il a tiré. Il t\'attend à la même place.'], 'Infirmière Iluna'); }
+    if (F.fetes.e) { C.sfx('bravo'); return say([nomE() + ' ne joue plus à cache-cache : il est avec toi !', 'Il n\'y en a qu\'un, et il t\'a choisi. Personne ne pourra jamais l\'acheter.', 'Un ami en a attrapé un autre ? Vous pouvez les ÉCHANGER chez Gédéon, un contre un !', 'Va donc le dire à Grelot. Il doit pleurer dans du papier cadeau.'], null); }
+    say(['(Il se recoiffe, et il se rassoit au même endroit.)', 'Raté ! Je bouge pas. Reviens quand tu veux. J\'ai des biscuits.'], nomE()); }, 20 + teinte(), { lv, pose, music: 'sauvage' }); }); }
+
+  /* ---------- l'attraper, le perdre de vue, le retrouver ---------- */
+  function reprends() { const S = F.fetes; if (S && S.a === W0.an) for (const m of C.team.concat(C.pc)) if (!m.fe && m.idp === numero()) { m.fe = W0.an; m.lk = 1; }   /* une vieille page restée ouverte avait oublié sa marque */
+    const L = mien(); if (!S || !L.length || S.e) return; S.e = 1; S.n = FOIS; S.p = null; const c = lis(); if (c && c.pid === pid()) { c.e = 1; ecris(c); } C.echange.refaitFetes(); persist(); }
+  // une copie de la partie : il n'est que dans celle qui chasse. Rien n'est perdu, il est gardé de côté (S.m), et il revient si c'est elle qui reste
+  function range() { const S = F.fetes, L = mien(); if (!S) return; if (!OK && L.length) { const T = C.team, P = C.pc; for (const m of L) { const i = T.indexOf(m); if (i >= 0) { if (!T.some(q => q !== m && q.hp > 0)) { const r = P.findIndex(q => q.hp > 0 && q !== m); if (r < 0) continue; T.push(P.splice(r, 1)[0]); } T.splice(T.indexOf(m), 1); } else P.splice(P.indexOf(m), 1); if (C.follow === m) C.follow = null; S.m = C.snapshot1(m); } if (!S.m) return; g.suivants(); persist();
+      say(['(' + L[0].name + ' n\'est plus là. Il a laissé un mot, avec une trace de patte.)', '« Je ne joue que dans UNE partie. C\'est l\'autre. Bisous. »'], null); }
+    else if (OK && S.m && !L.length) { const m = K.load(S.m); delete S.m; C.pc.push(m); C.echange.refaitFetes(); persist(); C.sfx('bravo'); say(['(Toc toc toc.) ' + m.name + ' est revenu ! Il t\'attend dans ta Boîte PC.'], null); } }
+  // l'annonce de Noël : une fois par connexion, tant que la chasse n'est pas commencée
+  let vue = false; const aDire = () => !vue && ouvert() && !F.fetes && !!C.annonceFetes, annonce = () => { vue = true; held.length = 0; C.annonceFetes(MOI, () => { held.length = 0; }); };
+  function maj() { if (fuite) court(); const t = performance.now(); if (t - t0 < 400) return; t0 = t; if (!X() || !C.seul) return; let b = null; try { b = localStorage.getItem(CLE); } catch (e) { }
+    if (b !== brut || !b && F.fetes) { OK = droit(); try { brut = localStorage.getItem(CLE); } catch (e) { } }
+    const S = F.fetes, c = !S && !ouvert() ? lis() : null; if (S && !fuite) reprends(); met(MOI, ouvert() || !!S && !S.e && S.a === W0.an || !!c && c.pid === pid() && !c.e); if (S && !fuite) pousse();
+    if (C.libreJeu()) { if (aDire()) { if (!(hero.mv > 0) && !hero.vol && !(C.ensemble && C.ensemble.on)) annonce(); } else if (attend) { const a = attend; attend = null; a(); } else if (S && !fuite) range(); } }
+  return { maj, ouvert, annonce, aDire, CACHES, COINS, joignables, chasseur, droit, espece, teinte, numero, pose, reprends, get lui() { return LUI; }, get lutin() { return MOI; }, relis() { brut = '?'; t0 = 0; } };
+};
+
+}).call(window); } catch (e) { console.error('cache-fetes :', e); }
 /* jeu */ try { (function () {
 // Maquette « Îles Célestes » — déroulé : Bourg-Pépère (photo du jeu 3D) → transformation en pixels → voyage → ville d'Aubenuée en 2D
 'use strict';
@@ -26975,6 +27153,7 @@ C.MasudaInit = () => {
     statue: (r, g, b) => { const l = r * 0.3 + g * 0.59 + b * 0.11; return [44 + l * 0.6, 38 + l * 0.55, 74 + l * 0.66]; },
     maman: (r, g, b) => g > r * 1.1 && g > b * 1.04 ? [mn(255, g * 1.02), g * 0.5, g * 0.5] : r > 120 && g > r * 0.6 && b < g * 0.62 ? (l => [l * 0.56, l * 0.35, l * 0.24])(r * 0.5 + g * 0.5) : null,
     rosee: (r, g, b) => r > 90 && g < r * 0.5 && b < r * 0.6 ? [r * 0.5, r * 0.36, r * 0.78] : null,
+    lutin: (r, g, b, y, top) => r > g * 2.2 && r > b * 2.2 && y >= top ? [r * 0.16, r * 0.66, r * 0.3] : null,   // Grelot (cache-fetes.js) : le bonnet reste rouge, la tenue devient verte
     corvette: (r, g, b) => r > 150 && g > 150 && b > 150 && Math.max(r, g, b) - mn(r, g, b) < 44 ? [mn(255, r * 1.02), g * 0.5, b * 0.74] : null,   // Corvette, la cousine de Corvaux : la même tenue, mais en rose
     helga: (r, g, b) => r > g * 2.2 && r > b * 2.2 ? [mn(255, r * 1.12), r * 0.5, r * 0.1] : b > r * 1.25 && b > g * 1.1 ? [b * 0.5, b * 0.22, b * 0.66] : null };
   const tinted = {}, tintSheet = (im, ch, f, top) => { const [c, x] = mk(im.naturalWidth, im.naturalHeight); x.drawImage(im, 0, 0); const D = x.getImageData(0, 0, c.width, c.height), d = D.data;
@@ -28310,7 +28489,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     if (NU()) { if (quake > 0) quake -= dt; C.nua.anime(dt); return; }
     stepEnt(hero); for (const L of [followers, npcs, wilds]) for (const e of L) stepEnt(e); rejoint(followers[0]);
     if (C.vitrine) C.vitrine.creuse.maj(dt, C.follow, hero.mv > 0, C.libreJeu() && !hero.porte && !!followers[0] && followers[0].on && !(C.ile && C.ile.on), !!followers[0] && Math.hypot(hero.x - followers[0].x, hero.y - followers[0].y) > 40);   // le Pokémon qui suit creuse (vitrine.js)
-    if (C.mas) C.mas.maj();
+    if (C.mas) C.mas.maj(); if (C.fetes) C.fetes.maj();
     if (C.ensemble && C.ensemble.visite) C.ensemble.suitWilds(dt); else majWilds(dt);   // chez un ami : ses Pokémon à lui
     volTick(dt);
     flane(dt);
@@ -28357,7 +28536,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   // une mise à jour : un petit message au lancement, une seule fois par version (F.maj : la dernière annoncée), puis le récapitulatif si on veut (nouveautes.js). Une partie toute neuve n'a rien à rattraper.
   if (!F.intro) F.maj = F.majlu = C.MAJ.id;
   let majT = 0;
-  function majTick(dt) { if (F.maj === C.MAJ.id) return false; if (!C.majFraiche()) { F.maj = C.MAJ.id; return false; } if (intro !== 2 || menu || regard || hero.vol || hero.mv > 0) { majT = 0; return false; } if ((majT += dt) < 0.7) return false;
+  function majTick(dt) { if (F.maj === C.MAJ.id || C.fetes && C.fetes.aDire()) return false;   /* l'annonce de Noël passe d'abord */ if (!C.majFraiche()) { F.maj = C.MAJ.id; return false; } if (intro !== 2 || menu || regard || hero.vol || hero.mv > 0) { majT = 0; return false; } if ((majT += dt) < 0.7) return false;
     majT = 0; F.maj = C.MAJ.id; persist(); held.length = 0; C.sfx('bravo'); ask(['Le jeu a été MIS À JOUR !', ...C.MAJ.bref(F), 'Voir tout ce qui a changé ? Tu le retrouveras dans le MANUEL, quand tu veux.'], null, ['Oui', 'Plus tard'], s => { if (!s) CB.manuel(() => { held.length = 0; persist(); }, 0); }); return true; }
   // le Statator : annoncé une seule fois (F.sta), dehors et au calme, dès le premier badge ou au retour dans une partie déjà avancée
   let staT = 0;
@@ -28547,7 +28726,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
       else if (it.n && it.n.arbre) { const sx = it.n.x - cx, sy = it.n.y - cy, u = Math.sin(T * 1.7 + it.n.tx), dx = u > 0.97 ? 1 : 0; shade(sx, sy); R(c, sx + 3, sy + 12, 4, 4, '#6a3a90'); R(c, sx + 9, sy + 12, 4, 4, '#6a3a90'); c.drawImage(C.arbreImg, sx - 10 + dx, sy - 32); R(c, sx + 2, sy + 14, 5, 2, '#3a2058'); R(c, sx + 9, sy + 14, 5, 2, '#3a2058'); }
       else if (it.n && it.n.lug) lugVie(c, it.n.x - cx, it.n.y - cy);
       else if (it.n && it.n.im) { const n = it.n; shade(n.x - cx, n.y - cy); c.drawImage(n.im, n.x - cx + 8 - (n.im.width >> 1), n.y - cy + 16 - n.im.height + (Math.sin(T * 1.9) > 0.985 ? 1 : 0)); }
-      else if (it.n && it.n.pk) { const n = it.n, sx = n.x - cx, sy = n.y - cy, k = n.big || 1; shade(sx, sy); if (k !== 1) { c.save(); c.translate(sx + 8, sy + 15); c.scale(k, k); c.translate(-sx - 8, -sy - 15); } drawMon(c, { dex: n.pk, mv: n.mv, dir: n.dir, vm: n.vm, shiny: n.shiny }, sx, sy); if (n.soin) { const h = sy + (Math.sin(T * 4 + n.pk) > 0.7 ? -1 : 0), l = (x, y, w, q, col) => R(c, n.dir === 2 ? sx + 16 - x - w : sx + x, h + y, w, q, col); l(1, 0, 12, 1, '#14121f'); l(2, 1, 4, 2, '#14121f'); l(7, 1, 4, 2, '#14121f'); l(3, 1, 1, 1, '#8fb0f0'); l(8, 1, 1, 1, '#8fb0f0'); } if (k !== 1) c.restore();
+      else if (it.n && it.n.pk) { const n = it.n, sx = n.x - cx, sy = n.y - cy, k = n.big || 1; shade(sx, sy); if (k !== 1) { c.save(); c.translate(sx + 8, sy + 15); c.scale(k, k); c.translate(-sx - 8, -sy - 15); } drawMon(c, { dex: n.pk, mv: n.mv, dir: n.dir, vm: n.vm, shiny: n.shiny }, sx, sy); if (n.ex) { box(c, sx + 3, sy - 24, 10, 13); R(c, sx + 7, sy - 21, 2, 5, '#e8483c'); R(c, sx + 7, sy - 15, 2, 2, '#e8483c'); } if (n.soin) { const h = sy + (Math.sin(T * 4 + n.pk) > 0.7 ? -1 : 0), l = (x, y, w, q, col) => R(c, n.dir === 2 ? sx + 16 - x - w : sx + x, h + y, w, q, col); l(1, 0, 12, 1, '#14121f'); l(2, 1, 4, 2, '#14121f'); l(7, 1, 4, 2, '#14121f'); l(3, 1, 1, 1, '#8fb0f0'); l(8, 1, 1, 1, '#8fb0f0'); } if (k !== 1) c.restore();
         if (n.zz) { const u = (T * 0.8 + n.tx * 0.37) % 1; text(c, u < 0.5 ? 'z' : 'Z', sx + 12 + Math.round(u * 6), sy - 12 * k - Math.round(u * 8), '#ffffff', '#5a6a9a'); } }
       else if (it.n) { const n = it.n, sx = n.x - cx, sy = n.y - cy, sh = sheet(SH, n.sh, n.tint); if (!ok(sh)) continue; if (n.vol || n.chute) { volant(c, sx, sy, n, sh); continue; } shade(sx, sy); c.drawImage(sh, (n.ch % 4) * 54 + (n.mv > 8 ? (n.step ? 0 : 2) : 1) * 18, (n.ch >> 2) * 104 + n.dir * 26, 18, 26, sx - 1, sy - 9, 18, 26); verres(c, sx - 1, sy - 9, n); }
       else if (it.m) { const m = it.m, sx = m.x - cx, sy = m.y - cy + (m.vol ? Math.round(Math.sin(T * 3 + m.dex) * 2) : 0); if (!m.wild && onFlow(m)) puff(c, sx, sy); if (m.vol) { c.globalAlpha = 0.3; ell(c, sx + 8, sy + 17, 6, 2, '#ffffff'); c.globalAlpha = 1; } else if (at(Math.round(m.x / 16), Math.round(m.y / 16)) !== C.TALL) shade(sx, sy); const out = m.out > 0 ? 1 - m.out / 0.35 : 0; if (out) c.globalAlpha = 1 - out; if (m.shiny > 39 && !out) C.auraOubli(c, m.shiny, sx + 8, sy + 6, T); const cp = !m.vol && coupe(m, 3); if (m.ob && !out && C.vitrine) C.vitrine.lueur(c, sx + 8, sy + 15, T); drawMon(c, m, sx, sy + Math.round(out * 5)); if (cp) c.restore(); if (m.ob && !out && C.vitrine) C.vitrine.brille(c, sx + 8, sy - 1, T); c.globalAlpha = 1; if (!m.vol) grass(m, 1); if (m === followers[0] && C.vitrine) C.vitrine.creuse.terre(c, sx + 8, sy + 15, true); if (m.shiny > 39 && !out) C.auraOubli(c, m.shiny, sx + 8, sy + 6, T, 1); if (m.shiny && !out) sparkle(c, sx + 8, sy, m.shiny > 30 ? m.shiny : C.estSup(m.shiny)); if (m.wild && m.shiny && !m.vu && !out && !C.auMenu() && sx >= 0 && sx <= W - 16 && sy >= 0 && sy <= H - 16) { m.vu = 1; C.sfx('shiny'); C.oubliVu(m.shiny); }   /* le « schling » : seulement quand un chromatique entre à l'écran, une fois */ if (m.pop > 0) { c.globalAlpha = clamp(m.pop / 0.4); disc(c, sx + 8, sy + 6, Math.round(10 * (1 - m.pop / 0.4)) + 3, '#ffffff'); c.globalAlpha = 1; } }
@@ -28665,6 +28844,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   if (C.NuameaInit) C.nua = C.NuameaInit(C.kitJeu);   // le train du ciel et Nuaméa
   if (C.ChezMoiInit) C.ile = C.ChezMoiInit(C.kitJeu);   // l'île de chaque joueur, l'Escalier des Nuages et la vitrine (chez-moi.js)
   if (C.MasudaInit && C.echange) C.mas = C.MasudaInit();   // le Nid de Mamie Coquille (masuda.js)
+  if (C.FetesInit && C.echange) C.fetes = C.FetesInit(C.kitJeu);   // la chasse des fêtes (cache-fetes.js)
   // une page restée ouverte depuis hier garde l'ancien jeu, et ses bugs déjà réparés (signalé le 2026-12-21 : téléporté sur son île, corrigé en ligne depuis le midi). De temps en temps, on compare avec ce qui est en ligne, et on propose de recharger
   { const moi = (() => { const s = document.querySelector('script[src^="celeste.js?v="]'); return s ? s.getAttribute('src').split('v=')[1] : ''; })(), lis = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.text() : ''); let vieux = false, vu = Date.now(), apres = 0, ici = 0;
     const voir = () => { if (!moi || vieux || Date.now() - vu < 5 * 6e4) return; vu = Date.now(); lis('index.html?t=' + vu).then(t => { const v = (t.match(/celeste\.js\?v=([a-z0-9]+)/) || [])[1]; if (v && v !== moi) vieux = true; }).catch(() => { }); }; C.voirVersion = () => { vu = 0; voir(); };
