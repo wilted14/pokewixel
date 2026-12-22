@@ -3100,6 +3100,11 @@ function creeSalon({ moi, garde, crochets, envoie, maintenant = Date.now, repris
 /* ---------- le réseau : un tout petit client MQTT 3.1.1 sur WebSocket (se connecter, s'abonner, publier), vers tous les relais à la fois ---------- */
 const te = new TextEncoder(), td = new TextDecoder(), mot = s => { const b = te.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
 const paquet = (h, b) => { const l = []; let n = b.length; do { const d = n & 127; n >>= 7; l.push(n ? d | 128 : d); } while (n); const r = new Uint8Array(1 + l.length + b.length); r[0] = h; r.set(l, 1); r.set(b, 1 + l.length); return r; };
+/* Tout ce qui reste branché (2026-12-22). Dans le jeu publié, ce fichier vit dans la page du titre, pas dans le jeu : quand on retournait à l'écran titre, les liaisons de l'ancienne partie continuaient toutes seules, et le joueur restait dans son groupe en double, puis en triple.
+   La page du titre appelle fermeTout() chaque fois qu'une partie se ferme ou s'ouvre : d'abord les adieux (AVANT), puis les relais (VIFS). */
+const AVANT = new Set(), VIFS = new Set();
+const vifs = () => AVANT.size + VIFS.size;   // combien de liaisons restent branchées (les essais)
+function fermeTout() { for (const S of [AVANT, VIFS]) { for (const f of [...S]) { try { f(); } catch (e) { } } S.clear(); } }
 function ouvreRelais(base, recoit, { urls = RELAIS, WS = globalThis.WebSocket, tous = null, entete = 0x31, arrive = null } = {}) {   // entete 0x30 : rien n'est gardé par le relais (jouer ensemble)
     // tous : une liste (Map) à redire en entier à chaque connexion, au lieu du dernier message
   const P = urls.map(u => ({ u, w: null, pret: false, essais: 0, t: 0 })); let fini = false, dernier = null; const plus = new Set(), abonne = (p, b) => p.w.send(paquet(0x82, [0, 1, ...mot(b + '/+'), 0]));   // plus : d'autres sujets à suivre (la liste d'amis)
@@ -3116,9 +3121,9 @@ function ouvreRelais(base, recoit, { urls = RELAIS, WS = globalThis.WebSocket, t
   // le téléphone revient d'une autre application (on est allé envoyer le code) : on vérifie tout de suite
   const revient = () => { if (typeof document !== 'undefined' && document.hidden) return; for (const p of P) { if (p.w && p.w.readyState > 1) coupe(p); if (!p.w) { p.essais = 0; p.t = 0; lance(p); } else p.ping = 0; } };
   if (typeof document !== 'undefined') { document.addEventListener('visibilitychange', revient); addEventListener('online', revient); }
-  P.forEach(lance);
-  return { suis(b) { plus.add(b); for (const p of P) if (p.pret) try { abonne(p, b); } catch (e) { } }, lache(b) { plus.delete(b); for (const p of P) if (p.pret) try { p.w.send(paquet(0xA2, [0, 2, ...mot(b + '/+')])); } catch (e) { } }, dis(b, s, t) { P.forEach(p => publie(p, [s, t, b])); }, prets: () => P.filter(p => p.pret).length, perdu: () => P.every(p => !p.pret && p.essais > 1), publie(s, t, i = -1) { if (tous) tous.set(s, t); else if (entete === 0x31) dernier = [s, t]; P.forEach((p, k) => { if (i < 0 || i === k) publie(p, [s, t]); }); }, masque: () => P.reduce((a, p, i) => a | (p.pret ? 1 << i : 0), 0), vide(s) { dernier = null; P.forEach(p => publie(p, [s, ''])); },
-    ferme() { fini = true; clearInterval(veille); if (typeof document !== 'undefined') { document.removeEventListener('visibilitychange', revient); removeEventListener('online', revient); } for (const p of P) { try { p.w && p.pret && p.w.send(new Uint8Array([0xE0, 0])); p.w && p.w.close(); } catch (e) { } p.w = null; } } };
+  P.forEach(lance); const tue = () => { try { api.ferme(); } catch (e) { } }; VIFS.add(tue);
+  const api = { suis(b) { plus.add(b); for (const p of P) if (p.pret) try { abonne(p, b); } catch (e) { } }, lache(b) { plus.delete(b); for (const p of P) if (p.pret) try { p.w.send(paquet(0xA2, [0, 2, ...mot(b + '/+')])); } catch (e) { } }, dis(b, s, t) { P.forEach(p => publie(p, [s, t, b])); }, prets: () => P.filter(p => p.pret).length, perdu: () => P.every(p => !p.pret && p.essais > 1), publie(s, t, i = -1) { if (tous) tous.set(s, t); else if (entete === 0x31) dernier = [s, t]; P.forEach((p, k) => { if (i < 0 || i === k) publie(p, [s, t]); }); }, masque: () => P.reduce((a, p, i) => a | (p.pret ? 1 << i : 0), 0), vide(s) { dernier = null; P.forEach(p => publie(p, [s, ''])); },
+    ferme() { fini = true; VIFS.delete(tue); clearInterval(veille); if (typeof document !== 'undefined') { document.removeEventListener('visibilitychange', revient); removeEventListener('online', revient); } for (const p of P) { try { p.w && p.pret && p.w.send(new Uint8Array([0xE0, 0])); p.w && p.w.close(); } catch (e) { } p.w = null; p.pret = false; } } }; return api;
 }
 
 /* ---------- les deux ensemble : ce que le jeu utilise. « coffre » : { ferme, ouvre, sujet } de coffre.js ---------- */
@@ -3126,10 +3131,10 @@ const ouvreSalon = coffre => (code, o) => {
   const base = 'pw1/' + coffre.sujet(code), tete = 'E1|' + code + '|', tampon = new Map(); let R = null;   // tampon : le dernier message reçu de chacun pendant que le jeu est occupé (un combat, un dialogue) ; lu dès qu'il est libre
   const S = creeSalon({ ...o, envoie: m => R && R.publie(S ? S.sid : '', coffre.ferme(tete + JSON.stringify(m))) });
   R = ouvreRelais(base, (t, vieux) => { const q = t && coffre.ouvre(t); if (!q || !q.startsWith(tete)) return; let m = null; try { m = JSON.parse(q.slice(tete.length)); } catch (e) { return; } if (o.libre && !o.libre()) tampon.set(m.sid, [m, vieux]); else { tampon.delete(m.sid); S.recoit(m, vieux); } }, o.reseau || {});
-  const bat = setInterval(() => { if (tampon.size && (!o.libre || o.libre())) { const L = [...tampon.values()]; tampon.clear(); for (const [m, v] of L) S.recoit(m, v); } S.bat(); }, 350); let clos = false;
+  const bat = setInterval(() => { if (tampon.size && (!o.libre || o.libre())) { const L = [...tampon.values()]; tampon.clear(); for (const [m, v] of L) S.recoit(m, v); } S.bat(); }, 350); let clos = false; const tue = () => { clos = true; clearInterval(bat); }; AVANT.add(tue);
   return { code, S, get relais() { return R.prets(); }, get perdu() { return R.perdu(); },
     /* « laisse » : un échange vient d'être conclu et l'ami ne l'a peut-être pas encore su : on reste à l'écoute un moment, sans rien montrer */
-    quitte(laisse) { if (clos) return; clos = true; const fin = () => { clearInterval(bat); if (!S.M.engage && !laisse) R.vide(S.sid); setTimeout(() => R.ferme(), 400); }; if (laisse) setTimeout(fin, 25000); else { if (!S.M.engage) S.adieu(); setTimeout(fin, 250); } } }; };
+    quitte(laisse) { if (clos) return; clos = true; const fin = () => { clearInterval(bat); AVANT.delete(tue); if (!S.M.engage && !laisse) R.vide(S.sid); setTimeout(() => R.ferme(), 400); }; if (laisse) setTimeout(fin, 25000); else { if (!S.M.engage) S.adieu(); setTimeout(fin, 250); } } }; };
 
 /* ---------- la copie du carnet chez les relais : un message gardé par marché. Elle sert quand on recharge une partie dans un autre navigateur. Un relais peut l'oublier : c'est une sécurité de plus, pas la seule ---------- */
 const ouvreCarnet = coffre => (pid, recoit, reseau = {}) => {
@@ -3140,22 +3145,28 @@ const ouvreCarnet = coffre => (pid, recoit, reseau = {}) => {
 /* ---------- jouer ensemble, quatre au plus (2026-12-18) : on se voit marcher, on se fait signe. Rien de ce qui a de la valeur ne passe ici (ni Pokémon, ni argent) : le pire qui puisse arriver, c'est de ne plus se voir.
    Trois sortes de messages : « e » mon état (qui je suis, où ; toutes les 2,5 s), « m » mes derniers pas (au plus huit par seconde, seulement si je bouge), « v » un événement (un signe, une belle prise ; dit deux fois).
    Six au plus (quatre jusqu'au 2026-12-19) : en arrivant on écoute 2,5 s ; s'il y a déjà six joueurs, on repart. Si deux arrivent en même temps à la dernière place, le rang puis le numéro départagent, pareil chez tout le monde. ---------- */
-function creeGroupe({ envoie, etat, pas, parti = () => { }, maintenant = Date.now, max = 6 }) {
+function creeGroupe({ envoie, etat, pas, parti = () => { }, maintenant = Date.now, max = 6, qui = () => null }) {
   const sid = hasard(8), G = new Map(), vus = new Set(), dehors = new Set(), file = []; let n = 0, rang = null, pret = 0, dern = -1e9, bonjour = 0, sale = true, plein = false;
-  const dedans = () => [...G.values()].filter(a => a.r != null), dis = () => { sale = false; dern = maintenant(); envoie({ v: 1, t: 'e', sid, n: ++n, r: rang, e: etat() }, false); };
+  /* UNE PARTIE, UNE SEULE PLACE (2026-12-22). qui() : la carte de ma partie ; ne : quand je suis entré. Deux entrées de la même partie (une page restée ouverte, un rechargement dont l'adieu s'est perdu) : la plus récente reste, l'autre disparaît tout de suite chez tout le monde, et elle s'en va d'elle-même si elle vit encore.
+     finis : ceux qui ont dit adieu ou qu'on a écartés. Un vieux message arrivé en retard ne les fait pas revenir (un numéro ne sert qu'une fois). */
+  const ne = maintenant(), finis = new Map(); let double = false;
+  const ote = a => { finis.set(a.sid, maintenant()); G.delete(a.sid); if (a.r != null) parti(a, 'double'); }, avant = (a, b) => a.b < b.b || a.b === b.b && a.b > 0 && a.sid < b.sid;
+  const trie = () => { const me = qui(); for (const a of [...G.values()]) { if (!a.q || !G.has(a.sid)) continue; if (me && a.q === me) { if (a.b > ne || a.b === ne && a.sid > sid) double = true; else ote(a); continue; } for (const b of G.values()) if (b !== a && b.q === a.q && avant(a, b)) { ote(a); break; } } };
+  const dedans = () => [...G.values()].filter(a => a.r != null), dis = () => { sale = false; dern = maintenant(); envoie({ v: 1, t: 'e', sid, n: ++n, r: rang, e: etat(), q: qui() || undefined, b: ne }, false); };
   const place = () => { if (rang == null) return; const T = dedans().map(a => [a.r, a.sid]).concat([[rang, sid]]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)); if (T.findIndex(q => q[1] === sid) >= max) plein = true; };
-  return { sid, get rang() { return rang; }, get plein() { return plein; }, dedans, sale() { sale = true; },
+  return { sid, get rang() { return rang; }, get plein() { return plein; }, get double() { return double; }, dedans, sale() { sale = true; },
     recoit(m) {
-      if (!m || m.v !== 1 || typeof m.sid !== 'string' || !m.sid || m.sid.length > 12 || m.sid === sid) return null; if (dehors.has(m.sid)) return m.t === 'e' ? { k: 'exclu', a: { sid: m.sid } } : null; let a = G.get(m.sid); const t = maintenant();
-      if (m.t === 'bye') { if (!a) return null; G.delete(m.sid); return a.r != null ? { k: 'part', a } : null; }
+      if (!m || m.v !== 1 || typeof m.sid !== 'string' || !m.sid || m.sid.length > 12 || m.sid === sid || finis.has(m.sid)) return null; if (dehors.has(m.sid)) return m.t === 'e' ? { k: 'exclu', a: { sid: m.sid } } : null; let a = G.get(m.sid); const t = maintenant();
+      if (m.t === 'bye') { finis.set(m.sid, t); if (!a) return null; G.delete(m.sid); return a.r != null ? { k: 'part', a } : null; }
       if (!Number.isFinite(m.n)) return null;
-      if (m.t === 'v') { const c = m.sid + m.id; if (!a || a.r == null || vus.has(c)) return null; vus.add(c); if (vus.size > 400) vus.clear(); a.vu = t; return { k: 'ev', a, e: m.e }; }
+      if (m.t === 'v') { const c = m.sid + m.id; if (!a || a.r == null || vus.has(c)) return null; vus.add(c); if (vus.size > 400) { let k = 0; for (const x of vus) { if (k++ >= 200) break; vus.delete(x); } }   /* on n'oublie que les plus vieux : tout vider laissait repasser la copie d'un message tout juste reçu */ a.vu = t; return { k: 'ev', a, e: m.e }; }
       if (!a) { if (m.t !== 'e') { sale = true; return null; } if (G.size >= 12) return null; a = { sid: m.sid, n: -1, np: -1, r: null, vu: 0, rl: 0, e: null }; G.set(m.sid, a); sale = true; }
       a.vu = t; if (m.t === 'm') { if (a.r == null || m.n <= a.np) return null; a.np = m.n; return { k: 'pas', a, p: m.p }; }
       if (m.t === 'w') { if (a.r == null || m.n <= (a.nw || 0)) return null; a.nw = m.n; return { k: 'monde', a, p: m.p }; }   // les Pokémon sauvages, envoyés par l'hôte
-      if (m.t !== 'e' || m.n <= a.n) return null; a.n = m.n; const avant = a.r; a.r = Number.isInteger(m.r) && m.r >= 0 ? m.r : null; a.rl = m.rl | 0; a.e = m.e; place(); if (avant == null && a.r != null) { sale = true; return { k: 'arrive', a }; } return a.r != null ? { k: 'etat', a } : null; },
+      if (m.t !== 'e' || m.n <= a.n) return null; a.n = m.n; const avant = a.r; a.r = Number.isInteger(m.r) && m.r >= 0 ? m.r : null; a.rl = m.rl | 0; a.e = m.e; a.q = typeof m.q === 'string' && m.q.length <= 12 ? m.q : m.e && typeof m.e.ac === 'string' && m.e.ac.length <= 12 ? m.e.ac : null; a.b = Number.isFinite(m.b) ? m.b : 0; trie(); if (!G.has(a.sid)) return null; place(); if (avant == null && a.r != null) { sale = true; return { k: 'arrive', a }; } return a.r != null ? { k: 'etat', a } : null; },
     bat(la) { const t = maintenant(); for (const a of [...G.values()]) if (t - a.vu > 90000) { G.delete(a.sid); if (a.r != null) parti(a); }
-      if (!la || plein) return; if (!pret) { pret = t; dis(); } else if (rang == null && !bonjour && t - pret > 1100) { bonjour = 1; dis(); }
+      trie(); if (finis.size > 60) for (const [k, v] of finis) if (t - v > 6e5) finis.delete(k);
+      if (!la || plein || double) return; if (!pret) { pret = t; dis(); } else if (rang == null && !bonjour && t - pret > 1100) { bonjour = 1; dis(); }
       if (rang == null) { if (t - pret < 2500) return; const c = dedans().length; if (c >= max) { plein = true; return; } rang = c; dis(); }
       if (dedans().length) { const p = pas(); if (p) envoie({ v: 1, t: 'm', sid, n: ++n, p }, true); }
       while (file.length && file[0][0] <= t) envoie(file.shift()[1], false);
@@ -3172,8 +3183,8 @@ const groupe = (mot, marque) => coffre => (code, o) => {
   const rapide = () => { let m = R.masque(); for (const a of S.dedans()) m &= a.rl; const i = VITE.find(k => m >> k & 1); return i == null ? -1 : i; };
   const S = creeGroupe({ ...o, envoie: (m, vite) => { if (!R) return; if (m.t === 'e') m.rl = R.masque(); R.publie(m.sid, coffre.ferme(tete + JSON.stringify(m)), vite ? rapide() : -1); } });
   R = ouvreRelais(base, t => { const q = t && coffre.ouvre(t); if (!q || !q.startsWith(tete)) return; let m = null; try { m = JSON.parse(q.slice(tete.length)); } catch (e) { return; } const r = S.recoit(m); if (r && !clos) o.recu(r); }, { ...o.reseau, entete: 0x30 });
-  const bat = setInterval(() => S.bat(R.prets() > 0), 125);
-  return { code, S, get relais() { return R.prets(); }, get perdu() { return R.perdu(); }, quitte() { if (clos) return; clos = true; clearInterval(bat); S.adieu(); setTimeout(() => R.ferme(), 300); } }; };
+  const bat = setInterval(() => S.bat(R.prets() > 0), 125), tue = () => { if (clos) return; clos = true; clearInterval(bat); try { S.adieu(); } catch (e) { } }; AVANT.add(tue);
+  return { code, S, get relais() { return R.prets(); }, get perdu() { return R.perdu(); }, quitte() { if (clos) return; clos = true; AVANT.delete(tue); clearInterval(bat); S.adieu(); setTimeout(() => R.ferme(), 300); } }; };
 const ouvreGroupe = groupe('ENSEMBLE', 'G1');
 
 /* ---------- un combat au Grand Colisée (2026-12-19) : les deux combattants et huit spectateurs au plus, dans une salle à part (un ami d'un combattant peut venir sans être du groupe).
@@ -3208,11 +3219,12 @@ const ouvreAmis = coffre => (moi, recu, reseau = {}) => {
   return { dis, suis: c => R.suis(sujet(c)), lache: c => R.lache(sujet(c)), bye: c => dis(c, { t: 'bye' }), get prets() { return R.prets(); }, ferme() { setTimeout(() => R.ferme(), 200); } };
 };
 
-return { LETTRES, nouveauCode, lisCode, creeSalon, ouvreRelais, ouvreSalon, ouvreCarnet, creeGroupe, ouvreGroupe, ouvreArene, creeDuel, codeAmi, ouvreAmis }; })();
+return { LETTRES, nouveauCode, lisCode, creeSalon, vifs, fermeTout, ouvreRelais, ouvreSalon, ouvreCarnet, creeGroupe, ouvreGroupe, ouvreArene, creeDuel, codeAmi, ouvreAmis }; })();
 
 const { species2d } = __m['celeste-especes'];
 const { BIND, setKey, resetKeys, keyName } = __m['touches'];
 const { ferme, ouvre } = __m['coffre'];
+const { fermeTout } = __m['echange'];   // couper les liaisons de la partie qu'on quitte (groupe, amis, échanges) : sinon elle reste dans son groupe, en double
 
 const SAVE = 'pokewixel-partie';
 const $ = id => document.getElementById(id);
@@ -3639,9 +3651,10 @@ addEventListener('keydown', e => {   // flèches pour passer d'un bouton à l'au
 function jouer(m, state, start, heros) {
   const HEROS = heros || (state && state.hero) || null, N = emplacement;   // N : la sauvegarde de cette partie, fixée ici une fois pour toutes
   let joue = state && state.temps || 0, averti = false; const tic = setInterval(() => { if (!document.hidden) joue++; }, 1000);   // le temps de jeu, en secondes (la page cachée ne compte pas)
+  try { fermeTout(); } catch (e) { }   // rien d'une partie d'avant ne doit rester branché
   mode = 'jeu'; coupeVideo('vivant'); montre(''); fondu(musique, 0, 600, () => musique.pause());
   const f = document.createElement('iframe'); f.id = 'jeu'; f.title = 'PokeWixel'; f.allow = 'autoplay';
-  const fermer = () => { clearInterval(tic); attente.off(); f.style.opacity = '0'; setTimeout(() => { f.remove(); __pont = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
+  const fermer = () => { clearInterval(tic); attente.off(); try { fermeTout(); } catch (e) { } f.style.opacity = '0'; setTimeout(() => { try { fermeTout(); } catch (e) { } f.remove(); __pont = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
   __pont = { mods: __m,
     mode: m, photos: null, state, start, seul: true, hero: HEROS, species: species2d, volume: () => 1, slot: N, temps: () => joue,   // le temps de jeu de cette sauvegarde, en secondes : affiché dans le Menu et sur la Carte de dresseur
    
