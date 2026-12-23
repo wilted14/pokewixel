@@ -2639,7 +2639,7 @@ __m['data/ajouts'] = (() => { 'use strict';
 /* =====================================================================
    POKÉMON AJOUTÉS À LA MAIN (absents du Pokédex généré)
    Meloetta, Sylveroy (légendaires retenus par la Team Flichte),
-   Pamo → Pamoss → Pohmarmotte (le partenaire du Maître Kinku, 5e Arène).
+   Pohm → Pohmotte → Pohmarmotte (le partenaire du Maître Kinku, 5e Arène).
    Les attaques citées existent toutes dans MOVES.
    ===================================================================== */
 const { DEX, MOVES } = __m['data/pokedex'];
@@ -2650,9 +2650,9 @@ const ADD = {
     learn: [[1, 'round'], [1, 'quick-attack'], [6, 'confusion'], [11, 'sing'], [16, 'echoed-voice'], [21, 'psybeam'], [26, 'u-turn'], [31, 'calm-mind'], [36, 'psychic'], [43, 'hyper-voice'], [50, 'close-combat'], [57, 'perish-song']] },
   898: { name: 'Sylveroy', types: ['Psy', 'Plante'], stats: { pv: 100, atk: 80, def: 80, spa: 80, spd: 100, spe: 80 }, exp: 250, h: 1.1, kg: 7.7, growth: 'lent', catch: 3, gender: -1, legend: true,
     learn: [[1, 'pound'], [1, 'mega-drain'], [1, 'confusion'], [8, 'growth'], [16, 'life-dew'], [24, 'giga-drain'], [32, 'psyshock'], [40, 'leech-seed'], [48, 'energy-ball'], [56, 'psychic'], [64, 'future-sight'], [72, 'solar-beam']] },
-  921: { name: 'Pamo', types: ['Électrik'], stats: { pv: 45, atk: 50, def: 20, spa: 40, spd: 25, spe: 60 }, exp: 48, h: 0.3, kg: 2.5, growth: 'moyen', catch: 190, gender: 4,
+  921: { name: 'Pohm', types: ['Électrik'], stats: { pv: 45, atk: 50, def: 20, spa: 40, spd: 25, spe: 60 }, exp: 48, h: 0.3, kg: 2.5, growth: 'moyen', catch: 190, gender: 4,
     learn: [[1, 'thunder-shock'], [1, 'tackle'], [3, 'growl'], [6, 'nuzzle'], [9, 'quick-attack'], [12, 'charge'], [15, 'spark'], [19, 'arm-thrust'], [23, 'agility'], [28, 'thunder-wave'], [32, 'wild-charge']], evo: [{ to: 922, level: 18 }] },
-  922: { name: 'Pamoss', types: ['Électrik', 'Combat'], stats: { pv: 60, atk: 75, def: 40, spa: 50, spd: 40, spe: 85 }, exp: 123, h: 0.4, kg: 6.5, growth: 'moyen', catch: 80, gender: 4,
+  922: { name: 'Pohmotte', types: ['Électrik', 'Combat'], stats: { pv: 60, atk: 75, def: 40, spa: 50, spd: 40, spe: 85 }, exp: 123, h: 0.4, kg: 6.5, growth: 'moyen', catch: 80, gender: 4,
     learn: [[1, 'thunder-shock'], [1, 'tackle'], [1, 'growl'], [6, 'nuzzle'], [9, 'quick-attack'], [12, 'charge'], [15, 'spark'], [18, 'arm-thrust'], [22, 'mach-punch'], [26, 'agility'], [30, 'brick-break'], [34, 'thunder-punch'], [38, 'wild-charge']], evo: [{ to: 923, level: 34 }], from: 921 },
   923: { name: 'Pohmarmotte', types: ['Électrik', 'Combat'], stats: { pv: 70, atk: 115, def: 70, spa: 70, spd: 60, spe: 105 }, exp: 245, h: 0.9, kg: 41, growth: 'moyen', catch: 45, gender: 4,
     learn: [[0, 'thunder-punch'], [1, 'thunder-shock'], [1, 'tackle'], [1, 'nuzzle'], [1, 'quick-attack'], [1, 'spark'], [18, 'arm-thrust'], [22, 'mach-punch'], [26, 'agility'], [30, 'brick-break'], [36, 'drain-punch'], [40, 'bulk-up'], [44, 'wild-charge'], [48, 'volt-switch'], [54, 'close-combat']], from: 922 },
@@ -3552,6 +3552,7 @@ fichierIn.onchange = () => { const f = fichierIn.files && fichierIn.files[0], n 
 const aVerifier = n => { const o = lisObj('pokewixel-verif'); o[n] = Date.now(); metsObj('pokewixel-verif', o); };
 function installe(n) { const s = enAttente; enAttente = null; if (!s) return; const vieux = (() => { try { return localStorage.getItem(CLES[n - 1]); } catch (e) { return null; } })();
   if (vieux) try { localStorage.setItem(CLE_REMPLACEE, vieux); } catch (e) { }   // la partie écrasée : gardée une fois, au cas où
+  s.page = Date.now();   // un fichier chargé passe devant une page restée ouverte
   if (!ecrire(s, n)) { note('Pas de place dans le navigateur : la sauvegarde n’a pas pu être chargée.', 5200); return montreParties(n); }
   aVerifier(n); protege(n, s.quand); if (!vieuxFichier) marque(CLE_COPIES, n); auDossier(n, true); schling(); note('Sauvegarde ' + n + ' chargée !' + (vieuxFichier ? ' Télécharge-la de nouveau : ton ancien fichier ne marchera plus après le ' + MOT_FIN + '.' : ''), vieuxFichier ? 8000 : 3200); montreParties(n); }
 $('bRemplaceNon').onclick = () => { enAttente = null; montreParties(aCharger); };
@@ -3649,23 +3650,29 @@ addEventListener('keydown', e => {   // flèches pour passer d'un bouton à l'au
 
 /* ---------- le jeu : la page des Îles Célestes, qui croit tourner dans PokeWiwi ---------- */
 function jouer(m, state, start, heros) {
+  /* DEUX PAGES SUR LA MÊME PARTIE (2026-12-23 : un ami a retrouvé des Pokémon sans leurs couleurs) : la vieille page restée ouverte écrivait sa vieille partie par-dessus la récente. Maintenant, chaque page qui ouvre une partie la prend (page : quand elle l'a ouverte). La dernière ouverte garde la main ; l'autre s'arrête sans rien écrire. */
+  const PAGE = Math.max(Date.now(), (state && state.page || 0) + 1); let prise = null, finie = false;
   const HEROS = heros || (state && state.hero) || null, N = emplacement;   // N : la sauvegarde de cette partie, fixée ici une fois pour toutes
   let joue = state && state.temps || 0, averti = false; const tic = setInterval(() => { if (!document.hidden) joue++; }, 1000);   // le temps de jeu, en secondes (la page cachée ne compte pas)
   try { fermeTout(); } catch (e) { }   // rien d'une partie d'avant ne doit rester branché
   mode = 'jeu'; coupeVideo('vivant'); montre(''); fondu(musique, 0, 600, () => musique.pause());
   const f = document.createElement('iframe'); f.id = 'jeu'; f.title = 'PokeWixel'; f.allow = 'autoplay';
-  const fermer = () => { clearInterval(tic); attente.off(); try { fermeTout(); } catch (e) { } f.style.opacity = '0'; setTimeout(() => { try { fermeTout(); } catch (e) { } f.remove(); __pont = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
+  const cede = () => { if (finie) return true; const b = lsTexte(CLES[N - 1]); if (b == null || b === prise) return false; const s = lire(N); if (!s || !((s.page || 0) > PAGE)) return false; finie = true; if (!fermer.fait) { note('Ta partie est ouverte dans une autre page, plus récente : celle-ci s’arrête. Rien n’est perdu. Tu peux aussi la reprendre ici.', 9000); fermer(); } return true; };
+  const garde1 = s => { if (cede()) return false; const bien = ecrire(Object.assign({}, s, { page: PAGE }), N); if (bien) prise = lsTexte(CLES[N - 1]); return bien; };
+  const guet = e => { if (!e || e.type !== 'storage' || e.key === CLES[N - 1]) cede(); }, GUETS = [[window, 'storage'], [window, 'pageshow'], [window, 'focus'], [document, 'visibilitychange']]; for (const [o, t] of GUETS) o.addEventListener(t, guet);
+  const fermer = () => { if (fermer.fait) return; fermer.fait = true; for (const [o, t] of GUETS) o.removeEventListener(t, guet); clearInterval(tic); attente.off(); try { fermeTout(); } catch (e) { } f.style.opacity = '0'; setTimeout(() => { try { fermeTout(); } catch (e) { } f.remove(); __pont = null; last = performance.now(); mode = 'attente'; requestAnimationFrame(boucle); versTitre(); }, 420); };
   __pont = { mods: __m,
     mode: m, photos: null, state, start, seul: true, hero: HEROS, species: species2d, volume: () => 1, slot: N, temps: () => joue,   // le temps de jeu de cette sauvegarde, en secondes : affiché dans le Menu et sur la Carte de dresseur
    
     keys: { bind: BIND, set: setKey, reset: resetKeys, name: keyName },   // les mêmes touches que dans PokeWiwi (Options)
     opt: optEcris,
-    store(s) { const bien = ecrire(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS, temps: joue }), N); if (!bien && !averti) { averti = true; note('Attention : la sauvegarde n’a pas pu s’écrire (mémoire du navigateur pleine ?)', 7000); } return !!bien; },   // chaque étape est gardée tout de suite, dans SA sauvegarde
+    store(s) { const bien = garde1(Object.assign({}, s, { in: true, quand: Date.now(), hero: HEROS, temps: joue })); if (!bien && !finie && !averti) { averti = true; note('Attention : la sauvegarde n’a pas pu s’écrire (mémoire du navigateur pleine ?)', 7000); } return !!bien; },   // chaque étape est gardée tout de suite, dans SA sauvegarde
     save() { /* déjà gardé par store */ },
     title() { if (confirm('Retourner à l’écran titre ? Ta partie est sauvegardée.')) fermer(); },
     ready() { attente.off(); f.style.opacity = '1'; try { f.focus(); f.contentWindow.focus(); } catch (e) { } },
     back() { note('Bon retour à Bourg-Pépère ! Ta partie est sauvegardée.', 3500); fermer(); },
   };
+  if (state) garde1(state);   // prise tout de suite, telle quelle : une autre page ouverte s'arrête à l'instant
   attente.on(); const ouvre_ = () => { if (f.src) return; f.src = 'iles-celestes/index.html?h=' + Date.now(); document.body.appendChild(f); }, garde = setInterval(() => { if (f.src) clearInterval(garde); else if (performance.now() - JEU.t > 20000) ouvre_(); }, 1000);   // rien ne vient depuis vingt secondes : on essaie autrement
   JEU.suite.then(() => requestAnimationFrame(() => setTimeout(ouvre_, 30)));   // le temps d'afficher l'attente
 }
