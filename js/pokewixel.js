@@ -3265,8 +3265,12 @@ let emplacement = 1;   // la sauvegarde choisie (1 à 3) : le jeu n'écrit que d
 const lsTexte = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, enTemps = () => Date.now() < FIN_ANCIENS;
 const protegees = () => { try { return JSON.parse(localStorage.getItem(CLE_PROT) || '{}') || {}; } catch (e) { return {}; } }, protege = (n, q) => { try { const o = protegees(); o[n] = Math.max(Date.now(), q || 0); localStorage.setItem(CLE_PROT, JSON.stringify(o)); } catch (e) { } };
 const partie = t => { try { const s = JSON.parse(t || 'null'); return s && s.team && s.team.length ? s : null; } catch (e) { return null; } };
+// ce qui est arrivé dans le jeu après ces parties-là
+const dAvant = s => { let n = 0; const ote = (o, k) => { if (o && k in o) { delete o[k]; n = 1; } }; for (const k of ['pgn', 'pgo']) ote(s.flags, k);
+  const mon = m => { if (!m || typeof m !== 'object') return; for (const k of ['npi', 'npa']) ote(m, k); if (m.te > 13) ote(m, 'te'); if (m.ne > 13) ote(m, 'ne'); if ((m.tu | 0) >> 14) { m.tu &= (1 << 14) - 1; n = 1; } }, L = o => { if (Array.isArray(o)) o.forEach(L); else if (o && typeof o === 'object') { if (o.dex) mon(o); else Object.values(o).forEach(L); } }; L(s.team); L(s.box); return n; };
+const vieuxTexte = t => { const s = partie(t); return s && dAvant(s) ? JSON.stringify(s) : t; };
 const lus = {};   // le dernier texte lu de chaque sauvegarde : l'écran titre les relit souvent
-const texteDe = n => { const b = lsTexte(CLES[n - 1]); if (b == null) return protegees()[n] ? null : lsTexte(VIEILLES[n - 1]);   /* pas encore convertie (navigateur plein) : l'ancienne sert toujours */ if (!lus[n] || lus[n].b !== b) lus[n] = { b, t: ouvre(b) }; return lus[n].t; };
+const texteDe = n => { const b = lsTexte(CLES[n - 1]); if (b == null) return protegees()[n] ? null : vieuxTexte(lsTexte(VIEILLES[n - 1]));   /* pas encore convertie (navigateur plein) : l'ancienne sert toujours */ if (!lus[n] || lus[n].b !== b) lus[n] = { b, t: ouvre(b) }; return lus[n].t; };
 const lire = (n = emplacement) => partie(texteDe(n));
 const abimee = n => lsTexte(CLES[n - 1]) != null && !lire(n);   // il y a une sauvegarde, mais elle ne s'ouvre pas : surtout ne pas la montrer « vide »
 const vide = n => { for (const k of [CLES[n - 1], VIEILLES[n - 1]]) try { localStorage.removeItem(k); } catch (e) { } protege(n); for (const k of [CLE_COPIES, CLE_RAPPELS]) { const o = lisObj(k); delete o[n]; metsObj(k, o); } };
@@ -3275,7 +3279,7 @@ const ecrire = (s, n) => { try { const b = ferme(JSON.stringify(s)), k = CLES[n 
 // le premier jour de cette version : une copie de secours de la partie d'avant, faite une seule fois et plus jamais touchée (ni écrite, ni effacée)
 try { if (localStorage.getItem(CLE_DERNIERE) == null) { const v = localStorage.getItem(SAVE); if (v && partie(v) && localStorage.getItem(CLE_SECOURS) == null) localStorage.setItem(CLE_SECOURS, v); localStorage.setItem(CLE_DERNIERE, '1'); } } catch (e) { }
 // une ancienne partie devient protégée : au premier lancement, ou si une vieille page y a joué depuis. On relit ce qu'on vient d'écrire avant d'y croire.
-function convertis(n) { try { const v = lsTexte(VIEILLES[n - 1]), b = lsTexte(CLES[n - 1]), fait = protegees()[n]; if (!v) return; const c = b == null ? null : lire(n);
+function convertis(n) { try { const v = vieuxTexte(lsTexte(VIEILLES[n - 1])), b = lsTexte(CLES[n - 1]), fait = protegees()[n]; if (!v) return; const c = b == null ? null : lire(n);
   if (c && !enTemps()) return localStorage.removeItem(VIEILLES[n - 1]);
   const s = partie(v), q = s && s.quand || 0; if (!s || (fait ? !enTemps() || q <= fait || (c ? q <= (c.quand || 0) : b != null) : b != null)) return;
   if (c) localStorage.setItem(SAVE + '-remplacee', b); try { localStorage.setItem(CLES[n - 1], ferme(v)); } catch (e) { if (b == null) localStorage.removeItem(CLES[n - 1]); return; }
@@ -3528,7 +3532,7 @@ const REFUS = { pas: 'Ce fichier n’est pas une sauvegarde de PokeWixel.', modi
 // lit un fichier : { o, s, vieux } si tout va bien, { non: la raison } sinon
 function lisFichier(texte) { const t = String(texte).replace(/^\ufeff/, ''); let o = null; try { o = JSON.parse(t); } catch (e) { return { non: /"jeu":\s*"PokeWixel"/.test(t) ? 'modifie' : 'pas' }; }
   if (!o || typeof o !== 'object' || o.jeu !== 'PokeWixel' && !('coffre' in o)) return { non: 'pas' }; if ((o.format | 0) > 2) return { non: 'neuf' };
-  if (!('coffre' in o) && (o.format | 0) < 2) { const s = partieDe(o); return !s ? { non: 'pas' } : enTemps() ? { o, s, vieux: true } : { non: 'vieux' }; }
+  if (!('coffre' in o) && (o.format | 0) < 2) { const s = partieDe(o); if (s) dAvant(s); return !s ? { non: 'pas' } : enTemps() ? { o, s, vieux: true } : { non: 'vieux' }; }
   let q = null; try { q = JSON.parse(ouvre(o.coffre)); } catch (e) { } const s = q && q.sauvegarde === o.sauvegarde && q.date === o.date ? partieDe({ jeu: 'PokeWixel', partie: q.partie }) : null; return s ? { o, s } : { non: 'modifie' }; }
 function telecharge(n) { const s = lire(n); if (!s) return false;
   const nom = 'PokeWixel - Sauvegarde ' + n + (s.hero && s.hero.name ? ' - ' + String(s.hero.name).replace(/[\\/:*?"<>|]/g, '').slice(0, 20) : '') + ' - ' + leJour(Date.now()).replace(/\//g, '-') + '.json';
