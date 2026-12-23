@@ -11124,15 +11124,12 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   /* l'animation de Noël (cache-fetes.js, annonce-fetes.js) : commence dès la publication, se termine toute seule le 29 décembre au soir (sa demande du 2026-12-22). */
   C.FETES = { an: 2026, debut: new Date(2026, 11, 22).getTime(), fin: new Date(2026, 11, 30).getTime(), mot: '29 décembre' }; C.fetesOuvert = () => Date.now() >= C.FETES.debut && Date.now() < C.FETES.fin;
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-23c', date: '23 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b'] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
+  C.MAJ = { id: '2026-12-23d', date: '23 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c'] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: F => ['C\'est NOËL à Aubenuée !', 'Un grand sapin, un bar,', 'et des Pokémon déguisés.'],
+    bref: F => ['Un CALENDRIER DE L\'AVENT', 'géant, à Aubenuée !', 'Une case par jour.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ...(C.noel ? [['Noël à Aubenuée', 'La ville est en fête !', '- Un GRAND sapin, des cadeaux.', '- Une crèche de Pokémon.', '- Un bar à cocktails.', '- Et une drôle de chenille…', '! Reviens la nuit : ça brille !']] : []),
+      ...(C.noel ? [['Le calendrier de l\'Avent', 'Sur la place d\'Aubenuée.', '- 31 cases, une par jour.', '- Jours ratés : on rattrape.', '- Du rare, et du bizarre.', '! Une partie par joueur.'], ['Noël à Aubenuée', 'La ville est en fête !', '- Un GRAND sapin, des cadeaux.', '- Une crèche de Pokémon.', '- Un bar à cocktails.', '- Et une drôle de chenille…', '! Reviens la nuit : ça brille !']] : []),
       ...(C.fetesOuvert() ? [['L\'animation de Noël', 'Un Pokémon rare, de couleur SECRÈTE, se cache !', '- Parle à Grelot, à Aubenuée.', '- Trouve-le 4 fois.', '- Échange-le avec un ami !', '! Fin le ' + C.FETES.mot + ', à minuit.']] : []),
-      ['Oubliée : la garantie', '1 000 pigments sur un même Pokémon : elle est à toi !', '- Le compteur est sous son nom.', ...(F.pgo > 0 ? ['- Tes anciens comptent : bouton « Anciens ».'] : ['- Page des couleurs.']), '! Tu peux l\'avoir bien avant.'],
-      ...(F.ligue ? [['Expéditions : les couleurs', 'Les boss brillent plus souvent !', '- Chromatique, super : x2.', '- Couleur secrète : x4.', '- Les oubliées : possibles !', '! Pareil pour tout le groupe.']] : []),
-      ['Réparé aujourd\'hui', '- La manette, sur ton île.', '- La Vitrine, sans souris.', '- Deux pages ouvertes ? La plus récente garde la main.', '! Pohm et Pohmotte : bons noms.'],
       ['Les Expéditions Wixel', 'Des CRISTAUX ont poussé partout !', '- Dedans : un boss.', '- À 2 ou à 4, par Internet.', '- Nouveaux toutes les 3 heures.', F.ligue ? '! Tout est dans le Manuel.' : '! D\'abord, gagne la LIGUE.'],
       ['Ce qu\'on y gagne', 'Chacun ses récompenses !', '- Le boss, à coup sûr.', '- Des Pigments, des Super Bonbons.', '- Des pierres d\'évolution.', '! 6 étoiles : une Méga-Gemme.'],
       // les événements en cours : ils partent tout seuls quand ils sont finis
@@ -12138,9 +12135,34 @@ C.STATATOR = {
     r = { haut, bas, tete, cx, mil, g: g0[mil], d: g1[mil], h: bas - haut + 1, cg: cx - demi, cd: cx + demi, bcx: (Math.min(...g0) + Math.max(...g1) + 1) / 2, larg: Math.max(...g1) - Math.min(...g0) + 1, epaule: tete + Math.round((bas - tete) * 0.42) }; REP.set(im, r); return r;
   }
 
+  /* les deux accessoires du calendrier de l'Avent (calendrier.js) : la Dinde rôtie, et la Guirlande électrique */
+  const DINDE = G(`
+    WW.............WW.
+    bWW...........WWb.
+    .bLL.........LLb..
+    ..LlL..ddd..LlL...
+    ..LllLdhhhdLllL...
+    ..oLlldhHHhdllLo..
+    .ooLlhHHHhhdlLddo.
+    .odLhHHhhhhhdLddo.
+    .oddhHhhhhhdddddo.
+    .oddhhhhhddddddoo.
+    ..ooddddddddddoo..
+    ..goooooooooooog..
+    .gGgrgGgrgGgrgGgg.
+    ..GgGGgGGgGGgGGg..`), DINDE_P = { d: '#d0782c', h: '#f0a850', H: '#fff0c0', o: '#8a4012', b: '#d8c4a0', W: '#ffffff', L: '#e08c38', l: '#ffc878', g: '#4cb85c', G: '#1f7034', r: '#f0303c' }, LAMPES = ['#ff5a4c', '#ffd84a', '#58e07c', '#5cb8ff', '#ff8ad8'];
   /* ======== poser un objet ======== */
   function porte(g, cle, rare, im, x, y, dir, t, couche) {
     const R = repere(im), cx = x + R.cx, top = y + R.tete, ph = t / 1000;
+    if (cle === 'dinde') {   // enfoncée jusqu'aux oreilles, elle fume
+      if (couche !== 1) return; let c = dessin('dinde', DINDE, DINDE_P); if (dir === 2) c = miroir('dindeM', c); const X = Math.round(cx - c.width / 2), Y = top - c.height + 6;
+      for (let k = 0; k < 3; k++) { const q = (ph * 0.55 + k / 3) % 1; g.globalAlpha = 0.75 * (1 - q); for (let i = 0; i < 3; i++) point(g, X + 5 + k * 4 + Math.sin(q * 6 + k * 2 + i) * 1.6, Y - 1 - q * 8 - i, '#ffffff'); } g.globalAlpha = 1; g.drawImage(c, X, Y); return;
+    }
+    if (cle === 'guirlande') {   // deux tours en biais autour du corps : ce qui passe derrière est dessiné avant
+      const ra = (R.d - R.g) / 2 + 2, h0 = R.bas - R.tete; for (let an = 0; an < 12.566; an += 0.09) { const s = Math.sin(an); if ((s >= 0) !== (couche === 1)) continue; point(g, cx + Math.cos(an) * ra, y + R.tete + h0 * (0.42 + an / 12.566 * 0.42) + s * 2, '#1c6e48'); }
+      for (let k = 0; k < 14; k++) { const an = k / 14 * 12.566 + 0.3, s = Math.sin(an); if ((s >= 0) !== (couche === 1)) continue; const X = Math.round(cx + Math.cos(an) * ra), Y = Math.round(y + R.tete + h0 * (0.42 + an / 12.566 * 0.42) + s * 2), on = (k + Math.floor(ph * 2.4)) % 3, l = LAMPES[k % 5]; if (on) { g.globalAlpha = 0.3; g.fillStyle = l; g.fillRect(X - 1, Y - 1, 4, 4); g.globalAlpha = 1; } g.fillStyle = on ? l : '#54465c'; g.fillRect(X, Y, 2, 2); if (on) point(g, X, Y, '#ffffff'); }
+      return;
+    }
     if (cle === 'couronne') {
       if (couche !== 1) return; const vue = dir === 3 ? 'dos' : dir === 0 ? 'face' : 'cote', D = rare ? COUR_R : COUR, P = rare ? COUR_RP : COUR_P;
       let c = dessin('co' + rare + vue, D[vue], P, false); if (dir === 2) c = miroir('co' + rare + vue + 'm', c);
@@ -12201,7 +12223,9 @@ C.STATATOR = {
   function mini(cle, rare) {
     const k = 'mini' + cle + rare; if (CACHE[k]) return CACHE[k];
     let c;
-    if (cle === 'couronne') c = dessin('co' + rare + 'face', (rare ? COUR_R : COUR).face, rare ? COUR_RP : COUR_P, false);
+    if (cle === 'dinde') c = dessin('dindeP', DINDE.map(l => l.slice(1, 8) + l.slice(9, 16)).filter((l, i) => i !== 8 && i !== 13), DINDE_P);
+    else if (cle === 'guirlande') { c = document.createElement('canvas'); c.width = 16; c.height = 14; const g = c.getContext('2d'); for (let an = 0; an < 12.566; an += 0.06) point(g, 7 + Math.cos(an) * 6, 3 + an * 0.55 + Math.sin(an) * 2, '#1c6e48'); for (let k = 0; k < 9; k++) { const an = k / 9 * 12.566 + 0.4, X = Math.round(7 + Math.cos(an) * 6), Y = Math.round(3 + an * 0.55 + Math.sin(an) * 2); g.fillStyle = '#2a1020'; g.fillRect(X - 1, Y - 1, 4, 4); g.fillStyle = LAMPES[k % 5]; g.fillRect(X, Y, 2, 2); point(g, X, Y, '#ffffff'); } }
+    else if (cle === 'couronne') c = dessin('co' + rare + 'face', (rare ? COUR_R : COUR).face, rare ? COUR_RP : COUR_P, false);
     else if (cle === 'fleurs') c = rare ? dessin('flR', FLEU_R, FLEU_RP) : dessin('flN', FLEU, FLEU_P);
     else if (cle === 'nuage') c = dessin('nu' + rare, NUAGE, rare ? NUAGE_RP : NUAGE_P);
     else if (cle === 'follet') c = dessin('fo' + rare + '00', FLAM[0], rare ? FLAM_R[0] : FLAM_P);
@@ -12628,7 +12652,7 @@ C.STATATOR = {
     const avec = (g, qui, im, x, y, dir, w, h) => { const W0 = im.naturalWidth || im.width, H0 = im.naturalHeight || im.height, t = performance.now(), k = w ? w / W0 : 1, un = c => { if (!qui) return; if (k === 1) return porte(g, qui, im, x, y, dir, t, c); g.save(); g.translate(x, y); g.scale(k, (h || H0 * k) / H0); porte(g, qui, im, 0, 0, dir, t, c); g.restore(); };
       const al = g.globalAlpha; un(0); g.globalAlpha = al; g.drawImage(im, x, y, w || W0, h || H0); un(1); g.globalAlpha = al; };
     // un objet reçu d'un ami en ligne : rien n'est cru sur parole
-    const lisObjet = v => Array.isArray(v) && CLES.includes(v[0]) && (v[1] === 0 || v[1] === 1) ? [v[0], v[1]] : null;
+    const lisObjet = v => Array.isArray(v) && (CLES.includes(v[0]) && (v[1] === 0 || v[1] === 1) || (C.COSM || []).includes(v[0]) && v[1] === 0) ? [v[0], v[1]] : null;
     // l'étoile d'un sauvage qui porte un objet : une lueur dorée sous lui, des croix d'or qui tournent au-dessus
     function lueur(g, x, y, t) { const k = 0.55 + 0.45 * Math.sin(t * 4); g.save(); g.globalAlpha = 0.35 + 0.25 * k; g.fillStyle = '#ffd94a'; g.beginPath(); g.ellipse(x, y, 9 + k * 2, 3.5 + k, 0, 0, 7); g.fill(); g.restore(); }
     function brille(g, x, y, t) { for (let i = 0; i < 4; i++) { const a = t * 1.6 + i * Math.PI / 2, r = 9 + Math.sin(t * 3 + i) * 1.5, X = Math.round(x + Math.cos(a) * r), Y = Math.round(y + Math.sin(a) * r * 0.55), s = (Math.sin(t * 5 + i * 2) > 0) ? 2 : 1;
@@ -12639,6 +12663,132 @@ C.STATATOR = {
 })();
 
 }).call(window); } catch (e) { console.error('vitrine :', e); }
+/* calendrier */ try { (function () {
+// Le calendrier de l'Avent géant d'Aubenuée (demandé le 2026-12-23) : 31 cases, une par jour de décembre. Les jours passés se rattrapent, jusqu'au départ du décor de Noël (3 janvier).
+// decor-noel.js dessine le grand panneau dans la ville et appelle C.calendrier.ouvre() ; ici : ce qu'il y a dans les cases, l'écran, et les deux accessoires pour rire (la Guirlande, la Dinde).
+// Chaque partie a son propre mélange, toujours le même.
+'use strict';
+(() => {
+  /* les deux accessoires : déclarés toute l'année, car on les garde après Noël. Ils se portent depuis le Sac (combat.js, it.cosm) ; le dessin est dans vitrine-dessins.js */
+  const COS = { guirlande: ['Guirlande électrique', 'Elle clignote autour de toi. Valide pour la mettre, sur toi ou sur ton Pokémon.'], dinde: ['La Dinde', 'Une vraie dinde rôtie, à porter sur la tête. Valide pour la mettre, sur toi ou sur ton Pokémon.'] };
+  C.COSM = Object.keys(COS);
+  C.objetsCalendrier = ITEM => { const V = __prive.VITRINE; for (const k in COS) { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'), m = V && V.mini && V.mini(k, 0); if (m) g.drawImage(m, Math.round((16 - m.width) / 2), Math.round((16 - m.height) / 2)); ITEM['cos_' + k] = { n: COS[k][0], d: COS[k][1], key: 1, cosm: k, ic: c }; } };
+  // dans le Sac : sur soi, puis sur le Pokémon qui suit, puis rangé
+  C.cosmMet = k => { const P = C.vitrine.VT().porte, a = q => P[q] && P[q][0] === k, nom = C.follow ? C.follow.name : null; let dit;
+    if (a('moi')) { P.moi = null; if (nom) { P.pok = [k, 0]; dit = nom + ' la porte ! Valide encore pour la ranger.'; } else dit = 'Rangée dans le Sac.'; } else if (a('pok')) { P.pok = null; dit = 'Rangée dans le Sac.'; } else { P.moi = [k, 0]; dit = 'Tu la portes !' + (nom ? ' Valide encore : sur ' + nom + '.' : ''); }
+    C.outilsCB.sfx('pop'); if (C.persist) C.persist(); return dit; };
+
+  C.CalendrierInit = kit => {
+    if (!C.noel || !C.echange || !C.vitrine) return null;
+    const { say, ask, F, burst, hero, persist } = kit, K = C.outilsCB, { R, text, rbox, sfx, pick, ITEM } = K, W = C.W, H = C.H, { floor, round, abs, min, max, sin, cos, PI } = Math;
+    const DEMO = location.port === '8777' && C.BR && C.BR.cal || null, CLE = DEMO ? DEMO.cle : 'pokewixel-calendrier', TOUT = 31, QUI = 'Calendrier de l\'Avent';
+
+    /* ---------- quel jour est-on ? La date du site, à l'heure de Paris : la même pour tout le monde ---------- */
+    const heure = () => DEMO && DEMO.date ? DEMO.date() : C.heureSite ? C.heureSite() : 0;
+    // [année du calendrier, cases ouvrables] ; null tant que la date est inconnue ; 0 case en dehors des fêtes
+    const quand = () => { const h = heure(); if (!h) return null; const d = new Date(h + 36e5), m = d.getUTCMonth(), j = d.getUTCDate(), a = d.getUTCFullYear(); return m === 11 ? [a, j] : m === 0 && j <= 3 ? [a - 1, TOUT] : [a, 0]; };
+
+    /* ---------- le carnet : une seule partie par joueur, et chaque case une seule fois ---------- */
+    const X = () => DEMO ? { ferme: t => t, ouvre: t => t } : C.echange.coffre, pid = () => C.echange.D().pid, NOMS = ['', '-2', '-3'].map(k => 'pokewixel-partie' + k + '-p2');
+    const lis = an => { try { const o = JSON.parse(X().ouvre(localStorage.getItem(CLE))); return o && o.a === an && o.pid ? o : null; } catch (e) { return null; } };
+    const ecris = o => { try { localStorage.setItem(CLE, X().ferme(JSON.stringify(o))); return !!lis(o.a); } catch (e) { return false; } };
+    const partie = n => { try { const t = localStorage.getItem((DEMO ? DEMO.parties : NOMS)[n - 1]), s = t && JSON.parse(X().ouvre(t)); return s && s.flags || null; } catch (e) { return null; } };
+    function qui(an) { const c = lis(an); if (c) return c; const L = []; for (let n = 1; n < 4; n++) { const f = n === (C.BR && C.BR.slot || 0) ? F : partie(n), S = f && f.cal; if (S && S.a === an && f.ech && f.ech.pid) L.push({ a: an, pid: f.ech.pid, q: S.q, o: S.o | 0, ...(S.g ? { g: S.g } : {}) }); } if (!L.length) return null; const o = L.sort((a, b) => a.q - b.q)[0]; for (const p of L) if (p.pid === o.pid) { o.o |= p.o; if (p.g) o.g = p.g; } ecris(o); return o; }
+    const bit = d => 1 << (d - 1), masque = an => { const c = lis(an), S = F.cal; return (S && S.a === an ? S.o | 0 : 0) | (c && c.pid === pid() ? c.o | 0 : 0); };
+
+    /* ---------- les surprises ---------- */
+    const DROLES = [
+      [129, 'Un Magicarpe pané', 'Il respire encore. Il te fait un clin d\'œil. Tu refermes doucement.', 'pokeball', 1],
+      [143, 'Une miette', 'Ronflex est passé avant toi. Son mot dit : « Pardon, j\'avais faim. »', 'potion', 1],
+      [100, 'Un Voltorbe', 'Ne bouge plus. Ne respire plus. BOUM. Il s\'excuse, et il te rembourse.', '₽', 135],
+      [132, 'Un cadeau vide', 'Le cadeau, c\'était l\'emballage. Métamorph est très fier de lui.', 'honorball', 1],
+      [54, 'Un Psykokwak perdu', 'Il cherchait les toilettes. Il tourne dans la case depuis le 1er décembre.', 'pokeball', 1],
+      [202, 'Un Qulbutoké', 'Il te salue. Tu le salues. Il te salue. Ça dure vingt minutes.', 'pokeball', 2],
+      [52, 'Un Miaouss louche', 'Il essaie de te vendre ta propre case. Tu négocies très bien.', '₽', 500],
+      [68, 'Le caleçon de Mackogneur', 'Taille XXXL. Avec des petits cœurs. Il est encore tiède.', 'potion', 1],
+      [39, 'Un Rondoudou', 'Il chante. Trois heures plus tard, tu as une moustache au feutre.', 'potion', 1],
+      [79, 'Un Ramoloss', 'Il te dit « Bonjour ». Il a commencé son mot en 1998.', 'pokeball', 1],
+      [109, 'Une odeur', 'Smogo habitait ici. La case sentira le vieux fromage jusqu\'en mars.', 'antidote', 1],
+      [113, 'Un œuf dur', 'Leveinard l\'a cuit avec amour. Il reste de la coquille. Et un cheveu.', 'potion', 1]];
+    const GEMMES = [134, 136, 196, 197, 470, 471, 700, 1026, 1027];
+    const graine = an => { let h = 0x2A51C0D; for (const q of 'avent' + an + pid()) h = Math.imul(h ^ q.charCodeAt(0), 0x01000193) ^ h >>> 13; return h >>> 0; };
+    const suite = an => { let s = graine(an); return () => { s = s + 0x9E3779B9 >>> 0; let h = s; h = Math.imul(h ^ h >>> 16, 0x85EBCA6B); h = Math.imul(h ^ h >>> 13, 0xC2B2AE35); return ((h ^ h >>> 16) >>> 0) / 4294967296; }; };
+    const bat = (L, r) => { for (let i = L.length - 1; i > 0; i--) { const j = floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+    /* le même nombre de belles cases pour tout le monde, dans un ordre à soi ; une seule case de chance (la gemme des Évolis, ou cinq pigments).
+       Le 12 : la Guirlande. Le 25 : la Dinde. Le 31 : le bouquet final. */
+    let paquet = null, cleP = ''; const cases = an => { const c = an + pid(); if (paquet && cleP === c) return paquet; const r = suite(an), fois = (n, f) => Array.from({ length: n }, (_, i) => f(i)), D = bat(DROLES.slice(), r), u = r(), lot = (id, q, plus) => ({ L: [[id, q]], ...plus });
+      const J = bat([...fois(7, i => ({ d: D[i] })), ...fois(5, () => lot('hyperball', 5)), ...fois(4, () => lot('superbonbon', 1)), ...fois(2, () => lot('superbonbon', 3)), ...fois(2, () => lot('superbonbon', 10, { or: 1 })), ...fois(3, () => lot('pigment', 1)), ...fois(2, () => lot('pigment', 2)), lot('pigment', 3, { or: 1 }), lot('masterball', 1, { or: 1 }), u < 0.15 ? { gem: r(), or: 2 } : u < 0.3 ? lot('pigment', 5, { or: 2 }) : lot('pigment', 3, { or: 1 })], r);
+      const P = [null]; for (let d = 1; d <= TOUT; d++) P.push(d === 12 ? { cos: 'guirlande', or: 1 } : d === 25 ? { cos: 'dinde', or: 2 } : d === TOUT ? { L: [['pigment', 3], ['masterball', 1]], or: 2, fin: 1 } : J.pop()); cleP = c; return paquet = P; };
+    const gemme = u => { const L = GEMMES.map(d => 'mega:' + d).filter(q => ITEM[q]), k = floor(u * L.length); for (let i = 0; i < L.length; i++) { const q = L[(k + i) % L.length]; if (!C.aGemme(q)) return q; } return null; };
+    // ce que contient la case d : [[objet, nombre]…] ; pour la gemme, celle qui a été donnée est retenue
+    const dedans = (an, d) => { const c = cases(an)[d]; return c.d ? [[c.d[3], c.d[4]]] : c.cos ? [['cos_' + c.cos, 1]] : c.gem != null ? [[F.cal && F.cal.g || 'pigment', F.cal && F.cal.g ? 1 : 5]] : c.L; };
+    function prends(an, d) { const c = cases(an)[d], n = lis(an); if (masque(an) & bit(d) || !n || n.pid !== pid()) return false; const S = F.cal && F.cal.a === an ? F.cal : F.cal = { a: an, q: n.q, o: 0 }, avant = n.o; n.o = masque(an) | bit(d); if (!ecris(n)) { n.o = avant; return false; } S.o = n.o;
+      if (c.gem != null) { const q = gemme(c.gem); if (q) { S.g = n.g = q; ecris(n); } } for (const [id, q] of dedans(an, d)) if (id === '₽') C.money += q; else K.give(id, q); if (c.cos && !C.vitrine.VT().porte.moi) C.vitrine.VT().porte.moi = [c.cos, 0]; persist(); return true; }
+    // un accessoire déjà sorti de sa case n'est jamais perdu
+    const rends = an => { const m = masque(an), P = cases(an); for (let d = 1; d <= TOUT; d++) if (m & bit(d) && P[d].cos && !C.bag.some(b => b.id === 'cos_' + P[d].cos)) K.give('cos_' + P[d].cos, 1); };
+    const pluriel = (n, q) => { if (q < 2) return n; return n.split(' ').map(m => /[sx]$|^(de|à|la|du)$/.test(m) ? m : m + 's').join(' '); }, nomLot = ([id, q]) => id === '₽' ? q + ' ₽' : q + ' ' + pluriel(ITEM[id].n, q);
+
+    /* ================= l'écran ================= */
+    const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; }, h1 = (a, b = 0) => { let h = Math.imul(a + 7, 0x9E3779B1) ^ Math.imul(b + 3, 0x5bd1e995); h = Math.imul(h ^ h >>> 15, 0x85EBCA6B); return ((h ^ h >>> 13) >>> 0) / 4294967296; };
+    const AMP = ['#ff5a4c', '#ffd84a', '#58e07c', '#5cb8ff', '#ff8ad8'], PAP = [['#8c1c34', '#d2303c', '#ff7a6c', '#ffe08a'], ['#125238', '#1f8a58', '#5cd08c', '#ffe08a'], ['#1c418c', '#2f70d0', '#7cb8ff', '#ffffff'], ['#a0600c', '#eaa020', '#ffd868', '#d2303c'], ['#5a2488', '#9048cc', '#c890f8', '#ffe08a'], ['#8494b8', '#dfe8f8', '#ffffff', '#d2303c']], NOIR = '#2a1020';
+    // la place de chaque case : huit par ligne, et la 31 prend deux places
+    const X0 = 9, Y0 = 23, PX = 38, PY = 29, LW = 35, LH = 26, boite = d => [X0 + (d - 1) % 8 * PX, Y0 + floor((d - 1) / 8) * PY, d === TOUT ? LW + PX : LW, LH];
+    const porte = d => { const [, , w, h] = boite(d), k = d === TOUT ? 0 : [0, 1, 3, 2, 5, 4][(d * 5 + floor((d - 1) / 8) * 2) % 6], [so, mi, cl, ru] = PAP[k]; return toile(w, h, x => { const Q = (a, b, l, m, c) => { x.fillStyle = c; x.fillRect(a, b, l, m); }; Q(0, 0, w, h, NOIR); Q(1, 1, w - 2, h - 2, mi); Q(1, 1, w - 2, 1, cl); Q(1, 1, 1, h - 2, cl); Q(w - 3, 2, 2, h - 3, so); Q(1, h - 3, w - 2, 2, so);
+      const m = d % 5; if (m === 0) for (let i = 0; i < 40; i++) { const a = 3 + floor(h1(i, d) * (w - 8)), b = 3 + floor(h1(i, d + 50) * (h - 8)); if ((a + b) % 5 === 0) Q(a, b, 2, 2, cl); } else if (m === 1) for (let a = 4; a < w - 5; a += 6) Q(a, 2, 2, h - 5, cl); else if (m === 2) for (let b = 4; b < h - 5; b += 5) for (let a = 4 + b % 2 * 3; a < w - 5; a += 6) { Q(a, b + 1, 3, 1, cl); Q(a + 1, b, 1, 3, cl); } else if (m === 3) for (let b = 2; b < h - 4; b++) for (let a = 2; a < w - 4; a++) { if ((a + b) % 10 < 3) Q(a, b, 1, 1, cl); }
+      const cx = w >> 1, cy = h >> 1, l = d === TOUT ? 25 : 12; if (d === TOUT) { Q(5, cy - 1, w - 10, 3, ru); } Q(cx - l, cy - 7, l * 2, 14, NOIR); Q(cx - l + 1, cy - 6, l * 2 - 2, 12, '#fff8e8'); Q(cx - l + 1, cy + 4, l * 2 - 2, 2, '#e8d4b0'); const s = d === TOUT ? 'LE 31' : String(d); text(x, s, cx - s.length * 4 + (d === TOUT ? 0 : 0), cy - 4, k === 5 ? '#c02c3c' : so, null); Q(w - 6, cy - 1, 3, 3, NOIR); Q(w - 6, cy - 1, 2, 2, ru);
+      for (let a = 1; a < w - 1; a++) { const n = 2 + round(sin(a * 0.7 + d) * 0.9 + h1(a >> 1, d)); Q(a, 0, 1, n, '#ffffff'); Q(a, n, 1, 1, '#c8dcf4'); } }); };
+    let PORTES = null, FOND = null;
+    const fond = () => toile(W, H, x => { const Q = (a, b, l, m, c) => { x.fillStyle = c; x.fillRect(a, b, l, m); }; Q(0, 0, W, H, '#7a4424'); for (let i = 0; i < 1500; i++) Q(floor(h1(i) * W), floor(h1(i, 9) * H), 1 + (i % 7 === 0), 1, ['#8c5230', '#6a381c', '#98603a'][i % 3]); Q(0, 0, W, 19, '#8c1626'); for (let i = -20; i < W; i += 14) for (let j = 0; j < 19; j++) Q(i + j, j, 6, 1, '#b42434'); Q(0, 18, W, 1, '#4a0c18');
+      for (let a = 0; a < W; a++) { const n = 3 + round(1.6 * sin(a * 0.42) + h1(a >> 1, 2)); Q(a, 19, 1, n, '#ffffff'); Q(a, 19 + n, 1, 1, '#d8c0b0'); } Q(0, 138, W, 42, '#5a2c14'); for (let a = 0; a < W; a++) { const n = 1 + round(0.8 * sin(a * 0.5)); Q(a, 138, 1, n + 1, '#ffffff'); }
+      rbox2(x, 5, 143, 310, 34, '#2a1020'); rbox2(x, 6, 144, 308, 32, '#ffd84a'); rbox2(x, 7, 145, 306, 30, '#fffaf0'); for (let d = 1; d <= TOUT; d++) { const [a, b, w, h] = boite(d); Q(a + 1, b + h, w, 1, '#4a2410'); Q(a + w, b + 1, 1, h, '#4a2410'); } });
+    const rbox2 = (x, a, b, w, h, c) => { x.fillStyle = c; x.fillRect(a + 1, b, w - 2, h); x.fillRect(a, b + 1, w, h - 2); };
+    const petit = (g, d, x, y) => { const q = C.dessinee && C.dessinee(d, false), im = q && q.vue(0, floor(K.t * 2.4) & 1); if (!im) return false; g.drawImage(im, round(x - im.width / 2), round(y - im.height)); return true; };
+    const lignes = (s, n) => { const L = ['']; for (const m of s.split(' ')) { const v = L[L.length - 1]; if (v && v.length + 1 + m.length > n) L.push(m); else L[L.length - 1] = v ? v + ' ' + m : m; } return L; };
+
+    // l'objet d'une case ouverte ; k : 0 à 1, il sort de sa case
+    function sort(g, an, d, k) { const [x, y, w, h] = boite(d), c = cases(an)[d], L = dedans(an, d), cx = x + (w >> 1) + 3, saut = round(sin(min(1, k) * PI) * 9); if (c.d) { g.save(); g.beginPath(); g.rect(x + 7, y - 20, w - 8, h + 19); g.clip(); petit(g, c.d[0], cx, y + h - 1 - saut); g.restore(); return; }
+      L.forEach(([id, q], i) => { const X = cx - 8 + (L.length > 1 ? (i ? 14 : -18) : q > 1 ? -5 : 0), Y = y + 5 - saut; C.icone(g, ITEM[id].ic, X, Y); if (q > 1) { const s = 'x' + q; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) C.nom(g, s, X + 14 + a, Y + 9 + b, 1, NOIR); C.nom(g, s, X + 14, Y + 9, 1, '#ffffff'); } }); }
+
+    function dessine(s) { const g = K.g, t = K.t; if (!FOND) { FOND = fond(); PORTES = [null]; for (let d = 1; d <= TOUT; d++) PORTES.push(porte(d)); } g.drawImage(FOND, 0, 0); const [an, jour] = s.q, m = s.m, A = s.a, u = A ? t - A.t : 0;
+      text(g, 'CALENDRIER DE L\'AVENT', 12, 4, '#ffffff', '#5c0f1a'); for (let i = 0; i < 19; i++) { const X = 6 + i * 13, on = (i + floor(t * 1.7)) % 3, Y = 15 + (i & 1); R(g, X, Y, 3, 3, NOIR); R(g, X, Y, 2, 2, on ? AMP[i % 5] : '#6a5060'); if (on) R(g, X, Y, 1, 1, '#ffffff'); }
+      const fx = 246, on = s.sel === TOUT; rbox(fx, 2, 70, 14, on ? '#ffffff' : '#4a0c18'); rbox(fx + 1, 3, 68, 12, on ? '#f0505a' : '#c02c3c'); text(g, 'Fermer', fx + 11, 5, '#ffffff', '#7a1420'); K.hits.push([fx - 4, 0, 76, 20, TOUT]);
+      for (let d = 1; d <= TOUT; d++) { const [x, y, w, h] = boite(d), ici = A && A.d === d, ouv = ici ? min(1, u / 0.35) : m & bit(d) ? 1 : 0, or = cases(an)[d].or; K.hits.push([x - 1, y - 1, w + 2, h + 2, d - 1]);
+        if (ouv) { R(g, x, y, w, h, NOIR); R(g, x + 1, y + 1, w - 2, h - 2, '#5c3420'); R(g, x + 1, y + 1, w - 2, 5, '#3c1e14'); R(g, x + 2, y + h - 6, w - 4, 5, '#8a5a34'); const f = or ? 0.5 + 0.2 * sin(t * 4 + d) : 0.25; g.globalAlpha = f; R(g, x + 9, y + 4, w - 12, h - 8, or ? '#ffd84a' : '#ffb45c'); g.globalAlpha = f * 0.8; R(g, x + 12, y + 2, w - 18, h - 4, or ? '#fff0a0' : '#ffb45c'); g.globalAlpha = 1; if (!ici || u > 0.2) sort(g, an, d, ici ? (u - 0.2) / 0.5 : 1); const l = max(5, round((w - 2) * (1 - ouv))); g.drawImage(PORTES[d], 0, 0, ouv < 1 ? w : 5, h, x, y, l, h);   /* ouverte : la tranche de la porte, sans numéro écrasé */ R(g, x + l, y + 1, 1, h - 2, NOIR); }
+        else { const peut = d <= jour, dx = peut && s.sel !== d - 1 && sin(t * 1.4 + d * 1.9) > 0.97 ? round(sin(t * 40)) : 0; g.drawImage(PORTES[d], x + dx, y); if (!peut) { g.globalAlpha = 0.52; R(g, x, y, w, h, '#1c1230'); g.globalAlpha = 1; } else if (d === jour) { const c = sin(t * 5) > 0 ? '#ffe98a' : '#ffffff'; R(g, x, y, w, 1, c); R(g, x, y + h - 1, w, 1, c); R(g, x, y, 1, h, c); R(g, x + w - 1, y, 1, h, c); } }
+        if (s.sel === d - 1) { const c = sin(t * 6) > 0 ? '#ffffff' : '#ffd84a'; for (const [a, b, l, k] of [[x - 2, y - 2, 9, 2], [x - 2, y - 2, 2, 8], [x + w - 7, y - 2, 9, 2], [x + w, y - 2, 2, 8], [x - 2, y + h, 9, 2], [x - 2, y + h - 6, 2, 8], [x + w - 7, y + h, 9, 2], [x + w, y + h - 6, 2, 8]]) { R(g, a - 1, b - 1, l + 2, k + 2, NOIR); } for (const [a, b, l, k] of [[x - 2, y - 2, 9, 2], [x - 2, y - 2, 2, 8], [x + w - 7, y - 2, 9, 2], [x + w, y - 2, 2, 8], [x - 2, y + h, 9, 2], [x - 2, y + h - 6, 2, 8], [x + w - 7, y + h, 9, 2], [x + w, y + h - 6, 2, 8]]) R(g, a, b, l, k, c); } }
+      // ce qui vole quand on ouvre : des paillettes ; pour les belles cases, une pluie d'or ; le 31, un feu d'artifice
+      if (A && u > 0.15) { const [x, y, w, h] = boite(A.d), c = cases(an)[A.d], n = c.or ? 34 : 14, v = u - 0.15; for (let i = 0; i < n; i++) { const a = h1(i, A.d) * PI * 2, r = (22 + h1(i, 77) * (c.or ? 90 : 34)) * min(1, v * 1.8), X = x + w / 2 + cos(a) * r, Y = y + h / 2 + sin(a) * r * 0.8 + v * v * 26; if (v < 0.7 + h1(i, 5) * 0.7) R(g, round(X), round(Y), 1 + (i & 1), 1 + (i & 1), c.or ? ['#ffd84a', '#fff6c0', '#ffffff'][i % 3] : AMP[i % 5]); }
+        if (c.fin) for (let q = 0; q < 6; q++) { const b = v - 0.3 - q * 0.38; if (b < 0 || b > 1.3) continue; const X = 30 + h1(q, 3) * 260, Y = 24 + h1(q, 4) * 70; for (let i = 0; i < 22; i++) { const a = i / 22 * PI * 2, r = 36 * (1 - (1 - min(1, b)) ** 2); g.globalAlpha = max(0, 1 - b / 1.3); R(g, round(X + cos(a) * r), round(Y + sin(a) * r + b * b * 12), 2, 2, AMP[(q + (i & 1)) % 5]); } g.globalAlpha = 1; } if (c.d && c.d[0] === 100 && v < 0.16) { g.globalAlpha = 0.8; R(g, 0, 0, W, H, '#ffffff'); g.globalAlpha = 1; } }
+      // en bas : ce que dit la case
+      const d = s.sel + 1, c = d <= TOUT ? cases(an)[d] : null, reste = compte(m, jour), pris = c && (m & bit(d)); let T, L, col = '#c02c3c';
+      if (!c) { T = reste ? 'Encore ' + reste + (reste > 1 ? ' cases à ouvrir !' : ' case à ouvrir !') : jour < TOUT ? 'Tout est ouvert : reviens demain !' : 'Tout est ouvert. Joyeuses fêtes !'; L = ['Les jours passés se rattrapent', 'jusqu\'au 3 janvier.']; }
+      else if (A && A.d === d && u < 0.3) { T = 'Case ' + d + '...'; L = []; }
+      else if (pris) { T = c.fin ? 'Le 31 : 3 Pigments et 1 Master Ball !' : c.d ? c.d[1] + ' + ' + nomLot([c.d[3], c.d[4]]) : 'Case ' + d + ' : ' + (c.cos ? ITEM['cos_' + c.cos].n + ' !' : dedans(an, d).map(nomLot).join(' et ') + ' !'); if (c.or) col = '#a86400'; L = c.d ? lignes(c.d[2], 37) : c.cos === 'dinde' ? ['Rôtie à point, à porter sur la tête.', 'Elle est rangée dans ton Sac.'] : c.cos ? ['Elle clignote autour de toi.', 'Elle est rangée dans ton Sac.'] : c.fin ? ['BONNE ANNÉE ! Merci d\'avoir joué avec', 'nous. À l\'année prochaine !'] : c.gem != null ? ['TRÈS RARE ! Presque personne ne', 'trouve ça dans sa case.'] : [MOTS[(d * 7 + an) % MOTS.length], '']; }
+      else if (d <= jour) { T = d === jour ? 'Case ' + d + ' : c\'est aujourd\'hui !' : 'Case ' + d + ' : à rattraper !'; L = ['Valide, ou touche-la, pour l\'ouvrir.', reste > 1 ? 'Il t\'en reste ' + reste + ' à ouvrir.' : '']; col = '#1c7a48'; }
+      else { const n = d - jour; T = 'Case ' + d + ' : pas encore !'; L = [n === 1 ? 'Reviens demain.' : 'Reviens dans ' + n + ' jours.', s.secoue ? SECOUE[(d + s.secoue) % SECOUE.length] : '']; col = '#5a6484'; }
+      if (s.note) { T = s.note; L = []; } text(g, T.slice(0, 38), 11, 147, col); L.slice(0, 2).forEach((l, i) => text(g, l, 11, 156 + i * 9, '#303850')); }
+    const MOTS = ['Le lutin a mis trop de scotch.', 'Emballé avec les pieds. Pour de vrai.', 'Il restait un peu de paille dedans.', 'Le papier cadeau vaut plus cher.', 'Hop, dans ton Sac !', 'Merci qui ? Merci le calendrier.', 'Tu voulais du chocolat ? Trop tard.', 'Ça valait le coup de se lever.'], SECOUE = ['Tu secoues. Ça a dit « Aïe ».', 'Tu regardes. Un œil te regarde aussi.', 'Tu tires. La case tire plus fort.', 'Tu frappes. On répond : « Occupé ! »'];
+    const compte = (m, jour) => { let n = 0; for (let d = 1; d <= jour; d++) if (!(m & bit(d))) n++; return n; };
+    function* ecran(q) { const [an, jour] = q, m0 = masque(an); let d0 = m0 & bit(max(1, jour)) ? 1 : jour; for (let d = 1; d <= jour; d++) if (!(m0 & bit(d)) && m0 & bit(jour)) { d0 = d; break; } const s = { kind: 'avent', plein: true, back: true, q, m: m0, sel: d0 - 1, a: null, secoue: 0, note: null, dessine: () => dessine(s),
+        move(d) { this.secoue = 0; const i = this.sel; if (i === TOUT) { if (d === 0) this.sel = 7; else if (d === 3) this.sel = 30; else this.sel = d === 1 ? 30 : 0; return; } const c = i % 8, l = i >> 3; if (d === 0) this.sel = i + 8 > 30 ? i + 8 === 31 ? 30 : TOUT : i + 8; else if (d === 3) this.sel = l ? i - 8 : TOUT; else if (d === 1) this.sel = i ? i - 1 : TOUT; else this.sel = i === 30 ? TOUT : i + 1; } }; sfx('noel');
+      for (;;) { K.B.screen = s; const i = yield* pick(s, 'screen'); if (i < 0 || i === TOUT) { K.B.screen = null; return null; } const d = i + 1; if (s.a && s.a.d === d && K.t - s.a.t < 0.5) continue; if (s.m & bit(d)) { sfx('tick'); continue; }
+        if (d > jour) { s.secoue++; sfx('bump'); continue; } if (!prends(an, d)) { s.m = masque(an); s.note = 'Cette case refuse de s\'ouvrir.'; sfx('bump'); continue; }
+        const c = cases(an)[d]; s.m = masque(an); s.a = { d, t: K.t }; sfx(c.or > 1 ? 'bravo' : c.or ? 'grand' : 'pop'); if (c.d) K.cry(c.d[0]); } }   // sans attendre la fin du mouvement : on peut en ouvrir plusieurs à la suite
+
+    /* ================= devant le panneau ================= */
+    const montre = q => { const n = lis(q[0]), S = F.cal; if (n && n.pid === pid() && (!S || S.a !== n.a || S.o !== masque(n.a))) { F.cal = { a: n.a, q: n.q, o: masque(n.a) }; const g = S && S.a === n.a && S.g || n.g; if (g) F.cal.g = g; n.o = F.cal.o; ecris(n); persist(); } rends(q[0]); kit.held.length = 0; K.lance(ecran(q), () => { kit.held.length = 0; }); };
+    function ouvre() { if (C.ensemble && C.ensemble.visite) return say(['C\'est le calendrier de ton ami. On n\'ouvre pas les cases des autres.', 'Le tien t\'attend chez toi !'], QUI); if (!X()) return say(['(Le calendrier se réveille. Une seconde !)'], null);
+      const q = quand(); if (!q) return say(['(Le calendrier cherche quel jour on est...)', 'Il demande la date par Internet. Attends quelques secondes, et réessaie !'], null); if (!q[1]) return say(['Toutes les cases sont fermées. Le calendrier dort jusqu\'en décembre.'], QUI);
+      const [an] = q, c = qui(an); if (c && c.pid !== pid()) return say(['Ce calendrier porte déjà un nom : celui de ta partie avec laquelle tu as commencé !', 'Un seul calendrier par personne. Sinon, il n\'y a plus de chocolats pour les autres.'], QUI); if (c) return montre(q);
+      const n = compte(0, q[1]); say(['Le CALENDRIER DE L\'AVENT géant ! 31 cases, une par jour, jusqu\'au 31 décembre.', n > 1 ? 'Tu arrives le ' + (q[1] === TOUT ? '31' : q[1]) + ' ? Pas grave ! Tu as ' + n + ' cases à ouvrir tout de suite.' : 'Reviens chaque jour en ouvrir une !'], QUI, () => ask(['Un seul calendrier par personne : c\'est bien avec CETTE partie que tu l\'ouvres ?'], QUI, ['Oui, celle-ci !', 'Pas encore'], i => { if (i) return say(['Prends ton temps. Les cases ne s\'envolent pas.'], QUI);
+        if (qui(an) || !ecris({ a: an, pid: pid(), q: heure(), o: 0 })) return say(['Le calendrier refuse d\'écrire ton nom. Recharge le jeu et réessaie !'], QUI); F.cal = { a: an, q: heure(), o: 0 }; persist(); montre(q); })); }
+    // pour le panneau de la ville : [cases ouvertes, jour]
+    let vuT = -1e9, vuQ = [0, 0]; const vu = () => { const t = performance.now(); if (t - vuT > 700) { vuT = t; try { const q = quand(); vuQ = q ? [X() ? masque(q[0]) : 0, q[1]] : [vuQ[0], 0]; } catch (e) { } } return vuQ; };
+    return { ouvre, vu, cases, prends, masque, quand, qui, compte, dedans, boite, relis() { vuT = -1e9; } };
+  };
+})();
+
+}).call(window); } catch (e) { console.error('calendrier :', e); }
 /* combat */ try { (function () {
 // Maquette « Îles Célestes » — combats 2D à l'ancienne (déroulé des jeux de la 3e génération) :
 // Attaque / Sac / Pokémon / Fuite, sprites de face et de dos, barres de PV, capture, expérience.
@@ -13688,6 +13838,7 @@ C.Combat = ui => {
     for (const m of pc) if (m.bx >= 0 && m.bx < 900 && !L[m.bx]) L[m.bx] = m; else { delete m.bx; sans.push(m); }
     if (sans.length) { let k = C.boites().b * 30, n = 0; for (const m of sans) { if (m.ho >= 0 && m.ho < 900 && !L[m.ho]) { L[m.bx = m.ho] = m; continue; } while (n < 900 && L[k]) { k = (k + 1) % 900; n++; } if (n >= 900) break; L[m.bx = k] = m; } } return L; };
   C.nomBoite = i => C.boites().n[i] || 'Boîte ' + (i + 1);
+  if (C.objetsCalendrier) C.objetsCalendrier(ITEM);   // la Guirlande et la Dinde (calendrier.js)
   if (C.objetsVitrine) C.objetsVitrine(ITEM);   // les doublons de la vitrine et les Pigments secrets (vitrine.js) : déclarés avant de relire le Sac
   const bag = C.bag = (SAVE && SAVE.bag || [['potion', 3], ['pokeball', 5]]).filter(e => ITEM[e[0]]).map(([id, q]) => ({ ...ITEM[id], id, q }));
   if (!bag.some(b => b.id === 'pc_portable')) bag.push({ ...ITEM.pc_portable, id: 'pc_portable', q: 1 });   // tout le monde l'a, même les anciennes parties
@@ -14125,6 +14276,7 @@ C.Combat = ui => {
       if (it.forme) { if (inBattle) { s.note = 'Pas en plein combat !'; continue; } if (!team.some(m => m.dex === 386)) { s.note = pc.some(m => m.dex === 386) ? 'Ton DEOXYS est dans la Boîte PC.' : it.d; continue; } const t = yield* partyScreen('Qui change de forme ?', true, j => team[j].dex === 386 ? null : 'Seulement pour Deoxys !', null, team.findIndex(m => m.dex === 386), j => team[j].dex === 386 ? 1 : 0, ['Aucun effet sur lui.', 'Il peut changer !']); if (t >= 0) yield* formeScreen(team[t]); continue; }
       if (it.chromaB) { const non = C.boostNon(inBattle, inBattle && (B.T || B.boss && !B.boss.capt)); if (non) { sfx('bump'); s.note = non; s.sur = 0; continue; } if (s.sur !== it) { s.sur = it; s.note = 'Une minute, puis 1 h de pause. Valide encore.'; continue; }
         s.sur = 0; C.boostLance(); B.screen = null; if (inBattle) B.lastAct = 0; if (!inBattle && C.persist) C.persist(); return null; }   /* en combat, il ne coûte pas le tour : on peut relancer aussitôt */
+      if (it.cosm) { s.note = inBattle ? 'Pas en plein combat !' : C.cosmMet(it.cosm); continue; }   /* la Guirlande et la Dinde : sur soi, sur son Pokémon, rangée */
       if (it.key) { s.note = it.d; continue; }
       if (it.candy) { if (inBattle) { s.note = 'Pas en plein combat !'; continue; } const t = yield* partyScreen('Qui mange le bonbon ?', true, j => team[j].hp <= 0 ? "Il est K.O. : ranime-le d'abord." : team[j].lv >= 100 ? 'Il est déjà au niveau 100.' : team[j].lv >= C.capLv() ? 'Plafond N.' + C.capLv() + (laHaut() ? ' : gagne la prochaine Arène.' : BADGES() < CAPS.length ? " : gagne d'abord le prochain badge." : !C.flags.ligue ? " : bats d'abord le Maître WiWi." : COUVERTS() < 3 ? ' : gagne la prochaine Arène.' : " : finis d'abord l'histoire.") : null); if (t >= 0) { B.screen = null; return { k: 'candy', it, t, i }; } continue; }
       if (it.stator) { if (inBattle) { s.note = 'Pas en plein combat !'; continue; } let sur = -1; const t = yield* partyScreen('Pour quel Pokémon ?', true, j => { if (team[j].stator) return 'Il a déjà son Statator.'; if (team[j].shiny) return 'Jamais sur un chromatique !'; if (sur !== j) { sur = j; return 'Définitif. Valide encore.'; } return null; }); if (t >= 0) { B.screen = null; return { k: 'stator', it, t, i }; } continue; }
@@ -27767,6 +27919,23 @@ C.NoelInit = g => {
     });
     for (let x = 40; x <= 43; x++) for (const y of [21, 22, 23]) solid[I(x, y)] = 1; }
 
+  /* ================= le calendrier de l'Avent géant (demandé le 2026-12-23) : à la place du cerisier, au bord de la place ; les cases ouvertes s'y voient (calendrier.js) ================= */
+  const CAL = [31, 35, 37]; { const i = C.objs.findIndex(o => abs(o.x + o.img.width / 2 - 520) < 14 && abs(o.by - 575) < 20 && o.img.width > 30 && o.img.width < 64 && o.img.height > 40); if (i >= 0) C.objs.splice(i, 1);
+    const CH = ['010101010010111', '010110010010010', '110001010100111', '110001010001110', '101101111001001', '111100110001110', '011100111101111', '111001010010010', '111101111101111', '111101111001110'];
+    CH[0] = '111101101101111'; CH[1] = '010110010010111'; const chiffre = (x, s, u, v, col) => { for (const q of String(s)) { const F = CH[+q]; for (let i = 0; i < 15; i++) if (F[i] === '1') P(x, u + i % 3, v + (i / 3 | 0), col); u += 4; } };
+    const COL = [['#d2303c', '#ff7a6c', '#fff4d8'], ['#1f8a58', '#5cd08c', '#fff4d8'], ['#eaa020', '#ffd868', '#7a2c10'], ['#2f70d0', '#7cb8ff', '#ffffff'], ['#f0f4ff', '#ffffff', '#c02c3c']], case1 = d => d < 31 ? [5 + (d - 1) % 7 * 10, 32 + floor((d - 1) / 7) * 10, 9, 9] : [26, 72, 28, 9], w = 80, h = 92;
+    const [c, x] = mk(w, h), PE = ['#5c3018', '#7a4424', '#96582e', '#b87440']; R(x, 2, 28, 76, 62, PE[1]); for (let i = 0; i < 240; i++) P(x, 2 + floor(hash(i, 1, 70) * 76), 28 + floor(hash(i, 2, 70) * 62), PE[i % 3 ? 2 : 0]); R(x, 2, 28, 2, 62, PE[3]); R(x, 76, 28, 2, 62, PE[0]); R(x, 0, 86, 80, 5, PE[0]); R(x, 0, 86, 80, 1, PE[3]);
+    for (let v = 0; v < 26; v++) { const l = 3 + v * 1.48; R(x, round(40 - l), 4 + v, round(l * 2), 1, v % 5 === 4 ? '#8c1626' : v % 5 === 0 ? '#e0505a' : '#c02c3c'); if (v % 5 !== 4) for (let u = -l + (floor(v / 5) % 2) * 4; u < l; u += 8) P(x, round(40 + u), 4 + v, '#8c1626'); }
+    R(x, 20, 17, 40, 11, '#1c1430'); R(x, 21, 18, 38, 9, '#fff4d8'); R(x, 21, 26, 38, 1, '#d8b888'); Object.assign(FONTE, { D: ['11.', '1.1', '1.1', '1.1', '11.'], E: ['111', '1..', '11.', '1..', '111'], M: ['1.1', '111', '111', '1.1', '1.1'] }); ecrit(x, 'DECEMBRE', 24, 20, '#a01c30');
+    const portes = []; for (let d = 1; d <= 31; d++) { const [u, v, l, m] = case1(d), [mi, cl, nu] = COL[d === 31 ? 0 : (d * 3 + floor((d - 1) / 7)) % 5]; R(x, u, v, l + 1, m + 1, '#2c1430'); R(x, u, v, l, m, mi); R(x, u, v, l, 1, cl); R(x, u, v, 1, m, cl); if (d === 31) { for (const q of [4, 21]) { R(x, u + q, v + 3, 3, 3, '#ffd84a'); P(x, u + q + 1, v + 2, '#ffd84a'); P(x, u + q + 1, v + 6, '#ffd84a'); } chiffre(x, 31, u + 11, v + 2, nu); } else chiffre(x, d, u + (d > 9 ? 1 : 3), v + 2, nu); portes.push([u + 1, v + 1, l, m]); }
+    for (const [u, a, b, r] of [[57, '#2f7ae0', '#74b4ff', '#ffe98a'], [67, '#26a062', '#6adc8c', '#ff6a62']]) { R(x, u - 1, 73, 10, 9, '#1c1836'); R(x, u, 74, 8, 7, a); R(x, u, 74, 8, 1, b); R(x, u, 74, 1, 7, b); R(x, u + 3, 74, 2, 7, r); R(x, u, 77, 8, 1, r); R(x, u + 1, 71, 2, 3, '#1c1836'); R(x, u + 5, 71, 2, 3, '#1c1836'); R(x, u + 1, 72, 2, 2, r); R(x, u + 5, 72, 2, 2, r); }
+    const [f, z] = mk(w + 2, h + 2); for (let u = 0; u < 80; u++) { const v = max(3, 4 + ceil((abs(u - 39.5) - 3) / 1.48)), n = 4 + round(sin(u * 0.55) + hash(u >> 1, 4, 71)); R(z, u + 1, v, 1, n, '#ffffff'); P(z, u + 1, v + n, '#c4d8f4'); if (u > 1 && u < 78) { const k = 1 + round(0.8 * abs(sin(u * 0.4))); R(z, u + 1, 30, 1, k, '#ffffff'); } R(z, u + 1, 86, 1, 2, '#ffffff'); }
+    function ceil(q) { return Math.ceil(max(0, q)); } const im = outline(c, '#1c1430'); im.sansFen = im.raide = true; const L = []; for (let i = 0; i < 6; i++) { L.push([4 + i * 6, 31 - i * 4 + 1, AMP[i % 5]]); L.push([76 - i * 6, 31 - i * 4 + 1, AMP[(i + 2) % 5]]); } for (let i = 0; i < 6; i++) { L.push([1, 38 + i * 9, AMP[(i + 1) % 5]]); L.push([79, 38 + i * 9, AMP[(i + 3) % 5]]); }
+    let cle = -1, vue = null; const [ouv, y] = mk(w + 2, h + 2);
+    eclaire(pose({ x: 495, y: 514, by: 607, feux: [[512, 552], [560, 552], [536, 590]] }), im, L, (c, X, Y, T) => { const q = C.calendrier ? C.calendrier.vu() : [0, 0]; if (cle !== q[0]) { cle = q[0]; y.clearRect(0, 0, w + 2, h + 2); portes.forEach(([u, v, l, m], i) => { if (!(q[0] & 1 << i)) return; R(y, u, v, l, m, '#2c1430'); R(y, u + 2, v + 1, l - 3, m - 2, '#7a4a1c'); R(y, u + 3, v + 2, l - 5, m - 4, '#ffd070'); R(y, u + 4, v + 3, max(1, l - 7), 1, '#fff4c0'); R(y, u, v, 1, m, COL[i === 30 ? 0 : ((i + 1) * 3 + floor(i / 7)) % 5][1]); }); }
+      c.drawImage(ouv, X, Y); if (q[1] && !(q[0] & 1 << q[1] - 1) && sin(T * 5) > -0.2) { const [u, v, l, m] = portes[q[1] - 1]; R(c, X + u - 1, Y + v - 1, l + 1, 1, '#ffffff'); R(c, X + u - 1, Y + v + m - 1, l + 1, 1, '#ffffff'); R(c, X + u - 1, Y + v - 1, 1, m + 1, '#ffffff'); R(c, X + u + l - 1, Y + v - 1, 1, m + 1, '#ffffff'); } c.drawImage(ETOILE, X + 34, Y - 4); }, f);
+    for (let a = CAL[0]; a <= CAL[1]; a++) for (let b = 33; b <= CAL[2]; b++) solid[I(a, b)] = 1; }
+
   /* ================= le traîneau ================= */
   { const [c, x] = mk(44, 32); cadeau(x, 5, 18, 11, 10, 1, 2); cadeau(x, 25, 17, 10, 9, 5); cadeau(x, 14, 17, 12, 13, 2, 1); R(x, 2, 14, 38, 11, '#1c1430'); R(x, 3, 15, 36, 9, '#d8303c'); R(x, 3, 15, 36, 2, '#ffd84a'); R(x, 3, 22, 36, 2, '#a01c30'); R(x, 36, 8, 5, 12, '#1c1430'); R(x, 37, 9, 3, 11, '#d8303c'); R(x, 1, 8, 5, 12, '#1c1430'); R(x, 2, 9, 3, 11, '#d8303c'); R(x, 2, 9, 3, 1, '#ffd84a'); R(x, 37, 9, 3, 1, '#ffd84a'); noeud(x, 21, 18, '#ffd84a', '#fff6b8'); for (const u of [8, 32]) R(x, u, 25, 2, 4, '#c8861c'); R(x, 2, 29, 38, 2, '#ffd84a'); R(x, 2, 31, 38, 1, '#c8861c'); R(x, 40, 26, 2, 4, '#ffd84a'); R(x, 41, 24, 2, 3, '#ffd84a');
     const [m, z] = mk(44, 32); z.translate(44, 0); z.scale(-1, 1); z.drawImage(c, 0, 0); const im = outline(m, '#1c1430'); im.sansFen = im.raide = true; pose({ x: 794, y: 429, by: 463, img: im }); solid[I(50, 28)] = solid[I(51, 28)] = 1; }
@@ -27783,7 +27952,7 @@ C.NoelInit = g => {
   inv(32, 26, 395, 'Pingoléon, deuxième roi', [['Pingoléon apporte de l\'ENCENS. En vrai, c\'est un sapin qui sent bon pour la voiture.'], ['Il refuse de porter un bonnet. Il a déjà une couronne. Il te le fait remarquer.']], (c, sx, sy, T) => { ombre(c, sx, sy, 8); habille(c, 395, sx + 8, sy + 16, 2, { pas: 0, nu: 1 }); paquet(c, sx + 15, sy + 6, 3); });
   inv(35, 25, 34, 'Nidoking, troisième roi', [['Nidoking devait apporter de la MYRRHE. Il a cherché ce que c\'était. Personne ne savait.', 'Alors il a apporté des chaussettes.'], ['Ce sont ses propres chaussettes. Le bébé pleure un peu.']], (c, sx, sy, T) => { ombre(c, sx, sy, 9); habille(c, 34, sx + 9, sy + 16, 1, { pas: 0, nu: 1 }); const x = sx - 6, y = sy + 3; R(c, x - 1, y - 1, 5, 9, '#1c1836'); R(c, x - 3, y + 5, 5, 4, '#1c1836'); R(c, x, y, 3, 7, '#e8363c'); R(c, x, y, 3, 2, '#ffffff'); R(c, x - 2, y + 6, 4, 2, '#e8363c'); });
   inv(30, 28, 179, 'Wattouat, mouton électrique', [['Wattouat joue le mouton de la crèche. C\'est lui qui fournit l\'électricité.', 'Ne le caresse pas. Vraiment. Regarde les cheveux de Capucine.'], ['Il est branché sur le sapin. Ou c\'est le sapin qui est branché sur lui. Plus personne ne sait.']], (c, sx, sy, T) => { ombre(c, sx, sy, 8); const q = habille(c, 179, sx + 8, sy + 16, 1, { pas: 0 }); if (q) for (let i = 0; i < 5; i++) { const on = (i + phase()) % 3; R(c, q[0] + 6 + i * 3, q[1] + 9 + (i & 1) * 3, 2, 2, on ? AMP[i] : '#54465c'); if (on) P(c, q[0] + 6 + i * 3, q[1] + 9 + (i & 1) * 3, '#ffffff'); } });
-  inv(33, 37, 185, 'Un sapin', [['C\'est un sapin.', 'Un sapin tout à fait normal.', '...', 'Le sapin transpire.'], ['JE SUIS UN SAPIN. Enfin... il ne l\'a pas dit. Il l\'a pensé très fort.'], ['C\'est un Simularbre. Avec une guirlande. Et une boule sur chaque bras. Il est très fier.']], (c, sx, sy, T) => { ombre(c, sx, sy, 7); const d = sin(T * 0.7) > 0.96 ? round(sin(T * 30)) : 0, q = habille(c, 185, sx + 8 + d, sy + 16, 0, { pas: 0, nu: 1 }); if (!q) return; const [X, Y, im] = q, m = X + (im.width >> 1); for (let i = 0; i < 4; i++) { R(c, m - 4, Y + 6 + i * 4, 9, 1, i & 1 ? '#ffd84a' : '#f0b428'); const on = (i + phase()) % 3; R(c, m - 3 + (i % 2) * 4, Y + 7 + i * 4, 2, 2, on ? AMP[i] : '#54465c'); } C.disc(c, X + 2, Y + 11, 2, '#e8363c'); C.disc(c, X + im.width - 3, Y + 11, 2, '#3a84f0'); c.drawImage(ETOILE, m - 6, Y - 9); });
+  inv(41, 37, 185, 'Un sapin', [['C\'est un sapin.', 'Un sapin tout à fait normal.', '...', 'Le sapin transpire.'], ['JE SUIS UN SAPIN. Enfin... il ne l\'a pas dit. Il l\'a pensé très fort.'], ['C\'est un Simularbre. Avec une guirlande. Et une boule sur chaque bras. Il est très fier.']], (c, sx, sy, T) => { ombre(c, sx, sy, 7); const d = sin(T * 0.7) > 0.96 ? round(sin(T * 30)) : 0, q = habille(c, 185, sx + 8 + d, sy + 16, 0, { pas: 0, nu: 1 }); if (!q) return; const [X, Y, im] = q, m = X + (im.width >> 1); for (let i = 0; i < 4; i++) { R(c, m - 4, Y + 6 + i * 4, 9, 1, i & 1 ? '#ffd84a' : '#f0b428'); const on = (i + phase()) % 3; R(c, m - 3 + (i % 2) * 4, Y + 7 + i * 4, 2, 2, on ? AMP[i] : '#54465c'); } C.disc(c, X + 2, Y + 11, 2, '#e8363c'); C.disc(c, X + im.width - 3, Y + 11, 2, '#3a84f0'); c.drawImage(ETOILE, m - 6, Y - 9); });
   inv(24, 35, 143, 'Ronflex Noël', [['Ho... ho... ronfl. C\'est le Père Noël de cette année. L\'autre est en vacances.', 'Il descend par la cheminée. La cheminée ne remonte pas toujours.'], ['Il devait livrer 4 000 cadeaux. Il a commencé par les boîtes de chocolats.', 'Il n\'est jamais passé aux suivantes.'], ['Sa liste dit : « Gentils : tout le monde. Méchants : la personne qui a mangé MA bûche. »', 'C\'est lui qui l\'a mangée.']], (c, sx, sy, T) => { ombre(c, sx, sy, 13); const r = sin(T * 1.3) > 0 ? 1 : 0, q = habille(c, 143, sx + 8, sy + 17, 0, { pas: 0, l: 13 }); if (!q) return; const [X, Y, im] = q, m = X + (im.width >> 1), b = tete(im).y + Y; R(c, m - 6, b + 10, 12, 3, '#ffffff'); R(c, m - 5, b + 13, 10, 2 + r, '#ffffff'); R(c, m - 3, b + 15 + r, 6, 2, '#e4ecfa'); R(c, m - 2, b + 11, 4, 1, '#c86a6a'); R(c, m - 9, Y + im.height - 7, 18, 3, '#1c1430'); R(c, m - 2, Y + im.height - 8, 5, 5, '#ffd84a'); R(c, m - 1, Y + im.height - 7, 3, 3, '#1c1430'); const u = (T * 0.5) % 1; C.R(c, m + 14 + round(u * 5), b + 2 - round(u * 10), 3, 1, '#ffffff'); C.P(c, m + 15 + round(u * 5), b + 3 - round(u * 10), '#ffffff'); C.R(c, m + 14 + round(u * 5), b + 4 - round(u * 10), 3, 1, '#ffffff'); });
   inv(49, 28, 234, 'Cerfrousse, renne remplaçant', [['Cerfrousse remplace le renne. Le nez rouge ? C\'est une ampoule. Collée. Avec de la vraie colle.'], ['Il a son permis traîneau depuis hier. Il l\'a eu au troisième essai.', 'L\'examinateur ne veut plus en parler.'], ['Le traîneau est garé devant le Centre. En double file.']], (c, sx, sy, T) => { ombre(c, sx, sy, 8); const q = habille(c, 234, sx + 8, sy + 16, 1, { pas: 0, nu: 1 }); if (!q) return; const [X, Y, im] = q, nx = X + 1, ny = Y + 13; R(c, sx + 14, sy + 8, 6, 1, '#8a5428'); if (sin(T * 3) > -0.3) { c.globalAlpha = 0.35; C.disc(c, nx, ny, 4, '#ff5a4c'); c.globalAlpha = 1; } R(c, nx - 1, ny - 1, 3, 3, '#ff3030'); P(c, nx - 1, ny - 1, '#ffd0c8'); });
   inv(42, 26, 272, 'Ludicolo, piste de danse', [['LUDICOLO ! Il danse depuis mardi. On est mercredi. De la semaine d\'après.'], ['Il n\'y a pas de musique. Il n\'en a pas besoin. La musique, c\'est lui.']], (c, sx, sy, T) => { ombre(c, sx, sy, 9); const t = floor(T * 3.4), d = [0, 1, 0, 2][t % 4]; habille(c, 272, sx + 8 + [0, -1, 0, 1][t % 4], sy + 16 - (t & 1) * 2, d, { nu: 1 }); if (t & 1) { R(c, sx - 6, sy - 8 - (t % 3), 1, 4, '#ffffff'); R(c, sx - 8, sy - 5 - (t % 3), 2, 2, '#ffffff'); } });
@@ -27800,14 +27969,15 @@ C.NoelInit = g => {
 
   /* ================= ce qu'on lit devant chaque chose ================= */
   const CAD = [['Une étiquette : « Pour Ronflex ». Le paquet est déjà vide.'], ['Une étiquette : « Ne pas secouer ». Tu secoues. Ça a dit AÏE.'], ['Une étiquette : « Pour toi ! Ouvre-le le 25. De quelle année ? Mystère. »'], ['Une étiquette : « Pour WiWi ». Le paquet a la forme exacte d\'un vélo. Et la sonnette marche.'], ['Une étiquette : « Chaussettes ». Au moins, c\'est honnête.']]; let ic = 0;
-  const face = (x, y) => { if (x === 38 && y === 31) { say(['Un joli paquet violet. Il a des yeux.', 'Le paquet te sourit. C\'est un Métamorph. Il voulait juste être offert à quelqu\'un.']); return true; } if (x === 36 && y === 31) { say(['Cette boule de Noël te regarde de travers.', 'C\'est un Voltorbe. Il se plaît bien ici. Surtout, SURTOUT, ne le décroche pas.']); return true; }
+  const face = (x, y) => { if (y === CAL[2] && x >= CAL[0] && x <= CAL[1] && C.calendrier) { C.calendrier.ouvre(); return true; } if (x === 38 && y === 31) { say(['Un joli paquet violet. Il a des yeux.', 'Le paquet te sourit. C\'est un Métamorph. Il voulait juste être offert à quelqu\'un.']); return true; } if (x === 36 && y === 31) { say(['Cette boule de Noël te regarde de travers.', 'C\'est un Voltorbe. Il se plaît bien ici. Surtout, SURTOUT, ne le décroche pas.']); return true; }
     if (x === 37 && y >= 29 && y <= 31) { say(['Le GRAND SAPIN d\'Aubenuée ! Il est tellement haut que l\'étoile a son propre code postal.', 'La fontaine est dessous. Elle a dit que ça ne la dérangeait pas. Elle reviendra après les fêtes.']); return true; }
     if (x >= 35 && x <= 39 && y >= 29 && y <= 31) { say(CAD[ic++ % CAD.length]); return true; }
     if (x >= 31 && x <= 34 && (y === 24 || y === 23)) { say(['La CRÈCHE d\'Aubenuée. Togepi dort dans la paille. Chut.', 'Écrémeuh fait le boeuf. Bourrinos fait l\'âne. Il n\'a pas eu besoin de répéter.', 'Magicarpe voulait le premier rôle. On lui a donné la mare.']); return true; }
     if (x === 43 && y === 23 || x === 42 && y === 23) { say(['Mamie Shaker jongle avec les bouteilles. Elle a 84 ans. Elle ne regarde même pas.', 'Pour commander, demande à Marcel. Elle, elle a les mains prises.'], 'Mamie Shaker'); return true; } if (x >= 40 && x <= 41 && y === 23) { carteBar(); return true; } if ((x === 50 || x === 51) && y === 28) { say(['Le traîneau de Noël. Un papier est coincé sous le ruban : « Stationnement gênant. 135 ₽. »', 'Le Père Noël a répondu au dos : « Ho ho ho non. »']); return true; } return false; };
 
   /* ================= les habitants en parlent ================= */
-  const DIT = { 'Mamie Coco': [['Un sapin ! À la place de la fontaine ! J\'avais une pièce dedans, moi. Je la récupère en janvier.'], ['Ce que je bois ? Du lait de poule. Enfin... la poule n\'est pas au courant.']], 'Plongeur Ondin': [['Ils ont mis un sapin sur ma fontaine. J\'ai plongé quand même. J\'ai des aiguilles PARTOUT.']], 'Costaud Rocco': [['C\'est MOI qui ai porté le sapin jusqu\'ici ! Tout seul ! Avec une grue.']], 'Capucine': [['Wattouat m\'a fait un câlin. Regarde mes cheveux. Ils tiennent tout seuls depuis hier.']], 'Pêcheur Gaston': [['J\'ai vu un Magicarpe avec un BONNET. On me dit d\'arrêter le bar. Mais je n\'y suis pas encore allé !']], 'Sauveteur Brice': [['Baignade interdite aux Magicarpe costumés ! Il ne m\'écoute pas. Il saute.']], 'Bûcheron Gédéon': [['Ce sapin, je ne l\'ai pas coupé. Je lui ai demandé de venir. Gentiment. Il a mis trois jours.']], 'Randonneur Basile': [['Un bar ! Enfin ! Mes mollets ont pris un chocolat chaud. Chacun le sien.']], 'Mirette': [['Mon chapeau en alu sous un bonnet de Noël : double protection. Le Pokémon du temple ne saura jamais ce que j\'ai commandé.']] };
+  const DIT = { 'Mamie Coco': [['Ce calendrier est immense ! À mon âge, je n\'atteins que le 31. J\'attends donc le 31.'], ['Un sapin ! À la place de la fontaine ! J\'avais une pièce dedans, moi. Je la récupère en janvier.'], ['Ce que je bois ? Du lait de poule. Enfin... la poule n\'est pas au courant.']], 'Plongeur Ondin': [['Ils ont mis un sapin sur ma fontaine. J\'ai plongé quand même. J\'ai des aiguilles PARTOUT.']], 'Costaud Rocco': [['C\'est MOI qui ai porté le sapin jusqu\'ici ! Tout seul ! Avec une grue.']], 'Capucine': [['Wattouat m\'a fait un câlin. Regarde mes cheveux. Ils tiennent tout seuls depuis hier.']], 'Pêcheur Gaston': [['J\'ai vu un Magicarpe avec un BONNET. On me dit d\'arrêter le bar. Mais je n\'y suis pas encore allé !']], 'Sauveteur Brice': [['Baignade interdite aux Magicarpe costumés ! Il ne m\'écoute pas. Il saute.']], 'Bûcheron Gédéon': [['Ce sapin, je ne l\'ai pas coupé. Je lui ai demandé de venir. Gentiment. Il a mis trois jours.']], 'Randonneur Basile': [['Un bar ! Enfin ! Mes mollets ont pris un chocolat chaud. Chacun le sien.']], 'Mirette': [['Mon chapeau en alu sous un bonnet de Noël : double protection. Le Pokémon du temple ne saura jamais ce que j\'ai commandé.']] };
+  { const n = npcs.find(q => q.name === 'Mamie Coco' && q.tx === 34 && q.ty === 33); if (n) { n.tx = 34; n.ty = 39; n.x = 34 * 16; n.y = 39 * 16; n.dir = 3; } }   // sa place est sous le calendrier : elle passe devant, à l'admirer
   for (const n of npcs) if (n.talk && DIT[n.name] && dansVille(n)) { n.talk = n.name === 'Mamie Coco' || n.name === 'Plongeur Ondin' ? DIT[n.name].concat(n.talk.filter(t => !t.some(q => /fontaine/.test(q)))) : DIT[n.name].concat(n.talk); } else if (n.name === 'Garde Nimbe' && n.talk) n.talk = n.talk.map(t => t.map(q => q.replace('au nord-est de la fontaine', 'au nord-est du grand sapin')));
 
   /* ================= la nuit : les lumières par-dessus l'ombre ; et quelques flocons ================= */
@@ -29735,6 +29905,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   if (C.MasudaInit && C.echange) C.mas = C.MasudaInit();   // le Nid de Mamie Coquille (masuda.js)
   if (C.ExpeInit) C.ExpeInit(C.kitJeu);
   if (C.NoelInit) C.noel = C.NoelInit(C.kitJeu);   // Noël à Aubenuée (decor-noel.js)
+  if (C.CalendrierInit) C.calendrier = C.CalendrierInit(C.kitJeu);   // le calendrier de l'Avent (calendrier.js)
   if (C.FetesInit && C.echange) C.fetes = C.FetesInit(C.kitJeu);   // la chasse des fêtes (cache-fetes.js)
   // une page restée ouverte depuis hier garde l'ancien jeu, et ses bugs déjà réparés (signalé le 2026-12-21 : téléporté sur son île, corrigé en ligne depuis le midi). De temps en temps, on compare avec ce qui est en ligne, et on propose de recharger
   { const moi = (() => { const s = document.querySelector('script[src^="celeste.js?v="]'); return s ? s.getAttribute('src').split('v=')[1] : ''; })(), lis = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.text() : ''); let vieux = false, vu = Date.now(), apres = 0, ici = 0;
