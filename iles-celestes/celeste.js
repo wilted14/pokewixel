@@ -7204,10 +7204,10 @@ const C = __prive.C = { W: 320, H: 180, TS: 16, MW: 5372, MH: 118, OW: 504, OH: 
 'use strict';
 (() => {
   const C = __prive.C, E = C.expe = C.expe || {}, { floor } = Math;
-  /* ---------- les taux choisis par la personne le 2026-12-22 ; couleurs augmentées le 2026-12-23 (chromatique et super x2, secrète x4, et les oubliées, qui ne sortaient jamais ici) ---------- */
-  E.TAUX = { 4: { part: 55, pig: 1, bonbons: [3, 6], pierres: [1, 1], gemme: 100, secret: 600, chroma: 50, sup: 100, rare: 2500, oubli: 5000 }, 5: { part: 30, pig: 2, bonbons: [6, 10], pierres: [1, 2], gemme: 60, secret: 400, chroma: 30, sup: 60, rare: 2000, oubli: 4000 }, 6: { part: 15, pig: 3, bonbons: [12, 18], pierres: [2, 3], gemme: 30, secret: 300, chroma: 15, sup: 30, rare: 1500, oubli: 3000 },
+  /* ---------- les taux choisis par la personne le 2026-12-22 ; couleurs augmentées le 2026-12-23 (chromatique et super x2, secrète x4, et les oubliées, qui ne sortaient jamais ici) ; chromatique et super encore x2,5 le 2026-12-24 (réglage « Généreux ») ---------- */
+  E.TAUX = { 4: { part: 55, pig: 1, bonbons: [3, 6], pierres: [1, 1], gemme: 100, secret: 600, chroma: 20, sup: 40, rare: 2500, oubli: 5000 }, 5: { part: 30, pig: 2, bonbons: [6, 10], pierres: [1, 2], gemme: 60, secret: 400, chroma: 12, sup: 25, rare: 2000, oubli: 4000 }, 6: { part: 15, pig: 3, bonbons: [12, 18], pierres: [2, 3], gemme: 30, secret: 300, chroma: 6, sup: 12, rare: 1500, oubli: 3000 },
     /* 7 : le GROS cristal de Méga-Tokorico (sa demande du 2026-12-22) : 5 Pigments au lieu de 3, un peu plus de chances pour la Méga-Gemme d'Évoli et pour les couleurs */
-    7: { part: 0, pig: 5, bonbons: [12, 18], pierres: [2, 3], gemme: 20, secret: 250, chroma: 10, sup: 20, rare: 1250, oubli: 2500 } };
+    7: { part: 0, pig: 5, bonbons: [12, 18], pierres: [2, 3], gemme: 20, secret: 250, chroma: 4, sup: 8, rare: 1250, oubli: 2500 } };
   E.GROS = 0.04;   // 4 % depuis le 2026-12-23 (2 % avant) : chaque cristal a 4 chances sur 100 d'être le gros ; jamais deux à la fois
   E.PIG1 = 10;   // la première victoire du jour, quelles que soient les étoiles
   E.COULE = { 4: 'glace', 5: 'violet', 6: 'rouge', 7: 'or' };   // la couleur du cristal dit ses étoiles, jamais l'aura : l'alpha est une surprise
@@ -11334,11 +11334,12 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.FETES = { an: 2026, debut: new Date(2026, 11, 22).getTime(), fin: new Date(2026, 11, 30).getTime(), mot: '29 décembre' }; C.fetesOuvert = () => Date.now() >= C.FETES.debut && Date.now() < C.FETES.fin;
   C.VOEUX = Date.UTC(2026, 11, 25, 23);   // la carte de vœux (joyeux-noel.js) : le 25 à minuit, heure de Paris
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-24c', date: '24 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c', '2026-12-23d', '2026-12-24a', '2026-12-24b'], deja: F => F.ou && F.ou.o ? [] : ['2026-12-23d', '2026-12-24a', '2026-12-24b'] /* deja : qui a lu ces messages-là n'en a pas de nouveau (rien de neuf pour qui n'est pas encore aux Terres Oubliées) */ /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
+  C.MAJ = { id: '2026-12-24d', date: '24 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c', '2026-12-23d', '2026-12-24a', '2026-12-24b', '2026-12-24c'], deja: F => F.ligue ? [] : ['2026-12-23d', '2026-12-24a', '2026-12-24b', '2026-12-24c'] /* deja : qui a lu ces messages-là n'en a pas de nouveau (rien de neuf pour qui n'a pas encore gagné la Ligue) */ /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: F => F.ou && F.ou.o ? ['Safari : la capture des', 'deux DOMINANTS est réparée.', 'Affaiblis-les d\'abord !'] : ['Joyeux Noël !', 'Le calendrier de l\'Avent', 't\'attend, à Aubenuée.'],
+    bref: F => F.ligue ? ['Expéditions Wixel : bien plus', 'de boss CHROMATIQUES !', 'Surtout les MÉGA.'] : ['Joyeux Noël !', 'Le calendrier de l\'Avent', 't\'attend, à Aubenuée.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ...(F.ou && F.ou.o ? [['Safari : le 8e étage', 'Le PREMIER MATIN est ouvert !', '- Il faut gagner TROIS Ligues.', '- Six îles, et des évolutions rares.', '- Des LETTRES qui volent.', '! Et quelqu\'un de tout ROSE.'], ['Deux dominants au Safari', 'Deux nouvelles MÉGA !', '- Étage 6 : DESSÉLIANDE.', '- Étage 7 : ENGLOUTYRAN.', '- Même chromatiques, il faut les affaiblir.', '! {R} relance le combat.']] : []),
+      ...(F.ligue ? [['Des boss qui brillent', 'Dans les Expéditions Wixel :', '- Bien plus de CHROMATIQUES,', '- et de SUPER CHROMATIQUES.', '- Plus d\'étoiles, plus de chances.', '! Les MÉGA brillent souvent.']] : []),
+      ...(F.ou && F.ou.o ? [['Deux dominants au Safari', 'Deux nouvelles MÉGA !', '- Étage 6 : DESSÉLIANDE.', '- Étage 7 : ENGLOUTYRAN.', '- Même chromatiques, il faut les affaiblir.', '! {R} relance le combat.']] : []),
       ...(Date.now() < C.VOEUX ? [['JOYEUX NOËL !', 'Une carte t\'attend au lancement.', '- Ouvre ton cadeau !', '- Un Bonnet à porter, sur toi ou sur ton Pokémon.', '! Jusqu\'au 25, à minuit.']] : []),
       ...(C.noel ? [['Le calendrier de l\'Avent', 'Sur la place d\'Aubenuée.', '- 31 cases, une par jour.', '- Jours ratés : on rattrape.', '- Du rare, et du bizarre.', '! Une partie par joueur.'], ['Noël à Aubenuée', 'La ville est en fête !', '- Un GRAND sapin, une crèche.', '- Un bar à cocktails.', '! Reviens la nuit : ça brille !']] : []),
       ...(C.fetesOuvert() ? [['L\'animation de Noël', 'Un Pokémon rare, de couleur SECRÈTE, se cache !', '- Parle à Grelot, à Aubenuée.', '- Trouve-le 4 fois.', '- Échange-le avec un ami !', '! Fin le ' + C.FETES.mot + ', à minuit.']] : []),
@@ -11535,7 +11536,7 @@ C.MANUEL = u => {
       ['Se préparer', 'La salle montre le boss :', '- ses types, son talent, sa nature,', '- et ses points faibles.', '- Mon PC : change de Pokémon.', '! Sans plan, ça finit mal.'],
       ['Le combat', '- 20 secondes pour choisir.', '- Soutien : 3 cris par joueur.', '- K.O. ? Tu reviens vite.', '- La jauge orange, c\'est le temps.', '! Vide ? Le cristal se referme.'],
       ['Le bouclier', 'Le boss s\'en entoure.', '- Un coup casse UNE barre.', '- Super efficace : DEUX barres.', '- Cassé ? Le boss est sonné !', '! Les statuts ne le traversent pas.'],
-      ['La couleur du boss', 'La même pour toute l\'équipe !', '- Chromatique chez un ? Chez tous.', '! Les couleurs secrètes aussi.'],
+      ['La couleur du boss', 'La même pour toute l\'équipe !', '- Chromatique chez un ? Chez tous.', '- Plus d\'étoiles, plus de chances.', '! Les couleurs secrètes aussi.'],
       ['Une partie, une place', 'Ta partie est ouverte 2 fois ?', '- La plus récente reste.', '- L\'autre quitte le groupe.', '! Ferme les vieilles pages.'],
       ['Si quelqu\'un s\'en va', '- La salle reste ouverte.', '- Le suivant la garde.', '- Pour revenir : touche le cristal.', '! Personne ne refait rien.'],
       ['Les récompenses', 'Chacun les siennes !', '- Le boss : attrapé à coup sûr.', '- 10 Pigments, 1 fois par jour.', '- Super Bonbons et pierres.', '! 6 étoiles : sa Méga-Gemme.'],
@@ -28669,7 +28670,7 @@ C.NoelInit = g => {
       hi: ['Je le savais ! Tu es venu. Et tu vas marcher dans une flaque. Demain. Ou après-demain.', 'Un Absol m\'a confié cette Absolite. Il annonce les catastrophes. Moi aussi, mais je suis moins jolie.'],
       after: [['Absol ne porte pas malheur : il prévient. C\'est les gens qui n\'écoutent pas.', 'Tu cherches d\'autres gemmes ? Les champions en donnent aussi, quand on les bat. Ça, tout le monde peut le prédire.'], ['Ta prochaine Ball va... bouger. Voilà. C\'est cent pièces.']] },
     // --- les Méga de Légendes Z-A et de son extension (2026-12-12) ---
-    { id: 'za_melodelfe', at: [77, 12], sh: 1, ch: 1, name: 'Astronome Lunette', g: ['36'],
+    { id: 'za_melodelfe', at: [78, 11], sh: 1, ch: 1, name: 'Astronome Lunette', g: ['36'],
       hi: ['Je compte les étoiles. J\'en suis à quatre. Après, je m\'endors toujours.', 'Un Mélodelfe est descendu de la lune avec cette Mélodelfite. Il l\'a oubliée en repartant. Tiens !'],
       after: [['Les Mélodelfe dansent au pied du Mont Kiaï, les nuits calmes. Ils sont rares, et ils dansent très mal.'], ['Quatre étoiles... Zzz... Hein ? Une !']] },
     { id: 'za_mistigrix', at: [74, 29], sh: 2, ch: 9, name: 'Papi Moustache', g: ['678'],
