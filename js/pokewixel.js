@@ -2275,6 +2275,11 @@ const FRM = {
   "10902": {"name":"Prismillon","base":666,"forme":"Fantaisie","types":["Insecte","Vol"],"stats":{"pv":80,"atk":52,"def":50,"spa":90,"spd":50,"spe":89},"exp":185,"catch":45,"gender":4,"learn":[[0,"gust"],[1,"poison-powder"],[1,"stun-spore"],[1,"sleep-powder"],[1,"struggle-bug"],[12,"light-screen"],[17,"psybeam"],[21,"supersonic"],[25,"draining-kiss"],[31,"safeguard"],[35,"bug-buzz"],[45,"quiver-dance"],[50,"hurricane"]],"evo":[]},
   "10127": {"name":"Froussardine","base":746,"forme":"Forme Banc","types":["Eau"],"stats":{"pv":45,"atk":140,"def":130,"spa":140,"spd":135,"spe":30},"exp":217,"catch":60,"gender":4,"learn":[[1,"growl"],[1,"water-gun"],[4,"helping-hand"],[8,"beat-up"],[12,"brine"],[16,"tearful-look"],[20,"dive"],[24,"soak"],[28,"uproar"],[32,"aqua-tail"],[36,"aqua-ring"],[40,"endeavor"],[44,"hydro-pump"],[48,"double-edge"]],"evo":[]},
   "10184": {"name":"Salarsen","base":849,"forme":"Forme Grave","types":["Électrik","Poison"],"stats":{"pv":75,"atk":98,"def":70,"spa":114,"spd":70,"spe":75},"exp":176,"catch":45,"gender":4,"learn":[[0,"spark"],[1,"leer"],[1,"growl"],[1,"acid"],[1,"thunder-shock"],[1,"flail"],[1,"acid-spray"],[1,"belch"],[1,"noble-roar"],[1,"nuzzle"],[1,"tearful-look"],[4,"charge"],[8,"shock-wave"],[12,"scary-face"],[16,"taunt"],[24,"screech"],[28,"swagger"],[32,"toxic"],[36,"discharge"],[40,"poison-jab"],[48,"boomburst"],[52,"magnetic-flux"]],"evo":[]},
+  "10903": {"name":"Zarbi","base":201,"forme":"W","types":["Psy"],"stats":{"pv":48,"atk":72,"def":48,"spa":72,"spd":48,"spe":48},"exp":118,"catch":225,"gender":-1,"learn":[[1,"hidden-power"]],"evo":[]},
+  "10904": {"name":"Zarbi","base":201,"forme":"I","types":["Psy"],"stats":{"pv":48,"atk":72,"def":48,"spa":72,"spd":48,"spe":48},"exp":118,"catch":225,"gender":-1,"learn":[[1,"hidden-power"]],"evo":[]},
+  "10905": {"name":"Zarbi","base":201,"forme":"X","types":["Psy"],"stats":{"pv":48,"atk":72,"def":48,"spa":72,"spd":48,"spe":48},"exp":118,"catch":225,"gender":-1,"learn":[[1,"hidden-power"]],"evo":[]},
+  "10906": {"name":"Zarbi","base":201,"forme":"E","types":["Psy"],"stats":{"pv":48,"atk":72,"def":48,"spa":72,"spd":48,"spe":48},"exp":118,"catch":225,"gender":-1,"learn":[[1,"hidden-power"]],"evo":[]},
+  "10907": {"name":"Zarbi","base":201,"forme":"L","types":["Psy"],"stats":{"pv":48,"atk":72,"def":48,"spa":72,"spd":48,"spe":48},"exp":118,"catch":225,"gender":-1,"learn":[[1,"hidden-power"]],"evo":[]},
   "1017": {"name":"Ogerpon","types":["Plante"],"stats":{"pv":80,"atk":120,"def":84,"spa":60,"spd":96,"spe":110},"exp":275,"catch":5,"gender":8,"learn":[[1,"vine-whip"],[1,"leech-seed"],[1,"quick-attack"],[1,"follow-me"],[6,"focus-energy"],[12,"growth"],[18,"slam"],[24,"low-sweep"],[36,"throat-chop"],[42,"synthesis"],[48,"spiky-shield"],[54,"power-whip"],[60,"superpower"],[66,"wood-hammer"]],"evo":[]},
   "793": {"name":"Zéroïd","types":["Roche","Poison"],"stats":{"pv":109,"atk":53,"def":47,"spa":127,"spd":131,"spe":103},"exp":257,"catch":45,"gender":-1,"learn":[[1,"pound"],[1,"wrap"],[5,"acid"],[10,"tickle"],[15,"acid-spray"],[20,"clear-smog"],[25,"guard-split"],[25,"power-split"],[30,"venoshock"],[35,"headbutt"],[40,"toxic-spikes"],[45,"venom-drench"],[50,"power-gem"],[55,"stealth-rock"],[60,"mirror-coat"],[65,"wonder-room"],[70,"head-smash"]],"evo":[]},
   "794": {"name":"Mouscoto","types":["Insecte","Combat"],"stats":{"pv":107,"atk":139,"def":139,"spa":53,"spd":53,"spe":79},"exp":257,"catch":45,"gender":-1,"learn":[[1,"harden"],[5,"taunt"],[10,"fell-stinger"],[15,"vital-throw"],[20,"bulk-up"],[25,"endure"],[30,"reversal"],[35,"mega-punch"],[40,"lunge"],[45,"focus-energy"],[50,"dynamic-punch"],[55,"counter"],[60,"hammer-arm"],[65,"superpower"],[70,"focus-punch"]],"evo":[]},
@@ -2284,7 +2289,9 @@ const FRM = {
   "798": {"name":"Katagami","types":["Plante","Acier"],"stats":{"pv":59,"atk":181,"def":131,"spa":59,"spd":31,"spe":109},"exp":257,"catch":45,"gender":-1,"learn":[[1,"fury-cutter"],[1,"vacuum-wave"],[5,"razor-leaf"],[10,"false-swipe"],[15,"cut"],[20,"air-cutter"],[25,"aerial-ace"],[30,"detect"],[35,"night-slash"],[40,"synthesis"],[50,"defog"],[55,"leaf-blade"],[60,"sacred-sword"],[65,"swords-dance"],[70,"guillotine"]],"evo":[]},
   "803": {"name":"Vémini","types":["Poison"],"stats":{"pv":67,"atk":73,"def":67,"spa":73,"spd":67,"spe":73},"exp":189,"catch":45,"gender":-1,"learn":[[1,"growl"],[1,"acid"],[1,"peck"],[1,"helping-hand"],[1,"dragon-pulse"],[7,"fury-attack"],[14,"fell-stinger"],[21,"charm"],[28,"venoshock"],[35,"venom-drench"],[42,"nasty-plot"],[49,"poison-jab"],[56,"gastro-acid"],[63,"toxic"]],"evo":[{"to":804,"level":50}]},
   "804": {"name":"Mandrillon","types":["Poison","Dragon"],"stats":{"pv":73,"atk":73,"def":73,"spa":127,"spd":73,"spe":121},"exp":243,"catch":45,"gender":-1,"learn":[[0,"air-cutter"],[1,"growl"],[1,"acid"],[1,"peck"],[1,"helping-hand"],[1,"air-cutter"],[1,"air-slash"],[1,"dragon-pulse"],[7,"fury-attack"],[14,"fell-stinger"],[21,"charm"],[28,"venoshock"],[35,"venom-drench"],[42,"nasty-plot"],[49,"poison-jab"],[56,"gastro-acid"],[63,"toxic"],[70,"dragon-rush"]],"evo":[]},
-  "806": {"name":"Pierroteknik","types":["Feu","Spectre"],"stats":{"pv":53,"atk":127,"def":53,"spa":151,"spd":79,"spe":107},"exp":257,"catch":30,"gender":-1,"learn":[[1,"fire-spin"],[1,"astonish"],[5,"light-screen"],[10,"ember"],[15,"night-shade"],[20,"confuse-ray"],[25,"magic-coat"],[30,"incinerate"],[35,"hypnosis"],[40,"mystical-fire"],[45,"shadow-ball"],[50,"calm-mind"],[55,"will-o-wisp"],[60,"trick"],[65,"fire-blast"]],"evo":[]}
+  "806": {"name":"Pierroteknik","types":["Feu","Spectre"],"stats":{"pv":53,"atk":127,"def":53,"spa":151,"spd":79,"spe":107},"exp":257,"catch":30,"gender":-1,"learn":[[1,"fire-spin"],[1,"astonish"],[5,"light-screen"],[10,"ember"],[15,"night-shade"],[20,"confuse-ray"],[25,"magic-coat"],[30,"incinerate"],[35,"hypnosis"],[40,"mystical-fire"],[45,"shadow-ball"],[50,"calm-mind"],[55,"will-o-wisp"],[60,"trick"],[65,"fire-blast"]],"evo":[]},
+  "789": {"name":"Cosmog","types":["Psy"],"stats":{"pv":43,"atk":29,"def":31,"spa":29,"spd":31,"spe":37},"exp":40,"catch":45,"gender":-1,"learn":[[1,"teleport"],[1,"splash"]],"evo":[]},
+  "799": {"name":"Engloutyran","types":["Ténèbres","Dragon"],"stats":{"pv":223,"atk":101,"def":53,"spa":97,"spd":53,"spe":43},"exp":257,"catch":45,"gender":-1,"learn":[[1,"bite"],[1,"dragon-tail"],[5,"stockpile"],[5,"swallow"],[10,"knock-off"],[15,"stomp"],[20,"stomping-tantrum"],[25,"wide-guard"],[30,"crunch"],[35,"body-slam"],[40,"gastro-acid"],[45,"hammer-arm"],[50,"heavy-slam"],[55,"dragon-rush"],[60,"belch"],[65,"thrash"],[70,"giga-impact"]],"evo":[]}
 };
 const FRM_APP = {
   "10238": ["2m23242t9tb22w0oeb0p5w7q0s0t4s6x0x138a606137as1b389za38hb33d8j653g5l2b3k9m86e46qb08921dff9","",""],
@@ -2342,6 +2349,11 @@ const FRM_APP = {
   "10902": ["7i2l243x0a0b0c5s0f6db22w5u0n0o0p5w0q0s0w0x1012131415186019611b6f1g1hbj3a645k3d5q8j444565ao1n2b465r471u3p5p1z8x686n696q4e216r","",""],
   "10127": ["2m4h4i4j250c0f4o0o0p0q0s6w0x10121314153118604v4x1b53547abv9h651u5c2d1z5e4d5g","",""],
   "10184": ["2g2h2i2k2m247374759v2w0o0p5w0q0s0t0x0y12138e60196z1b1d396fa4ec7w6g3g6h8v2b829e8w7e1r1s8l1uap9m8m5p7h86f28p9i8q6o8s2122b9","",""],
+  "10903": ["","",""],
+  "10904": ["","",""],
+  "10905": ["","",""],
+  "10906": ["","",""],
+  "10907": ["","",""],
   "1017": ["018c2m8z2q3x0o0p770s26913z0w0x0y0z138e60191b781d391f3c1j1k653g801n2b591o1q7f1y8obk2e20892122","",""],
   "793": ["03057374750c5s0f0h0id55v0o2y0p0q7q0s0t3z0x10131415168a181ba0a11f3c1m2959co6k9e5a1q7eac1say1u1v9m1z8x4cagbl","",""],
   "794": ["c34g2i05250c0f7p0o2y0p0q0s0v0z10131415181b79396f3ca54455cd6g3g298v2b5a965r5nbz1u2d1xca1zci9a2ecj4e","","3s01"],
@@ -2351,7 +2363,9 @@ const FRM_APP = {
   "798": ["0c6c0f0o0p0q0s0w0x1013141518391f5q8j457dao6i2be71u1zbk9pdk","","6n19"],
   "803": ["9c0o0p0q0s0t0x13141531186z1b5k7a6h9e1s1u1v1z","",""],
   "804": ["3w9c9k24730f2v2w7p6v0o0p5w0q0s0t910v0x13141531186z361b5k3d3e3f7b4565bd6h5l6i2b3keu6k9e1s1u1v9m483p3r861z6n6o9p3t4d4e","",""],
-  "806": ["2h9k243x0c5s0fb5d90o0p5w0q7q0s0x101314158a8e18196z367u1b78a21f3b9l6g3g7d5l3k59ac5n3m3nay1uap1zba","",""]
+  "806": ["2h9k243x0c5s0fb5d90o0p5w0q7q0s0x101314158a8e18196z367u1b78a21f3b9l6g3g7d5l3k59ac5n3m3nay1uap1zba","",""],
+  "789": ["","",""],
+  "799": ["2g2k9k242s250c0f2v0m0o2y0p5w0q0s0t0v0x1314153118361b393c5q3e7b556g3gcw7d8k295l3h8v3keu5a965n1s1u2dca49869a4c5o9b89bl","",""]
 };
 const FRM_TAL = {
   "10238": {"n":["illusion"]},
@@ -2409,6 +2423,11 @@ const FRM_TAL = {
   "10902": {"n":["shield-dust","compound-eyes"],"h":"friend-guard"},
   "10127": {"n":["schooling"]},
   "10184": {"n":["punk-rock","minus"],"h":"technician"},
+  "10903": {"n":["levitate"]},
+  "10904": {"n":["levitate"]},
+  "10905": {"n":["levitate"]},
+  "10906": {"n":["levitate"]},
+  "10907": {"n":["levitate"]},
   "1017": {"n":["defiant"]},
   "793": {"n":["beast-boost"]},
   "794": {"n":["beast-boost"]},
@@ -2418,12 +2437,14 @@ const FRM_TAL = {
   "798": {"n":["beast-boost"]},
   "803": {"n":["beast-boost"]},
   "804": {"n":["beast-boost"]},
-  "806": {"n":["beast-boost"]}
+  "806": {"n":["beast-boost"]},
+  "789": {"n":["unaware"]},
+  "799": {"n":["beast-boost"]}
 };
 const FRM_NOMS = {
   "surge-surfer": {"name":"Surf Caudal","desc":"La Vitesse du Pokémon est doublée sur un champ électrifié."},
-  "galvanize": {"name":"Peau Électrique","desc":"Les capacités de type Normal deviennent de type\\nÉlectrik. Leur puissance augmente légèrement."},
   "power-of-alchemy": {"name":"Osmose","desc":"Le Pokémon acquiert le talent d’un allié mis K.O."},
+  "galvanize": {"name":"Peau Électrique","desc":"Les capacités de type Normal deviennent de type\\nÉlectrik. Leur puissance augmente légèrement."},
   "pastel-veil": {"name":"Voile Pastel","desc":"Protège le Pokémon et ses alliés contre toutes les altérations de statut liées à l’empoisonnement."},
   "gorilla-tactics": {"name":"Entêtement","desc":"Augmente l’Attaque, mais empêche d’utiliser toute autre capacité que celle utilisée en premier par le Pokémon."},
   "quick-draw": {"name":"Tir Vif","desc":"Permet parfois au Pokémon d’agir en premier."},
@@ -2488,7 +2509,12 @@ const FORMES = {
   10901: [666,"Poké Ball",1077],
   10902: [666,"Fantaisie",1078],
   10127: [746,"Forme Banc",1079],
-  10184: [849,"Forme Grave",1080]
+  10184: [849,"Forme Grave",1080],
+  10903: [201,"W",1081],
+  10904: [201,"I",1082],
+  10905: [201,"X",1083],
+  10906: [201,"E",1084],
+  10907: [201,"L",1085]
 };
 
 return { FRM, FRM_APP, FRM_TAL, FRM_NOMS, FORMES }; })();
