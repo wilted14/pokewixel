@@ -11123,12 +11123,14 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.weekOuvert = () => Date.now() < C.WEEK.fin; C.weekPour = F => C.weekOuvert() && !(F.dons && F.dons.week === C.WEEK.id);   // weekPour : encore à prendre, pour cette partie
   /* l'animation de Noël (cache-fetes.js, annonce-fetes.js) : commence dès la publication, se termine toute seule le 29 décembre au soir (sa demande du 2026-12-22). */
   C.FETES = { an: 2026, debut: new Date(2026, 11, 22).getTime(), fin: new Date(2026, 11, 30).getTime(), mot: '29 décembre' }; C.fetesOuvert = () => Date.now() >= C.FETES.debut && Date.now() < C.FETES.fin;
+  C.VOEUX = Date.UTC(2026, 11, 25, 23);   // la carte de vœux (joyeux-noel.js) : le 25 à minuit, heure de Paris
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-23d', date: '23 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c'] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
+  C.MAJ = { id: '2026-12-24a', date: '24 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c', '2026-12-23d'], deja: ['2026-12-23d'] /* deja : qui a lu ce message-là n'en a pas de deuxième ; la carte de vœux suffit */ /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
     bref: F => ['Un CALENDRIER DE L\'AVENT', 'géant, à Aubenuée !', 'Une case par jour.'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
-      ...(C.noel ? [['Le calendrier de l\'Avent', 'Sur la place d\'Aubenuée.', '- 31 cases, une par jour.', '- Jours ratés : on rattrape.', '- Du rare, et du bizarre.', '! Une partie par joueur.'], ['Noël à Aubenuée', 'La ville est en fête !', '- Un GRAND sapin, des cadeaux.', '- Une crèche de Pokémon.', '- Un bar à cocktails.', '- Et une drôle de chenille…', '! Reviens la nuit : ça brille !']] : []),
+      ...(Date.now() < C.VOEUX ? [['JOYEUX NOËL !', 'Une carte t\'attend au lancement.', '- Ouvre ton cadeau !', '- Un Bonnet à porter, sur toi ou sur ton Pokémon.', '! Jusqu\'au 25, à minuit.']] : []),
+      ...(C.noel ? [['Le calendrier de l\'Avent', 'Sur la place d\'Aubenuée.', '- 31 cases, une par jour.', '- Jours ratés : on rattrape.', '- Du rare, et du bizarre.', '! Une partie par joueur.'], ['Noël à Aubenuée', 'La ville est en fête !', '- Un GRAND sapin, une crèche.', '- Un bar à cocktails.', '! Reviens la nuit : ça brille !']] : []),
       ...(C.fetesOuvert() ? [['L\'animation de Noël', 'Un Pokémon rare, de couleur SECRÈTE, se cache !', '- Parle à Grelot, à Aubenuée.', '- Trouve-le 4 fois.', '- Échange-le avec un ami !', '! Fin le ' + C.FETES.mot + ', à minuit.']] : []),
       ['Les Expéditions Wixel', 'Des CRISTAUX ont poussé partout !', '- Dedans : un boss.', '- À 2 ou à 4, par Internet.', '- Nouveaux toutes les 3 heures.', F.ligue ? '! Tout est dans le Manuel.' : '! D\'abord, gagne la LIGUE.'],
       ['Ce qu\'on y gagne', 'Chacun ses récompenses !', '- Le boss, à coup sûr.', '- Des Pigments, des Super Bonbons.', '- Des pierres d\'évolution.', '! 6 étoiles : une Méga-Gemme.'],
@@ -12151,9 +12153,16 @@ C.STATATOR = {
     ..goooooooooooog..
     .gGgrgGgrgGgrgGgg.
     ..GgGGgGGgGGgGGg..`), DINDE_P = { d: '#d0782c', h: '#f0a850', H: '#fff0c0', o: '#8a4012', b: '#d8c4a0', W: '#ffffff', L: '#e08c38', l: '#ffc878', g: '#4cb85c', G: '#1f7034', r: '#f0303c' }, LAMPES = ['#ff5a4c', '#ffd84a', '#58e07c', '#5cb8ff', '#ff8ad8'];
+  // le bonnet de Noël (joyeux-noel.js) : l, la largeur du bord ; d, le pompon à droite
+  function bonnet(l, d) { const k = 'bonnet' + l + (d ? 'd' : 'g'); if (CACHE[k]) return CACHE[k]; if (!d) return miroir(k, bonnet(l, true)); const h = Math.max(6, Math.round(l * 0.5)), rows = []; for (let j = 0; j < h; j++) { const u = (j + 1) / h, w = Math.max(3, Math.round((l - 1) * Math.pow(u, 0.6))), x0 = Math.round((l - w) * 0.62 * (1 - u * 0.4)); rows.push('.'.repeat(x0) + 'm' + (w > 4 ? 'cc' : 'c') + 'r'.repeat(Math.max(0, w - (w > 4 ? 5 : 4))) + 'oo'); }
+    const L = l + 5, G2 = rows.map(r => r.padEnd(L, '.').slice(0, L).split('')), pose = (x, y, q) => { if (G2[y] && x >= 0 && x < L) G2[y][x] = q; }; for (let j = 1; j < Math.min(h, 5); j++) for (let x = l - 4 + (j >> 1); x < l + 1; x++) pose(x, j, x > l - 2 ? 'o' : 'r'); for (let j = 0; j < 4; j++) for (let x = 0; x < 4; x++) if (!((j === 0 || j === 3) && (x === 0 || x === 3))) pose(l + x, Math.min(h - 1, 3) + j, x + j > 4 ? 's' : 'W'); while (G2.length < h + 3) G2.push(new Array(L).fill('.')); for (let x = 0; x < l + 1; x++) { G2[h][x] = 'W'; G2[h + 1][x] = x > l * 0.7 ? 's' : 'W'; G2[h + 2][x] = x === 0 || x === l ? '.' : 's'; }
+    return dessin(k, G2.map(r => r.join('')), { r: '#e0303a', c: '#ff7a6c', m: '#ff7a6c', o: '#a01c30', W: '#ffffff', s: '#c4d4ec' }); }
   /* ======== poser un objet ======== */
   function porte(g, cle, rare, im, x, y, dir, t, couche) {
     const R = repere(im), cx = x + R.cx, top = y + R.tete, ph = t / 1000;
+    if (cle === 'bonnet') {   // enfoncé sur le front, à la largeur de la tête ; le pompon pend derrière
+      if (couche !== 1) return; const c = bonnet(Math.max(8, Math.min(22, Math.round((R.cd - R.cg) * 0.92))), dir !== 2); g.drawImage(c, Math.round(cx - c.width / 2 + (dir === 2 ? -1 : 1)), top - c.height + 6); return;
+    }
     if (cle === 'dinde') {   // enfoncée jusqu'aux oreilles, elle fume
       if (couche !== 1) return; let c = dessin('dinde', DINDE, DINDE_P); if (dir === 2) c = miroir('dindeM', c); const X = Math.round(cx - c.width / 2), Y = top - c.height + 6;
       for (let k = 0; k < 3; k++) { const q = (ph * 0.55 + k / 3) % 1; g.globalAlpha = 0.75 * (1 - q); for (let i = 0; i < 3; i++) point(g, X + 5 + k * 4 + Math.sin(q * 6 + k * 2 + i) * 1.6, Y - 1 - q * 8 - i, '#ffffff'); } g.globalAlpha = 1; g.drawImage(c, X, Y); return;
@@ -12223,7 +12232,8 @@ C.STATATOR = {
   function mini(cle, rare) {
     const k = 'mini' + cle + rare; if (CACHE[k]) return CACHE[k];
     let c;
-    if (cle === 'dinde') c = dessin('dindeP', DINDE.map(l => l.slice(1, 8) + l.slice(9, 16)).filter((l, i) => i !== 8 && i !== 13), DINDE_P);
+    if (cle === 'bonnet') c = bonnet(10, true);
+    else if (cle === 'dinde') c = dessin('dindeP', DINDE.map(l => l.slice(1, 8) + l.slice(9, 16)).filter((l, i) => i !== 8 && i !== 13), DINDE_P);
     else if (cle === 'guirlande') { c = document.createElement('canvas'); c.width = 16; c.height = 14; const g = c.getContext('2d'); for (let an = 0; an < 12.566; an += 0.06) point(g, 7 + Math.cos(an) * 6, 3 + an * 0.55 + Math.sin(an) * 2, '#1c6e48'); for (let k = 0; k < 9; k++) { const an = k / 9 * 12.566 + 0.4, X = Math.round(7 + Math.cos(an) * 6), Y = Math.round(3 + an * 0.55 + Math.sin(an) * 2); g.fillStyle = '#2a1020'; g.fillRect(X - 1, Y - 1, 4, 4); g.fillStyle = LAMPES[k % 5]; g.fillRect(X, Y, 2, 2); point(g, X, Y, '#ffffff'); } }
     else if (cle === 'couronne') c = dessin('co' + rare + 'face', (rare ? COUR_R : COUR).face, rare ? COUR_RP : COUR_P, false);
     else if (cle === 'fleurs') c = rare ? dessin('flR', FLEU_R, FLEU_RP) : dessin('flN', FLEU, FLEU_P);
@@ -12670,12 +12680,12 @@ C.STATATOR = {
 'use strict';
 (() => {
   /* les deux accessoires : déclarés toute l'année, car on les garde après Noël. Ils se portent depuis le Sac (combat.js, it.cosm) ; le dessin est dans vitrine-dessins.js */
-  const COS = { guirlande: ['Guirlande électrique', 'Elle clignote autour de toi. Valide pour la mettre, sur toi ou sur ton Pokémon.'], dinde: ['La Dinde', 'Une vraie dinde rôtie, à porter sur la tête. Valide pour la mettre, sur toi ou sur ton Pokémon.'] };
+  const COS = { guirlande: ['Guirlande électrique', 'Elle clignote autour de toi. Valide pour la mettre, sur toi ou sur ton Pokémon.'], dinde: ['La Dinde', 'Une vraie dinde rôtie, à porter sur la tête. Valide pour la mettre, sur toi ou sur ton Pokémon.'], bonnet: ['Bonnet de Noël', 'Tout rouge, tout chaud. Valide pour le mettre, sur toi ou sur ton Pokémon.', 1] };   // le troisième mot : 1 pour « le »
   C.COSM = Object.keys(COS);
   C.objetsCalendrier = ITEM => { const V = __prive.VITRINE; for (const k in COS) { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'), m = V && V.mini && V.mini(k, 0); if (m) g.drawImage(m, Math.round((16 - m.width) / 2), Math.round((16 - m.height) / 2)); ITEM['cos_' + k] = { n: COS[k][0], d: COS[k][1], key: 1, cosm: k, ic: c }; } };
   // dans le Sac : sur soi, puis sur le Pokémon qui suit, puis rangé
-  C.cosmMet = k => { const P = C.vitrine.VT().porte, a = q => P[q] && P[q][0] === k, nom = C.follow ? C.follow.name : null; let dit;
-    if (a('moi')) { P.moi = null; if (nom) { P.pok = [k, 0]; dit = nom + ' la porte ! Valide encore pour la ranger.'; } else dit = 'Rangée dans le Sac.'; } else if (a('pok')) { P.pok = null; dit = 'Rangée dans le Sac.'; } else { P.moi = [k, 0]; dit = 'Tu la portes !' + (nom ? ' Valide encore : sur ' + nom + '.' : ''); }
+  C.cosmMet = k => { const P = C.vitrine.VT().porte, a = q => P[q] && P[q][0] === k, nom = C.follow ? C.follow.name : null, le = COS[k][2] ? 'le' : 'la', rg = COS[k][2] ? 'Rangé dans le Sac.' : 'Rangée dans le Sac.'; let dit;
+    if (a('moi')) { P.moi = null; if (nom) { P.pok = [k, 0]; dit = nom + ' ' + le + ' porte ! Valide encore pour ' + le + ' ranger.'; } else dit = rg; } else if (a('pok')) { P.pok = null; dit = rg; } else { P.moi = [k, 0]; dit = 'Tu ' + le + ' portes !' + (nom ? ' Valide encore : sur ' + nom + '.' : ''); }
     C.outilsCB.sfx('pop'); if (C.persist) C.persist(); return dit; };
 
   C.CalendrierInit = kit => {
@@ -27666,6 +27676,85 @@ C.annonceExpe = fini => {
 };
 
 }).call(window); } catch (e) { console.error('annonce-expe :', e); }
+/* joyeux-noel */ try { (function () {
+// « Joyeux Noël ! » (demandé le 2026-12-24) : le 24 et le 25 décembre, à la connexion, une carte de vœux animée. L'équipe du joueur a mis son bonnet autour du sapin ; il en manque un, le sien : il est dans le cadeau.
+// Il s'arrête tout seul le 25 à minuit (heure de Paris). Le Bonnet se porte depuis le Sac, comme la Guirlande et la Dinde (calendrier.js, C.COSM). jeu.js appelle C.voeux.maj().
+'use strict';
+C.VoeuxInit = kit => {
+  if (!C.echange || !C.vitrine || !C.COSM) return null;
+  const { F, held, hero, persist } = kit, K = C.outilsCB, { R, text, rbox, sfx, pick, ITEM } = K, W = C.W, H = C.H, { sin, cos, floor, round, abs, min, max, PI, sqrt } = Math;
+  const DEMO = location.port === '8777' && C.BR && C.BR.voeux || null, CLE = DEMO ? DEMO.cle : 'pokewixel-voeux', NB = 3;
+
+  /* ---------- le jour, et le cadeau : le Bonnet pour chaque partie, les Pigments une seule fois par joueur ---------- */
+  const heure = () => DEMO ? DEMO.date() : C.heureSite ? C.heureSite() : 0;
+  const fete = h => { const d = new Date(h + 36e5), j = d.getUTCDate(); return d.getUTCMonth() === 11 && (j === 24 || j === 25) ? d.getUTCFullYear() : 0; };
+  const X = () => DEMO ? { ferme: t => t, ouvre: t => t } : C.echange.coffre, NOMS = ['', '-2', '-3'].map(k => 'pokewixel-partie' + k + '-p2');
+  const lu = k => { try { const t = localStorage.getItem(k); return t && JSON.parse(X().ouvre(t)) || null; } catch (e) { return null; } };
+  const deja = an => { const c = lu(CLE); if (c && c.a === an) return true; return [1, 2, 3].some(n => { const s = n === (C.BR && C.BR.slot || 0) ? { flags: F } : lu((DEMO ? DEMO.parties : NOMS)[n - 1]), v = s && s.flags && s.flags.voeux; return !!v && v.a === an; }); };
+  const note = an => { try { localStorage.setItem(CLE, X().ferme(JSON.stringify({ a: an, pid: C.echange.D().pid }))); const c = lu(CLE); return !!c && c.a === an; } catch (e) { return false; } };
+  // 0 : pas encore possible ; 1 : le bonnet seul ; 2 : le bonnet et les Pigments
+  function prends() { const h = heure(), an = h && X() ? fete(h) : 0; if (!an || F.voeux && F.voeux.a === an) return 0; const tout = !deja(an) && note(an); F.voeux = { a: an }; if (!C.bag.some(b => b.id === 'cos_bonnet')) K.give('cos_bonnet', 1); if (tout) K.give('pigment', NB); C.vitrine.VT().porte.moi = ['bonnet', 0]; persist(); return tout ? 2 : 1; }
+
+  /* ================= la carte ================= */
+  const h1 = (n, m = 0) => { let h = Math.imul(n + 7, 0x9E3779B1) ^ Math.imul(m + 3, 0x5bd1e995); h = Math.imul(h ^ h >>> 15, 0x85EBCA6B); return ((h ^ h >>> 13) >>> 0) / 4294967296; };
+  const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
+  const LAMPES = ['#ff5a4c', '#ffd84a', '#58e07c', '#5cb8ff', '#ff8ad8'], NOIR = '#1a1230';
+  const sol = x => 100 + sin(x / 52 + 2) * 3 + sin(x / 19) * 1.2;
+  // un sapin : des étages de branches, la neige dessus ; B : la place des ampoules et des boules
+  const sapin = (w, h, sombre) => { const B = [], m = w >> 1, V = sombre ? ['#14304a', '#1c4460', '#3c6c8c', '#6c98b8'] : ['#0c3c2c', '#14583c', '#1f7a4c', '#36a064'], N = sombre ? 4 : 6; const im = toile(w, h + 6, x => { const tr = sombre ? 1 : 3, th = sombre ? 6 : 10; R(x, m - tr, h - 4, tr * 2 + 1, th, sombre ? '#1c2440' : '#3c2214'); if (!sombre) R(x, m - 3, h - 4, 2, 10, '#64402a');
+      for (let e = 0; e < N; e++) { const y0 = floor(h * e / N * 0.86), hh = floor(h * (0.24 + 0.02 * e)), lg = (e + 1.25) / (N + 0.25) * w / 2; for (let j = 0; j < hh; j++) { const l = max(0, round(lg * (j / hh) ** 0.85)); for (let i = -l; i <= l; i++) { const bord = j > hh - 3 && h1(i * 3 + e * 77, j) < 0.35 * (j - hh + 3); if (bord) continue; const u = i / (l + 1), k = u < -0.45 ? 3 : u < 0.1 ? 2 : u < 0.6 ? 1 : 0; R(x, m + i, y0 + j, 1, 1, V[max(0, k - (j < 3 && e ? 2 : 0) - (h1(i, j * 9 + e) < 0.18 ? 1 : 0))]); if (j > hh * 0.62 && h1(i * 5 + e * 31, floor(j / 2)) < (u < 0 ? 0.42 : 0.2) * (abs(u) + 0.25)) R(x, m + i, y0 + j, 1, 1, u < 0.2 ? '#ffffff' : '#c8dcf4'); } }
+        for (let i = -lg + 3; i < lg - 2; i += 7) { const u = i / lg; B.push([m + round(i), y0 + floor(hh * (0.94 - 0.2 * (1 - u * u))) - 2]); } } }); return { im, B, w, h: h + 6 }; };
+  const maison = (w, toit, mur) => toile(w + 8, 40, x => { const h = 16, y0 = 22; R(x, 3, y0, w + 2, h + 1, NOIR); R(x, 4, y0, w, h, mur[0]); R(x, 4, y0, w, 2, mur[1]); for (let j = y0 + 4; j < y0 + h; j += 4) R(x, 4, j, w, 1, mur[1]); const m = (w >> 1) + 4; for (let j = 0; j < 17; j++) { const l = round((w / 2 + 4) * (j + 1) / 17); R(x, m - l - 1, y0 - 16 + j, l * 2 + 2, 1, NOIR); R(x, m - l, y0 - 16 + j, l * 2, 1, j > 10 ? toit : '#ffffff'); if (j > 9 && j < 13) for (let i = -l; i < l; i++) if (h1(i, j + w) < 0.5) R(x, m + i, y0 - 16 + j, 1, 1, '#e4f0fc'); }
+    R(x, m + 6, 2, 6, 11, NOIR); R(x, m + 7, 3, 4, 10, '#8a4a34'); R(x, m + 6, 1, 6, 3, '#ffffff'); R(x, m - 4, y0 + 5, 8, h - 5, NOIR); R(x, m - 3, y0 + 6, 6, h - 6, '#7a4424'); R(x, m + 1, y0 + 11, 1, 1, '#ffd84a'); for (const i of w > 26 ? [7, w - 5] : [6]) { R(x, i, y0 + 4, 7, 7, NOIR); R(x, i + 1, y0 + 5, 5, 5, '#ffd868'); R(x, i + 1, y0 + 5, 5, 2, '#fff2b0'); R(x, i + 3, y0 + 5, 1, 5, '#8a5a24'); R(x, i, y0 + 11, 7, 1, '#ffffff'); } });
+  let FOND = null, ARBRE = null; const prepare = () => { if (FOND) return; ARBRE = sapin(72, 66); const loin = [sapin(15, 24, 1), sapin(11, 17, 1), sapin(19, 31, 1)], M = [[maison(28, '#a02c3c', ['#c89c74', '#dcb890']), 16], [maison(22, '#2c5c94', ['#b4a0b8', '#ccbccc']), 62], [maison(24, '#2c7a54', ['#d0b080', '#e4cca0']), 226], [maison(30, '#a02c3c', ['#b8886c', '#d0a488']), 266]];
+    FOND = toile(W, H, x => { const C_ = ['#070b2a', '#0a1238', '#0e1a48', '#132458', '#1a3068', '#234078', '#30548c']; for (let j = 0; j < 110; j++) { const u = j / 110 * 5.99, k = floor(u), f = u - k; for (let i = 0; i < W; i++) R(x, i, j, 1, 1, C_[min(6, (i + j & 1 ? f > 0.5 : f > 0.78) ? k + 1 : k)]); }
+      for (let i = 0; i < W; i++) { const y = round(84 + sin(i / 40) * 7 + sin(i / 13 + 1) * 2); R(x, i, y, 1, H - y, '#3c6494'); R(x, i, y, 1, 2, '#7ca8d0'); } for (let n = 0; n < 34; n++) { const s = loin[n % 3], X = floor(h1(n, 5) * (W + 10)) - 8; x.drawImage(s.im, X, round(86 + sin((X + 6) / 40) * 7) - s.h + 6); }
+      for (let i = 0; i < W; i++) { const y = round(sol(i)); R(x, i, y, 1, H - y, '#dcebfa'); R(x, i, y, 1, 2, '#ffffff'); for (let j = y + 3; j < H; j++) { const q = h1(i * 3, j * 7); if (q < 0.05) R(x, i, j, 1, 1, '#b8d2ee'); else if (q > 0.985) R(x, i, j, 1, 1, '#ffffff'); } } for (const [im, X] of M) { const y = round(sol(X + 14)) + 4; x.globalAlpha = 0.3; R(x, X + 2, y - 1, im.width + 5, 3, '#4c70a4'); x.globalAlpha = 1; x.drawImage(im, X, y - 38); }
+      for (let j = -5; j < 6; j++) { const l = round(56 * sqrt(1 - j * j / 30)); x.globalAlpha = 0.28; R(x, 160 - l, 119 + j, l * 2, 1, '#5478ac'); } x.globalAlpha = 1; }); FOND.M = M; };
+  let g = K.g; const flocon = (x, y, c) => { R(g, x, y - 1, 1, 3, c); R(g, x - 1, y, 3, 1, c); }, lueur = (x, y, r, col, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, col); q.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a; g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; };
+  const milieu = (s, y, col, sh) => text(g, s, round((W - s.length * 8) / 2), y, col, sh);
+  const grand = (T, y, col, bas, sh) => { const s = T.replace(/Ë/g, 'E'); g.save(); g.translate(round((W - s.length * 16) / 2), y); g.scale(2, 2); for (const [a, b] of [[-0.5, 0], [0.5, 0], [0, -0.5], [0, 0.5], [0.5, 1], [-0.5, 1], [0, 1.5]]) text(g, s, a, b, sh); text(g, s, 0, 0, bas); g.beginPath(); g.rect(-9, -3, 999, 6.5); g.clip(); text(g, s, 0, 0, col); for (let i = 0; i < s.length; i++) if (T[i] === 'Ë') for (const q of [1, 4]) { R(g, i * 8 + q - 0.5, -2, 2.5, 2, sh); R(g, i * 8 + q, -1.5, 1.5, 1, col); } g.restore(); };
+  const PAQ = toile(26, 22, x => { R(x, 1, 6, 24, 15, NOIR); R(x, 2, 7, 22, 13, '#c8283c'); R(x, 2, 7, 3, 13, '#ff6a62'); R(x, 20, 7, 4, 13, '#94182c'); for (const [i, j] of [[7, 11], [17, 10], [8, 17], [17, 16]]) R(x, i, j, 1, 1, '#ffffff'); R(x, 11, 7, 4, 13, '#ffd84a'); R(x, 11, 7, 1, 13, '#fff2a0'); }), COUV = toile(28, 14, x => { R(x, 0, 7, 28, 7, NOIR); R(x, 1, 8, 26, 5, '#e03a48'); R(x, 1, 8, 26, 1, '#ff8a80'); R(x, 1, 12, 26, 1, '#94182c'); R(x, 12, 8, 4, 5, '#ffd84a'); for (const [i, l] of [[5, 8], [15, 8]]) { R(x, i, 1, l, 7, NOIR); R(x, i + 1, 2, l - 2, 5, '#ffd84a'); R(x, i + 2, 3, l - 5, 2, '#c8901c'); R(x, i + 1, 2, l - 2, 1, '#fff2a0'); } R(x, 12, 4, 4, 4, NOIR); R(x, 13, 5, 2, 3, '#fff2a0'); });
+
+  // l'équipe, de chaque côté : le premier tout près
+  const PLACES = [[-48, 123], [48, 123], [-80, 117], [80, 117], [-110, 125], [110, 125]];
+  const moi = () => C.herosPO && C.herosPO[0] && C.herosPO[0].arret || C.heroF && C.heroF[0][0];
+  const ombre = (x, y, l) => { g.globalAlpha = 0.3; R(g, x - l, y - 1, l * 2, 3, '#4468a0'); R(g, x - l + 2, y - 2, l * 2 - 4, 5, '#4468a0'); g.globalAlpha = 1; };
+  function dessine(s) { g = K.g; prepare(); const t = K.t - s.t0, u = s.ouvert ? K.t - s.ouvert : -1; g.drawImage(FOND, 0, 0);
+    for (let i = 0; i < 60; i++) { const x = floor(h1(i) * W), y = floor(h1(i, 9) * 72), k = sin(t * (1 + h1(i, 7) * 2) + i); if (k > -0.4) R(g, x, y, 1, 1, k > 0.5 ? '#ffffff' : '#9cb4e4'); if (k > 0.9 && i % 6 === 0) flocon(x, y, '#e8f0ff'); }
+    // l'aurore boréale : des rideaux de lumière qui ondulent
+    g.globalCompositeOperation = 'lighter'; for (let n = 0; n < 3; n++) for (let x = 0; x < W; x += 2) { const y = 30 + n * 9 + sin(x / 46 + t * 0.35 + n * 2) * 11 + sin(x / 17 - t * 0.5 + n) * 3, f = 0.5 + 0.5 * sin(x / 29 + t * 0.6 + n * 1.7), h = 16 + f * 16, col = ['#28e08c', '#20b8c8', '#a848e0'][n]; for (let j = 0; j < 4; j++) { g.globalAlpha = (0.05 + 0.13 * f) * (1 - j / 4.6); R(g, x, round(y - j * h / 4), 2, round(h / 4), col); } g.globalAlpha = 0.16 * f; R(g, x, round(y + h / 4), 2, 2, '#c8ffe0'); } g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    // les maisons : la fumée, et les fenêtres qui éclairent la neige
+    for (const [im, X] of FOND.M) { const y = round(sol(X + 14)) - 34, x = X + (im.width >> 1) + 9; for (let i = 0; i < 5; i++) { const q = (t * 0.22 + i / 5) % 1; g.globalAlpha = 0.4 * (1 - q); const r = 1 + round(q * 3); R(g, round(x + sin(q * 7 + X) * 3 + q * 6) - r, round(y - q * 24) - r, r * 2, r * 2, '#c8d8f0'); } g.globalAlpha = 1; lueur(X + (im.width >> 1), y + 30, 26, '#ffb040', 0.3 + 0.04 * sin(t * 3 + X)); }
+    // le grand sapin
+    { const a = ARBRE, X = 160 - (a.w >> 1), Y = 118 - a.h; lueur(160, Y + 46, 66, '#ffc860', 0.26 + 0.05 * sin(t * 2)); g.drawImage(a.im, X, Y); a.B.forEach(([i, j], n) => { const c = LAMPES[(n * 2 + (j & 3)) % 5], on = sin(t * 2.6 + n * 2.1) > -0.35; if (n % 3 === 1) { R(g, X + i - 1, Y + j, 4, 4, NOIR); R(g, X + i, Y + j, 2, 3, c); R(g, X + i, Y + j, 1, 1, '#ffffff'); return; } if (on) { g.globalAlpha = 0.32; R(g, X + i - 1, Y + j - 1, 4, 4, c); g.globalAlpha = 1; } R(g, X + i, Y + j, 2, 2, on ? c : '#2c4c40'); if (on) R(g, X + i, Y + j, 1, 1, '#ffffff'); });
+      const k = 1 + 0.2 * sin(t * 4); lueur(160, Y - 1, 22 * k, '#ffe070', 0.8); for (const [dx, dy, w, h] of [[-1, -6, 3, 13], [-6, -2, 13, 4], [-4, 2, 3, 4], [2, 2, 3, 4]]) R(g, 160 + dx - 1, Y + dy - 1, w + 2, h + 2, '#a86400'); for (const [dx, dy, w, h] of [[-1, -6, 3, 13], [-6, -2, 13, 4], [-4, 2, 3, 4], [2, 2, 3, 4]]) R(g, 160 + dx, Y + dy, w, h, '#ffd84a'); R(g, 159, Y - 4, 2, 5, '#fffbe0'); }
+    // toute l'équipe en bonnet ; chacun saute à son tour, et tout le monde quand le cadeau s'ouvre
+    const L = C.team.slice(0, 6).map((m, i) => ({ m, i, x: 160 + PLACES[i][0], y: PLACES[i][1] })).sort((a, b) => a.y - b.y); for (const { m, i, x, y } of L) { const im = C.dehors(C.dv ? C.dv(m) : m.dex, C.vue ? C.vue(m) : m.shiny, 0, false), w = im && (im.naturalWidth || im.width); if (!w) continue; const v = u > 0.6 ? (u * 1.9 + i * 0.17) % 1 : (t * 0.55 + i * 0.31) % 3, saut = v < 0.42 ? round(sin(v / 0.42 * PI) * (u > 0.6 ? 9 : 5)) : 0; ombre(x, y, max(6, min(15, (w >> 1) - 3))); C.avecObjet(g, ['bonnet', 0], im, round(x - w / 2), y - (im.naturalHeight || im.height) + 1 - saut, 0); }
+    // toi, et le cadeau juste à côté
+    const im = moi(), hx = 146, hy = 125, px = 174; if (im) { const mis = u > 1.15, saut = mis ? round(abs(sin((u - 1.15) * 5)) * 5 * max(0, 1 - (u - 1.15) / 3)) : 0; ombre(hx, hy, 8); C.avecObjet(g, mis ? ['bonnet', 0] : ['', 0], im, round(hx - im.width / 2), hy - im.height + 1 - saut, 0); }
+    { const s_ = u < 0 ? (t % 1.6 < 0.45 ? round(sin(t * 42) * 1.4) : 0) : 0, X = px - 13 + s_, Y = 106; if (u < 0.1) lueur(px, 117, 26 + 4 * sin(t * 5), '#ffd84a', 0.4); else { const a = min(1, u * 3) * max(0.25, 1 - max(0, u - 1.4) / 2); g.globalCompositeOperation = 'lighter'; for (let j = 0; j < 60; j++) { for (const k of [1, 0.78, 0.55, 0.3]) { const l = round((9 + j * 0.35) * k); g.globalAlpha = a * 0.15 * (1 - j / 60); R(g, px - l, 110 - j, l * 2, 1, '#ffe48a'); } } g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; } R(g, X + 2, Y + 21, 23, 1, '#8caad0'); g.drawImage(PAQ, X, Y); if (u > 0.05) R(g, X + 2, Y + 7, 22, 3, '#4c0c1c');
+      const k = max(0, u), cy = u < 0 ? 0 : -k * 95 + k * k * 105, cx = u < 0 ? 0 : k * 46; if (cy < 26) { g.save(); g.translate(X + 13 + cx, Y + 6 + cy); g.rotate(k * 5); g.drawImage(COUV, -14, -7); g.restore(); }
+      // le bonnet sort, monte, et tombe pile sur la tête
+      if (u > 0.15 && u <= 1.15) { const q = (u - 0.15), B = __prive.VITRINE.mini('bonnet', 0), top = im ? hy - im.height + 1 : 92, x = px + (hx - px) * max(0, (q - 0.25) / 0.75), y = q < 0.6 ? 110 - sin(q / 0.6 * PI / 2) * 56 : 54 + ((q - 0.6) / 0.4) ** 2 * (top - 54); g.drawImage(B, round(x - B.width / 2 + sin(q * 14) * 2), round(y - B.height / 2)); }
+      if (u > 0) for (let i = 0; i < 60; i++) { const a = h1(i, 3) * PI * 2, v = 24 + h1(i, 4) * 74, x = px + cos(a) * v * min(1.5, u), y = 108 - 34 * u - abs(sin(a)) * v * min(1.3, u * 1.2) + u * u * 34; if (u < 1.2 + h1(i, 5) * 1.6 && y < 128) R(g, round(x), round(y), 1 + (i & 1), 1 + (i & 1), LAMPES[i % 5]); } }
+    for (let i = 0; i < 90; i++) { const p = 1 + i % 3, x = ((h1(i, 30) * 360 + sin(t * 0.7 + i) * 6 * p - t * 5 * p) % 330 + 330) % 330 - 5, y = (h1(i, 50) * 200 + t * (8 + 10 * p)) % 190 - 5; if (p === 3 && i % 2) flocon(round(x), round(y), '#ffffff'); else R(g, round(x), round(y), p > 1 ? 2 : 1, p > 1 ? 2 : 1, p === 1 ? '#b8ccf0' : '#ffffff'); }
+    const e = t < 0.6 ? round((1 - t / 0.6) ** 2 * -50) : 0, nom = String(C.heroName || '').slice(0, 18); grand('JOYEUX NOËL', 6 + e, '#fff2a0', '#ffb82c', '#8a1428'); if (nom) milieu(nom + ' !', 25 + e, '#ffffff', '#8a1428');
+    // la carte
+    const p = max(0, min(1, (t - 0.5) / 0.3)), Y = 131 + round((1 - p) * 52); rbox(5, Y, 310, 32, '#7a1420'); rbox(6, Y + 1, 308, 30, '#ffd84a'); rbox(7, Y + 2, 306, 28, '#fffaf0'); for (const x of [7, 305]) for (let j = 0; j < 28; j++) R(g, x, Y + 2 + j, 8, 1, (j >> 2) & 1 ? '#e04a50' : '#ffffff');
+    const T = s.dit ? [s.dit, ''] : u > 1.15 ? s.gain > 1 ? ['Un BONNET, et ' + NB + ' Pigments !', 'Merci de jouer ! Et mange trop.'] : ['Un BONNET DE NOËL, rien qu\'à toi !', 'Merci de jouer ! Et mange trop.'] : u >= 0 ? ['Oh ! Ça bouge...', ''] : [C.team.length > 1 ? 'Toute ton équipe a mis son bonnet.' : 'Ton Pokémon a mis son bonnet.', 'Il en manque un : le tien !'];
+    milieu(T[0], Y + 6, u > 1.15 ? '#c02c3c' : '#303850'); milieu(T[1], Y + 17, u > 1.15 ? '#303850' : '#c02c3c');
+    if (t > 0.9 && (u < 0 || u > 1.6)) { const on = sin(t * 5) > -0.5; rbox(60, 165, 200, 14, '#5c0f1a'); rbox(61, 166, 198, 12, on ? '#f0505a' : '#d83c48'); R(g, 63, 166, 194, 1, '#ffb0b0'); milieu(u < 0 ? 'Ouvre ton cadeau !' : 'Joyeux Noël !', 167, '#ffffff', '#7a1420'); K.hits.push([56, 160, 208, 20, 0]); if (u < 0) K.hits.push([px - 22, 92, 44, 38, 0]); } }
+  function* ecran() { const s = { kind: 'voeux', plein: true, back: true, sel: 0, note: null, t0: K.t, ouvert: 0, gain: 0, dit: null, dessine: () => dessine(s), move() { } }; sfx('noel'); for (;;) { K.B.screen = s; const i = yield* pick(s, 'screen'), t = K.t; if (t - s.t0 < 0.9) continue; if (!s.ouvert) { if (i < 0) return null; s.gain = prends(); if (!s.gain) { s.dit = 'Trop de scotch... Réessaie !'; sfx('bump'); continue; } s.dit = null; s.ouvert = t; sfx('grand'); continue; } if (t - s.ouvert > 1.6) { sfx('sel'); return null; } } }
+
+  /* ---------- une fois par connexion, tant que le cadeau n'est pas ouvert ---------- */
+  let vue = false; const aDire = () => { if (vue || !C.team.length) return false; const an = fete(heure() || Date.now()); return !!an && !(F.voeux && F.voeux.a === an); };
+  const montre = () => { vue = true; held.length = 0; K.lance(ecran(), () => { held.length = 0; persist(); }); };
+  const maj = () => { if (vue || !C.libreJeu() || hero.mv > 0 || hero.vol || !aDire() || C.ensemble && C.ensemble.on || C.auSafari && C.auSafari()) return; montre(); };
+  return { maj, aDire, montre, prends, relis() { vue = false; } };
+};
+
+}).call(window); } catch (e) { console.error('joyeux-noel :', e); }
 /* cache-fetes */ try { (function () {
 // La chasse des fêtes (demandée le 2026-12-22) : un Pokémon rare, d'une couleur secrète, joue à cache-cache dans les premières Îles Célestes. On le trouve quatre fois (FOIS) ; la quatrième, on peut l'attraper. Seul le premier indice nomme l'endroit : ensuite, juste un petit mot vague (il faut chercher, sa demande).
 // jeu.js appelle C.FetesInit une fois tout le monde placé, puis C.fetes.maj à chaque pas.
@@ -29545,7 +29634,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     if (NU()) { if (quake > 0) quake -= dt; C.nua.anime(dt); return; }
     stepEnt(hero); for (const L of [followers, npcs, wilds]) for (const e of L) stepEnt(e); rejoint(followers[0]);
     if (C.vitrine) C.vitrine.creuse.maj(dt, C.follow, hero.mv > 0, C.libreJeu() && !hero.porte && !!followers[0] && followers[0].on && !(C.ile && C.ile.on), !!followers[0] && Math.hypot(hero.x - followers[0].x, hero.y - followers[0].y) > 40);   // le Pokémon qui suit creuse (vitrine.js)
-    if (C.mas) C.mas.maj(); if (C.fetes) C.fetes.maj();
+    if (C.mas) C.mas.maj(); if (C.voeux) C.voeux.maj(); if (C.fetes) C.fetes.maj();
     if (C.ensemble && C.ensemble.visite) C.ensemble.suitWilds(dt); else majWilds(dt);   // chez un ami : ses Pokémon à lui
     volTick(dt);
     flane(dt);
@@ -29592,7 +29681,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   // une mise à jour : un petit message au lancement, une seule fois par version (F.maj : la dernière annoncée), puis le récapitulatif si on veut (nouveautes.js). Une partie toute neuve n'a rien à rattraper.
   if (!F.intro) F.maj = F.majlu = C.MAJ.id;
   let majT = 0;
-  function majTick(dt) { if (F.maj === C.MAJ.id || C.fetes && C.fetes.aDire()) return false;   /* l'annonce de Noël passe d'abord */ if (!C.majFraiche()) { F.maj = C.MAJ.id; return false; } if (intro !== 2 || menu || regard || hero.vol || hero.mv > 0) { majT = 0; return false; } if ((majT += dt) < 0.7) return false;
+  function majTick(dt) { if (F.maj === C.MAJ.id || C.fetes && C.fetes.aDire() || C.voeux && C.voeux.aDire()) return false;   /* les annonces de Noël passent d'abord */ if (!C.majFraiche() || (C.MAJ.deja || []).includes(F.maj)) { F.maj = C.MAJ.id; return false; } if (intro !== 2 || menu || regard || hero.vol || hero.mv > 0) { majT = 0; return false; } if ((majT += dt) < 0.7) return false;
     const avant = F.maj; majT = 0; F.maj = C.MAJ.id; persist(); held.length = 0; if (C.MAJ.image && ![].concat(C.MAJ.vue).includes(avant) && C[C.MAJ.image]) { C[C.MAJ.image](() => { held.length = 0; }); return true; }   /* une grande nouveauté s'annonce par une image animée (annonce-expe.js) */ C.sfx('bravo'); ask(['Le jeu a été MIS À JOUR !', ...C.MAJ.bref(F), 'Voir tout ce qui a changé ? Tu le retrouveras dans le MANUEL, quand tu veux.'], null, ['Oui', 'Plus tard'], s => { if (!s) CB.manuel(() => { held.length = 0; persist(); }, 0); }); return true; }
   // le Statator : annoncé une seule fois (F.sta), dehors et au calme, dès le premier badge ou au retour dans une partie déjà avancée
   let staT = 0;
@@ -29906,6 +29995,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   if (C.ExpeInit) C.ExpeInit(C.kitJeu);
   if (C.NoelInit) C.noel = C.NoelInit(C.kitJeu);   // Noël à Aubenuée (decor-noel.js)
   if (C.CalendrierInit) C.calendrier = C.CalendrierInit(C.kitJeu);   // le calendrier de l'Avent (calendrier.js)
+  if (C.VoeuxInit) C.voeux = C.VoeuxInit(C.kitJeu);   // la carte de vœux des 24 et 25 décembre (joyeux-noel.js)
   if (C.FetesInit && C.echange) C.fetes = C.FetesInit(C.kitJeu);   // la chasse des fêtes (cache-fetes.js)
   // une page restée ouverte depuis hier garde l'ancien jeu, et ses bugs déjà réparés (signalé le 2026-12-21 : téléporté sur son île, corrigé en ligne depuis le midi). De temps en temps, on compare avec ce qui est en ligne, et on propose de recharger
   { const moi = (() => { const s = document.querySelector('script[src^="celeste.js?v="]'); return s ? s.getAttribute('src').split('v=')[1] : ''; })(), lis = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.text() : ''); let vieux = false, vu = Date.now(), apres = 0, ici = 0;
