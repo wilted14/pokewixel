@@ -7305,7 +7305,7 @@ const C = __prive.C = { W: 320, H: 180, TS: 16, MW: 5372, MH: 118, OW: 504, OH: 
   const C = __prive.C, { floor, min, max, abs, random } = Math;
   const DUREE = 18e5, BUT = 15, NIV = [68, 72], NIVCHEF = 78, RENFORT = 9;
   /* les couleurs : [à partir de combien, combien de fois plus]. Baissées le 2026-12-25 (« baisse les taux ») : deux fois plus d'Invasions et cinq Pokémon de moins, alors un chef vaut moitié moins. */
-  const PALIERS = [[0, 1], [4, 1.25], [8, 1.5], [12, 2]], CHEF = { chroma: 32, sup: 64, rare: 20000, oubli: 50000 };   // baissées une seconde fois le même soir (« c'est trop haut, surtout secrète et oubliée »)
+  const PALIERS = [[0, 3], [4, 4], [8, 5], [12, 6]], CHEF = { chroma: 10, sup: 20, rare: 2000, oubli: 4000 };   // quand la personne dit « baisse les taux », elle parle du nombre « 1 sur N » : elle veut que ce soit PLUS FACILE, surtout les secrètes et les oubliées (2026-12-25)
   /* le coup de pouce est pour qui se bat : chaque victoire en donne pour ELAN apparitions. Attendre sans rien faire ne rapporte pas plus qu'ailleurs. */
   const ELAN = 8, ELANMAX = 24;
   /* la zone des herbes, l'endroit (pour les phrases), le lieu de la carte ; x : jusqu'où, quand la zone est très longue. Seulement les îles que tout vainqueur de la Ligue connaît : rien n'est gâché. */
@@ -7335,8 +7335,7 @@ const C = __prive.C = { W: 320, H: 180, TS: 16, MW: 5372, MH: 118, OW: 504, OH: 
     const I = {
       /* AU MOINS UN SUPER CHROMATIQUE par Invasion (demandé le 2026-12-25, « pour que ça soit rentable ») : il remplace un des petits battus, entre le 4e et le 11e. Tant qu'on ne l'a ni attrapé ni battu, il revient : fuir ou recharger ne le perd pas, et sa couleur ne change pas */
       garanti: w => { const q = encours(); w.sg = 0; if (!q || w.zone !== q.z || aCote(q) || !du(q)) return 0; w.sg = q.c; return sort(q.c).garde; },
-      /* la jauge monte les chromatiques et les super, JAMAIS les secrètes ni les oubliées : elles gardent leur chance de tous les jours, sinon elles redeviennent un super ordinaire */
-      couleur: w => { const x = I.chance(w), k = C.chroma(x); return k > 33 && random() > 1 / x ? 20 + C.teinteSauvage(random() * 0.99) : k; },
+      couleur: w => C.chroma(I.chance(w)),   /* sans combat : x1, comme partout */
       /* la capture, facile comme au Safari : pas besoin de baisser sa vie. Un Pokémon de couleur : 100 %, avec n'importe quelle Ball */
       facile: m => { m.rate = 255; if (m.shiny) m.sur = 1; },
       // ce Pokémon des herbes fait-il partie de la horde, maintenant ? -> { dex, T : ses cases }
@@ -7385,7 +7384,7 @@ const C = __prive.C = { W: 320, H: 180, TS: 16, MW: 5372, MH: 118, OW: 504, OH: 
     /* ---------- la jauge, en haut au milieu (l'équipe est à gauche, les boutons à droite), seulement quand on est chez la horde ---------- */
     let im = null, cle = ''; I.plaque = c => { const q = encours(); if (!q || !chezElle(q, 6)) return; const n = D().n, la = n >= BUT, mn = I.minutes(), x = elan > 0 ? facteur(n) : 1, k = q.dex + '.' + n + '.' + (la ? mn : 0) + '.' + x;
       if (k !== cle) { cle = k; const t = la ? 'Le CHEF est là !' : 'Invasion : ' + nom(q.dex), t2 = la ? 'Encore ' + mn + ' min' : n + ' / ' + BUT, t3 = la ? '' : x > 1 ? 'Couleurs x' + fr(x) : 'Bats-toi !', w = max(C.nomL(t, 1) + 12, 104), [a, o] = C.mk(w, 29); im = a; const B = (f, X, Y, l, h) => { o.fillStyle = f; o.fillRect(X, Y, l, h); }; B('#27356b', 1, 0, w - 2, 29); B('#27356b', 0, 1, w, 27); B('#fdfaf0', 1, 1, w - 2, 27);
-        C.nom(o, t, 6, 1, 1, la ? '#c8303c' : '#303850'); C.nom(o, t2, 6, 11, 1, '#3f6fd8'); if (t3) C.nom(o, t3, w - 6 - C.nomL(t3, 1), 11, 1, x < 2 ? '#c8303c' : x >= 2 ? '#e8483c' : x >= 1.5 ? '#b87808' : '#3f6fd8');
+        C.nom(o, t, 6, 1, 1, la ? '#c8303c' : '#303850'); C.nom(o, t2, 6, 11, 1, '#3f6fd8'); if (t3) C.nom(o, t3, w - 6 - C.nomL(t3, 1), 11, 1, x < 2 ? '#c8303c' : x >= 6 ? '#e8483c' : x >= 4 ? '#b87808' : '#3f6fd8');
         const l = w - 12; for (let i = 0; i < BUT; i++) { const X = 6 + floor(i * l / BUT), W = floor((i + 1) * l / BUT) - floor(i * l / BUT) - 1; B(i < n ? i >= PALIERS[3][0] ? '#e8483c' : i >= PALIERS[2][0] ? '#f0843c' : i >= PALIERS[1][0] ? '#f0b83c' : '#5c9cf0' : '#d8d4c4', X, 23, W, 3); } }
       c.drawImage(im, max(106, min(248 - im.width, 177 - (im.width >> 1))), 4); };
     I.place = place; I.sort = sort; I.ditGaranti = () => { if (C.ensemble) C.ensemble.avis('SUPER CHROMATIQUE !'); }; return I; };
@@ -11663,8 +11662,8 @@ C.MANUEL = u => {
       ['Écrire', '- Touche T, ou le bouton Écrire.', '- Tout le monde lit.', '- Pas de gros mots.', '- Trois points : phrases, ou Couper.', '! Sois gentil avec le perdant.']] }, { n: 'Les Invasions', d: 'Des hordes de Pokémon rares.', ic: 'superball', P: [
       ['Une horde arrive', F.ligue ? 'Un Pokémon RARE envahit un coin des Îles Célestes !' : 'Après la LIGUE, des Pokémon RARES envahissent les îles !', '- Un nouveau toutes les 30 min.', '- L\'endroit : sur la Carte, en rouge.', '! Le même pour tout le monde.'],
       ['Le super chromatique', 'Un au moins, à chaque Invasion !', '- Il sort entre 4 et 10 battus.', '- Il se capture à coup sûr.', '! Tous se capturent facilement.'],
-      ['La jauge', 'Bats-les ou attrape-les.', '- Un battu ? Un autre sort !', '- Chromatiques : x1,25 à 4,', '- x1,5 à 8, x2 à 12.'],
-      ['Le CHEF', 'À 15, la horde recule : il est là !', '- C\'est un ALPHA : garde son aura.', '- Chromatique : 1 sur 32.', '- Un Pigment, un Super Bonbon.', '! Un seul par Invasion.'],
+      ['La jauge', 'Bats-les ou attrape-les.', '- Un battu ? Un autre sort !', '- Couleurs : x3 au début,', '- puis x4, x5, et x6 !'],
+      ['Le CHEF', 'À 15, la horde recule : il est là !', '- C\'est un ALPHA : garde son aura.', '- Chromatique : 1 sur 10.', '- Un Pigment, un Super Bonbon.', '! Un seul par Invasion.'],
       ['Bon à savoir', '- Battu ? Le chef t\'attend.', '- Sa couleur ne change pas.', '- Le Boost n\'y marche pas.', '- Sans combat, la jauge dort.', '! Après le chef, tout redevient calme.']] }, { n: 'Les Expéditions Wixel', d: 'Des boss, à 2 ou à 4.', ic: 'pigment', P: [
       ['Les cristaux', F.ligue ? 'Dans chaque CRISTAL : un boss !' : 'Un boss, après la LIGUE !', F.nu && F.nu.v ? '- 15 à 20. Jamais là-haut.' : '- 15 à 20 dans le monde.', '- Nouveaux toutes les 3 heures.', '! Les mêmes pour tout le monde.'],
       ['Les gros cristaux dorés', '- Dedans : MÉGA-TOKORICO, ou MÉGA-CRESSELIA.', '- Rares : 4 sur 100 chacun.', '- Plus durs que 6 étoiles.', '- 5 Pigments, sa Méga-Gemme.', '! Plus souvent chromatique.'],
