@@ -12726,15 +12726,14 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.VOEUX = Date.UTC(2026, 11, 25, 23);   // la carte de vœux (joyeux-noel.js) : le 25 à minuit, heure de Paris
   C.REVEILLON = Date.UTC(2026, 11, 31, 23);   // la carte du 31 (bonne-annee.js) : à minuit, elle s'en va
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-27f', date: '27 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c', '2026-12-23d', '2026-12-24a', '2026-12-24b', '2026-12-24c', '2026-12-24d', '2026-12-25a', '2026-12-25b', '2026-12-25c', '2026-12-25d', '2026-12-26a', '2026-12-26b', '2026-12-26c', '2026-12-26d', '2026-12-26e', '2026-12-26f', '2026-12-26g', '2026-12-27a', '2026-12-27b', '2026-12-27c', '2026-12-27d', '2026-12-27e'], deja: () => [] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
+  C.MAJ = { id: '2026-12-27g', date: '27 décembre', image: 'annonceExpe', vue: ['2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c', '2026-12-23d', '2026-12-24a', '2026-12-24b', '2026-12-24c', '2026-12-24d', '2026-12-25a', '2026-12-25b', '2026-12-25c', '2026-12-25d', '2026-12-26a', '2026-12-26b', '2026-12-26c', '2026-12-26d', '2026-12-26e', '2026-12-26f', '2026-12-26g', '2026-12-27a', '2026-12-27b', '2026-12-27c', '2026-12-27d', '2026-12-27e', '2026-12-27f'], deja: () => [] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: () => ['Petit PC ? Tes Pokémon', 'BOUGENT en combat !', 'SAFARI : un 10e étage !'],
+    bref: () => ['Pacou est parti gouverner', 'le monde. Mais ailleurs.', 'Ses canards l\'ont suivi !'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
       ['La Page Blanche', 'Le 10e étage du SAFARI !', '- Tout y est au crayon.', '- Un Pokémon au crayon peint TOUTE son île.', '- Sa couleur choisit qui y vivra !', '! Il faut gagner TROIS Ligues.'],
       ['Peindre, c\'est choisir', '71 Pokémon à y trouver !', '- Deux couleurs voisines : un LIEU SECRET s\'ouvre.', '- ÉTOILE ROUGE : légendaire.', '! Et la page FINIE... parfois...'],
       ['Ça bouge, ça évolue !', 'Petit PC ? Les Pokémon bougent aussi en combat.', '- Réparé : l\'écran qui se vidait en plein jeu.', '- COSMOG évolue au niveau 43.', '- MELTAN évolue au niveau 50.'],
-      ['Pacou et ses canards', 'Il veut gouverner le monde !', '- Il a perdu son canard fétiche.', '- Va le voir à Aubenuée, à droite de la fontaine.', '! Il faut le badge de MAX.'],
-      ['Attrape-le !', 'Ce canard court TRÈS vite.', '- Ne le lâche pas : il s\'essouffle.', '- Ramène-le à Pacou.', '- 10 Pigments, et une Tête de canard à porter !'],
+      ['Pacou est parti', 'Il gouverne le monde. Mais ailleurs.', '- Ses canards l\'ont suivi.', '- Sa quête est terminée.', '- Tu as sa Tête de canard ? Elle reste à toi.'],
       ['Les Invasions', 'Une horde de Pokémon RARES, toutes les 30 minutes !', '- Un bouton pour y voler !', '- Un SUPER CHROMATIQUE sûr à chaque fois.', '- À 15 : le CHEF, un ALPHA !', F.ligue ? '! Tout est dans le Manuel.' : '! D\'abord, gagne la LIGUE.'],
       ...(Date.now() < C.REVEILLON ? [['Rendez-vous le 31 !', 'Une surprise, toute la journée.', '- Elle arrive au lancement.', '- Le calendrier s\'en va ce soir-là.', '! Ouvre toutes tes cases avant.']] : []),
       ...(Date.now() < C.VOEUX ? [['JOYEUX NOËL !', 'Une carte t\'attend au lancement.', '- Ouvre ton cadeau !', '- Un Bonnet à porter, sur toi ou sur ton Pokémon.', '! Jusqu\'au 25, à minuit.']] : []),
@@ -12903,10 +12902,6 @@ C.MANUEL = u => {
       ['Choisir sa touche', 'Menu, puis Options :', '- « Relancer » : la touche du clavier.', '- « Relancer (manette) » : le bouton que tu veux.', '! Valide la ligne, puis appuie sur ta touche.'],
       ['Compter les rencontres', '- {R} : recommencer.', '- E : voir ou cacher le numéro.', 'Il est en haut, à gauche.', '! Après ta première attaque, E sert à valider.'],
       ['Partir, et revenir', 'Le cadeau d\'un champion :', '- « Partir » quand tu veux.', '- Reparle-lui : ton numéro est gardé.', '- Un chromatique à l\'écran t\'attend aussi.']] },
-    ...(__prive.C.pacou ? [{ n: 'La quête de Pacou', d: 'COIN.', ic: 'cos_canard', P: [
-      ['Pacou', 'Le Maître des Canards est à Aubenuée, à droite de la fontaine.', '- Il a perdu son canard fétiche.', '- Il faut le badge de Max.', '- Reviens : il aide encore.'],
-      ['Rattraper le canard', 'Il porte un noeud papillon ROUGE.', '- COURS : il est rapide !', '- Ne le lâche pas : il s\'essouffle.', '- Touche-le : il est à toi.'],
-      ['La récompense', 'Ramène-le à Pacou :', '- 10 Pigments.', '- La Tête de canard ! Dans le Sac, valide-la : sur toi, ou sur ton Pokémon.']] }] : []),
     { n: 'Le jour et la nuit', d: 'L\'heure change les Pokémon.', ic: 'maj', P: [
       ['L\'horloge', 'Elle est sous les boutons Menu et Carte.', '- Une journée : 12 minutes.', '- Soleil : le jour.', '- Soleil orange : le soir.', '- Lune : la nuit.'],
       ['Qui sort, et quand ?', 'Dans les hautes herbes :', '- Le jour : les oiseaux, les papillons, les fleurs.', '- La nuit : les hiboux, les chats, les fantômes.', '! Les niveaux ne changent pas.'],
@@ -13794,7 +13789,7 @@ C.STATATOR = {
     ..goooooooooooog..
     .gGgrgGgrgGgrgGgg.
     ..GgGGgGGgGGgGGg..`), DINDE_P = { d: '#d0782c', h: '#f0a850', H: '#fff0c0', o: '#8a4012', b: '#d8c4a0', W: '#ffffff', L: '#e08c38', l: '#ffc878', g: '#4cb85c', G: '#1f7034', r: '#f0303c' }, LAMPES = ['#ff5a4c', '#ffd84a', '#58e07c', '#5cb8ff', '#ff8ad8'];
-  /* la Tête de canard de Pacou (pacou.js) : elle couvre toute la tête, de face, de côté et de dos */
+  /* la Tête de canard : elle couvre toute la tête, de face, de côté et de dos */
   const CANE = { face: G(`
     .......YY.Y.......
     ......YYYYY.......
@@ -14377,7 +14372,7 @@ C.STATATOR = {
 'use strict';
 (() => {
   /* les deux accessoires : déclarés toute l'année, car on les garde après Noël. Ils se portent depuis le Sac (combat.js, it.cosm) ; le dessin est dans vitrine-dessins.js */
-  const COS = { guirlande: ['Guirlande électrique', 'Elle clignote autour de toi. Valide pour la mettre, sur toi ou sur ton Pokémon.'], dinde: ['La Dinde', 'Une vraie dinde rôtie, à porter sur la tête. Valide pour la mettre, sur toi ou sur ton Pokémon.'], bonnet: ['Bonnet de Noël', 'Tout rouge, tout chaud. Valide pour le mettre, sur toi ou sur ton Pokémon.', 1], canard: ['Tête de canard', 'Cadeau de Pacou. COIN. Valide pour la mettre, sur toi ou sur ton Pokémon.'] };   // le troisième mot : 1 pour « le »
+  const COS = { guirlande: ['Guirlande électrique', 'Elle clignote autour de toi. Valide pour la mettre, sur toi ou sur ton Pokémon.'], dinde: ['La Dinde', 'Une vraie dinde rôtie, à porter sur la tête. Valide pour la mettre, sur toi ou sur ton Pokémon.'], bonnet: ['Bonnet de Noël', 'Tout rouge, tout chaud. Valide pour le mettre, sur toi ou sur ton Pokémon.', 1], canard: ['Tête de canard', 'COIN. Valide pour la mettre, sur toi ou sur ton Pokémon.'] };   // le troisième mot : 1 pour « le »
   C.COSM = Object.keys(COS);
   C.objetsCalendrier = ITEM => { const V = __prive.VITRINE; for (const k in COS) { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'), m = V && V.mini && V.mini(k, 0); if (m) g.drawImage(m, Math.round((16 - m.width) / 2), Math.round((16 - m.height) / 2)); ITEM['cos_' + k] = { n: COS[k][0], d: COS[k][1], key: 1, cosm: k, ic: c }; } };
   // dans le Sac : sur soi, puis sur le Pokémon qui suit, puis rangé
@@ -14770,9 +14765,6 @@ C.Combat = ui => {
   const hiss = (A, o, f0, f1, q, t, dur, v, att = 0.004) => { const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); s.buffer = C.synth.noise(A); s.loop = true; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * 0.4, t + att); g.gain.exponentialRampToValueAtTime(0.0003, t + dur); s.connect(f); f.connect(g); g.connect(o); s.start(t, Math.random() * 0.9); s.stop(t + dur + 0.02); };
   const seqT = (A, o, t, L, dt, dur, v, type = 'square') => L.forEach((f, i) => tone(A, o, type, f, f, t + i * dt, i === L.length - 1 ? dur * 2.5 : dur, v));
   const FX = {
-    // les canards de Pacou (pacou.js) : COIN, et le saut du canard fétiche
-    coin: (A, o, t, v) => { for (const [k, f] of [[0, 430], [0.13, 380]]) { tone(A, o, 'sawtooth', f, f * 0.62, t + k, 0.1, 0.05 * v); tone(A, o, 'square', f * 2.02, f * 1.2, t + k, 0.08, 0.018 * v); hiss(A, o, 1500, 900, 3, t + k, 0.08, 0.35 * v, 0.004); } },
-    hop: (A, o, t, v) => { tone(A, o, 'triangle', 260, 900, t, 0.22, 0.1 * v); tone(A, o, 'sine', 900, 420, t + 0.24, 0.16, 0.07 * v); },
     // les deux signatures d'Évolia (anim-signatures.js) : pièces d'acier, anneaux, charge, tir ; vent qui se lève, cri du dragon, plongeon, coup de vent
     canonPiece: (A, o, t, v) => { tone(A, o, 'square', 210, 150, t, 0.07, 0.06 * v); tone(A, o, 'triangle', 1250, 1180, t, 0.16, 0.07 * v); hiss(A, o, 3200, 1800, 2, t, 0.06, 0.7 * v, 0.002); },
     ...Object.fromEntries([440, 587, 784].map((f, k) => ['canonAnneau' + k, (A, o, t, v) => { tone(A, o, 'square', f, f * 1.02, t, 0.16, 0.035 * v); tone(A, o, 'sine', f * 2, f * 2, t, 0.3, 0.09 * v); }])),
@@ -25942,7 +25934,7 @@ __prive.C.NuameaMonde = (kit, ET) => {   // ET : ce qui est gardé dans la sauve
     for (const q of SURMER) { const X = q.x - cx, Y = q.y - cy, w = q.im.width, h = q.im.height; if (abs(X - 160) > 250 || Y < -20 || Y > H + h) continue; L.push([q.y, () => { const b = q.bob ? round(sin(T * 1.7 + q.x) * 1.5) : 0, der = M.y < q.y && M.y > q.y - h + 8 && abs(M.x - q.x) < w / 2 - 6 && h > 40; g.globalAlpha = der ? 0.6 : 1; g.drawImage(q.im, round(X - w / 2), round(Y - h + 4 + b)); g.globalAlpha = 1; const tr = q.im === DECO.ARCHEMER; for (let i = -(w >> 1) + 2; i < (w >> 1) - 1; i++) { if (tr && abs(i) < 36) continue; const v = sin(T * 3 + i * 0.35 + q.x); P(g, X + i, Y + 2 + round(v), '#ffffff'); if (v > 0.3) P(g, X + i, Y + 4, '#b8f4ff'); } }]); }
     if (!(F.zal || {})[321] && wail()) { const X = round(GEANT.x - cx), Y = round(GEANT.y - cy); if (abs(X - 160) < 260 && Y > -30 && Y < H + 110) L.push([GEANT.y, () => { if (!ecume) { const lw = WAIL.width, lh = WAIL.height, d = WAIL.getContext('2d').getImageData(0, 0, lw, lh).data; ecume = []; for (let j = 0; j < lh; j++) { let a = lw, b = 0; for (let i = 0; i < lw; i++) if (d[(j * lw + i) * 4 + 3]) { a = min(a, i); b = max(b, i); } ecume.push([a, b]); } } const k = GEANT.d > 0 ? sin(clamp(1 - GEANT.d / 2.6) * PI) : 0, som = round(k * 1.25 * LIGNE), n = max(0, min(LIGNE, LIGNE - som) + round(sin(T * 1.1) * 2)), x0 = X - (WAIL.width >> 1); if (n > 2) { g.globalAlpha = 0.2 * clamp(1 - k * 5); g.drawImage(WAIL, 0, n, WAIL.width, WAIL.height - n, x0, Y, WAIL.width, WAIL.height - n); g.globalAlpha = 1; g.drawImage(WAIL, 0, 0, WAIL.width, n, x0, Y - n, WAIL.width, n); const [a, b] = ecume[min(WAIL.height - 1, n)]; for (let i = a - 3; i <= b + 3; i++) { const v = sin(T * 2.6 + i * 0.3); R(g, x0 + i, Y - 1 + round(v), 1, 2, '#ffffff'); if (i % 3) P(g, x0 + i, Y + 2 + round(v * 1.5), '#b8f4ff'); } if (k < 0.2) for (let q = 0; q < 26; q++) { const v = mod(T * 0.75 + hash(q, 1, 6), 1), z = 60 * v - 62 * v * v; R(g, x0 + (WAIL.width >> 1) - 13 + (q % 3) * 13 + (hash(q, 2, 6) - 0.5) * 56 * v, Y - n + 34 - z, 1 + (q & 1), 2, q & 1 ? '#ffffff' : '#a8ecff'); } } }]); }
     for (const n of PNJ) { if ((n.l || 'mer') !== 'mer' || abs(n.x - cx - 160) > 190 || abs(n.y - cy - 100) > 150) continue; L.push([n.y, () => { if (n.im) return g.drawImage(n.im, round(n.x - cx) - (n.im.width >> 1), round(n.y - cy) + 8 - n.im.height); if (n.mer) return barque(n, cx, cy); g.globalAlpha = 0.25; ell(g, n.x - cx, n.y - cy, 6, 2, '#0c3a30'); g.globalAlpha = 1; const [d, pas] = pose_(n); bonhomme(g, typeof n.sh === 'number' ? kit.SH[n.sh] : n.sh, n.ch, d, pas, n.x - cx, n.y - cy + 1); }]); }
-    HUB.dessine(L, g, cx, cy, T, M); if (C.pacou) C.pacou.ailleurs(L, g, cx, cy, sol, 'mer', 1);
+    HUB.dessine(L, g, cx, cy, T, M);
     L.push([coffre.y, () => { g.drawImage(COFFRE[coffre.o], coffre.x - cx - 12, coffre.y - cy - 22); if (!coffre.o) halo(g, coffre.x - cx, coffre.y - cy - 12, 22, '#ffe07c', 0.25 + 0.12 * sin(T * 4)); }]);
     for (const p of NAGE) if (!(p.abs > T)) for (let j = 0; j < p.n; j++) { const a = T * (p.air ? 0.5 : p.gros ? 0.16 : 0.28) + p.k * 2 - j * 0.4, X = p.x0 + cos(a) * p.r + (j ? (hash(j, p.k, 25) - 0.5) * 20 : 0) - cx, Y = p.y0 + sin(a) * p.r * 0.5 + (j ? (hash(j, p.k, 26) - 0.5) * 24 : 0) - cy, s = -sin(a) > 0 ? 1 : -1; if (!j) { p.X = X + cx; p.Y = Y + cy; } if (X < -60 || X > W + 60 || Y < -40 || Y > H + 80) continue; L.push([p.air ? 1e5 : Y + cy, () => { if (p.air) { g.globalAlpha = 0.18; ell(g, X, Y + 34, 7, 2, '#0c2c6c'); g.globalAlpha = 1; poke(g, p.d, X, Y + sin(T * 5 + p.k) * 3, s, { sh: j ? 0 : p.sh }); if (!j) brille(p, X, Y - 12); return; } const b = round(sin(T * 2.4 + p.k + j) * 1.5), gr = p.gros ? grosc(p.d, p.sh) : null, u = p.saut ? mod(T * 0.45 + hash(p.k, j, 27), 1) : 1; g.globalAlpha = 0.28; ell(g, X, Y + 3, p.gros ? 30 : 12, p.gros ? 8 : 4, '#0c2c74'); g.globalAlpha = 1; if (!j) brille(p, X, Y - (gr ? 24 : u < 0.26 ? 22 : 8)); if (u < 0.26) { const v = u / 0.26, z = sin(v * PI) * 26; g.save(); g.translate(round(X), round(Y - z - 8)); if (s > 0) g.scale(-1, 1); g.rotate((v - 0.5) * 1.6 * -1); const i = pim(p.d, j ? 0 : p.sh); if (ok(i)) g.drawImage(i, -20, -15); g.restore(); if (v < 0.25 || v > 0.75) for (let i = 0; i < 9; i++) R(g, X + (hash(i, 1, 28) - 0.5) * 26, Y - hash(i, 2, 28) * 12, 2, 2, '#ffffff'); return; } if (gr) { const c = round(gr.height * 0.34); if (p.d === 130 || p.d === 350) ondule(g, gr, X, Y + b, s, 2, c); else { g.save(); g.translate(round(X), round(Y + b)); if (s > 0) g.scale(-1, 1); g.drawImage(gr, 0, 0, gr.width, gr.height - c, -(gr.width >> 1), -(gr.height - c), gr.width, gr.height - c); g.restore(); } const w = gr.width * 0.42; for (let i = -w; i <= w; i++) { const v = sin(T * 4 + i * 0.3); P(g, X + i, Y + b + round(v), '#ffffff'); if (i & 1) P(g, X + i, Y + b + 2 + round(v), '#b8f4ff'); } return; } poke(g, p.d, X, Y + b, s, { coule: 8, sh: j ? 0 : p.sh }); for (let i = -11; i <= 11; i += 2) P(g, X + i, Y + b + round(sin(T * 6 + i)), '#ffffff'); }]); }
     L.push([TY.y, () => typhon(g, cx, cy)]); L.push([GEYSER.y, () => { const X = GEYSER.x - cx, Y = GEYSER.y - cy; for (let k = 0; k < 46; k++) { const v = mod(T * 0.9 + hash(k, 1, 4), 1), z = 46 * v * (1.9 - v * 1.9) * 2; R(g, X + (hash(k, 2, 4) - 0.5) * (8 + v * 26), Y - z, 2, 3, k % 3 ? '#e4fbff' : '#8cdcfc'); } ell(g, X, Y + 2, 12, 4, '#ffffff'); ell(g, X, Y + 2, 8, 2, '#a4ecff'); }]);
@@ -27700,7 +27692,7 @@ __prive.C.NuameaTerre = K => {
     if (!f.t_roues) for (const q of ROUES) if (!((f.roues | 0) >> q.i & 1) && vis(q.x, q.y)) L.push([q.y, () => { const X = round(q.x - cx), Y = round(q.y - cy - 4 + sin(t * 2.4 + q.i) * 2); g.globalAlpha = 0.25; ell(g, X, round(q.y - cy) + 3, 9, 3, '#0c1438'); g.globalAlpha = 1; g.drawImage(ROUE[floor(t * 6) & 3], X - 12, Y - 20, 24, 24); halo(g, X, Y - 8, 20, '#ffd07c', 0.35); }]);
     if (!f.t_fol && fol.i < 6) { const feu = (x, y, s) => { for (let k = 0; k < 3; k++) for (let j = 0; j < (13 - k * 4) * s; j++) { const l = max(0.5, (5 - k * 1.5) * s * sin((1 - j / ((13 - k * 4) * s)) * 2.6)); R(g, x - l + sin(t * 8 + j * 0.5) * j * 0.12, y - j, l * 2, 1, ['#2ca0a8', '#6ce8c8', '#f0fff4'][k]); } halo(g, x, y - 6, 34 * s, '#7cf0d0', 0.5); lampe(x, y - 8, 50 * s, 1, '#8cf0d0'); }; if (traine > 0 && fol.x0) { for (let k = 0; k < 7; k++) { const u = clamp((1 - traine) * 1.5 - k * 0.07); if (u > 0 && u < 1) feu(lerp(fol.x0, fol.x, u) - cx, lerp(fol.y0, fol.y, u) - cy - sin(u * PI) * 20, 0.8 - k * 0.1); } } if (vis(fol.x, fol.y)) L.push([fol.y, () => feu(fol.x - cx, fol.y - cy - 6 + sin(t * 3) * 3, 1)]); }
     pattes(L, cx, cy, t, vis); lancers(L, cx, cy); ESP.pose(L, g, cx, cy, t); ROI.pose(L, g, cx, cy, t); L.push([M.y + 0.5, () => K.piedsCaches(!M.hop && enHerbe(M.x, M.y) && !enHerbe(M.x, M.y).but, cx, cy)]); if (!M.hop) { const s = K.suiveurs(); if (s.d && hypot(s.x - M.x, s.y - M.y) > 6) L.push([s.y, () => { K.suivi(s, cx, cy); dansFeuilles(s.x, s.y, 34, cx, cy); if (C.vitrine) C.vitrine.creuse.terre(g, s.x - cx, s.y - cy, true); }]); }
-    if (C.pacou) C.pacou.ailleurs(L, g, cx, cy, sol, 'terre', 0); K.lesAmis(L, g, cx, cy); L.sort((a, b) => a[0] - b[0]); for (const q of L) q[1]();
+    K.lesAmis(L, g, cx, cy); L.sort((a, b) => a[0] - b[0]); for (const q of L) q[1]();
     for (const p of parts) if (!p.plat && !p.bul) { g.globalAlpha = clamp(p.t * 3); R(g, p.x - cx, p.y - cy - p.z, p.s, p.s, p.c); } g.globalAlpha = 1;
     ambiance(g, cx, cy, t); SOU.ambiance(g, cx, cy, t, AMB); K.eclaire(1, cx, cy); if (nuit_ > 0.03) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = nuit_ * (0.5 + 0.12 * sin(t * 1.1)); sols(g, cx, cy, 'lu'); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
     ESP.apres(g, cx, cy, t); if (!C.M.dlg && !C.M.menu && !CB.active && !K.passage && !ESP.fige) { const h = API.hud(); if (h) { box(g, 6, H - 24, h.length * 8 + 14, 18); text(g, h, 13, H - 21, '#2c4a9a', '#c8dcf8'); } } }
@@ -30332,189 +30324,6 @@ C.FetesInit = g => {
 };
 
 }).call(window); } catch (e) { console.error('cache-fetes :', e); }
-/* pacou */ try { (function () {
-// Pacou, le Maître des Canards (demandé le 2026-12-27) : ses canards jaunes se promènent partout dehors, et son canard fétiche s'est enfui dans les premières Îles Célestes. On le rattrape, on le ramène : Tête de canard à porter et 10 Pigments.
-// jeu.js appelle C.PacouInit une fois tout le monde placé, puis maj, liste et face. La Tête de canard est déclarée dans calendrier.js (COS) et dessinée dans vitrine-dessins.js.
-'use strict';
-(() => {
-  const toile = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }, L = s => s.trim().split('\n').map(l => l.trim());
-  const J = { Y: '#ffd61c', L: '#fff28c', D: '#e0980c', O: '#ff7c1c', o: '#c84c08', K: '#2a1810', W: '#ffffff', R: '#e8283c', r: '#a01430', B: '#20242c', G: '#7c8ca8' }, TR = '#5c3006';
-  const pose = (x, rows, a = 0, b = 0, P = J) => rows.forEach((l, j) => { for (let i = 0; i < l.length; i++) if (P[l[i]]) { x.fillStyle = P[l[i]]; x.fillRect(a + i, b + j, 1, 1); } });
-  const contour = (c, col) => { const w = c.width, h = c.height, [d, y] = toile(w + 2, h + 2), D = c.getContext('2d').getImageData(0, 0, w, h).data, p = (i, j) => i >= 0 && j >= 0 && i < w && j < h && D[(j * w + i) * 4 + 3] > 0; y.fillStyle = col; for (let j = -1; j <= h; j++) for (let i = -1; i <= w; i++) if (!p(i, j) && (p(i - 1, j) || p(i + 1, j) || p(i, j - 1) || p(i, j + 1))) y.fillRect(i + 1, j + 1, 1, 1); y.drawImage(c, 1, 1); return d; };
-  const miroir = c => { const [d, y] = toile(c.width, c.height); y.translate(c.width, 0); y.scale(-1, 1); y.drawImage(c, 0, 0); return d; };
-
-  /* ---------- le petit canard en plastique : de côté, de face, de dos ---------- */
-  const COTE = L(`
-    ....YYYY......
-    ...YLLYYY.....
-    ...YWKYYY.....
-    OOOYKKYYY....Y
-    .ooYYYYYD...YY
-    ....YYYYYYYYYY
-    ...YLLYYYYYYYD
-    ..YLLYYDDDDYYD
-    ..YYYYYYDDDYD.
-    ...YYYYYYYYDD.
-    ....DDDDDDDD..`), FACE = L(`
-    ...YYYYYY...
-    ..YLLYYYYD..
-    ..YKWYYKWD..
-    ..YKKOOKKD..
-    ..YYOOOOYD..
-    ...YYooYD...
-    .YYYLLYYYYD.
-    YYYLLYYYYYDD
-    YYYYYYYYYYDD
-    .YYYYYYYYDD.
-    ..DDDDDDDD..`), DOS = L(`
-    ...YYYYYY...
-    ..YLLYYYYD..
-    ..YLYYYYYD..
-    ..YYYYYYYD..
-    ..YYYYYYDD..
-    ...YYYYDD...
-    .YYYYYYYYYD.
-    YYYYYLLYYYDD
-    YYYYLYYYDYDD
-    .YYYYYYDYDD.
-    ..DDDDDDDD..`);
-  // genre : 0 tout simple, 1 lunettes de soleil, 2 tuba, 9 le canard fétiche et son nœud papillon rouge
-  const CAN = {}, canard = (dir, pas, genre = 0) => { const k = dir * 100 + (pas & 1) * 10 + genre; if (CAN[k]) return CAN[k]; if (dir === 2) return CAN[k] = miroir(canard(1, pas, genre)); const V = dir === 1 ? COTE : dir === 0 ? FACE : DOS, [c, x] = toile(V[0].length, 17), Q = (a, b, w, h, q) => { x.fillStyle = q; x.fillRect(a, b, w, h); }, y = 4;
-    const m = V[0].length >> 1; if (pas & 1) { Q(m - 3, 15, 2, 1, J.O); Q(m + 2, 14, 2, 1, J.o); } else { Q(m - 3, 14, 2, 1, J.o); Q(m + 2, 15, 2, 1, J.O); } pose(x, V, 0, y);
-    if (genre === 1 && dir !== 3) { if (dir === 0) { Q(2, y + 2, 8, 1, J.B); Q(3, y + 2, 2, 2, J.B); Q(7, y + 2, 2, 2, J.B); Q(3, y + 2, 1, 1, J.G); Q(7, y + 2, 1, 1, J.G); } else { Q(3, y + 2, 6, 1, J.B); Q(3, y + 2, 3, 2, J.B); Q(3, y + 2, 1, 1, J.G); } }
-    if (genre === 2) { const a = dir === 1 ? 7 : 9; Q(a, y - 3, 1, 6, J.R); Q(a, y - 3, 1, 1, J.W); if (dir === 0) Q(3, y + 1, 6, 1, '#58c0f0'); }
-    if (genre === 9) { if (dir === 0) { Q(2, y + 6, 3, 2, J.R); Q(7, y + 6, 3, 2, J.R); Q(2, y + 5, 1, 3, J.R); Q(9, y + 5, 1, 3, J.R); Q(5, y + 6, 2, 2, J.r); } else if (dir === 1) { Q(2, y + 5, 3, 3, J.R); Q(5, y + 5, 1, 2, J.r); Q(6, y + 5, 2, 2, J.R); } else Q(3, y + 5, 6, 1, J.R); }
-    return CAN[k] = contour(c, TR); };
-
-  /* ---------- Pacou : un grand corps, une cape d'empereur, une tête de canard, une couronne ---------- */
-  const PAC = {};
-  // bec : 0 fermé, 1 ouvert ; h : il respire (0 ou 1) ; bras : 0 au repos, 1 levé ; ami : le canard fétiche est revenu sur son épaule
-  const pacou = (bec = 0, h = 0, bras = 0, ami = 0) => { const k = [bec, h, bras, ami].join(''); if (PAC[k]) return PAC[k]; const [c, x] = toile(46, 58), Q = (a, b, w, hh, q) => { x.fillStyle = q; x.fillRect(a, b, w, hh); };
-    const boule = (cx, cy, rx, ry, T) => { for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) { const a = i / (rx + 0.4), b = j / (ry + 0.4); if (a * a + b * b > 1) continue; const u = a * 0.75 + b * 0.75, v = Math.hypot(a + 0.42, b + 0.45); Q(cx + i, cy + j, 1, 1, v < 0.3 ? T[3] : v < 0.5 ? T[2] : u > 0.62 ? T[0] : T[1]); } };
-    const y = 2 + h, ROB = ['#24307c', '#3c50c0', '#6c88f0'], CAP = ['#8c1024', '#cc2038', '#f45060'], OR = ['#a8680c', '#f0b020', '#fff0a0'];
-    // la cape, derrière
-    for (let j = 0; j < 27; j++) { const w = 11 + Math.round(j * 0.36), b = 27 + y + j - (j > 24 ? h : 0); if (b > 54) break; Q(23 - w, b, w * 2, 1, CAP[1]); Q(23 - w, b, 2, 1, CAP[2]); Q(23 + w - 4, b, 4, 1, CAP[0]); if (j > 8) { Q(23 - w + 5, b, 1, 1, CAP[0]); Q(23 + w - 8, b, 1, 1, CAP[0]); } }
-    Q(3, 52, 40, 3, '#ffffff'); Q(3, 54, 40, 1, '#c8cce0'); for (let i = 0; i < 6; i++) Q(6 + i * 7, 53, 1, 1, '#2c2438');
-    // les palmes
-    for (const s of [14, 24]) { Q(s, 54, 8, 2, J.O); Q(s, 55, 8, 1, J.o); Q(s + 2, 53, 4, 1, J.O); }
-    // la tunique
-    for (let j = 0; j < 23; j++) { const w = 8 + Math.round(j * 0.14), b = 30 + y + j; if (b > 53) break; Q(23 - w, b, w * 2, 1, ROB[1]); Q(23 - w, b, 2, 1, ROB[2]); Q(23 + w - 3, b, 3, 1, ROB[0]); }
-    Q(14, 42 + y, 18, 3, OR[1]); Q(14, 44 + y, 18, 1, OR[0]); Q(21, 41 + y, 4, 5, OR[2]); Q(22, 42 + y, 2, 3, CAP[1]);
-    // son blason : un petit canard
-    pose(x, L(`
-      ..YY...
-      OYKY...
-      ..YYYYY
-      .YYYYYD
-      ..DDDD.`), 19, 34 + y);
-    // le col d'hermine
-    Q(12, 28 + y, 22, 4, '#ffffff'); Q(12, 31 + y, 22, 1, '#c8cce0'); for (const a of [14, 19, 26, 31]) Q(a, 29 + y, 1, 2, '#2c2438');
-    // les bras, les gants, le sceptre
-    const by = bras ? -9 : 0; for (let j = 0; j < 9; j++) { Q(9 - (j >> 3), 33 + y + j, 5, 1, ROB[1]); Q(9 - (j >> 3), 33 + y + j, 1, 1, ROB[2]); } boule(11, 43 + y, 3, 3, ['#c8cce0', '#ffffff', '#ffffff', '#ffffff']);
-    if (bras) for (let j = 0; j < 9; j++) Q(32 + (j >> 1), 35 + y - j, 5, 1, ROB[0]); else for (let j = 0; j < 9; j++) { Q(32 + (j >> 3), 33 + y + j, 5, 1, ROB[0]); }
-    const sx = bras ? 38 : 36, sy = 43 + y + by * 2; Q(sx, sy - 16, 2, 27 + (bras ? -4 : 0), OR[1]); Q(sx + 1, sy - 16, 1, 27 + (bras ? -4 : 0), OR[0]); { const d = canard(1, 0, 0); x.drawImage(d, sx - 8, sy - 30); } boule(sx, sy, 3, 3, ['#c8cce0', '#ffffff', '#ffffff', '#ffffff']);
-    // la tête
-    boule(22, 18 + y, 12, 11, [J.D, J.Y, '#ffe458', J.L]); for (const [a, b] of [[20, 5], [23, 4], [26, 5]]) Q(a, b + y + 1, 1, 3, J.Y);
-    // les yeux, les sourcils de grand méchant
-    for (const e of [14, 25]) { Q(e, 14 + y, 5, 6, '#ffffff'); Q(e + (e < 20 ? 2 : 1), 15 + y, 3, 4, J.K); Q(e + (e < 20 ? 2 : 1), 15 + y, 1, 1, '#ffffff'); } Q(13, 12 + y, 4, 1, '#8c5404'); Q(16, 13 + y, 4, 1, '#8c5404'); Q(24, 13 + y, 4, 1, '#8c5404'); Q(27, 12 + y, 4, 1, '#8c5404');
-    // le bec
-    Q(14, 21 + y, 16, 3, J.O); Q(16, 20 + y, 12, 1, J.O); Q(16, 21 + y, 9, 1, '#ffb868'); Q(19, 21 + y, 1, 1, J.o); Q(24, 21 + y, 1, 1, J.o); if (bec) { Q(15, 24 + y, 14, 2, '#7c1020'); Q(19, 25 + y, 6, 1, '#f06078'); Q(16, 26 + y, 12, 2, J.o); } else { Q(15, 24 + y, 14, 1, '#8c3404'); Q(17, 25 + y, 10, 1, J.o); }
-    // la couronne
-    Q(14, 5 + y, 17, 4, OR[1]); Q(14, 8 + y, 17, 1, OR[0]); Q(14, 5 + y, 17, 1, OR[2]); for (const a of [14, 21, 28]) { Q(a, 1 + y, 3, 4, OR[1]); Q(a, 1 + y, 1, 4, OR[2]); Q(a + 1, y, 1, 1, CAP[2]); } for (const [a, q] of [[17, '#40c878'], [22, '#f04058'], [27, '#48a8f8']]) Q(a, 6 + y, 2, 2, q);
-    if (ami) x.drawImage(canard(0, 0, 9), 1, 16 + y);
-    return PAC[k] = contour(c, '#2c1408'); };
-
-  C.PacouInit = g => {
-    const { npcs, wilds, ent, say, ask, burst, persist, hero, solid, I, DIRS, F, text, roomOf, startTo } = g, K = C.outilsCB, W = C.MW, H = C.map.length / C.MW, { abs, min, max, floor, round, hypot, sin, PI } = Math, hasard = L => L[floor(Math.random() * L.length)];
-    if (!C.vitrine || !K) return null;
-    const PX = 42, PY = 32, QUI = 'Pacou, Maître des Canards', etat = () => F.canard || null; let T = 0;
-    const libre = (x, y) => x > 0 && y > 0 && x < W - 1 && y < H - 1 && !solid[I(x, y)], pnj = (x, y) => npcs.some(n => n.tx === x && n.ty === y), dehors = r => !r || !!(__prive.BEAU && __prive.BEAU.dehors && __prive.BEAU.dehors(r));
-
-    /* ---------- marcher : les canards ont leurs propres pas, ils ne barrent jamais le chemin de personne ---------- */
-    const neuf = (x, y, o) => ({ tx: x, ty: y, x: x * 16, y: y * 16, dir: floor(Math.random() * 3), mv: 0, st: 0, att: Math.random() * 2, bul: null, ...o });
-    const vers = (e, x, y) => { e.dir = x < e.tx ? 1 : x > e.tx ? 2 : y < e.ty ? 3 : 0; e.tx = x; e.ty = y; e.mv = 16; };
-    // avance de b pixels ; suite(e) choisit la case d'après, ou rien
-    const avance = (e, b, suite) => { for (let k = 0; b > 0 && k < 6; k++) { if (e.mv <= 0) { const q = suite(e); if (!q) return; vers(e, q[0], q[1]); } const d = min(b, e.mv); e.x += DIRS[e.dir][0] * d; e.y += DIRS[e.dir][1] * d; e.mv -= d; e.st += d; b -= d; if (e.mv <= 0) { e.x = e.tx * 16; e.y = e.ty * 16; } } };
-    // les cases où l'on peut aller à pied depuis (x, y), jusqu'à r pas : Map case -> nombre de pas
-    const autour = (x, y, r) => { const N = new Set(npcs.filter(n => !n.wander && abs(n.tx - x) <= r && abs(n.ty - y) <= r).map(n => n.ty * W + n.tx)), M = new Map([[y * W + x, 0]]), Q = [x, y]; for (let i = 0; i < Q.length; i += 2) { const a = Q[i], b = Q[i + 1], p = M.get(b * W + a); if (p >= r) continue; for (const [u, v] of DIRS) { const X = a + u, Y = b + v, c = Y * W + X; if (M.has(c) || N.has(c) || !libre(X, Y)) continue; M.set(c, p + 1); Q.push(X, Y); } } return M; };
-    const dit = (e, t, s = 1.3) => { e.bul = [t, s]; }, coin = f => { if (T - (coin.t || -9) < (f ? 0.25 : 1.2)) return; coin.t = T; C.sfx('coin'); };
-
-    /* ---------- les canards qui se promènent, autour du joueur, partout dehors ---------- */
-    const NB = 5, L = []; let t1 = 0, hx = -99, hy = -99;
-    const COINS = ['COIN.', 'COIN ? ... COIN.', '(Il te regarde. Il te juge.)', '(C\'est du plastique. Mais alors, comment il marche ?)', 'COIN ! (Il prépare quelque chose.)', '(Pouic ! Tu as appuyé dessus. Il est vexé.)', '(Il note ton nom dans un petit carnet. Il ne sait pas écrire.)', 'COIN COIN COIN ! (Te voilà dans son armée. Sans le vouloir.)'];
-    function peuple() { const loin = abs(hero.tx - hx) + abs(hero.ty - hy) > 12; hx = hero.tx; hy = hero.ty; for (let i = L.length; i--;) if (loin || abs(L[i].tx - hx) > 26 || abs(L[i].ty - hy) > 20) L.splice(i, 1); if (!dehors(roomOf()) || C.trou && C.trou.on || C.gouffre && C.gouffre.on) { L.length = 0; return; } if (L.length >= NB) return;
-      const A = [...autour(hx, hy, 24)].filter(([c, p]) => { const x = c % W, y = floor(c / W), vu = abs(x - hx) < 12 && abs(y - hy) < 8; return p > 3 && (loin || !vu) && !pnj(x, y) && !L.some(q => abs(q.tx - x) + abs(q.ty - y) < 7); }); if (!A.length) return; for (let n = loin ? NB : 1; n-- && A.length;) { const [c] = hasard(A), x = c % W, y = floor(c / W); if (!L.some(q => abs(q.tx - x) + abs(q.ty - y) < 6)) L.push(neuf(x, y, { g: hasard([0, 0, 0, 0, 1, 2]) })); } }
-    const flane = e => { if (e.peur > 0) { e.peur--; const Q = DIRS.map(([a, b]) => [e.tx + a, e.ty + b]).filter(q => libre(...q) && !pnj(...q)).sort((a, b) => hypot(b[0] - hero.tx, b[1] - hero.ty) - hypot(a[0] - hero.tx, a[1] - hero.ty)); return Q[0]; } if (e.att > 0) return null; if (Math.random() < 0.35) { e.att = 0.6 + Math.random() * 2.4; if (Math.random() < 0.3) e.dir = floor(Math.random() * 4); return null; } const d = Math.random() < 0.65 ? DIRS[e.dir] : hasard(DIRS), x = e.tx + d[0], y = e.ty + d[1]; if (libre(x, y) && !pnj(x, y) && !(x === hero.tx && y === hero.ty)) return [x, y]; e.att = 0.3; return null; };
-
-    /* ---------- la garde de Pacou : cinq canards à la queue leu leu, sur la place ---------- */
-    const G = []; { const P = [...autour(PX, PY + 1, 6)].map(q => q[0]).slice(1, 6); for (const c of P) G.push(neuf(c % W, floor(c / W), { g: G.length ? 0 : 1 })); }
-    const chef = e => { if (e.att > 0) return null; const Q = DIRS.map(([a, b]) => [e.tx + a, e.ty + b]).filter(q => libre(...q) && !pnj(...q) && abs(q[0] - PX) < 7 && abs(q[1] - PY) < 5 && !G.some((o, i) => i && i < G.length - 1 && o.tx === q[0] && o.ty === q[1])), tout = [e.tx + DIRS[e.dir][0], e.ty + DIRS[e.dir][1]]; if (!Q.length) { e.att = 0.5; return DIRS.map(([a, b]) => [e.tx + a, e.ty + b]).find(q => libre(...q) && !pnj(...q)) || null; } if (Math.random() < 0.05) { e.att = 1.4; dit(e, 'COIN !'); return null; } return Q.find(q => q[0] === tout[0] && q[1] === tout[1] && Math.random() < 0.8) || hasard(Q); };
-    function garde(dt) { const c = G[0]; if (!c) return; c.att -= dt; let avant = null; avance(c, 0.6, e => { const q = chef(e); if (q) avant = [e.tx, e.ty]; return q; }); if (avant) for (let i = 1; i < G.length; i++) { const e = G[i], o = [e.tx, e.ty]; if (abs(avant[0] - o[0]) + abs(avant[1] - o[1]) !== 1) { e.x = o[0] * 16; e.y = o[1] * 16; } e.mv = 0; e.x = o[0] * 16; e.y = o[1] * 16; if (avant[0] !== o[0] || avant[1] !== o[1]) vers(e, avant[0], avant[1]); if (abs(avant[0] - o[0]) + abs(avant[1] - o[1]) > 1) { e.x = e.tx * 16; e.y = e.ty * 16; e.mv = 0; } avant = o; } for (let i = 1; i < G.length; i++) avance(G[i], c.mv > 0 || G[i].mv > 0 ? 0.6 : 0, () => null); }
-
-    /* ---------- le canard fétiche ---------- */
-    // les cachettes : [case, coin], toutes sur la première carte. Jamais dans une grotte, il lui faut de la place pour courir
-    const LIEUX = [[13, 34, 'ouest'], [6, 35, 'ouest'], [71, 14, 'cristal'], [60, 25, 'cristal'], [65, 38, 'cristal'], [105, 5, 'foudres'], [84, 7, 'foudres'], [98, 17, 'foudres'], [87, 25, 'brumes'], [98, 32, 'brumes'], [85, 39, 'cascade'], [81, 46, 'cascade'], [96, 54, 'cascade'], [119, 20, 'pres'], [165, 35, 'pres'], [145, 50, 'pres'], [225, 35, 'bois'], [199, 53, 'bois'], [224, 45, 'bois'], [30, 18, 'aube'], [48, 40, 'aube'], [44, 51, 'aube']];
-    // d'abord une devinette, puis, si on revient le voir, le nom de l'endroit
-    const INDICE = {
-      ouest: ['Il a dit : « Je pars vers le soleil couchant. » Puis il a trébuché.', 'la toute petite île, à l\'ouest d\'Aubenuée'], cristal: ['Il est là où tout BRILLE. Il passe ses journées à se regarder.', 'l\'Île de Cristal'], foudres: ['Il est là où le ciel fait BOUM. Il croit qu\'on l\'applaudit.', 'l\'Île des Foudres'],
-      brumes: ['Il est là où on ne voit plus ses pieds. Il trouve ses palmes très laides.', 'l\'Île des Brumes'], cascade: ['Il est là où l\'eau tombe toute seule. C\'est un canard, quand même.', 'l\'Île-Cascade'], pres: ['Il est là où l\'herbe danse avec le vent. Il danse aussi. Très mal.', 'la Prairie des Alizés'],
-      bois: ['Il est là où les arbres parlent tout bas. Lui, il parle très fort.', 'le Bois Murmure'], aube: ['Il n\'est pas parti loin. C\'est un grand paresseux.', 'l\'île d\'Aubenuée. Oui, ICI. J\'ai honte'] };
-    function choisis() { const J = autour(...C.room.out, 9e3), D = LIEUX.map((q, i) => [q, i]).filter(([q]) => J.has(q[1] * W + q[0]) && autour(q[0], q[1], 9).size > 45), M = D.filter(([q]) => q[2] !== 'aube'), q = hasard(M.length ? M : D); return q ? q[1] : -1; }
-    let FE = null; const LAISSE = 17;
-    const seul = () => { const S = etat(); if (!S || S.c || S.e) { FE = null; return; } const q = LIEUX[S.p]; if (!q) return; if (!FE) { let p = [q[0], q[1]]; if (!libre(...p)) { const c = [...Array(81)].map((_, i) => [p[0] + i % 9 - 4, p[1] + floor(i / 9) - 4]).find(o => libre(...o)); if (!c) return; p = c; } FE = neuf(p[0], p[1], { g: 9, ch: p, en: 1, n: 0, re: 0, sauts: 0, tj: 0 }); } };
-    const RAGE = [['NA NA NA !', 'TROP LENT !', 'COIN !', 'JAMAIS !', 'RATÉ !'], ['ENCORE TOI ?', 'COIN... OUF', 'LÂCHE-MOI !', 'JE TRICHE PAS !'], ['PFFF...', 'MES PALMES !', 'UNE PAUSE...', 'JE SUE !']], humeur = () => FE.en > 0.6 ? 0 : FE.en > 0.25 ? 1 : 2;
-    // la case d'après, quand il fuit : celle qui mène le plus loin du joueur, sans jamais lui passer dans les bras
-    function fuis(e) { if (e.n <= 0) return null; const chez = (x, y) => abs(x - e.ch[0]) <= LAISSE && abs(y - e.ch[1]) <= LAISSE, lui = autour(hero.tx, hero.ty, 16), V = new Map([[e.ty * W + e.tx, null]]), Q = [[e.tx, e.ty, 0]], sp = 1.5 + 1.8 * e.en, ici = lui.get(e.ty * W + e.tx) ?? 17; let but = null, note = ici + 0.5;
-      for (let i = 0; i < Q.length; i++) { const [x, y, p] = Q[i]; if (p) { const d = (lui.get(y * W + x) ?? 17) + (DIRS[e.dir][0] * (x - e.tx) + DIRS[e.dir][1] * (y - e.ty) > 0 ? 0.6 : 0) - p * 0.05; if (d > note) { note = d; but = Q[i]; } } if (p > 7) continue; for (const [a, b] of DIRS) { const X = x + a, Y = y + b, c = Y * W + X; if (V.has(c) || !libre(X, Y) || pnj(X, Y) || !chez(X, Y)) continue; if ((lui.get(c) ?? 17) * sp <= (p + 1) * 2 + 0.6) continue; V.set(c, y * W + x); Q.push([X, Y, p + 1]); } }
-      if (!but) return null; let c = but[1] * W + but[0], av = c; while (V.get(c) != null) { av = c; c = V.get(c); } e.n--; e.en = max(0, e.en - 0.0026); return [av % W, floor(av / W)]; }
-    // coincé, ou presque attrapé : tant qu'il a du souffle, il saute par-dessus la tête du joueur et retombe plus loin
-    const LAS = 0.3; function saute(e) { if (e.en < LAS) return false; const M = [...autour(hero.tx, hero.ty, 8)].filter(([c, p]) => p > 3 && !pnj(c % W, floor(c / W)) && abs(c % W - e.ch[0]) <= LAISSE && abs(floor(c / W) - e.ch[1]) <= LAISSE), loin = max(...M.map(q => q[1])), Q = M.filter(q => q[1] >= min(loin, 6)); if (!Q.length) return false; const [c] = hasard(Q); e.sa = { x: e.x, y: e.y, X: c % W * 16, Y: floor(c / W) * 16, t: 0 }; e.dir = c % W < e.tx ? 1 : 2; e.tx = c % W; e.ty = floor(c / W); e.mv = 0; e.sauts++; e.en = max(0, e.en - 0.035); dit(e, hasard(['HOP LÀ !', 'RATÉ !', 'POUIC !', 'OLÉ !'])); coin(1); C.sfx('hop'); return true; }
-    function course(dt) { seul(); const e = FE; if (!e || roomOf()) return; const px = hypot(hero.x - e.x, hero.y - e.y), d = px / 16; if (d > 30) { e.en = min(1, e.en + dt * 0.05); e.n = 0; return; }
-      if (e.sa) { const s = e.sa; s.t += dt / 0.5; const k = min(1, s.t); e.x = s.x + (s.X - s.x) * k; e.y = s.y + (s.Y - s.y) * k; e.z = sin(k * PI) * 26; if (k >= 1) { e.x = s.X; e.y = s.Y; e.z = 0; e.sa = null; e.re = 0.15; e.n = 0; } return; }
-      if (!hero.vol && px < 13) return e.chute > 0 || !saute(e) ? attrape() : 0; if (d > 16) { e.en = min(1, e.en + dt * 0.03); }
-      if (e.chute > 0) { e.chute -= dt; return; } if (e.re > 0) e.re -= dt;
-      if (e.n <= 0 && e.mv <= 0) { const peur = 1.7 + 3.1 * e.en; if (d < peur && (e.re <= 0 || e.en > 0.35 && d < peur * 0.6)) { e.n = 5 + round(6 * e.en); if (Math.random() < 0.55) dit(e, hasard(RAGE[humeur()])); coin(); e.co = 1; } }
-      if (e.n > 0 || e.mv > 0) { const avant = e.n; avance(e, 1.5 + 1.8 * e.en, fuis); if (e.mv <= 0 && e.n === avant && e.n > 0) { e.n = 0; if (d < 2.6 && saute(e)) return; e.re = 0.25; } if (e.n <= 0 && e.mv <= 0) { e.dir = abs(hero.x - e.x) > abs(hero.y - e.y) ? hero.x < e.x ? 1 : 2 : hero.y < e.y ? 3 : 0; e.re = max(e.re, 0.3 + 1.5 * (1 - e.en)); if (e.en < 0.4 && Math.random() < 0.18) { e.chute = 0.9; dit(e, 'AÏE !'); C.sfx('bump'); } else if (e.en < 0.25) dit(e, hasard(RAGE[2]), 1.6); } } }
-    function attrape() { const S = etat(); if (!S || S.c || S.e) return; burst(FE.tx, FE.ty, '#ffe45c', '#ffffff'); FE = null; S.c = 1; persist(); coin(1); C.sfx('bravo'); say(['Tu le TIENS ! Il gigote. Il fait COIN. Il fait encore COIN.', 'Le canard fétiche grimpe sur ta tête. Maintenant, c\'est lui le chef.', 'Vite, ramène-le à PACOU, sur la place d\'Aubenuée !'], null); }
-
-    /* ---------- Pacou ---------- */
-    let parleT = 0; const MOI = ent(PX, PY, { sh: 0, ch: 0, name: QUI, dir: 0, act: () => parle() }); Object.defineProperty(MOI, 'im', { get() { const S = etat(), p = parleT > T || C.M && C.M.dlg && parleT, t = T % 9; if (!(C.M && C.M.dlg)) parleT = 0; return pacou(p ? floor(T * 7) & 1 : t > 7.4 && t < 7.8 ? 1 : 0, floor(T * 1.4) & 1, p ? floor(T * 1.3) & 1 : t > 7.2 ? 1 : 0, S && S.e ? 1 : 0); } });   // son dessin bouge : il respire, il parle, il lève son sceptre
-    if (libre(PX, PY)) { npcs.push(MOI); for (const x of [PX - 1, PX + 1]) solid[I(x, PY)] = 1; }
-    const BLAGUES = [['Je vais GOUVERNER LE MONDE avec tous les canards !', 'Enfin... demain. Là, c\'est l\'heure du bain.'], ['Plan numéro un : un canard dans chaque baignoire. Plan numéro deux...', 'On en est au plan numéro un.'], ['J\'ai écrit aux chefs de tous les pays. J\'ai juste mis « COIN ».', 'Personne n\'a répondu. Ils ont PEUR.'], ['Mon armée compte 4 012 canards. J\'en ai compté un deux fois. Il insistait.'],
-      ['Quand je gouvernerai le monde, les lundis seront interdits. Et les brocolis aussi.'], ['On me dit : « Pacou, un canard en plastique ne sait pas se battre. »', 'Mais il FLOTTE. Et toi, tu flottes ?'], ['Non, ce n\'est pas un masque.', '... Quel masque ?'], ['Magicarpe voulait rejoindre mon armée. J\'ai refusé. J\'ai des principes.'], ['J\'ai dormi sur un canard cette nuit. POUIC. Toute la nuit. POUIC.']];
-    const blague = () => BLAGUES[(MOI.k = (MOI.k ?? -1) + 1) % BLAGUES.length], parler = (P, f) => { parleT = 1; coin(1); say(P, QUI, f); };
-    function parle() { const S = etat();
-      if (S && S.e) return parler(blague());
-      if (!F.badge) return parler(['COIN ! Je suis PACOU, le MAÎTRE DES CANARDS !', 'Bientôt, je vais GOUVERNER LE MONDE avec tous les canards !', 'Mais toi, tu n\'as même pas un badge. Bats MAX, à l\'Arène, et reviens me voir. J\'aurai une mission.']);
-      if (S && S.c) return rends();
-      if (S) { const q = INDICE[LIEUX[S.p][2]]; S.i = (S.i | 0) + 1; persist(); return parler(S.i > 1 ? ['Toujours pas ? Bon. Je te le dis tout bas...', 'Va voir vers ' + q[1] + '.', 'Il court TRÈS vite. Mais il s\'essouffle ! Ne le lâche pas, et il finira par craquer.'] : [q[0], 'Il porte un NOEUD PAPILLON ROUGE. Très élégant. Très agaçant.', 'Tu ne trouves pas ? Reviens me voir : je serai plus clair. Je fais du suspense.']); }
-      parler(['COIN ! ... Pardon. Bonjour. Je suis PACOU, le MAÎTRE DES CANARDS !', 'Je vais GOUVERNER LE MONDE avec tous les canards ! Ils sont déjà PARTOUT. Regarde derrière toi.', 'Mais il me manque le plus important : mon CANARD FÉTICHE ! Il a mangé mon discours, et pouf, PARTI.', 'Sans lui, je ne gouverne même pas ma baignoire.'], () => { parleT = 1; ask(['Il faut ABSOLUMENT que tu le retrouves ! Sinon, c\'est vraiment pas cool.', 'Tu veux bien m\'aider ?'], QUI, ['Oui, chef !', 'Plus tard'], i => { if (i) return parler(['Plus tard ? Le monde n\'attend pas ! Moi, si. J\'ai apporté un tabouret.']); const p = choisis(); if (p < 0) return parler(['Je perds sa trace... Reviens dans un instant !']); F.canard = { p, i: 0 }; persist(); C.sfx('bravo');
-        parler(['PARFAIT ! Te voilà soldat de première classe. Voici ton indice.', INDICE[LIEUX[p][2]][0], 'Il porte un NOEUD PAPILLON ROUGE. Et attention : il court TRÈS vite !', 'Mais il s\'essouffle. Ne le lâche pas, et il finira par craquer !']); }); }); }
-    function rends() { const S = etat(); S.e = 1; K.give('cos_canard', 1); K.give('pigment', 10); const P = C.vitrine.VT().porte, met = !P.moi; if (met) P.moi = ['canard', 0]; persist(); burst(PX, PY - 1, '#ffe45c', '#ffffff'); C.sfx('bravo');
-      parler(['C\'EST LUI ! MON CANARD ! Mon petit coin-coin à moi !', 'Il saute sur mon épaule. Il me mord l\'oreille. Tout est redevenu normal.', 'Grâce à toi, je vais ENFIN gouverner le monde ! Dès que j\'ai retrouvé mes chaussures.', 'Voici ta récompense : une TÊTE DE CANARD, comme la mienne. Et 10 PIGMENTS !', 'Te voilà ministre des Flaques. Félicitations.'], () => { C.sfx('bravo'); say(['Tu reçois la Tête de canard et 10 Pigments !', met ? 'Tu la portes déjà. Elle te va... Enfin, tu la portes.' : 'Pour la mettre, valide-la dans le Sac.'], null); }); }
-
-    /* ---------- à chaque pas ---------- */
-    function maj(dt) { T += dt; for (const e of [...L, ...G, ...(FE ? [FE] : [])]) if (e.bul && (e.bul[1] -= dt) <= 0) e.bul = null; const on = C.libreJeu(); if ((t1 -= dt) <= 0) { t1 = 0.4; peuple(); }
-      for (const e of L) { e.att -= dt; if (on && !e.peur && !hero.vol && e.mv <= 0 && hypot(hero.x - e.x, hero.y - e.y) < 22 && (hero.mv > 0) && !(e.rep > T)) { e.peur = 3; e.rep = T + 4; dit(e, 'COIN !', 0.9); coin(); } avance(e, e.peur > 0 ? 1.7 : 0.55, flane); }
-      if (!roomOf() && abs(hero.tx - PX) < 24 && abs(hero.ty - PY) < 18) garde(dt); if (on) course(dt); }
-    function dessine(c, e, X, Y) { const va = e.mv > 0, im = canard(e.dir, va ? floor(e.st / 6) : 0, e.g), w = im.width, h = im.height, z = round(e.z || 0) + (va && floor(e.st / 4) & 1 ? 1 : 0); c.globalAlpha = 0.24; c.fillStyle = '#101830'; c.fillRect(X + 3, Y + 14, 10, 2); c.fillRect(X + 4, Y + 13, 8, 4); c.globalAlpha = 1;
-      if (e.chute > 0) { c.save(); c.translate(X + 8, Y + 8); c.rotate(e.dir === 1 ? -PI / 2 : PI / 2); c.drawImage(im, -(w >> 1), -(h >> 1)); c.restore(); } else c.drawImage(im, X + 8 - (w >> 1), Y + 16 - h - z);
-      if (e.g === 9 && e.en < 0.45 && !e.sa) for (let i = 0; i < 2; i++) { const q = (T * 1.6 + i / 2) % 1; c.fillStyle = '#8cd8ff'; c.fillRect(X + (i ? 15 : -1) + round((i ? 1 : -1) * q * 4), Y - round(sin(q * PI) * 5) + 2, 1, 2); }
-    }
-    function bulle(c, e, X, Y) { const h = 18, z = round(e.z || 0); { const t = e.bul[0], l = t.length * 8 - 1, a = X + 8 - (l >> 1) - 3, b = Y - h + 3 - z; c.fillStyle = '#2a1810'; c.fillRect(a, b - 3, l + 6, 13); c.fillRect(a - 1, b - 2, l + 8, 11); c.fillStyle = '#ffffff'; c.fillRect(a, b - 2, l + 6, 11); c.fillRect(X + 7, b + 9, 3, 1); c.fillRect(X + 8, b + 10, 1, 1); text(c, t, a + 3, b - 5, '#2a1810'); } }
-    function liste(c, cx, cy, list) { const vu = e => e.x - cx > -40 && e.x - cx < C.W + 24 && e.y - cy > -20 && e.y - cy < C.H + 30, met = e => { if (!vu(e)) return; const X = round(e.x - cx), Y = round(e.y - cy); list.push({ by: e.y + 15 + (e.z ? 8 : 0), fn: () => dessine(c, e, X, Y) }); if (e.bul) list.push({ by: 1e7, fn: () => bulle(c, e, X, Y) }); }, r = roomOf(); L.forEach(met); if (!r) { G.forEach(met); if (FE) met(FE); }
-      const S = etat(); if (S && S.c && !S.e && !hero.vol && !hero.porte && !(hero.hop > 0)) { const hf = C.heroF[hero.dir][0], im = canard(hero.dir, floor(T * 3) & 1, 9); list.push({ by: hero.y + 16.5, fn: () => c.drawImage(im, round(hero.x - cx) + 8 - (im.width >> 1), round(hero.y - cy) + 16 - hf.height - im.height + 6) }); } }
-    // un bouton appuyé devant une case : le côté de Pacou, ou un canard
-    function face(x, y) { if (!roomOf() && y === PY && abs(x - PX) === 1 && npcs.includes(MOI)) { parle(); return true; } if (pnj(x, y) || wilds.some(w => w.gone <= 0 && w.tx === x && w.ty === y)) return false; const D = [...L, ...(roomOf() ? [] : G)].find(e => e.tx === x && e.ty === y); if (!D) return false; D.dir = [3, 2, 1, 0][hero.dir]; D.att = 2; D.k = (D.k ?? floor(Math.random() * COINS.length)) + 1; coin(1); say([COINS[D.k % COINS.length]], 'Canard'); return true; }
-    // à Nuaméa et à Nimbalène, qui ont leur propre dessin : un canard ici et là, qui flotte sur l'eau ou se dandine sur la terre. eau : 1 si l'on peut flotter
-    const CASES = new Map(); function ailleurs(M, c, cx, cy, sol, lieu, eau) { const t = performance.now() / 1000, A = 170, B = 130; for (let i = floor((cx - 30) / A); i <= floor((cx + C.W + 30) / A); i++) for (let j = floor((cy - 20) / B); j <= floor((cy + C.H + 30) / B); j++) { const k = lieu + i + ',' + j; let q = CASES.get(k);
-      if (q === undefined) { let h = Math.imul(i + 91, 0x9E3779B1) ^ Math.imul(j + 57, 0x85EBCA6B); h = Math.imul(h ^ h >>> 15, 0xC2B2AE35); h = (h ^ h >>> 13) >>> 0; q = null; if (h % 100 < 60) { const x = i * A + 34 + (h >>> 7) % (A - 68), y = j * B + 16 + (h >>> 15) % (B - 32), s = sol(x, y); if ((s === 1 || eau && s === 0) && [-28, -14, 14, 28].every(d => sol(x + d, y) === s && sol(x + d, y - 6) === s && sol(x + d, y + 6) === s)) q = { x, y, s, g: [0, 0, 1, 2][h % 4], f: h % 63 / 10 }; } CASES.set(k, q); if (CASES.size > 900) CASES.delete(CASES.keys().next().value); }
-      if (!q) continue; const v = t * (q.s ? 0.5 : 0.22) + q.f, x = round(q.x + sin(v) * 22), dir = Math.cos(v) < 0 ? 1 : 2, im = canard(dir, floor(t * 5 + q.f) & (q.s ? 1 : 0), q.g); M.push([q.y, () => { const X = x - cx, Y = q.y - cy; if (q.s) { c.globalAlpha = 0.24; c.fillStyle = '#101830'; c.fillRect(X - 5, Y - 1, 10, 2); c.globalAlpha = 1; c.drawImage(im, X - (im.width >> 1), Y - im.height + 1); } else { const b = round(sin(t * 2 + q.f) * 1.2), h = im.height - 5; c.globalAlpha = 0.5; c.fillStyle = '#ffffff'; c.fillRect(X - 10, Y + 1, 20, 1); c.fillRect(X - 7, Y + 3, 13, 1); c.globalAlpha = 1; c.drawImage(im, 0, 0, im.width, h, X - (im.width >> 1), Y - h + 2 + b, im.width, h); } }]); } }
-    return { maj, liste, face, ailleurs, LIEUX, INDICE, choisis, get fe() { return FE; }, get L() { return L; }, get G() { return G; }, MOI };
-  };
-})();
-
-}).call(window); } catch (e) { console.error('pacou :', e); }
 /* decor-noel */ try { (function () {
 // Noël à Aubenuée (demandé le 2026-12-23) : grand sapin à la place de la fontaine, cadeaux, guirlandes, crèche, bar à cocktails, traîneau, ronde de Pokémon en bonnet.
 // Tous les ans, du 15 au 26 décembre ; ensuite tout part tout seul, sauf le calendrier de l'Avent, là du 1er au 31 décembre. Décidé au lancement du jeu. Le reste de l'année, ce fichier ne fait rien et la fontaine est là.
@@ -30581,7 +30390,7 @@ C.NoelInit = g => {
   };
 
   /* pas encore Noël, ou déjà fini : tout est rangé, sauf le grand calendrier, là tout le mois de décembre (la case 31 est la plus belle) */
-  if (!FETE) { calendrier(); const dit = npcs.find(q => q.name === 'Mamie Coco'); if (dit && dit.talk) dit.talk = [jour > 26 ? ['Ils ont rangé le sapin. La fontaine est revenue ! Et ma pièce aussi.', 'Le calendrier, lui, reste jusqu\'au 31 décembre. Ouvre vite tes cases !', 'Et ces canards ? Ne me demande pas. J\'en ai trouvé un dans mon sac.'] : ['Tu as vu ce grand calendrier ? Une case par jour, jusqu\'au 31 décembre !']].concat(dit.talk);
+  if (!FETE) { calendrier(); const dit = npcs.find(q => q.name === 'Mamie Coco'); if (dit && dit.talk) dit.talk = [jour > 26 ? ['Ils ont rangé le sapin. La fontaine est revenue ! Et ma pièce aussi.', 'Le calendrier, lui, reste jusqu\'au 31 décembre. Ouvre vite tes cases !'] : ['Tu as vu ce grand calendrier ? Une case par jour, jusqu\'au 31 décembre !']].concat(dit.talk);
     return { fini: true, bonnet() { }, liste() { }, lueurs: allume, face: (x, y) => y === CAL[2] && x >= CAL[0] && x <= CAL[1] && !!C.calendrier && (C.calendrier.ouvre(), true) }; }
 
   /* ================= les cadeaux ================= */
@@ -32289,7 +32098,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     if (NU()) { if (quake > 0) quake -= dt; C.nua.anime(dt); return; }
     stepEnt(hero); for (const L of [followers, npcs, wilds]) for (const e of L) stepEnt(e); rejoint(followers[0]);
     if (C.vitrine) C.vitrine.creuse.maj(dt, C.follow, hero.mv > 0, C.libreJeu() && !hero.porte && !!followers[0] && followers[0].on && !(C.ile && C.ile.on), !!followers[0] && Math.hypot(hero.x - followers[0].x, hero.y - followers[0].y) > 40);   // le Pokémon qui suit creuse (vitrine.js)
-    if (C.mas) C.mas.maj(); if (C.voeux) C.voeux.maj(); if (C.annee) C.annee.maj(); if (C.fetes) C.fetes.maj(); if (C.pacou) C.pacou.maj(dt);
+    if (C.mas) C.mas.maj(); if (C.voeux) C.voeux.maj(); if (C.annee) C.annee.maj(); if (C.fetes) C.fetes.maj();
     if (C.ensemble && C.ensemble.visite) C.ensemble.suitWilds(dt); else majWilds(dt);   // chez un ami : ses Pokémon à lui
     volTick(dt);
     flane(dt);
@@ -32366,7 +32175,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     { const fd = flowDir(hero.tx, hero.ty), sd = fd >= 0 ? fd : C.slick[I(hero.tx, hero.ty)] && hero.sl != null ? hero.sl : -1;   // emporté par une cascade, ou en pleine glissade : on continue tout droit
       if (sd >= 0) { const nx = hero.tx + DIRS[sd][0], ny = hero.ty + DIRS[sd][1]; if (freeAt(nx, ny)) { hero.glide = true; if (fd < 0 && !C.slick[I(nx, ny)]) hero.sl = null; return stepHero(nx, ny, 2); } if (fd >= 0) return; hero.sl = null; C.sfx('bump'); } hero.glide = false; }
     const fx = hero.tx + DIRS[hero.dir][0], fy = hero.ty + DIRS[hero.dir][1];
-    if (act) { if (C.noel && !roomOf() && C.noel.face(fx, fy)) return; if (C.pacou && C.pacou.face(fx, fy)) return; const cv = caveAct(fx, fy); if (cv) return say(cv); if (arenaAct(fx, fy)) return; if (flotAct(fx, fy)) return; if (montAct(fx, fy)) return; if (act5(fx, fy)) return; if (act6(fx, fy)) return; if (C.dehorsAct && !roomOf() && C.dehorsAct(fx, fy)) return; if (C.Z && C.Z.act(fx, fy)) return; const ci = G.crystals.findIndex(k => k.x === fx && k.y === fy); if (ci >= 0) return touchCrystal(ci); let n = npcs.find(n => n.tx === fx && n.ty === fy); if (!n && C.counter(fx, fy)) n = npcs.find(n => n.tx === fx + DIRS[hero.dir][0] && n.ty === fy + DIRS[hero.dir][1]); const w = wilds.find(w => w.gone <= 0 && w.tx === fx && w.ty === fy), s = C.signs.find(s => s.x === fx && s.y === fy), d = C.doors.find(d => d.x === fx && d.y === fy);
+    if (act) { if (C.noel && !roomOf() && C.noel.face(fx, fy)) return; const cv = caveAct(fx, fy); if (cv) return say(cv); if (arenaAct(fx, fy)) return; if (flotAct(fx, fy)) return; if (montAct(fx, fy)) return; if (act5(fx, fy)) return; if (act6(fx, fy)) return; if (C.dehorsAct && !roomOf() && C.dehorsAct(fx, fy)) return; if (C.Z && C.Z.act(fx, fy)) return; const ci = G.crystals.findIndex(k => k.x === fx && k.y === fy); if (ci >= 0) return touchCrystal(ci); let n = npcs.find(n => n.tx === fx && n.ty === fy); if (!n && C.counter(fx, fy)) n = npcs.find(n => n.tx === fx + DIRS[hero.dir][0] && n.ty === fy + DIRS[hero.dir][1]); const w = wilds.find(w => w.gone <= 0 && w.tx === fx && w.ty === fy), s = C.signs.find(s => s.x === fx && s.y === fy), d = C.doors.find(d => d.x === fx && d.y === fy);
       if (n) return talkTo(n); if (w) { enc = { w, t: 0 }; return; } if (s) return say(typeof s.txt === 'function' ? s.txt() : s.txt, null, s.pc && !C.pcFerme() ? () => CB.pcBox(() => { syncFollowers(); persist(); }) : undefined); if (d) return say([d.temple ? 'Les portes du Temple des Vents sont closes. Une lueur bleue filtre par l\'entrée…' : 'La porte est fermée à clé. À l\'intérieur, quelqu\'un ronfle très fort.']);
       if (C.ensemble && C.ensemble.parle()) return;   // un ami du groupe, juste là
       if (fx >= 36 && fx <= 38 && fy >= 29 && fy <= 31) return say(['L\'eau de la fontaine scintille comme des étoiles.']); if (F.jet && !roomOf() && ciel(fx, fy)) return decoller(); if (C.vitrine && C.vitrine.creuse.parle()) return; }
@@ -32502,7 +32311,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     if (!rm && !F.e3) C.seal4.forEach(([x, y], i) => list.push({ by: y * 16 + 15, fn: () => { const X = x * 16 - cx, Y = y * 16 - cy; fog(c, X, Y, i); if (i) return; R(c, X + 1, Y - 2, 2, 30, '#27254a'); R(c, X + 13, Y - 2, 2, 30, '#27254a'); for (let q = 0; q < 26; q += 1) R(c, X - 1 + (q % 1), Y + 2 + q, 18, 1, ((q >> 2) & 1) ? '#ffd84a' : '#27254a'); } }));
     if (!rm && !F.e1) C.seal.forEach(([x, y], i) => list.push({ by: y * 16 + 15, fn: () => veil(c, x * 16 - cx, y * 16 - cy, i) }));
     if (!rm && !F.badge) for (const [x, y] of V.barrier) list.push({ by: y * 16 + 15, g: [V.gateImg, x * 16 - 1, y * 16 - 11, '#7fdcff'] });
-    if (!rm && C.noel) C.noel.liste(c, cx, cy, list); if (C.pacou) C.pacou.liste(c, cx, cy, list);
+    if (!rm && C.noel) C.noel.liste(c, cx, cy, list);
     list.sort((a, b) => a.by - b.by);
     const grass = C.herbeDevant = (e, poke) => { const I = poke ? C.tallPied : C.tallFront, im = poke && (e.dex < 10000 || C.FRM && C.FRM[e.dex]) ? dehors(e.dex, e.shiny) || {} : {}, haut = !poke ? 8 : im.height < 23 ? 13 : im.height < 29 ? 12 : 10 /* un petit Pokémon a de petites pattes : moins d'herbe devant lui, sinon on ne voit que sa tête */, la = poke ? Math.max(9, (im.width >> 1) - 9) : 1, X = Math.round(e.x), Y = Math.round(e.y); for (let ty = Math.floor(Y / 16); ty <= Math.ceil(Y / 16); ty++) { const s = Math.max(0, Y + haut - ty * 16 - 4); if (s < 12) for (let tx = Math.floor((X - la) / 16); tx <= Math.floor((X + 15 + la) / 16); tx++) { const a = Math.max(0, X - la - tx * 16), b = Math.min(16, X + 16 + la - tx * 16); if (b > a && at(tx, ty) === C.TALL) c.drawImage(I[C.tallVar(tx, ty)], a, s, b - a, 12 - s, tx * 16 + a - cx, ty * 16 - cy + 4 + s, b - a, 12 - s); } } };   // les feuilles du bas passent devant les jambes des joueurs ; devant un Pokémon, juste les pattes (poke) : il est DANS l'herbe, et on le voit bien (2026-12-19)
     const coupe = (e, plus = 0) => { if (at(Math.round(e.x / 16), Math.round(e.y / 16)) !== C.TALL) return false; c.save(); c.beginPath(); c.rect(0, -60, 320, Math.round(e.y) - cy + 72 + plus); c.clip(); return true; };   // dans l'herbe, le bout des pieds est caché : il dépassait sous les feuilles
@@ -32656,7 +32465,6 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   if (C.VoeuxInit) C.voeux = C.VoeuxInit(C.kitJeu);   // la carte de vœux des 24 et 25 décembre (joyeux-noel.js)
   if (C.AnneeInit) C.annee = C.AnneeInit(C.kitJeu);   // la carte du 31 décembre (bonne-annee.js)
   if (C.FetesInit && C.echange) C.fetes = C.FetesInit(C.kitJeu);   // la chasse des fêtes (cache-fetes.js)
-  if (C.PacouInit) C.pacou = C.PacouInit(C.kitJeu);   // Pacou, ses canards jaunes et le canard fétiche (pacou.js)
   // une page restée ouverte depuis hier garde l'ancien jeu, et ses bugs déjà réparés (signalé le 2026-12-21 : téléporté sur son île, corrigé en ligne depuis le midi). De temps en temps, on compare avec ce qui est en ligne, et on propose de recharger
   { const moi = (() => { const s = document.querySelector('script[src^="celeste.js?v="]'); return s ? s.getAttribute('src').split('v=')[1] : ''; })(), lis = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.text() : ''); let vieux = false, vu = Date.now(), apres = 0, ici = 0;
     const voir = () => { if (!moi || vieux || Date.now() - vu < 5 * 6e4) return; vu = Date.now(); lis('index.html?t=' + vu).then(t => { const v = (t.match(/celeste\.js\?v=([a-z0-9]+)/) || [])[1]; if (v && v !== moi) vieux = true; }).catch(() => { }); }; C.voirVersion = () => { vu = 0; voir(); };
