@@ -37,13 +37,17 @@
   @keyframes tourne { to { transform: rotate(360deg); } }
   #passer { position: fixed; right: calc(18px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: none; font: inherit; font-size: 10px; color: #fff; background: rgba(16, 26, 64, 0.65); border: 2px solid #f2d368; padding: 8px 10px; cursor: pointer; }
   #titre { justify-content: flex-end; padding-bottom: calc(6vh + env(safe-area-inset-bottom)); pointer-events: none; }
-  #titre .menu, #choix .cartes, #choix .bas, #choix .regions { pointer-events: auto; }
+  #titre .menu, #bDiscord, #choix .cartes, #choix .bas, #choix .regions { pointer-events: auto; }
   .menu { display: flex; flex-direction: column; gap: 10px; min-width: min(420px, 86vw); }
   .bouton { font: inherit; font-size: clamp(10px, 1.4vw, 14px); color: #303850; background: #fdf9ee; border: 3px solid #27356b; box-shadow: inset 0 0 0 2px #f2d368, 0 4px 0 rgba(16, 26, 64, 0.5); padding: 12px 16px; cursor: pointer; text-align: left; }
   .bouton:hover, .bouton:focus { outline: none; background: #fff3c4; }
   .bouton:hover::before, .bouton:focus::before { content: '▶ '; color: #e8483c; }
   .bouton[disabled] { color: #7d86a4; background: #c3c8da; border-color: #56618c; box-shadow: 0 4px 0 rgba(16, 26, 64, 0.5); cursor: default; }   /* grisé mais plein : le décor vivant ne passe pas au travers */
   .bouton small { display: block; font-size: 8px; color: #6a7396; margin-top: 6px; line-height: 1.5; }
+  /* la communauté : sous le menu, à part, d'une autre couleur */
+  #bDiscord { width: min(420px, 86vw); box-sizing: border-box; display: flex; align-items: center; gap: 12px; color: #fff; background: #4654d8; border-color: #1c2470; box-shadow: inset 0 0 0 2px #9aa6ff, 0 4px 0 rgba(16, 26, 64, 0.5); line-height: 1.5; } #bDiscord[hidden] { display: none; }
+  #bDiscord:hover, #bDiscord:focus { background: #5a68f0; box-shadow: inset 0 0 0 2px #f2d368, 0 4px 0 rgba(16, 26, 64, 0.5); } #bDiscord:hover::before, #bDiscord:focus::before { content: none; }
+  #bDiscord svg { width: 30px; height: 26px; flex: none; shape-rendering: crispEdges; } #bDiscord small { color: #dfe4ff; }
   #choix { background: rgba(10, 16, 44, 0.82); }
   #choix h2 { font-size: clamp(11px, 1.6vw, 16px); margin: 0 0 6px; text-shadow: 0 3px 0 #27356b; text-align: center; line-height: 1.6; }
   .cartes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
@@ -136,6 +140,7 @@
   @media (max-height: 520px) {   /* couché : peu de hauteur, on serre et on met le menu en ligne */
     .ecran { gap: 7px; }
     #titre { padding-bottom: calc(3vh + env(safe-area-inset-bottom)); }
+    #bDiscord { width: min(94vw, 760px); padding: 6px 12px; font-size: 10px; } #bDiscord small { font-size: 7px; margin-top: 2px; } #bDiscord svg { width: 24px; height: 21px; }
     .menu { flex-direction: row; min-width: 0; width: min(94vw, 760px); gap: 8px; } .menu .bouton { flex: 1; padding: 10px 10px; font-size: 10px; } .menu .bouton small { font-size: 7px; }
     #heros h2 { display: none; } #heros label { margin-bottom: 4px; } #apercu { padding: 2px 10px; } #nom { font-size: 16px; padding: 7px 10px; }
     .skin { height: min(30vh, 250px, 30vw); } .skin.on { transform: translateY(-5px); }
@@ -161,6 +166,7 @@
     <button class="bouton" id="bOptions">Options</button>
     <button class="bouton" id="bFilm">Revoir la bande-annonce</button>
   </div>
+  <button class="bouton" id="bDiscord" hidden disabled><svg viewBox="0 0 15 13" aria-hidden="true"><path fill="#fff" d="M1 0h13v1h1v8h-1v1H7v1H6v1H5v1H3v-3H1V9H0V1h1z"/><path fill="#4654d8" d="M3 4h2v2H3zM7 4h2v2H7zM11 4h2v2h-2z"/></svg><span>Rejoins la communauté !<small>Sur Discord : pose tes questions sur PokéWixel, montre les photos de ton aventure.</small></span></button>
 </div>
 <div id="parties" class="ecran">
   <h2>Tes sauvegardes</h2>
@@ -214,6 +220,6 @@
   <div class="bas"><button class="bouton" id="bRetour">Retour</button></div>
 </div>
 <div id="note"></div>
-<script type="module" src="js/pokewixel.js?v=f49dbdb039"></script>
+<script type="module" src="js/pokewixel.js?v=6d6be86132"></script>
 </body>
 </html>

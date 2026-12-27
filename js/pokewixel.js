@@ -3576,6 +3576,9 @@ $('regions').innerHTML = REGIONS.map(([n, g]) => '<button class="region">' + n +
 $('regions').onclick = e => { const b = e.target.closest('.region'); if (b) montreRegion([...$('regions').children].indexOf(b), false); };
 montreRegion(0);
 $('bFilm').onclick = film;
+/* le Discord de la communauté : le bouton n'apparaît que si le lien est là */
+const DISCORD = 'https://discord.gg/lpzfr';
+if (/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)) { $('bDiscord').hidden = $('bDiscord').disabled = false; $('bDiscord').onclick = () => window.open(DISCORD, '_blank', 'noopener'); }
 $('bContinuer').onclick = () => { const n = derniere(), s = n ? lire(n) : null; if (!s) return; lance(n, s); };
 $('bNouvelle').onclick = () => { if (pleines().length) return montreParties(); emplacement = 1; schling(); montreHeros(); };   // aucune partie : droit à la création, dans la Sauvegarde 1
 $('bOptions').onclick = () => montreOptions();
