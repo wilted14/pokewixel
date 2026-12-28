@@ -614,6 +614,7 @@ const SIG_MOVES2 = {
   'jungle-healing': A('Selve Salvatrice', 'Plante', 'E', 0, 0, 10, { heal: 25, cure: 1 }),
   'secret-sword': A('Lame Ointe', 'Combat', 'S', 85, 100, 10),   // frappe la Défense (combat.js)
   'steam-eruption': A('Jet de Vapeur', 'Eau', 'S', 110, 95, 5, { ail: 'BRN', p: 30 }),
+  'hyperspace-fury': A('Furie Dimension', 'Ténèbres', 'P', 100, 0, 5, { sx: [['def', -1]], sp: 100, sf: 1 }),   // Hoopa déchaîné
   'hyperspace-hole': A('TrouDimensionnel', 'Psy', 'S', 80, 0, 5),
   'springtide-storm': A('Typhon Passionné', 'Fée', 'S', 100, 80, 5, { sx: [['atk', -1]], sp: 30 }),
   'techno-blast': A('Techno-Buster', 'Normal', 'S', 120, 100, 5),
@@ -727,8 +728,8 @@ const SIG2 = {
   972: [[30, 'last-respects']], 945: [[28, 'doodle']],   // Tomberro et Tag-Tag, exclusifs du Safari
   882: [[42, 'fishious-rend']], 881: [[42, 'bolt-beak']], 841: [[40, 'grav-apple']], 842: [[40, 'apple-acid']], 1011: [[40, 'syrup-bomb']], 1019: [[40, 'syrup-bomb']], 966: [[40, 'spin-out']],   // les merveilles du Safari
   10238: [[24, 'bitter-malice']], 10239: [[40, 'bitter-malice']], 10241: [[35, 'shelter']], 10242: [[40, 'shelter']], 10237: [[40, 'victory-dance']], 10243: [[40, 'mountain-gale']], 10240: [[40, 'esper-wing']], 10232: [[50, 'chloroblast']], 10114: [[40, 'dragon-hammer']], 10115: [[40, 'shadow-bone']],   // le 6e étage du Safari
-  10165: [[40, 'shell-side-arm']], 10172: [[40, 'eerie-spell']], 10167: [[40, 'strange-steam']], 10061: [[50, 'light-of-ruin']], 10256: [[40, 'jet-punch']], 10272: [[50, 'blood-moon']], 10184: [[40, 'overdrive']], 1017: [[40, 'ivy-cudgel']], 10273: [[40, 'ivy-cudgel']], 10275: [[40, 'ivy-cudgel']], 719: [[50, 'diamond-storm']], 802: [[50, 'spectral-thief']], 809: [[50, 'double-iron-bash']], 1025: [[50, 'malignant-chain']], 806: [[50, 'mind-blown']],
-  640: [[40, 'horn-leech']], 787: [[40, 'horn-leech']], 893: [[50, 'jungle-healing']], 647: [[50, 'secret-sword']], 721: [[50, 'steam-eruption']], 720: [[50, 'hyperspace-hole']], 905: [[50, 'springtide-storm']], 649: [[50, 'techno-blast']], 645: [[50, 'sandsear-storm']], 1024: [[50, 'tera-starstorm']],   // le 10e étage du Safari
+  10165: [[40, 'shell-side-arm']], 10172: [[40, 'eerie-spell']], 10167: [[40, 'strange-steam']], 10061: [[50, 'light-of-ruin']], 10256: [[40, 'jet-punch']], 10272: [[50, 'blood-moon']], 10184: [[40, 'overdrive']], 1017: [[40, 'ivy-cudgel']], 10273: [[40, 'ivy-cudgel']], 10275: [[40, 'ivy-cudgel']], 10274: [[40, 'ivy-cudgel']], 719: [[50, 'diamond-storm']], 802: [[50, 'spectral-thief']], 809: [[50, 'double-iron-bash']], 1025: [[50, 'malignant-chain']], 806: [[50, 'mind-blown']],
+  640: [[40, 'horn-leech']], 787: [[40, 'horn-leech']], 893: [[50, 'jungle-healing']], 647: [[50, 'secret-sword']], 721: [[50, 'steam-eruption']], 720: [[50, 'hyperspace-hole']], 10086: [[50, 'hyperspace-fury']], 905: [[50, 'springtide-storm']], 10249: [[50, 'springtide-storm']], 649: [[50, 'techno-blast']], 645: [[50, 'sandsear-storm']], 10021: [[50, 'sandsear-storm']], 10020: [[60, 'wildbolt-storm']], 1024: [[50, 'tera-starstorm']],   // le 10e étage du Safari
   10911: [[40, 'multi-attack']], 10912: [[40, 'multi-attack']], 10913: [[40, 'multi-attack']], 10914: [[40, 'multi-attack']], 10915: [[40, 'multi-attack']], 10916: [[40, 'multi-attack']], 10917: [[40, 'multi-attack']], 10918: [[40, 'multi-attack']],
   10921: [[40, 'coin-claw']], 10922: [[50, 'aurora-dirge']], 10923: [[40, 'triple-tornado']], 10924: [[40, 'lullaby-log']], 10925: [[40, 'pharaoh-seal']], 10926: [[40, 'star-fresco']], 10927: [[50, 'boreal-scythe']],   // ceux d'ailleurs
   983: [[40, 'kowtow-cleave']],
@@ -1851,6 +1852,12 @@ const FRM = {
   "10916": {"name":"Silvallié","base":773,"forme":"Électrik","types":["Électrik"],"stats":{"pv":95,"atk":95,"def":95,"spa":95,"spd":95,"spe":95},"exp":257,"catch":3,"gender":-1,"learn":[[1,"tackle"],[1,"bite"],[1,"explosion"],[1,"scary-face"],[1,"imprison"],[1,"poison-fang"],[1,"aerial-ace"],[1,"thunder-fang"],[1,"ice-fang"],[1,"fire-fang"],[1,"iron-head"],[15,"double-hit"],[20,"metal-sound"],[25,"crush-claw"],[30,"air-slash"],[35,"tri-attack"],[40,"x-scissor"],[45,"crunch"],[50,"take-down"],[55,"double-edge"],[60,"parting-shot"]],"evo":[]},
   "10917": {"name":"Silvallié","base":773,"forme":"Spectre","types":["Spectre"],"stats":{"pv":95,"atk":95,"def":95,"spa":95,"spd":95,"spe":95},"exp":257,"catch":3,"gender":-1,"learn":[[1,"tackle"],[1,"bite"],[1,"explosion"],[1,"scary-face"],[1,"imprison"],[1,"poison-fang"],[1,"aerial-ace"],[1,"thunder-fang"],[1,"ice-fang"],[1,"fire-fang"],[1,"iron-head"],[15,"double-hit"],[20,"metal-sound"],[25,"crush-claw"],[30,"air-slash"],[35,"tri-attack"],[40,"x-scissor"],[45,"crunch"],[50,"take-down"],[55,"double-edge"],[60,"parting-shot"]],"evo":[]},
   "10918": {"name":"Silvallié","base":773,"forme":"Fée","types":["Fée"],"stats":{"pv":95,"atk":95,"def":95,"spa":95,"spd":95,"spe":95},"exp":257,"catch":3,"gender":-1,"learn":[[1,"tackle"],[1,"bite"],[1,"explosion"],[1,"scary-face"],[1,"imprison"],[1,"poison-fang"],[1,"aerial-ace"],[1,"thunder-fang"],[1,"ice-fang"],[1,"fire-fang"],[1,"iron-head"],[15,"double-hit"],[20,"metal-sound"],[25,"crush-claw"],[30,"air-slash"],[35,"tri-attack"],[40,"x-scissor"],[45,"crunch"],[50,"take-down"],[55,"double-edge"],[60,"parting-shot"]],"evo":[]},
+  "10274": {"name":"Ogerpon","base":1017,"forme":"Masque du Fourneau","types":["Plante","Feu"],"stats":{"pv":80,"atk":120,"def":84,"spa":60,"spd":96,"spe":110},"exp":275,"catch":5,"gender":8,"learn":[[1,"vine-whip"],[1,"leech-seed"],[1,"quick-attack"],[1,"follow-me"],[6,"focus-energy"],[12,"growth"],[18,"slam"],[24,"low-sweep"],[36,"throat-chop"],[42,"synthesis"],[48,"spiky-shield"],[54,"power-whip"],[60,"superpower"],[66,"wood-hammer"]],"evo":[]},
+  "10019": {"name":"Boréas","base":641,"forme":"Forme Totémique","types":["Vol"],"stats":{"pv":79,"atk":100,"def":80,"spa":110,"spd":90,"spe":121},"exp":290,"catch":3,"gender":0,"learn":[[1,"gust"],[1,"astonish"],[5,"leer"],[10,"swagger"],[15,"bite"],[20,"air-cutter"],[25,"agility"],[30,"tailwind"],[35,"air-slash"],[40,"crunch"],[45,"extrasensory"],[50,"uproar"],[55,"hammer-arm"],[60,"rain-dance"],[65,"hurricane"],[70,"thrash"],[77,"bleakwind-storm"]],"evo":[]},
+  "10020": {"name":"Fulguris","base":642,"forme":"Forme Totémique","types":["Électrik","Vol"],"stats":{"pv":79,"atk":105,"def":70,"spa":145,"spd":80,"spe":101},"exp":290,"catch":3,"gender":0,"learn":[[1,"thunder-shock"],[1,"astonish"],[5,"leer"],[10,"swagger"],[15,"bite"],[20,"shock-wave"],[25,"agility"],[30,"charge"],[35,"volt-switch"],[40,"crunch"],[45,"discharge"],[50,"uproar"],[55,"hammer-arm"],[60,"rain-dance"],[65,"thunder"],[70,"thrash"]],"evo":[]},
+  "10021": {"name":"Démétéros","base":645,"forme":"Forme Totémique","types":["Sol","Vol"],"stats":{"pv":89,"atk":145,"def":90,"spa":105,"spd":80,"spe":91},"exp":300,"catch":3,"gender":0,"learn":[[1,"sand-tomb"],[1,"smack-down"],[5,"leer"],[10,"block"],[15,"bulldoze"],[20,"rock-tomb"],[30,"imprison"],[35,"rock-slide"],[40,"earth-power"],[45,"extrasensory"],[50,"stone-edge"],[55,"hammer-arm"],[60,"sandstorm"],[65,"earthquake"],[70,"outrage"],[75,"fissure"]],"evo":[]},
+  "10249": {"name":"Amovénus","base":905,"forme":"Forme Totémique","types":["Fée","Vol"],"stats":{"pv":74,"atk":115,"def":110,"spa":135,"spd":100,"spe":46},"exp":116,"catch":3,"gender":8,"learn":[[1,"astonish"],[1,"fairy-wind"],[5,"torment"],[10,"flatter"],[15,"twister"],[20,"draining-kiss"],[25,"iron-defense"],[30,"imprison"],[35,"mystical-fire"],[40,"dazzling-gleam"],[45,"extrasensory"],[50,"uproar"],[55,"superpower"],[60,"healing-wish"],[65,"moonblast"],[70,"outrage"]],"evo":[]},
+  "10086": {"name":"Hoopa","base":720,"forme":"Déchaîné","types":["Psy","Ténèbres"],"stats":{"pv":80,"atk":160,"def":60,"spa":170,"spd":130,"spe":80},"exp":306,"catch":3,"gender":-1,"learn":[[1,"confusion"],[1,"destiny-bond"],[1,"ally-switch"],[6,"astonish"],[10,"trick"],[15,"light-screen"],[19,"psybeam"],[25,"skill-swap"],[29,"guard-split"],[29,"power-split"],[46,"knock-off"],[50,"trick-room"],[50,"wonder-room"],[55,"dark-pulse"],[75,"psychic"]],"evo":[]},
   "1017": {"name":"Ogerpon","types":["Plante"],"stats":{"pv":80,"atk":120,"def":84,"spa":60,"spd":96,"spe":110},"exp":275,"catch":5,"gender":8,"learn":[[1,"vine-whip"],[1,"leech-seed"],[1,"quick-attack"],[1,"follow-me"],[6,"focus-energy"],[12,"growth"],[18,"slam"],[24,"low-sweep"],[36,"throat-chop"],[42,"synthesis"],[48,"spiky-shield"],[54,"power-whip"],[60,"superpower"],[66,"wood-hammer"]],"evo":[]},
   "793": {"name":"Zéroïd","types":["Roche","Poison"],"stats":{"pv":109,"atk":53,"def":47,"spa":127,"spd":131,"spe":103},"exp":257,"catch":45,"gender":-1,"learn":[[1,"pound"],[1,"wrap"],[5,"acid"],[10,"tickle"],[15,"acid-spray"],[20,"clear-smog"],[25,"guard-split"],[25,"power-split"],[30,"venoshock"],[35,"headbutt"],[40,"toxic-spikes"],[45,"venom-drench"],[50,"power-gem"],[55,"stealth-rock"],[60,"mirror-coat"],[65,"wonder-room"],[70,"head-smash"]],"evo":[]},
   "794": {"name":"Mouscoto","types":["Insecte","Combat"],"stats":{"pv":107,"atk":139,"def":139,"spa":53,"spd":53,"spe":79},"exp":257,"catch":45,"gender":-1,"learn":[[1,"harden"],[5,"taunt"],[10,"fell-stinger"],[15,"vital-throw"],[20,"bulk-up"],[25,"endure"],[30,"reversal"],[35,"mega-punch"],[40,"lunge"],[45,"focus-energy"],[50,"dynamic-punch"],[55,"counter"],[60,"hammer-arm"],[65,"superpower"],[70,"focus-punch"]],"evo":[]},
@@ -1949,6 +1956,12 @@ const FRM_APP = {
   "10916": ["0001239k4i4j2473740c0d0fb52w0o2y0p0q770s4s0v3z0x10401314156y18601962364x1ba1a45k5q3e45656ga9br7d2b3k59e646eu3n1u5d3q1w1x861z6n88dk2f","",""],
   "10917": ["0001239k4i4j2473740c0d0fb52w0o2y0p0q770s4s0v3z0x10401314156y18601962364x1ba1a45k5q3e45656ga9br7d2b3k59e646eu3n1u5d3q1w1x861z6n88dk2f","",""],
   "10918": ["0001239k4i4j2473740c0d0fb52w0o2y0p0q770s4s0v3z0x10401314156y18601962364x1ba1a45k5q3e45656ga9br7d2b3k59e646eu3n1u5d3q1w1x861z6n88dk2f","",""],
+  "10274": ["018c2m8z2q3x0o0p770s26913z0w0x0y0z138e60191b781d391f3c1j1k653g801n2b591o1q7f1y8obk2e20892122","",""],
+  "10019": ["3w2l052m24070c5s0f9v0o0p5w0q770s260t4s3z0x12131415311841191a367u1b78a09q79391f1g1h3dc7656gbd3g5l3j2bax461q5n1say1u483o3p1z4c8921df5i","",""],
+  "10020": ["2i3w2l052m240773740c5s0f0o0p5w0q0s260t0xeo12131415311841191a7u1b78a09q79391f1g1hb3c7656gbd3ga95l3j2bax59e6461q7e5n1s8lay1u483o3p5p7h861z8p8q9p4c8s89e521ee","",""],
+  "10021": ["013w2l052m2o2407c42t0c5s0fb5d90o0p0q0s260t0u0x10121314153118416019331a1b78a09q391f1g1hc7548ja6656g3gbrej3j2bax46971q1s1u1z4c2e4f21","",""],
+  "10249": ["3w2l052m2o245s9d0o0p0s260t0x13601933611a1b781h8j453j2a2b595a1q8n1yae8oahe5218t","",""],
+  "10086": ["2h4g2i2m2473740c0f0i2w5u0n0o0p5w0q0s263z0x10131415161860196162am6z7u1b3878a0a1a2391g3c645kdx277a8j7ba63ga97d8v3j1n2bax599e1q7e47acay1ucae41z3s6n6ocq88ba6q8921b9","",""],
   "1017": ["018c2m8z2q3x0o0p770s26913z0w0x0y0z138e60191b781d391f3c1j1k653g801n2b591o1q7f1y8obk2e20892122","",""],
   "793": ["03057374750c5s0f0h0id55v0o2y0p0q7q0s0t3z0x10131415168a181ba0a11f3c1m2959co6k9e5a1q7eac1say1u1v9m1z8x4cagbl","",""],
   "794": ["c34g2i05250c0f7p0o2y0p0q0s0v0z10131415181b79396f3ca54455cd6g3g298v2b5a965r5nbz1u2d1xca1zci9a2ecj4e","","3s01"],
@@ -2047,6 +2060,12 @@ const FRM_TAL = {
   "10916": {"n":["rks-system"]},
   "10917": {"n":["rks-system"]},
   "10918": {"n":["rks-system"]},
+  "10274": {"n":["mold-breaker"]},
+  "10019": {"n":["regenerator"]},
+  "10020": {"n":["volt-absorb"]},
+  "10021": {"n":["intimidate"]},
+  "10249": {"n":["overcoat"]},
+  "10086": {"n":["magician"]},
   "1017": {"n":["defiant"]},
   "793": {"n":["beast-boost"]},
   "794": {"n":["beast-boost"]},
@@ -2079,15 +2098,15 @@ const FRM_NOMS = {
   "galvanize": {"name":"Peau Électrique","desc":"Les capacités de type Normal deviennent de type\\nÉlectrik. Leur puissance augmente légèrement."},
   "pastel-veil": {"name":"Voile Pastel","desc":"Protège le Pokémon et ses alliés contre toutes les altérations de statut liées à l’empoisonnement."},
   "gorilla-tactics": {"name":"Entêtement","desc":"Augmente l’Attaque, mais empêche d’utiliser toute autre capacité que celle utilisée en premier par le Pokémon."},
-  "misty-surge": {"name":"Créa-Brume","desc":"Le Pokémon crée un champ brumeux au moment où il entre au combat."},
   "curious-medicine": {"name":"Breuvage Suspect","desc":"Quand il entre au combat, le Pokémon répand une substance qui annule les changements de stats de ses alliés."},
+  "misty-surge": {"name":"Créa-Brume","desc":"Le Pokémon crée un champ brumeux au moment où il entre au combat."},
   "quick-draw": {"name":"Tir Vif","desc":"Permet parfois au Pokémon d’agir en premier."},
   "minds-eye": {"name":"Œil Révélateur","desc":"Le Pokémon ignore les changements d’Esquive des cibles\\net peut toucher les Pokémon Spectre avec des capacités\\nNormal ou Combat. Sa Précision ne peut pas baisser."},
   "beast-boost": {"name":"Boost Chimère","desc":"Augmente la stat la plus élevée du Pokémon quand il met K.O. un autre Pokémon."},
-  "toxic-chain": {"name":"Chaîne Toxique","desc":"Grâce aux pouvoirs de sa chaîne imprégnée de toxines, le Pokémon peut empoisonner gravement sa cible en la touchant avec une capacité."},
   "grim-neigh": {"name":"Sombre Ruade","desc":"Quand le Pokémon met un ennemi K.O., il émet un hennissement terrifiant qui augmente son Attaque Spéciale."},
-  "sword-of-ruin": {"name":"Épée du Fléau","desc":"Le pouvoir de l’épée qui appelle le fléau affaiblit la Défense de tous les autres Pokémon."},
-  "poison-puppeteer": {"name":"Emprise Toxique","desc":"Lorsque Pêchaminus empoisonne un Pokémon grâce\\nà l’une de ses capacités, ce dernier devient également\\nconfus."}
+  "toxic-chain": {"name":"Chaîne Toxique","desc":"Grâce aux pouvoirs de sa chaîne imprégnée de toxines, le Pokémon peut empoisonner gravement sa cible en la touchant avec une capacité."},
+  "poison-puppeteer": {"name":"Emprise Toxique","desc":"Lorsque Pêchaminus empoisonne un Pokémon grâce\\nà l’une de ses capacités, ce dernier devient également\\nconfus."},
+  "sword-of-ruin": {"name":"Épée du Fléau","desc":"Le pouvoir de l’épée qui appelle le fléau affaiblit la Défense de tous les autres Pokémon."}
 };
 // numéro : [espèce, forme, case des petits dessins]
 const FORMES = {
@@ -2161,7 +2180,13 @@ const FORMES = {
   10915: [773,"Glace",1093],
   10916: [773,"Électrik",1094],
   10917: [773,"Spectre",1095],
-  10918: [773,"Fée",1096]
+  10918: [773,"Fée",1096],
+  10274: [1017,"Masque du Fourneau",1097],
+  10019: [641,"Forme Totémique",1098],
+  10020: [642,"Forme Totémique",1099],
+  10021: [645,"Forme Totémique",1100],
+  10249: [905,"Forme Totémique",1101],
+  10086: [720,"Déchaîné",1102]
 };
 
 return { FRM, FRM_APP, FRM_TAL, FRM_NOMS, FORMES }; })();
