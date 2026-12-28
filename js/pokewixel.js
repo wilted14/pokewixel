@@ -627,6 +627,8 @@ const SIG_MOVES2 = {
   'pharaoh-seal': A('Sceau Pharaonique', 'Psy', 'S', 85, 100, 10, { sx: [['spd', -1]], sp: 100 }),
   'star-fresco': A('Fresque Stellaire', 'Psy', 'S', 90, 100, 10, { sx: [['spa', 1]], sp: 30, sf: 1 }),
   'boreal-scythe': A('Faux Boréale', 'Glace', 'S', 100, 95, 5, { crit: 1, ail: 'GEL', p: 10 }),
+  'devouring-night': A('Nuit Dévorante', 'Ténèbres', 'S', 100, 100, 5, { dr: 25, mieux: 1 }),   // prend la meilleure de ses deux Attaques
+  'devouring-winter': A('Hiver Dévorant', 'Glace', 'S', 110, 100, 5, { sx: [['spe', -1]], sp: 30, mieux: 1 }),   // la même, une fois de glace
   doodle: A('Décalquage', 'Normal', 'E', 0, 100, 10, { tal: 'copie', vise: 1 }),   // Tag-Tag (Safari) : prend le talent d'en face
   // les Paradoxe de la Quête des Âges (2026-12-18, fiches de la personne), puis Koraili et Miraili
   'crimson-talons': A('Serres Carmin', 'Combat', 'P', 100, 100, 10, { crit: 1 }),
@@ -730,7 +732,7 @@ const SIG2 = {
   10165: [[40, 'shell-side-arm']], 10172: [[40, 'eerie-spell']], 10167: [[40, 'strange-steam']], 10061: [[50, 'light-of-ruin']], 10256: [[40, 'jet-punch']], 10272: [[50, 'blood-moon']], 10184: [[40, 'overdrive']], 1017: [[40, 'ivy-cudgel']], 10273: [[40, 'ivy-cudgel']], 10275: [[40, 'ivy-cudgel']], 10274: [[40, 'ivy-cudgel']], 719: [[50, 'diamond-storm']], 802: [[50, 'spectral-thief']], 809: [[50, 'double-iron-bash']], 1025: [[50, 'malignant-chain']], 806: [[50, 'mind-blown']],
   640: [[40, 'horn-leech']], 787: [[40, 'horn-leech']], 893: [[50, 'jungle-healing']], 647: [[50, 'secret-sword']], 721: [[50, 'steam-eruption']], 720: [[50, 'hyperspace-hole']], 10086: [[50, 'hyperspace-fury']], 10193: [[1, 'glacial-lance']], 10194: [[1, 'astral-barrage']], 905: [[50, 'springtide-storm']], 10249: [[50, 'springtide-storm']], 649: [[50, 'techno-blast']], 645: [[50, 'sandsear-storm']], 10021: [[50, 'sandsear-storm']], 10020: [[60, 'wildbolt-storm']], 1024: [[50, 'tera-starstorm']],   // le 10e étage du Safari
   10911: [[40, 'multi-attack']], 10912: [[40, 'multi-attack']], 10913: [[40, 'multi-attack']], 10914: [[40, 'multi-attack']], 10915: [[40, 'multi-attack']], 10916: [[40, 'multi-attack']], 10917: [[40, 'multi-attack']], 10918: [[40, 'multi-attack']],
-  10921: [[40, 'coin-claw']], 10922: [[50, 'aurora-dirge']], 10923: [[40, 'triple-tornado']], 10924: [[40, 'lullaby-log']], 10925: [[40, 'pharaoh-seal']], 10926: [[40, 'star-fresco']], 10927: [[50, 'boreal-scythe']],   // ceux d'ailleurs
+  10921: [[40, 'coin-claw']], 10922: [[50, 'aurora-dirge']], 10923: [[40, 'triple-tornado']], 10924: [[40, 'lullaby-log']], 10925: [[40, 'pharaoh-seal']], 10926: [[40, 'star-fresco']], 10927: [[50, 'boreal-scythe']], 10928: [[70, 'devouring-night']],   // ceux d'ailleurs
   983: [[40, 'kowtow-cleave']],
   1018: [[40, 'electro-shot']],
   1028: [[49, 'crimson-talons']], 1029: [[49, 'plasma-link']], 1030: [[14, 'bone-club'], [49, 'root-club']], 1031: [[49, 'thunder-gore']], 1032: [[49, 'cryo-uppercut']], 1033: [[49, 'prism-laser']], 1034: [[49, 'first-sun']], 1035: [[49, 'last-signal']],   // les Paradoxe de la Quête des Âges
@@ -2355,9 +2357,11 @@ const L = {
   10924: { name: 'Dodoala (Forme Céleste)', base: 775, types: ['Combat', 'Plante'], stats: S(95, 120, 95, 60, 100, 65), catch: 45, exp: 185, gender: 4, comme: NUA_APP[775], tal: 'sieste-martiale', learn: [[1, 'defense-curl'], [1, 'rollout'], [12, 'razor-leaf'], [20, 'force-palm'], [28, 'yawn'], [36, 'seed-bomb'], [44, 'bulk-up'], [52, 'drain-punch'], [60, 'synthesis'], [68, 'hammer-arm'], [76, 'power-whip']] },
   10925: { name: 'Cléochat', base: 53, types: ['Psy', 'Normal'], stats: S(80, 65, 80, 115, 90, 100), catch: 45, exp: 190, gender: 6, comme: APP[196], tal: 'regard-royal', learn: [[1, 'scratch'], [1, 'confuse-ray'], [12, 'psybeam'], [20, 'swift'], [28, 'extrasensory'], [36, 'calm-mind'], [44, 'hyper-voice'], [52, 'psychic'], [60, 'power-gem'], [68, 'moonblast'], [76, 'psyshock']] },
   10926: { name: 'Queulorior (Forme Céleste)', base: 235, types: ['Combat', 'Psy'], stats: S(75, 95, 75, 110, 80, 85), catch: 45, exp: 185, gender: 4, comme: APP[475] || APP[282], tal: 'palette-cosmique', learn: [[1, 'scratch'], [1, 'vacuum-wave'], [12, 'psybeam'], [20, 'low-sweep'], [28, 'light-screen'], [28, 'reflect'], [36, 'extrasensory'], [44, 'drain-punch'], [52, 'calm-mind'], [60, 'aura-sphere'], [68, 'psychic'], [76, 'close-combat']] },
-  10927: { name: 'Ectoplasma (Forme Céleste)', base: 94, types: ['Glace', 'Spectre'], stats: S(80, 85, 80, 145, 90, 120), catch: 25, exp: 270, gender: 4, comme: APP[94], tal: 'froid-du-vide', learn: [[1, 'confuse-ray'], [1, 'icy-wind'], [12, 'aurora-beam'], [20, 'hex'], [28, 'ice-shard'], [36, 'curse'], [44, 'freeze-dry'], [52, 'shadow-ball'], [60, 'nasty-plot'], [68, 'ice-beam'], [76, 'blizzard']] }
+  10927: { name: 'Ectoplasma (Forme Céleste)', base: 94, types: ['Glace', 'Spectre'], stats: S(80, 85, 80, 145, 90, 120), catch: 25, exp: 270, gender: 4, comme: APP[94], tal: 'froid-du-vide', learn: [[1, 'confuse-ray'], [1, 'icy-wind'], [12, 'aurora-beam'], [20, 'hex'], [28, 'ice-shard'], [36, 'curse'], [44, 'freeze-dry'], [52, 'shadow-ball'], [60, 'nasty-plot'], [68, 'ice-beam'], [76, 'blizzard']] },
+  // celui du cristal blanc : il change de type en plein combat (combat.js, glaceOn)
+  10928: { name: 'Guréum', base: 10928, forme: '', types: ['Dragon', 'Ténèbres'], stats: S(110, 125, 100, 120, 100, 95), catch: 3, exp: 300, gender: -1, comme: APP[149], tal: 'mue-givre', learn: [[1, 'dragon-breath'], [1, 'bite'], [1, 'icy-wind'], [12, 'scary-face'], [20, 'ice-fang'], [28, 'crunch'], [36, 'dragon-claw'], [44, 'night-slash'], [52, 'dragon-dance'], [60, 'ice-beam'], [68, 'dark-pulse'], [76, 'outrage']] }
 };
-for (const d in L) { const { comme, tal, ...e } = L[d]; FRM[d] = { ...e, forme: 'Céleste', evo: [] }; FRM_APP[d] = comme || ['', '', '']; FRM_TAL[d] = { n: [tal] }; }
+for (const d in L) { const { comme, tal, ...e } = L[d]; FRM[d] = { forme: 'Céleste', ...e, evo: [] }; FRM_APP[d] = comme || ['', '', '']; FRM_TAL[d] = { n: [tal] }; }
 Object.assign(FRM_NOMS, {
   'griffe-cupide': { name: 'Griffe Cupide', desc: 'Chaque coup qu\'il donne lui rend un peu de PV : un sixième des dégâts.' },
   'feu-stellaire': { name: 'Feu Stellaire', desc: 'Ses attaques Feu deviennent Spectre et font x1,2.' },
@@ -2365,7 +2369,8 @@ Object.assign(FRM_NOMS, {
   'sieste-martiale': { name: 'Sieste Martiale', desc: 'Il se bat en dormant : rien ne peut l\'endormir, et il récupère 1/16 de ses PV à chaque tour.' },
   'regard-royal': { name: 'Regard Royal', desc: 'En arrivant, il baisse l\'Attaque Spé. de l\'adversaire.' },
   'palette-cosmique': { name: 'Palette Cosmique', desc: 'À chaque fin de tour, il se repeint : une de ses statistiques monte, au hasard (deux fois au plus pour chacune).' },
-  'froid-du-vide': { name: 'Froid du Vide', desc: 'À chaque fin de tour, l\'adversaire perd 1/12 de ses PV. Sans effet sur le type Glace.' }
+  'froid-du-vide': { name: 'Froid du Vide', desc: 'À chaque fin de tour, l\'adversaire perd 1/12 de ses PV. Sans effet sur le type Glace.' },
+  'mue-givre': { name: 'Mue de Givre', desc: 'Dragon et Ténèbres : ses attaques Ténèbres font x1,2. À la moitié de ses PV, il peut devenir Dragon et Glace : ses attaques Glace font x1,2, il guérit et reprend 1/8 de ses PV.' }
 });
 
 return {  }; })();
@@ -3151,6 +3156,7 @@ function species2d(dex) {
   if (+dex === 718) sig.push([999, SIG_MOVES['nihil-light']]);   // Lux Nihilum : seulement quand il méga-évolue
   if (+dex === 251) sig.push([999, SIG_MOVES['time-rift']]);   // Faille du Temps : seulement quand Celebi méga-évolue
   if (+dex === 1026) sig.push([999, SIG_MOVES['draconic-wind']]); if (+dex === 1027) sig.push([999, SIG_MOVES['electro-cannon']]);   // Vent Draconique et Électrocanon : seulement en Méga-Ryuli et en Méga-Metali
+  if (+dex === 10928) sig.push([999, SIG_MOVES2['devouring-winter']]);   // Hiver Dévorant : seulement dans son autre type
   return { gender: s.gender != null ? s.gender : GENRE[dex] != null ? GENRE[dex] : 4, sig, app, mont, neuf: !DEX[dex] && !ZA[dex] && !EVL[dex], name: s.name, types: s.types.slice(), stats: ['pv', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => s.stats[k]), rate: s.catch || 45, exp: s.exp || 60, learn, evo: (s.evo || []).filter(e => DEX[e.to] || ZA[e.to] || OUB[e.to] || EVL[e.to] || ARC[e.to] || NUA[e.to] || AGE[e.to] || SAF[e.to] || FRM[e.to]).map(e => ({ ...e })) };
 }
 species2d.toutes = TOUTES.concat(ATTIRE.map(a => a[0])).filter(Boolean);   // combat.js les range une fois pour toutes au démarrage
