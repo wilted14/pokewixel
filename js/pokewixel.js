@@ -3640,13 +3640,20 @@ function scene(t, dt) {
 }
 // le fond de l'écran titre : le monde du jeu qui vit (titre.mp4 ; le ciel fixe en attendant qu'il arrive, puis il s'efface), le logo qui arrive lettre par lettre, des étincelles
 let voir = 0;
+// fenêtre basse (2026-12-30) : le menu monte, le logo et son sous-titre remontent d'autant, pour ne jamais passer dessous
+const haut = { y: 60, e: 22, but: 60, t: 0 };
+function place(now) {
+  if (now < haut.t) return; haut.t = now + 200; const m = document.querySelector('#titre .menu').getBoundingClientRect(), c = $('film').getBoundingClientRect(); if (!m.height || !c.height) return;
+  const libre = (m.top - c.top) * H / c.height - 6; haut.but = Math.round(Math.max(6, Math.min(60, libre - 104))); haut.e = Math.round(Math.max(15, Math.min(22, libre - 10 - 72 - haut.but)));
+}
 function titreFond(u, dt, film) {
   const la = vivant.readyState >= 2 && vivant.currentTime > 0 && !vivant.error; vivant.style.display = la ? 'block' : 'none'; voir = la ? Math.min(1, voir + dt * 1.2) : 0;
   g.clearRect(0, 0, W, H); if (voir < 1) { g.globalAlpha = 1 - voir; ciel(u); g.globalAlpha = 1; } g.fillStyle = 'rgba(10,16,44,0.34)'; g.fillRect(0, 0, W, H);
-  const L = logo(), k = 3, lw = L.width * k, lh = L.height * k, y = film ? Math.max(60, 150 - u * 160) : 60;
+  const L = logo(), k = 3, lw = L.width * k, lh = L.height * k, y = film ? Math.max(60, 150 - u * 160) : Math.round(haut.y);
+  if (film) { haut.y = 60; haut.e = 22; } else { place(performance.now()); haut.y += (haut.but - haut.y) * Math.min(1, dt * 8); if (Math.abs(haut.but - haut.y) < 0.5) haut.y = haut.but; }
   if (film && u < 1.2) { const n = Math.ceil(u / 1.2 * 9); g.save(); g.beginPath(); g.rect((W - lw) / 2, 0, lw * n / 9, H); g.clip(); g.drawImage(L, (W - lw) / 2, y, lw, lh); g.restore(); if (!titreFond.b) { titreFond.b = 1; brille(60, W / 2, y + lh / 2); } }
   else g.drawImage(L, (W - lw) / 2, y + Math.round(Math.sin(u * 2) * 2), lw, lh);
-  const s = Math.max(0, Math.min(1, (u - 1.3) * 2)); if (s > 0) ecrit('LES ÎLES CÉLESTES', W / 2, y + lh + 22, 2, '#ffffff', '#27356b', s);
+  const s = Math.max(0, Math.min(1, (u - 1.3) * 2)); if (s > 0) ecrit('LES ÎLES CÉLESTES', W / 2, y + lh + (film ? 22 : haut.e), 2, '#ffffff', '#27356b', s);
   if (Math.random() < 0.3) etincelles.push({ x: (W - lw) / 2 + Math.random() * lw, y: y + Math.random() * lh, vx: 0, vy: -8, l: 0.6, c: '#ffffff' });
   if (film && u > 2.6) ecrit('Appuie pour jouer', W / 2, H - 40, 2, '#ffffff', '#101a40', (Math.sin(u * 6) + 1) / 2);
 }
@@ -3670,7 +3677,7 @@ function boucle(now) {
   if (mode !== 'jeu') requestAnimationFrame(boucle);
 }
 const police = $('polices'); document.fonts && (police.media === 'print' ? new Promise(r => { police.addEventListener('load', r); police.addEventListener('error', r); }) : Promise.resolve()).then(() => document.fonts.load('32px "Press Start 2P"')).then(() => { LOGO = null; for (const k in glyphes) delete glyphes[k]; }).catch(() => { });
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.PW = { image: async t => { bandeLa(); neufLa(); mode = 'test'; part = t >= T1 && t < FIN ? 1 : 0; if (t < FIN) { const f = part ? neuf : bande; await new Promise(r => { f.onseeked = r; f.currentTime = Math.max(0.01, part ? t - T1 : t); }); } scene(t, 0); }, schling, etat: () => ({ mode, parti, part, film: part ? T1 + neuf.currentTime : bande.currentTime, fond: vivant.currentTime, voir, musique: musique.currentTime, joue: !musique.paused, vol: musique.volume }) };   // sur l'ordinateur seulement : dessiner un instant précis du film (pour le vérifier)
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.PW = { image: async t => { bandeLa(); neufLa(); mode = 'test'; part = t >= T1 && t < FIN ? 1 : 0; if (t < FIN) { const f = part ? neuf : bande; await new Promise(r => { f.onseeked = r; f.currentTime = Math.max(0.01, part ? t - T1 : t); }); } scene(t, 0); }, schling, haut, etat: () => ({ mode, parti, part, film: part ? T1 + neuf.currentTime : bande.currentTime, fond: vivant.currentTime, voir, musique: musique.currentTime, joue: !musique.paused, vol: musique.volume }) };   // sur l'ordinateur seulement : dessiner un instant précis du film (pour le vérifier)
 requestAnimationFrame(boucle);
 
 function film(voulu) {

@@ -137,6 +137,9 @@
     .fiches { flex-direction: column; gap: 8px; } .fiche { width: min(350px, 94vw); flex-direction: row; align-items: stretch; } .fiche .outils { display: flex; gap: 4px; } .fiche .petit { writing-mode: vertical-rl; padding: 6px 4px; font-size: 7px; }
     .partie .equipe { grid-template-columns: repeat(6, 40px); } .partie small + small + small { display: none; }
   }
+  @media (min-height: 521px) and (max-height: 660px) and (min-width: 701px) {   /* fenêtre basse d'un portable : le menu se serre pour laisser voir le titre */
+    #titre { gap: 10px; padding-bottom: calc(3vh + env(safe-area-inset-bottom)); } #titre .menu { gap: 7px; } #titre .bouton { padding: 9px 14px; } #titre .bouton small { margin-top: 4px; }
+  }
   @media (max-height: 520px) {   /* couché : peu de hauteur, on serre et on met le menu en ligne */
     .ecran { gap: 7px; }
     #titre { padding-bottom: calc(3vh + env(safe-area-inset-bottom)); }
@@ -220,6 +223,6 @@
   <div class="bas"><button class="bouton" id="bRetour">Retour</button></div>
 </div>
 <div id="note"></div>
-<script type="module" src="js/pokewixel.js?v=f65cd1624e"></script>
+<script type="module" src="js/pokewixel.js?v=22374476ce"></script>
 </body>
 </html>
