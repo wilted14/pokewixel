@@ -3722,12 +3722,12 @@ const REGIONS = [
   ['Galar', '8G', [[810, 'Ouistempo'], [813, 'Flambino'], [816, 'Larméléon']]],
   ['Paldea', '9G', [[906, 'Poussacha'], [909, 'Chochodile'], [912, 'Coiffeton']]],
 ];
-// les six héros au choix (planche 4 du jeu) : en marche (18 × 26) et en grand, de face
-const MARCHE = img0('iles-celestes/pnj/heros.png'), FACES = [0, 1, 2, 3, 4, 5].map(n => img0('pokewixel/heros/' + n + '.png'));
+// les six héros au choix (planche 4 du jeu) : en marche (cases de 32 × 35) et en grand, de face
+const MARCHE = img0('iles-celestes/pnj/heros-grand.png'), FACES = [0, 1, 2, 3, 4, 5].map(n => img0('pokewixel/heros/' + n + '.png'));
 function img0(src) { const i = new Image(); i.src = src; return i; }
 const SKINS = FACES.map((f, n) => [4, n]);
-const coupe = (k, d, f, c) => { const ox = (k % 4) * 54, oy = (k >> 2) * 104, x = c.getContext('2d');
-  x.clearRect(0, 0, 18, 26); if (MARCHE.complete && MARCHE.naturalWidth) x.drawImage(MARCHE, ox + f * 18, oy + d * 26, 18, 26, 0, 0, 18, 26); };
+const coupe = (k, d, f, c) => { const ox = (k % 4) * 96, oy = (k >> 2) * 140, x = c.getContext('2d');
+  x.clearRect(0, 0, 32, 35); if (MARCHE.complete && MARCHE.naturalWidth) x.drawImage(MARCHE, ox + f * 32, oy + d * 35, 32, 35, 0, 0, 32, 35); };
 const grand = (k, c, saut) => { const im = FACES[k], x = c.getContext('2d'); x.clearRect(0, 0, 40, 80); if (im.complete && im.naturalWidth) x.drawImage(im, (40 - im.naturalWidth) >> 1, 80 - im.naturalHeight - (saut ? 1 : 0)); };
 let choixSkin = 0, pasT = 0;
 $('skins').innerHTML = SKINS.map((s, k) => '<button class="skin" title="Personnage ' + (k + 1) + '"><canvas width="40" height="80"></canvas></button>').join('');
@@ -3774,7 +3774,7 @@ function montreParties(vise) {
     if (!s) return '<div class="fiche"><button class="partie vide" data-n="' + n + '"><b>Sauvegarde ' + n + '</b><span class="plus">+</span><span>Vide</span><small>Nouvelle partie ici</small></button><div class="outils"><button class="petit bleu seul" data-c="' + n + '" title="Remettre une sauvegarde téléchargée">Charger</button></div></div>';
     const sk = s.hero && s.hero.skin, m = s.team[0];
     return '<div class="fiche"><button class="partie' + (n === d ? ' derniere' : '') + '" data-n="' + n + '"><b>Sauvegarde ' + n + '</b>'
-      + '<span class="qui">' + (sk && sk[0] === 4 ? '<canvas width="18" height="26" data-k="' + (sk[1] | 0) + '"></canvas>' : '') + '<span><em>' + esc(s.hero && s.hero.name || 'Sans nom') + '</em>' + mBadges(s) + '<br>' + (s.money | 0) + ' ₽</span></span>'
+      + '<span class="qui">' + (sk && sk[0] === 4 ? '<canvas width="32" height="35" data-k="' + (sk[1] | 0) + '"></canvas>' : '') + '<span><em>' + esc(s.hero && s.hero.name || 'Sans nom') + '</em>' + mBadges(s) + '<br>' + (s.money | 0) + ' ₽</span></span>'
       + '<span class="equipe">' + s.team.slice(0, 6).map(p => '<img alt="" data-d="' + (p.dex | 0) + '" src="' + ICONE + (p.dex | 0) + '.png">').join('') + '</span>'
       + '<small>' + esc(nomPk(m)) + ' N.' + (m.lv | 0) + '</small>' + (s.temps >= 60 ? '<small>' + duree(s.temps) + ' de jeu</small>' : '') + (s.quand ? '<small>Jouée le ' + leJour(s.quand) + '</small>' : '')
       + '</button><div class="outils"><button class="petit vert seul" data-t="' + n + '" title="Garder une copie dans un fichier">Télécharger</button><button class="petit bleu" data-c="' + n + '" title="Remettre une sauvegarde téléchargée">Charger</button><button class="petit" data-e="' + n + '" title="Effacer la Sauvegarde ' + n + '">Effacer</button></div></div>'; }).join('');
