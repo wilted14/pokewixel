@@ -3152,6 +3152,7 @@ function species2d(dex) {
   // app : tout ce qu'il peut apprendre en plus (niveau, nom) ; mont : ce qu'il apprend en montant de niveau et que le jeu ne savait pas jouer avant
   const A = APP[dex] || EVL_APP[dex] || ARC_APP[dex] || NUA_APP[dex] || AGE_APP[dex] || SAF_APP[dex] || FRM_APP[dex] || ['', '', ''], app = [], mont = [], met = (L, i, l) => { const v = TOUTES[i]; if (v) L.push([l, droit(v.n)]); };
   for (let k = 0; k < A[0].length; k += 2) { const i = b36(A[0], k); met(app, i, SEUIL[i]); } for (let k = 0; k < A[1].length; k += 4) met(app, b36(A[1], k), b36(A[1], k + 2)); for (let k = 0; k < A[2].length; k += 4) met(mont, b36(A[2], k), b36(A[2], k + 2));
+  { const sait = new Set([...learn, ...sig].map(e => droit(e[1].n)).concat(app.map(e => e[1]), mont.map(e => e[1]))); for (const [l, id] of s.learn || []) { const v = !move2d(id) && AT_MOVES[id]; if (v && !(sait.has(droit(v.n)) && mont.some(e => e[1] === droit(v.n)))) mont.push([l, droit(v.n)]); } }   // les espèces ajoutées après coup : leurs attaques de niveau à règle spéciale (Cognobidon de Paume-de-Fer, Piège de Roc…) étaient oubliées (2026-12-30)
   for (const [v, L] of ATTIRE) if (L.has(+dex)) app.push([1, v.n]);
   if (+dex === 718) sig.push([999, SIG_MOVES['nihil-light']]);   // Lux Nihilum : seulement quand il méga-évolue
   if (+dex === 251) sig.push([999, SIG_MOVES['time-rift']]);   // Faille du Temps : seulement quand Celebi méga-évolue
@@ -3330,7 +3331,7 @@ function creeSalon({ moi, garde, crochets, envoie, maintenant = Date.now, repris
   // un accord défait change TOUJOURS le numéro de l'offre : l'ancien ne doit plus jamais pouvoir servir (sinon un Pokémon pourrait être doublé)
   const lache = () => { if ((M.ok || M.engage) && M.offre) M.offre = { k: hasard(8), s: M.offre.s }; M.engage = M.ok = M.sien = null; };
   const faits = () => garde.faits(), clair = o => o && typeof o.k === 'string' && o.s && typeof o.s === 'object' ? { k: o.k.slice(0, 12), s: o.s } : null;
-  const etat = () => ({ v: 1, ob: 1, sid, pid: moi.pid, d: depart, n: ++L.seq, nom: moi.nom, skin: moi.skin, cap: moi.cap, avec: L.ami ? L.ami.sid : null, offre: M.offre, ok: M.ok, engage: M.engage, fait: faits().slice(-12), ar: 1, te: L.ami && garde.temoin ? garde.temoin(L.ami.pid).slice(-8) : [], mq: M.mq || null, pv: M.pv || null });
+  const etat = () => ({ v: 1, ob: 1, sid, pid: moi.pid, d: depart, n: ++L.seq, nom: moi.nom, skin: moi.skin, cap: moi.cap, avec: L.ami ? L.ami.sid : null, offre: M.offre, ok: M.ok, engage: M.engage, fait: faits().slice(-12), ar: 1, nv: moi.nv || undefined, te: L.ami && garde.temoin ? garde.temoin(L.ami.pid).slice(-8) : [], mq: M.mq || null, pv: M.pv || null });
   const dis = () => { sale = false; dernier = maintenant(); envoie(etat()); };
   const tx = () => M.offre && L.ami && L.ami.offre ? [M.offre.k, L.ami.offre.k].sort().join('+') : null;
   const avance = () => { const A = L.ami; if (!A) return;
@@ -3347,6 +3348,7 @@ function creeSalon({ moi, garde, crochets, envoie, maintenant = Date.now, repris
     if (M.mq !== avant || (M.pv && M.pv.t) !== (pv && pv.t)) { if (M.mq && M.ok && !M.engage) lache(); sale = true; } };
   return { sid, M, L, tx,
     recoit(m, vieux) { if (!m || m.v !== 1 || m.sid === sid || typeof m.sid !== 'string') return; const t = maintenant(), A = L.ami; if (m.pid === moi.pid) { L.moi = t; return; }   // la même partie, ouverte deux fois : on n'échange pas avec soi-même
+      if (moi.nv && !reprise && !m.bye) { if (!Array.isArray(m.nv)) { L.vieux = t; return; } if (m.nv.some(q => moi.nv.includes(q))) { L.memo = t; return; } }
       if (reprise && m.pid !== reprise.pid) return;
       if (m.bye) { if (A && A.sid === m.sid && !M.engage) { L.ami = null; L.parti = t; lache(); } return; }
       if (!A || A.sid !== m.sid) { if (vieux && !reprise) return;   // l'état gardé par le relais d'un joueur absent : ne sert qu'à reprendre un échange
