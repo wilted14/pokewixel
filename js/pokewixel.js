@@ -3562,7 +3562,7 @@ const derniere = () => { let n = 0; try { n = +localStorage.getItem(CLE_DERNIERE
   let best = 0, q = -1; for (let i = 1; i <= 3; i++) { const s = lire(i); if (s && (s.quand || 0) > q) { q = s.quand || 0; best = i; } } return best; };
 const choisis = n => { emplacement = n; try { localStorage.setItem(CLE_DERNIERE, String(n)); } catch (e) { } };
 /* ---------- les réglages : les mêmes que dans le jeu (Menu, Options), gardés à part des sauvegardes ---------- */
-const optLis = () => { let o = {}; try { o = JSON.parse(localStorage.getItem('pokewiwi-options') || '{}') || {}; } catch (e) { } return { sfx: o.sfx >= 0 && o.sfx <= 100 ? +o.sfx : 90, music: o.music >= 0 && o.music <= 100 ? +o.music : 70, text: [0.5, 1, 2.2].includes(o.text) ? o.text : 1 }; };
+const optLis = () => { let o = {}; try { o = JSON.parse(localStorage.getItem('pokewiwi-options') || '{}') || {}; } catch (e) { } return { sfx: o.sfx >= 0 && o.sfx <= 100 ? +o.sfx : 90, music: o.music >= 0 && o.music <= 100 ? +o.music : 70, text: [0.5, 1, 2.2].includes(o.text) ? o.text : 1, cours: o.cours ? 1 : 0 }; };
 const optEcris = (k, v) => { try { const o = JSON.parse(localStorage.getItem('pokewiwi-options') || '{}') || {}; o[k] = v; localStorage.setItem('pokewiwi-options', JSON.stringify(o)); } catch (e) { } };
 const note = (t, ms = 2200) => { const n = $('note'); n.textContent = t; n.style.display = 'block'; clearTimeout(note.t); note.t = setTimeout(() => { n.style.display = 'none'; }, ms); };
 
@@ -3891,6 +3891,7 @@ const REGLAGES = [
   { k: 'music', n: 'Musique', jauge: true, val: () => optLis().music, regle(d, v) { v = v == null ? optLis().music + d * 5 : v; optEcris('music', Math.max(0, Math.min(100, Math.round(v)))); musique.volume = volTitre(); } },
   { k: 'sfx', n: 'Sons', jauge: true, val: () => optLis().sfx, regle(d, v) { v = v == null ? optLis().sfx + d * 5 : v; optEcris('sfx', Math.max(0, Math.min(100, Math.round(v)))); schling(); } },
   { k: 'text', n: 'Vitesse du texte', txt: () => (VITESSES.find(e => e[0] === optLis().text) || VITESSES[1])[1], regle(d) { const i = Math.max(0, VITESSES.findIndex(e => e[0] === optLis().text)); optEcris('text', VITESSES[(i + d + 3) % 3][0]); } },
+  { k: 'cours', n: 'Course', txt: () => optLis().cours ? 'Un appui' : 'En tenant la touche', regle() { optEcris('va', 0); optEcris('cours', optLis().cours ? 0 : 1); } },
   ...(TACT ? [
     { k: 'croix', n: 'Taille de la croix', txt: () => TAILLES[+lsLis('pokewixel-croix', 0)] || TAILLES[0], regle(d) { const i = TAILLES[+lsLis('pokewixel-croix', 0)] ? +lsLis('pokewixel-croix', 0) : 0; lsMets('pokewixel-croix', (i + d + 3) % 3); } },
     { k: 'ecran', n: 'Sens de l’écran', txt: () => lsLis('pokewixel-ecran', 'grand') === 'debout' ? 'Debout' : 'Couché, en grand', regle() { lsMets('pokewixel-ecran', lsLis('pokewixel-ecran', 'grand') === 'debout' ? 'grand' : 'debout'); } }] : []),
