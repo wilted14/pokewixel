@@ -2940,7 +2940,7 @@ const TAL = {
   921: { n: ['static', 'natural-cure'], h: 'iron-fist' },
   922: { n: ['volt-absorb', 'natural-cure'], h: 'iron-fist' },
   923: { n: ['volt-absorb', 'natural-cure'], h: 'iron-fist' },
-  996: { n: ['ice-body'] }, 997: { n: ['ice-body'] }, 998: { n: ['ice-body'] },
+  996: { n: ['thermal-exchange'], h: 'ice-body' }, 997: { n: ['thermal-exchange'], h: 'ice-body' }, 998: { n: ['thermal-exchange'], h: 'ice-body' },   // Thermodynamique d'abord (demandé le 2027-01-01), Corps Gel reste possible sur la fiche
 };
 /* starters des générations 6 et 8 (choix du starter par génération) */
 const S68 = (name, types, st, exp, h, kg, learn, extra = {}) => ({ name, types, stats: { pv: st[0], atk: st[1], def: st[2], spa: st[3], spd: st[4], spe: st[5] }, exp, h, kg, growth: 'parabolique', catch: 45, gender: 1, learn, ...extra });
