@@ -7700,9 +7700,9 @@ const C = __prive.C = { W: 320, H: 180, TS: 16, MW: 5656, MH: 118, OW: 504, OH: 
 'use strict';
 {
   const C = __prive.C;
-  const IDS = ["andoni","lisa","toji","brook","axel","max","wiwi","k6","merguez","drake","brandish","kinku","rk9","menthe","corvette","iluna"];
-  const GR = {"andoni":[312,492,168],"lisa":[312,492,157],"toji":[304,492,153],"brook":[284,492,157],"axel":[260,492,131],"max":[248,492,125],"wiwi":[256,492,130],"k6":[300,492,150],"merguez":[216,492,110],"drake":[256,492,130],"brandish":[212,492,108],"kinku":[224,492,114],"rk9":[248,492,125],"menthe":[272,492,137]};   // largeur, hauteur, milieu des pieds
-  const NOMS = { 'Andoni': 'andoni', 'Lisa': 'lisa', 'Toji': 'toji', 'Axel': 'axel', 'WiWi': 'wiwi', 'Maître WiWi': 'wiwi', 'V.V., alias WiWi': 'wiwi', 'Max': 'max', 'K6': 'k6', 'Kinku': 'kinku', 'Merguez': 'merguez', 'Drake': 'drake', 'MC RK9': 'rk9', 'Brandish': 'brandish', 'Menthe': 'menthe', 'Brook': 'brook', 'Corvette': 'corvette', 'Infirmière Iluna': 'iluna' };
+  const IDS = ["andoni","lisa","toji","brook","axel","max","wiwi","k6","merguez","drake","brandish","kinku","rk9","menthe","corvette","iluna","myrtil"];
+  const GR = {"andoni":[312,492,168],"lisa":[312,492,157],"toji":[304,492,153],"brook":[284,492,157],"axel":[260,492,131],"max":[248,492,125],"wiwi":[256,492,130],"k6":[300,492,150],"merguez":[216,492,110],"drake":[256,492,130],"brandish":[212,492,108],"kinku":[224,492,114],"rk9":[248,492,125],"menthe":[272,492,137],"myrtil":[300,492,151]};   // largeur, hauteur, milieu des pieds
+  const NOMS = { 'Andoni': 'andoni', 'Lisa': 'lisa', 'Toji': 'toji', 'Axel': 'axel', 'WiWi': 'wiwi', 'Maître WiWi': 'wiwi', 'V.V., alias WiWi': 'wiwi', 'Max': 'max', 'K6': 'k6', 'Kinku': 'kinku', 'Merguez': 'merguez', 'Drake': 'drake', 'MC RK9': 'rk9', 'Brandish': 'brandish', 'Menthe': 'menthe', 'Brook': 'brook', 'Corvette': 'corvette', 'Infirmière Iluna': 'iluna', 'Myrtil': 'myrtil' };
   const L = 32, H = 34, l0 = 28, h0 = 30, Z = 6,   // la case fine, et celle de la petite planche
      COL = [0, 4, 7, 10], { round, max } = Math;
   // une image qui n'arrive pas est redemandée
@@ -13312,18 +13312,17 @@ __prive.CZ_PERSOS_TOJI = ({ mk }) => {
   C.VOEUX = Date.UTC(2026, 11, 25, 23);   // la carte de vœux (joyeux-noel.js) : le 25 à minuit, heure de Paris
   C.REVEILLON = Date.UTC(2026, 11, 31, 23);   // la carte du 31 (bonne-annee.js) : à minuit, elle s'en va
   // SEULEMENT les 2 dernières mises à jour (demandé le 2026-12-19) : à chaque publication, la plus vieille s'en va. Ce qui doit rester expliqué a sa place dans les autres chapitres du Manuel.
-  C.MAJ = { id: '2026-12-31b', date: '31 décembre', image: 'annonceExpe', vue: ['2026-12-31a', '2026-12-30i', '2026-12-30h', '2026-12-30g', '2026-12-30f', '2026-12-30e', '2026-12-30d', '2026-12-30c', '2026-12-30b', '2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c', '2026-12-23d', '2026-12-24a', '2026-12-24b', '2026-12-24c', '2026-12-24d', '2026-12-25a', '2026-12-25b', '2026-12-25c', '2026-12-25d', '2026-12-26a', '2026-12-26b', '2026-12-26c', '2026-12-26d', '2026-12-26e', '2026-12-26f', '2026-12-26g', '2026-12-27a', '2026-12-27b', '2026-12-27c', '2026-12-27d', '2026-12-27e', '2026-12-27f', '2026-12-27g', '2026-12-28a', '2026-12-28b', '2026-12-28c', '2026-12-28d', '2026-12-28e', '2026-12-28f', '2026-12-28g', '2026-12-29a', '2026-12-29b', '2026-12-29c', '2026-12-29d', '2026-12-30a'], deja: () => [] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
+  C.MAJ = { id: '2027-01-01a', date: '1er janvier', image: 'annonceExpe', vue: ['2026-12-31b', '2026-12-31a', '2026-12-30i', '2026-12-30h', '2026-12-30g', '2026-12-30f', '2026-12-30e', '2026-12-30d', '2026-12-30c', '2026-12-30b', '2026-12-22f', '2026-12-22g', '2026-12-22h', '2026-12-22i', '2026-12-22j', '2026-12-23a', '2026-12-23b', '2026-12-23c', '2026-12-23d', '2026-12-24a', '2026-12-24b', '2026-12-24c', '2026-12-24d', '2026-12-25a', '2026-12-25b', '2026-12-25c', '2026-12-25d', '2026-12-26a', '2026-12-26b', '2026-12-26c', '2026-12-26d', '2026-12-26e', '2026-12-26f', '2026-12-26g', '2026-12-27a', '2026-12-27b', '2026-12-27c', '2026-12-27d', '2026-12-27e', '2026-12-27f', '2026-12-27g', '2026-12-28a', '2026-12-28b', '2026-12-28c', '2026-12-28d', '2026-12-28e', '2026-12-28f', '2026-12-28g', '2026-12-29a', '2026-12-29b', '2026-12-29c', '2026-12-29d', '2026-12-30a'], deja: () => [] /* qui a déjà vu l'image animée ne la revoit pas : il a le petit message */,
     // en bref, dans le message du début : trois lignes au plus, et SEULEMENT ce qui est neuf cette fois (jamais les anciennes nouvelles)
-    bref: () => ['LE PIGMENT SECRET :', '5 % de chance d\'avoir', 'une couleur OUBLIÉE !'],
+    bref: F => F.badge2 ? ['MYRTIL, le cousin de K6,', 't\'attend devant son Arène.', 'Il est TRÈS fâché !'] : ['Un nouveau dresseur :', 'MYRTIL, très fort,', 'et très mauvais perdant !'],
     pages: F => { const temple = F.ligue && F.mai && F.mai.d, retour = C.retourOuvert(); return [
+      F.badge2 ? ['Le cousin de K6', 'Myrtil t\'attend devant l\'Arène des Foudres.', '- 6 Pokémon, à ton niveau.', '- Il est DUR à battre.', '- ' + C.sous(300000) + ' ₽ et 30 Pigments, une fois.', '! C\'est inadmissible.'] : ['Un cousin fâché', 'Myrtil est un nouveau dresseur, très fort.', '- Il croit que sa cousine ne perd jamais.', '- Gagne un certain badge, et il voudra te parler.', '! Il va crier. Beaucoup.'],
       ['Le Pigment secret', 'Il peut cacher une couleur OUBLIÉE !', '- 5 % de chance, partout.', '- Une des six, au hasard.', '- Sinon : une secrète.', '! Lis sa couleur dans le Sac.'],
       ...(F.ligue ? [['Le trésor du 50e', 'Dans les Gouffres, bats le gardien de l\'étage 50.', '- Un énorme cadeau, au hasard :', '- 35 Pigments,', '- ou 1 Pigment SECRET,', '- ou UN POKÉMON très rare !'],
         ['Quel Pokémon ?', 'N\'importe lequel du jeu.', '- SUPER chromatique,', '- ou couleur OMBRE,', '- ou couleur SECRÈTE.', '! Bonne chance, là en bas.']] : []),
       ['La Sombre Ball', 'Elle adore le noir.', '- La nuit : x3.', '- Dans les grottes : x3, même en plein jour.', '- Au soleil : elle boude.', '! À la Boutique, 1 000 ₽.'],
       ['Que des poings !', '22 CT de plus à la Boutique.', '- Toutes les attaques de poing sont en vente.', '- Paume-de-Fer apprend enfin Cognobidon.', '! Attention les doigts.'],
       ['Queulorior dessine', 'Il a enfin son attaque : Gribouille !', '- Elle copie celle d\'en face, pour toujours.', '- Elle revient, jusqu\'à 4.', '! Choisis bien ton modèle.'],
-      ['Les passants', 'Loin d\'ici, certains tremblaient en marchant.', '- Réparé : ils marchent droit.', '- Chacun a la bonne tête.', '! Le vieil homme est vieux.'],
-      ['A et B, au doigt', 'La même place en marchant et en combat.', '- A plus bas, B tout en bas.', '- Les cases se poussent.', '- Les textes aussi.', '! Fini, la gym du pouce.'],
       ...(Date.now() < C.REVEILLON ? [['Rendez-vous le 31 !', 'Une surprise, toute la journée.', '- Elle arrive au lancement.', '- Le calendrier s\'en va ce soir-là.', '! Ouvre toutes tes cases avant.']] : []),
       ...(Date.now() < C.VOEUX ? [['JOYEUX NOËL !', 'Une carte t\'attend au lancement.', '- Ouvre ton cadeau !', '- Un Bonnet à porter, sur toi ou sur ton Pokémon.', '! Jusqu\'au 25, à minuit.']] : []),
       ...(C.calendrier ? [['Le calendrier de l\'Avent', 'Sur la place d\'Aubenuée.', '- 31 cases, une par jour.', '- Jours ratés : on rattrape.', '- Du rare, et du bizarre.', '! Il part le 31 au soir.']] : []),
@@ -14019,6 +14018,7 @@ C.STATATOR = {
   l4: [2, 'Ah ouais, tu la joues comme ça ? Ben moi, j\'utilise un STATATOR !', 'Et un deuxième ! Il était en promotion.'],
   l5: [2, 'x1,5, hein ? C\'est moi qui ai écrit ce chiffre. STATATOR !', 'J\'en ai toujours deux. Par superstition.'],
   ou_p2: [1, 'La Team Pflicht a du budget, maintenant ! STATATOR !'], ou_p3: [2, 'Encore toi, et encore boosté ! STATATOR !', 'NOCH EINMAL ! Encore un !'],
+  myrtil: [2, 'Tu as BOOSTÉ quelqu\'un ? C\'est inadmissible ! ... Moi aussi, alors. STATATOR !', 'Et un deuxième ! Pour l\'honneur des fruits !'],
   mw6: [1, 'Le Grand W l\'a dit : « Égalité pour tous. » STATATOR !'],
   cb3: [1, 'Le temps joue pour moi. Et ceci aussi : STATATOR !'],
 };
@@ -31620,6 +31620,56 @@ C.FetesInit = g => {
 };
 
 }).call(window); } catch (e) { console.error('cache-fetes :', e); }
+/* cousin */ try { (function () {
+// Myrtil, le cousin de K6 (demandé le 2027-01-01, d'après le dessin de WiWi). Il se tient juste à côté de la porte de l'Arène des Foudres, sur le chemin du pont : on passe devant à chaque visite.
+// Avant le Badge Déclic, il attend que sa cousine gagne. Après, il appelle la première fois qu'on passe, et il propose un combat : équipe Électrik et Méga-Libégon, à la hauteur du meilleur Pokémon de l'équipe, jamais au-dessus du plafond. Dur, mais battable : mesuré par outils/essai-cousin-force.mjs.
+// On peut dire non, et on peut recommencer quand on veut. La récompense, elle, ne tombe qu'une fois. F.myr : v (il a déjà crié), w (victoires), d (il a déjà combattu).
+// jeu.js appelle C.CousinInit une fois tout le monde placé, puis C.cousin.maj à chaque pas.
+'use strict';
+C.CousinInit = g => {
+  const { npcs, ent, say, ask, persist, hero, held, CB, F } = g, NOM = 'Myrtil', SOUS = 300000, PIG = 30, /* sa récompense, demandée le 2027-01-01, une seule fois */ ICI = [90, 11], S = () => F.myr || (F.myr = {});
+  const niveau = () => { const haut = Math.max(1, ...C.team.map(m => m.lv | 0)), cap = Math.min(100, C.capLv() || 100); return Math.max(26, Math.min(cap, haut + 1)); };   // celui de Libégon ; les autres en ont un de moins
+  /* doux : six Pokémon pareils, c'est une marche trop haute au début (0 victoire sur 16). Plus tard, ils ont toute leur force. En face de trois super chromatiques ou Statators ou plus, les siens brillent tous, et il a deux Guérisons */
+  const boostes = () => C.team.filter(m => m.shiny === 2 || m.stator).length, doux = n => Math.max(0.91, Math.min(1, 0.91 + (n - 31) * 0.003));
+  const equipe = (n, f = boostes()) => { const b = Math.max(1, n - 1), d = doux(n), E = [
+    [405, b, ['Éclair Fou', 'Mâchouille', 'Crocs Givre', 'Crocs Feu'], { ab: 'intimidate', item: 'sitrus' }],
+    [604, b, ['Éclair Fou', 'Draco-Griffe', 'Lance-Flammes', 'Giga-Sangsue'], { ab: 'levitate', item: 'veste_combat' }],
+    [849, b, ['Bang Sonique', 'Bombe Beurk', 'Coup d\'Jus', 'Change Éclair'], { ab: 'punk-rock', item: 'boost:Électrik' }],
+    [923, b, ['Close Combat', 'Éclair Fou', 'Poing Glace', 'Mâchouille'], { ab: 'iron-fist', item: 'ceinture_force' }],
+    [466, b, ['Poing Éclair', 'Poing Glace', 'Séisme', 'Lance-Flammes'], { ab: 'motor-drive', item: 'orbe_vie' }],
+    [330, n, ['Séisme', 'Draco-Griffe', 'Poing Éclair', 'Lame de Roc'], { mega: 1, ab: 'levitate' }]], s = f > 2 ? 6 : 0; return E.map((m, i) => [m[0], m[1], m[2], { ...m[3], doux: d, ...(i >= 6 - s ? { shiny: 2 } : {}) }]); };
+  const tr = { id: 'myrtil', sight: 0, potion: 1, malin: 1, tousSup: 1, money: 0, music: 'champion:k6', team: equipe(30), lose: 'INADMISSIBLE ! I-NAD-MIS-SI-BLE ! ... Attends. MOI AUSSI ?!', megaLine: ['Cassis a un Méga-Libégon. Moi aussi. Le mien a un plus grand frigo.', 'LIBÉGON ! FAIS-LEUR L\'ORAGE DE FAMILLE !'] };
+  const regle = (n, f = boostes()) => { tr.team = equipe(n, f); tr.potion = f > 2 ? 2 : 1; if (f > 2) tr.gue = 2; else delete tr.gue; };
+  const moi = ent(ICI[0], ICI[1], { sh: 0, ch: 8, tint: 'k6', name: NOM, dir: 0, tr, act: () => parle() });
+  npcs.push(moi);
+
+  const AVANT = [['Chut ! Ma cousine est en train de gagner, là-dedans.', 'K6. Ça se lit « Cassis », comme le fruit. Tout le monde se trompe. Même sa mère.', 'Elle n\'a JAMAIS perdu. J\'ai parié mes bottes sur elle. Je suis tranquille.'],
+    ['Tu veux la défier ? TOI ? Ha ! Ha ha ha ! Ha !', '... Ah. Tu ne plaisantes pas.', 'Entre, entre. Je garde tes affaires. Et l\'ambulance, c\'est Nina, juste là.'],
+    ['Moi ? J\'attends qu\'elle ait fini de gagner. On mange chez Mamie, après.', 'Elle gagne toujours avant midi. C\'est pratique, pour le gratin.']];
+  const CRI = ['HALTE ! Toi, là ! Avec le Badge Déclic qui BRILLE !', 'C\'est TOI qui as battu Cassis ? MA COUSINE ?!', '... K6, si tu préfères. « Cassis » ! Comme le fruit ! Fais un effort !',
+    'C\'est INADMISSIBLE ! Ce n\'est PAS POSSIBLE ! Règlement, page 1 : « Cassis ne perd pas. »', '... Bon. C\'est moi qui ai écrit le règlement.', 'Un jour, elle a grondé un orage. UN ORAGE ! Il s\'est EXCUSÉ !', 'Et toi, tu arrives avec ton petit sac à dos, et pouf, badge ?!',
+    'J\'ai recompté les K.O. Trois fois. La calculette a pris la foudre. C\'est UN SIGNE.', 'Je suis Myrtil, son cousin. Chez nous, tout le monde a un nom de fruit.', 'Tonton Pamplemousse ne s\'en est jamais remis.'];
+  const RE = [['Te revoilà ! J\'ai refait les calculs. Cassis a gagné. C\'est TOI qui as mal vu.'], ['Je n\'ai pas dormi. J\'ai compté des Wattouat. Ils ont TOUS perdu contre toi. C\'est un complot.'], ['J\'ai écrit une lettre de réclamation à la Ligue. Douze pages. Ils ont répondu : « Non. »']];
+  const PERDU = [['HA ! Te revoilà ! J\'ai raconté ma victoire à tout le monde. À Nina. Au panneau. Au panneau DEUX FOIS.', 'L\'honneur des fruits est sauf ! ... Tu en veux encore ?'], ['Encore toi ? J\'admire. Cassis aussi était têtue, petite. Elle mordait les prises.']];
+  const GAGNE = [['Bon. Tu as battu Cassis. Tu m\'as battu.', 'Il reste Mamie Framboise. Elle a un Magicarpe et une canne. Ne la cherche pas.', 'En attendant... REVANCHE ! L\'autre fois, j\'avais le soleil dans les yeux.'], ['J\'ai enfin compris pourquoi j\'ai perdu : mes bottes !', 'Elles ne sont plus à moi. Je les avais pariées. Je les loue.', 'Une revanche ? Pour les bottes ?'], ['Cassis dit que je suis mauvais perdant. C\'est FAUX.', 'Je suis un excellent perdant. Je m\'entraîne beaucoup, en ce moment.', 'Allez, encore un !']];
+  const NON = [['AH ! Tu as peur ! ... Ou tu as un truc sur le feu. Les deux sont inadmissibles.', 'Je reste ici. J\'avais apporté un tabouret. On me l\'a volé. C\'est inadmissible aussi.'], ['Très bien. Va te faire soigner chez Nina. Je suis en colère, pas méchant.']];
+  const tour = (L, k) => { const i = S()[k] | 0; S()[k] = (i + 1) % L.length; return L[i % L.length]; };
+
+  function propose(lignes) { const n = niveau(); held.length = 0;
+    ask(lignes.concat('Je demande RÉPARATION ! Six Pokémon, niveau ' + n + ', tous très vexés. Tu acceptes ?'), NOM, ['Oui, combat !', 'Pas maintenant'], i => { persist(); if (i) return say(tour(NON, 'n'), NOM); combat(n); }); }
+  function combat(n) { const s = S(), un = !s.w; regle(n); tr.money = un ? 0 : 500; for (const m of tr.team) CB.preload(m[0], m[3].shiny || false); CB.preload(C.MEGA[330].spr, tr.team[5][3].shiny || false);
+    tr.won = () => { s.w = (s.w | 0) + 1; persist(); un ? prix() : say(['Encore ?! Non mais... ENCORE ?!', 'Ne dis rien à Cassis. Je lui ai dit que j\'étais parti acheter du pain.'], NOM); };
+    C.music && C.music.battle(tr.music); s.d = 1; persist(); g.fight(moi); }
+  function prix() { say(['Non. Non non non. Cassis a perdu, d\'accord. Mais MOI ?', 'Deux dans la même famille ? Dans la même SEMAINE ?', 'Il va falloir le dire à Mamie Framboise. Je serai privé de clafoutis jusqu\'à mes quarante ans.', '... Bon. Le règlement dit que qui gagne repart avec un cadeau. En tout petit, page 9.', 'Je me déteste d\'avoir écrit la page 9.', 'Tiens. Toutes mes économies. C\'était pour un jacuzzi. Un jacuzzi ÉLECTRIQUE.', 'Mamie dit que c\'était une mauvaise idée, de toute façon.', 'Tu reçois ' + C.sous(SOUS) + ' ₽ et ' + PIG + ' Pigments étincelants !', 'Et reviens quand tu veux. Officiellement, c\'était un échauffement.'], NOM); C.money += SOUS; CB.give('pigment', PIG); persist(); C.sfx('bravo'); }
+  function parle() { const s = S(); if (!F.badge2) return say(tour(AVANT, 'a'), NOM); if (!s.v) { s.v = 1; persist(); return propose(CRI); } propose(s.w ? tour(GAGNE, 'g') : s.d ? tour(PERDU, 'p') : tour(RE, 'r')); }
+
+  // il appelle tout seul, une seule fois, quand on passe devant lui après avoir battu sa cousine
+  let t0 = 0; const pres = () => Math.abs(hero.tx - ICI[0]) + Math.abs(hero.ty - ICI[1]) < 6;
+  function maj(dt) { if (!F.badge2 || S().v || !pres() || hero.mv > 0 || hero.vol || C.ensemble && C.ensemble.on || !C.libreJeu()) { t0 = 0; return; } if ((t0 += dt) < 0.5) return; t0 = 0; const dx = hero.tx - moi.tx, dy = hero.ty - moi.ty; moi.dir = Math.abs(dx) > Math.abs(dy) ? dx < 0 ? 1 : 2 : dy < 0 ? 3 : 0; hero.dir = [3, 2, 1, 0][moi.dir]; C.sfx('pop'); parle(); }
+  return { maj, moi, regle, niveau, combat, parle };
+};
+
+}).call(window); } catch (e) { console.error('cousin :', e); }
 /* decor-noel */ try { (function () {
 // Noël à Aubenuée (demandé le 2026-12-23) : grand sapin à la place de la fontaine, cadeaux, guirlandes, crèche, bar à cocktails, traîneau, ronde de Pokémon en bonnet.
 // Tous les ans, du 15 au 26 décembre ; ensuite tout part tout seul, sauf le calendrier de l'Avent, là du 1er au 31 décembre. Décidé au lancement du jeu. Le reste de l'année, ce fichier ne fait rien et la fontaine est là.
@@ -32471,7 +32521,7 @@ C.NoelInit = g => {
       /* doux : une marche trop haute, mesurée le 2026-12-22 (outils/essai-champions.mjs) */ team: [[462, 22, ['Onde de Choc', 'Bombe Aimant', 'Luminocanon', 'Éclair'], { doux: 0.85 }], [479, 22, ['Étonnement', 'Onde de Choc', "Ball'Ombre", 'Éclair'], { doux: 0.85 }], [145, 23, ['Aéropique', 'Onde de Choc', 'Picpic', "Coup d'Jus"], { doux: 0.85 }], [330, 24, ['Draco-Griffe', 'Séisme', "Coup d'Jus", 'Ouragan'], { mega: 1, doux: 0.85 }]],
       before: ['(Elle boit une grande gorgée à sa gourde et fait une grimace.) Aaah ! Acide ! Je ne sais plus ce que c\'est, mais j\'adore ça.', 'Sur la gourde, il y a écrit K6. Alors je m\'appelle K6. Logique, non ?', 'Ce matin, j\'ai tout oublié. Sauf deux choses : comment on règle un paratonnerre, et qu\'un grand oiseau d\'acier noir me manque terriblement.', 'Tu as fait tomber mon rideau d\'éclairs. Personne n\'y arrive, d\'habitude. Même pas moi.', 'Allez ! Montre-moi si tu tiens la haute tension !'],
       won: () => { F.badge2 = 1; CB.give('ct:Tonnerre'); persist(); C.sfx('heal'); say(['Bzzzt ! Ça y est, ça me revient ! Le Mont-Éclair ! Mon Arène, tout en bas ! Et toi... tu m\'avais déjà battue là-bas !', 'Et la boisson, c\'est du Pulco citron ! Je le savais, que c\'était important.', 'Tiens : le Badge Déclic. Parce que ça vient de faire clic dans ma tête.', 'Tu reçois le Badge Déclic ! K6 te donne aussi la CT Tonnerre, encore toute chaude.', 'Tu as dompté la foudre céleste, mais Toji t\'attend sur les flots d\'en haut !', 'Il vit sur un lac suspendu, au sud. Le rideau d\'éclairs du pont s\'ouvrira devant mon Badge !'], 'K6', () => giftGem('k6', () => giftGym('k6'))); },
-      after: [['L\'oiseau d\'acier noir... Corvaillus ! Voilà son nom ! Il porte des taxis entiers. Moi, je porte à peine mon pack de Pulco.'], ['Les gens en violet voulaient brancher une machine sur mon orage. Je leur ai envoyé une petite décharge. Au citron.'], ['Toji t\'attend sur les flots d\'en haut. Prends des Pokémon Plante. Ou un parapluie. Ou les deux.']] } }),
+      after: [['L\'oiseau d\'acier noir... Corvaillus ! Voilà son nom ! Il porte des taxis entiers. Moi, je porte à peine mon pack de Pulco.'], ['Les gens en violet voulaient brancher une machine sur mon orage. Je leur ai envoyé une petite décharge. Au citron.'], ['Toji t\'attend sur les flots d\'en haut. Prends des Pokémon Plante. Ou un parapluie. Ou les deux.'], ['Tu as croisé mon cousin, dehors ? Myrtil. Il crie, mais il est gentil. Il crie aussi quand il est content.', 'Depuis que j\'ai perdu, il a recompté le match sur un tableau noir. Avec des flèches. Il est épuisant.']] } }),
     ent(95, 12, { sh: 1, ch: 2, name: 'Secouriste Nina', dir: 1, cure: true, hello: ['Bienvenue sur l\'Île des Foudres ! Ici, tout le monde prend un coup de jus un jour ou l\'autre.', 'Tes Pokémon ont l\'air fatigués. Laisse-moi faire : c\'est mon métier. Enfin, je crois.'], bye: ['Et voilà ! Tes Pokémon sont en pleine forme.', 'Dans l\'Arène, si tu te perds : les arcs bleus et les arcs jaunes ne brillent jamais ensemble.'] }));
   CB.preload(C.MEGA[448].spr, false); CB.preload(C.MEGA[330].spr, false); CB.preload(C.MEGA[150].spr, false);
   if (!BR && /[?&]k6\b/.test(location.search)) { F.g1 = F.g2 = 1; F.t.max = 1; F.badge = 1; F.c1 = 1; F.cg = 1; F.intro = 1; C.startAt = [74, 12]; gymInit(); caveSync(); const i = npcs.indexOf(BOSS); if (i >= 0) npcs.splice(i, 1); }   // maquette seule, adresse finie par ?k6 : tout est fait jusqu'au pont de l'Île des Foudres
@@ -33406,7 +33456,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
     if (NU()) { if (quake > 0) quake -= dt; C.nua.anime(dt); return; }
     stepEnt(hero); for (const L of [followers, npcs, wilds]) for (const e of L) stepEnt(e); rejoint(followers[0]);
     if (C.vitrine) C.vitrine.creuse.maj(dt, C.follow, hero.mv > 0, C.libreJeu() && !hero.porte && !!followers[0] && followers[0].on && !(C.ile && C.ile.on) && !(C.surDalles && C.surDalles()), !!followers[0] && Math.hypot(hero.x - followers[0].x, hero.y - followers[0].y) > 40);   // le Pokémon qui suit creuse (vitrine.js)
-    if (C.mas) C.mas.maj(); if (C.voeux) C.voeux.maj(); if (C.annee) C.annee.maj(); if (C.fetes) C.fetes.maj();
+    if (C.mas) C.mas.maj(); if (C.voeux) C.voeux.maj(); if (C.annee) C.annee.maj(); if (C.fetes) C.fetes.maj(); if (C.cousin) C.cousin.maj(dt);
     if (C.ensemble && C.ensemble.visite) C.ensemble.suitWilds(dt); else majWilds(dt);   // chez un ami : ses Pokémon à lui
     volTick(dt);
     flane(dt);
@@ -33776,6 +33826,7 @@ C.figPnj = (c, nom, x, y) => { const n = typeof nom === 'object' ? nom : npcs.fi
   if (C.VoeuxInit) C.voeux = C.VoeuxInit(C.kitJeu);   // la carte de vœux des 24 et 25 décembre (joyeux-noel.js)
   if (C.AnneeInit) C.annee = C.AnneeInit(C.kitJeu);   // la carte du 31 décembre (bonne-annee.js)
   if (C.FetesInit && C.echange) C.fetes = C.FetesInit(C.kitJeu);   // la chasse des fêtes (cache-fetes.js)
+  if (C.CousinInit) C.cousin = C.CousinInit(C.kitJeu);   // Myrtil, le cousin de K6 (cousin.js)
   // une page restée ouverte depuis hier garde l'ancien jeu, et ses bugs déjà réparés (signalé le 2026-12-21 : téléporté sur son île, corrigé en ligne depuis le midi). De temps en temps, on compare avec ce qui est en ligne, et on propose de recharger
   { const moi = (() => { const s = document.querySelector('script[src^="celeste.js?v="]'); return s ? s.getAttribute('src').split('v=')[1] : ''; })(), lis = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.text() : ''); let vieux = false, vu = Date.now(), apres = 0, ici = 0;
     const voir = () => { if (!moi || vieux || Date.now() - vu < 5 * 6e4) return; vu = Date.now(); lis('index.html?t=' + vu).then(t => { const v = (t.match(/celeste\.js\?v=([a-z0-9]+)/) || [])[1]; if (v && v !== moi) vieux = true; }).catch(() => { }); }; C.voirVersion = () => { vu = 0; voir(); };
